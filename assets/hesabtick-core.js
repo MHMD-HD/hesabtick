@@ -1,7 +1,7 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v2.0)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v2.1)
  * Handles: PWA Service Worker, Smooth Cross-Page Transitions, Recent Tools Sync,
- * Icon/Manifest Fallbacks & Single-Place Analytics Hook. (100% Zero Tracking!)
+ * Icon/Manifest Fallbacks & Single-Place Analytics Hook. (Clarity Analytics Enabled)
  * ========================================================================== */
 (function () {
   'use strict';
@@ -100,6 +100,12 @@
     }
   });
 
-  // 6. CENTRAL ANALYTICS / CLARITY SLOT (Optional: Paste once here later to cover ALL 13 pages!)
-  // window.HESABTICK_VERSION = '2.0';
+  // 6. Microsoft Clarity Analytics (Covers ALL 13 pages centrally via hesabtick-core.js)
+  if (location.protocol === 'https:') {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i + '?ref=bwt';
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zu2pc8j9kn');
+  }
 })();
