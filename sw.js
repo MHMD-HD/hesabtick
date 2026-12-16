@@ -1,10 +1,10 @@
-/* HesabTick Lightweight Service Worker — v3.0
+/* HesabTick Smart Service Worker — v4.0 (Instant Updates on Android, iOS & PWA)
  * Strategy:
- * - HTML pages: Network-First (updates appear immediately, falls back to cache offline)
- * - Fonts, CSS, JS, Icons, Manifest: Cache-First (instant 0ms repeat load)
+ * - HTML, CSS, JS: Network-First with cache:'no-cache' (instant update on refresh!)
+ * - Fonts & Icons: Cache-First (0ms repeat load, offline fallback)
  */
-const CACHE_NAME = 'hesabtick-static-v3';
-const CORE_ASSETS = [
+const CACHE_NAME = 'hesabtick-static-v4';
+const OFFLINE_ASSETS = [
   '/',
   '/404.html',
   '/favicon.svg',
@@ -12,15 +12,13 @@ const CORE_ASSETS = [
   '/apple-touch-icon.png',
   '/favicon-192.png',
   '/favicon-512.png',
-  '/site.webmanifest',
-  '/assets/hesabtick-core.css',
-  '/assets/hesabtick-core.js'
+  '/site.webmanifest'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS).catch(() => {}))
+      .then(cache => cache.addAll(OFFLINE_ASSETS).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
@@ -39,10 +37,15 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isStaticAsset =
-    /\.(woff2|woff|ttf|svg|png|jpg|webp|ico|webmanifest)$/i.test(url.pathname);
+  // Never cache sw.js itself
+  if (url.pathname === '/sw.js') {
+    event.respondWith(fetch(req, { cache: 'no-store' }));
+    return;
+  }
 
-  if (isStaticAsset) {
+  // Only immutable icons, images & fonts use Cache-First
+  const isImmutableMedia = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico|webmanifest)$/i.test(url.pathname);
+  if (isImmutableMedia) {
     event.respondWith(
       caches.match(req).then(cached => {
         if (cached) return cached;
@@ -58,9 +61,9 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // HTML / Navigation: Network-First so new updates always show immediately
+  // HTML, CSS & JS: Always revalidate with server (cache: 'no-cache') so every refresh gets the newest version!
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then(res => {
         if (res && res.status === 200 && res.type === 'basic') {
           const copy = res.clone();
