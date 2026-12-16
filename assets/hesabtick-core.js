@@ -1,5 +1,5 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v4.0)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v4.1)
  * Features:
  *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
  *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
@@ -237,10 +237,14 @@
     updateSwitcherUI(curPref, resolveEffectiveTheme(curPref));
   }
 
-  // ==================== 2. SERVICE WORKER REGISTRATION ====================
+  // ==================== 2. SERVICE WORKER REGISTRATION (INSTANT UPDATE) ====================
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function () {});
+      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        if (reg && typeof reg.update === 'function') {
+          reg.update().catch(function () {});
+        }
+      }).catch(function () {});
     });
   }
 
