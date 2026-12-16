@@ -1,9 +1,11 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v3.0)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v4.0)
  * Features:
- *   - 3-Theme Luxury Engine (Dark / Light / Liquid Glass) + OS Auto-Detect
+ *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
+ *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
+ *     across every page during the visit, and resets to phone's theme when site closes.
  *   - Cute Header Theme Pill + Frosted Popover (Auto-injected on ALL 13 pages)
- *   - Dynamic Android Chrome theme-color bar sync
+ *   - Dynamic Android Chrome / Safari address bar color sync
  *   - PWA Service Worker, Smooth Cross-Page Transitions, Recent Tools Sync
  *   - Microsoft Clarity Analytics (zu2pc8j9kn)
  * ========================================================================== */
@@ -12,30 +14,33 @@
 
   var TOOL_IDS = ['gold', 'rahn', 'ghesti', 'bank', 'time', 'date', 'dong', 'factor', 'kar', 'health', 'qr', 'media'];
   var RECENT_KEY = 'hesabtick_recent_tools_v1';
-  var THEME_KEY = 'hesabtick_theme_v1';
+  var SESSION_THEME_KEY = 'hesabtick_session_theme_v4';
 
-  // ==================== 1. SMART 3-THEME ENGINE (AUTO OS + DARK / LIGHT / GLASS) ====================
+  // Clean up old permanent localStorage key from v3 so closing the site resets cleanly to OS theme!
+  try { localStorage.removeItem('hesabtick_theme_v1'); } catch (e) {}
+
+  // ==================== 1. SESSION-SYNCED 3-THEME ENGINE ====================
   var THEME_META = {
     dark: {
       label: 'تیره',
       title: 'شب کهکشانی',
       sub: 'تیره عمیق و خوانا',
       chromeColor: '#050811',
-      svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.22"/></svg>'
+      svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.24"/></svg>'
     },
     light: {
       label: 'روشن',
       title: 'سفید ابریشمی',
       sub: 'روشن، تمیز و مینیمال',
-      chromeColor: '#F3F7FD',
+      chromeColor: '#F4F7FC',
       svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5" fill="currentColor" fill-opacity="0.25"/><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.07" y2="4.93"/></svg>'
     },
     glass: {
       label: 'شیشه‌ای',
-      title: 'شیشه‌ای جادویی',
-      sub: 'شفاف، نورانی و مدرن',
-      chromeColor: '#0B1636',
-      svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z" fill="currentColor" fill-opacity="0.28"/><circle cx="19" cy="5" r="1.3" fill="currentColor"/><circle cx="5" cy="19" r="1.1" fill="currentColor"/></svg>'
+      title: 'شیشه‌ای کریستالی',
+      sub: 'کارت‌های شفاف و درخشان',
+      chromeColor: '#070B18',
+      svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z" fill="currentColor" fill-opacity="0.30"/><circle cx="19" cy="5" r="1.3" fill="currentColor"/><circle cx="5" cy="19" r="1.1" fill="currentColor"/></svg>'
     },
     auto: {
       label: 'خودکار',
@@ -45,9 +50,9 @@
     }
   };
 
-  function getSavedPref() {
+  function getSessionPref() {
     try {
-      var v = localStorage.getItem(THEME_KEY);
+      var v = sessionStorage.getItem(SESSION_THEME_KEY);
       if (v === 'dark' || v === 'light' || v === 'glass' || v === 'auto') return v;
     } catch (e) {}
     return 'auto';
@@ -65,21 +70,19 @@
 
   function applyTheme(pref, persist) {
     if (persist) {
-      try { localStorage.setItem(THEME_KEY, pref); } catch (e) {}
+      try {
+        if (pref === 'auto') sessionStorage.removeItem(SESSION_THEME_KEY);
+        else sessionStorage.setItem(SESSION_THEME_KEY, pref);
+      } catch (e) {}
     }
     var eff = resolveEffectiveTheme(pref);
     var root = document.documentElement;
     root.setAttribute('data-theme', eff);
     root.setAttribute('data-theme-pref', pref);
 
-    // Sync Tailwind dark class cleanly
-    if (eff === 'light') {
-      root.classList.remove('dark');
-    } else {
-      root.classList.add('dark');
-    }
+    if (eff === 'light') root.classList.remove('dark');
+    else root.classList.add('dark');
 
-    // Update Android Chrome / Safari address bar tint dynamically
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme && THEME_META[eff]) {
       metaTheme.setAttribute('content', THEME_META[eff].chromeColor);
@@ -100,21 +103,24 @@
     }
     var opts = document.querySelectorAll('#htThemeMenu .ht-tm-opt');
     for (var i = 0; i < opts.length; i++) {
-      var optPref = opts[i].getAttribute('data-pref');
-      opts[i].classList.toggle('active', optPref === pref);
+      opts[i].classList.toggle('active', opts[i].getAttribute('data-pref') === pref);
     }
   }
 
-  // Apply immediately before paint completes to minimize any flash
-  var initialPref = getSavedPref();
-  applyTheme(initialPref, false);
+  // Apply immediately on page entry
+  applyTheme(getSessionPref(), false);
 
-  // React live if the user's phone/OS switches Dark <-> Light while in Auto mode
+  // Sync automatically if user navigates Back/Forward (bfcache) across any of the 13 pages!
+  window.addEventListener('pageshow', function () {
+    applyTheme(getSessionPref(), false);
+  });
+
+  // React live if the phone/OS switches Dark <-> Light while in Auto mode
   try {
     if (window.matchMedia) {
       var mq = window.matchMedia('(prefers-color-scheme: light)');
       var onOsChange = function () {
-        if (getSavedPref() === 'auto') applyTheme('auto', false);
+        if (getSessionPref() === 'auto') applyTheme('auto', false);
       };
       if (mq.addEventListener) mq.addEventListener('change', onOsChange);
       else if (mq.addListener) mq.addListener(onOsChange);
@@ -126,30 +132,28 @@
     var header = document.querySelector('header');
     if (!header) return;
 
-    // Find the right-side action container in header across all 13 pages
-    var targetGroup = header.querySelector('.shrink-0:last-child');
-    if (!targetGroup || targetGroup.tagName === 'A') {
-      var inner = header.firstElementChild;
-      if (inner && inner.lastElementChild) targetGroup = inner.lastElementChild;
-    }
+    // Guaranteed match on ALL 13 headers (Home + all 12 tool pages)
+    var bar = header.firstElementChild;
+    var targetGroup = (bar && bar.lastElementChild && bar.lastElementChild.tagName === 'DIV')
+      ? bar.lastElementChild
+      : header.querySelector('.shrink-0:last-child');
     if (!targetGroup) return;
 
     var wrap = document.createElement('div');
     wrap.id = 'htThemeWrap';
     wrap.innerHTML =
-      '<button id="htThemeTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="تغییر تم صفحه">' +
+      '<button id="htThemeTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="تغییر تم ظاهری کل سایت">' +
         '<span class="ht-th-ico"></span>' +
         '<span class="ht-th-lbl">تم</span>' +
       '</button>';
 
     targetGroup.insertBefore(wrap, targetGroup.firstChild);
 
-    // Mount floating popover directly on body so sticky/overflow parents never clip it
     var menu = document.createElement('div');
     menu.id = 'htThemeMenu';
     menu.setAttribute('role', 'menu');
     menu.innerHTML =
-      '<div class="ht-tm-head"><span>🎨 انتخاب تم ظاهری</span><span>حساب‌تیک</span></div>' +
+      '<div class="ht-tm-head"><span>🎨 تم کل سایت</span><span>حساب‌تیک</span></div>' +
       '<button type="button" class="ht-tm-opt" data-pref="dark" role="menuitem">' +
         '<span class="ht-tm-left"><span class="ht-tm-swatch ht-sw-dark">' + THEME_META.dark.svg + '</span>' +
         '<span class="ht-tm-txt"><span>' + THEME_META.dark.title + '</span><span class="ht-tm-sub">' + THEME_META.dark.sub + '</span></span></span>' +
@@ -175,7 +179,7 @@
     var trig = document.getElementById('htThemeTrigger');
     function positionMenu() {
       var r = trig.getBoundingClientRect();
-      var menuW = 238;
+      var menuW = 242;
       var leftPos = r.left;
       if (leftPos + menuW > window.innerWidth - 12) leftPos = window.innerWidth - menuW - 12;
       if (leftPos < 12) leftPos = 12;
@@ -207,9 +211,9 @@
       closeMenu();
       var toast = document.getElementById('toast');
       if (toast) {
-        var msg = chosen === 'auto' ? 'تم هماهنگ با گوشی فعال شد 🔄'
-          : (chosen === 'light' ? 'تم سفید ابریشمی فعال شد ☀️'
-          : (chosen === 'glass' ? 'تم شیشه‌ای جادویی فعال شد ✨' : 'تم شب کهکشانی فعال شد 🌙'));
+        var msg = chosen === 'auto' ? 'تم هماهنگ با گوشی برای کل سایت فعال شد 🔄'
+          : (chosen === 'light' ? 'تم سفید ابریشمی برای کل سایت فعال شد ☀️'
+          : (chosen === 'glass' ? 'تم شیشه‌ای کریستالی برای کل سایت فعال شد ✨' : 'تم شب کهکشانی برای کل سایت فعال شد 🌙'));
         toast.textContent = msg;
         toast.classList.remove('hidden');
         clearTimeout(window._htThemeToast);
@@ -229,8 +233,7 @@
       if (menu.classList.contains('open')) positionMenu();
     });
 
-    // Sync initial icon & active checkmark
-    var curPref = getSavedPref();
+    var curPref = getSessionPref();
     updateSwitcherUI(curPref, resolveEffectiveTheme(curPref));
   }
 
