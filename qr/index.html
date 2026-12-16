@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>کد‌تیک | ساخت QR Code دائمی با لوگو (بدون انقضا) و بارکد Code 128، EAN-13، EAN-8 و Code 39 | حساب‌تیک</title>
+  <meta name="description" content="کد‌تیک حساب‌تیک: ساخت رایگان و دائمی QR Code با لوگوی اختصاصی (۱۰۰٪ استاتیک و بدون انقضا) برای لینک سایت، پیج اینستاگرام، وای‌فای، کارت‌ویزیت دیجیتال، لوکیشن و پیامک، به همراه سازنده بارکد استاندارد فروشگاهی Code 128 و EAN-13 با خروجی PNG باکیفیت و وکتور SVG." />
+  <meta name="keywords" content="ساخت QR Code رایگان, ساخت کیو آر کد با لوگو, ساخت QR Code بدون انقضا, ساخت بارکد آنلاین رایگان, ساخت بارکد EAN 13 ایران 626, ساخت بارکد Code 128, ساخت QR Code وای فای, ساخت QR Code کارت ویزیت, ساخت QR Code اینستاگرام, اسکنر QR Code آنلاین, کد تیک, حساب تیک" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hesabtick.ir/qr/" />
+  <meta name="theme-color" content="#050811" />
+
+  <!-- Icons & Foundation -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css" />
+  <script defer src="/assets/hesabtick-core.js"></script>
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="حساب‌تیک" />
+  <meta property="og:title" content="کد‌تیک | سازنده دائمی QR Code با لوگو و بارکد فروشگاهی (بدون انقضا)" />
+  <meta property="og:description" content="ساخت آنی QR Code استاتیک و دائمی برای لینک، وای‌فای، کارت‌ویزیت و اینستاگرام با لوگو و رنگ دلخواه + بارکد فروشگاهی Code 128 و EAN-13 با خروجی PNG و SVG." />
+  <meta property="og:url" content="https://hesabtick.ir/qr/" />
+  <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
+
+  <!-- Fallback Web Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (No custom color named "base"!) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
+          colors: {
+            obsidian: '#050811',
+            surface: '#0C1324',
+            panel: '#111A30'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Structured Data: WebApplication + HowTo + Breadcrumb + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "کد‌تیک — سازنده دائمی QR Code با لوگو و بارکد فروشگاهی حساب‌تیک",
+        "url": "https://hesabtick.ir/qr/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "fa",
+        "isAccessibleForFree": true,
+        "description": "ابزار آنلاین رایگان ساخت QR Code استاتیک و دائمی (بدون تاریخ انقضا) برای لینک سایت، اینستاگرام، وای‌فای، کارت‌ویزیت، متن و موقعیت مکانی با قابلیت افزودن لوگو، قاب و خروجی PNG و SVG، به همراه سازنده بارکد Code 128 و EAN-13."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "حساب‌تیک", "item": "https://hesabtick.ir/" },
+          { "@type": "ListItem", "position": 2, "name": "کد‌تیک — ساخت QR Code و بارکد", "item": "https://hesabtick.ir/qr/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "چگونه QR Code دائمی با لوگو بسازیم که هرگز باطل نشود؟",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "نوع محتوا را انتخاب کنید", "text": "از میان لینک سایت، شبکه اجتماعی، وای‌فای، کارت‌ویزیت، متن یا موقعیت مکانی گزینه دلخواه را انتخاب و اطلاعات را وارد کنید." },
+          { "@type": "HowToStep", "position": 2, "name": "رنگ، شکل نقاط و لوگو را تنظیم کنید", "text": "شکل نقاط، رنگ کد و لوگوی فروشگاه خود را اضافه کنید (سطح تصحیح خطای H به‌طور خودکار فعال می‌شود تا کد ۱۰۰٪ خوانا بماند)." },
+          { "@type": "HowToStep", "position": 3, "name": "دانلود نسخه چاپی PNG یا وکتور SVG", "text": "فایل PNG باکیفیت یا SVG برداری را دانلود کنید؛ این کد مستقیماً در دستگاه شما تولید شده و هیچ‌گاه منقضی نمی‌شود." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "آیا QR Code و بارکدهای ساخته‌شده در کد‌تیک بعد از مدتی باطل یا پولی می‌شوند؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "خیر، به هیچ وجه! تمام کدهای ساخته‌شده در کد‌تیک ۱۰۰٪ استاتیک (Static) هستند و اطلاعات مستقیماً درون خود خانه‌های کد رمزنگاری می‌شود. حتی بدون اینترنت یا در صورت خاموش بودن سایت، این کدها تا ابد روی کارت‌ویزیت، منو و بسته‌بندی کالا کار می‌کنند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "اگر لوگو وسط QR Code بگذارم، دوربین گوشی‌ها آن را می‌خوانند؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "بله؛ استاندارد بین‌المللی QR Code دارای قابلیت تصحیح خطای Reed-Solomon است. در کد‌تیک به‌محض افزودن لوگو، سطح تصحیح خطا روی بالاترین حالت یعنی H (۳۰٪ بازیابی اطلاعات) تنظیم می‌شود و اندازه لوگو در محدوده ایمن نگه داشته می‌شود تا تمام دوربین‌ها در کسری از ثانیه آن را بخوانند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "تفاوت بارکد EAN-13 و Code 128 در چیست؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "بارکد EAN-13 استاندارد ۱۳ رقمی مخصوص کالاهای فروشگاهی و سوپرمارکتی است (پیش‌شماره ۶۲۶ مخصوص ایران است و رقم سیزدهم به عنوان رقم کنترل محاسبه می‌شود). بارکد Code 128 امکان کدگذاری همزمان حروف انگلیسی و اعداد را دارد و برای انبارداری، لیبل قیمت، بسته‌بندی و کد رهگیری مرسولات ایده‌آل است."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    * { font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #050811;
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(56, 189, 248, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(16, 185, 129, 0.13), transparent 36%),
+        radial-gradient(circle at 50% 94%, rgba(168, 85, 247, 0.08), transparent 44%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    .num-bidi { unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+    .glass-bar { background: rgba(5, 8, 17, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+
+    .qr-card {
+      background: linear-gradient(162deg, rgba(16, 25, 46, 0.93), rgba(8, 13, 27, 0.97));
+      border: 1px solid rgba(255, 255, 255, 0.095);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.22s ease;
+    }
+    .qr-card:hover { border-color: rgba(56, 189, 248, 0.30); }
+
+    .tab-btn { transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #38BDF8, #10B981);
+      color: #050811;
+      box-shadow: 0 8px 24px -8px rgba(56, 189, 248, 0.50);
+    }
+    .tab-btn:not(.active) { color: #CBD5E1; }
+    .tab-btn:not(.active):hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
+
+    .type-pill { transition: all 0.18s ease; }
+    .type-pill.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(16, 185, 129, 0.20));
+      border-color: rgba(56, 189, 248, 0.72);
+      color: #F0F9FF;
+    }
+
+    .field-input {
+      background: rgba(3, 8, 22, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    .field-select {
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2338BDF8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: left 0.65rem center; background-size: 0.95rem;
+      padding-left: 2rem !important; cursor: pointer;
+    }
+
+    .checker-stage {
+      background-color: #0B1222;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    .panel-anim { animation: panelIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-arrow { transform: rotate(180deg); }
+    .faq-arrow { transition: transform 0.2s ease; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 99px; }
+  </style>
+</head>
+<body class="selection:bg-sky-500/30 selection:text-sky-100">
+
+  <!-- ==================== FOCUSED HEADER ==================== -->
+  <header class="sticky top-0 z-40 glass-bar border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../" class="inline-flex items-center gap-2 group shrink-0" title="صفحه اصلی حساب‌تیک">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-500 p-[1.5px] shadow-md shadow-emerald-500/20">
+            <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <span class="text-sm font-black text-white group-hover:text-emerald-300 transition">حساب‌تیک</span>
+        </a>
+        <span class="text-slate-500 text-xs">/</span>
+        <span class="text-xs font-extrabold text-sky-300 truncate">کد‌تیک (QR Code و بارکد)</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#qr-guide" class="hidden sm:inline-flex text-[11px] font-bold text-sky-200 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/30 px-2.5 py-1.5 rounded-lg transition">📘 راهنمای چاپ و اسکن</a>
+        <a href="../" class="text-[11px] font-bold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1.5 rounded-lg transition">همه ابزارها</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="max-w-6xl mx-auto px-4 pt-6 sm:pt-8 pb-16">
+    <div class="space-y-5">
+
+      <!-- HERO -->
+      <section class="qr-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 text-right">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-extrabold text-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>۱۰۰٪ استاتیک، رایگان و بدون انقضا • حتی بدون اینترنت تا ابد کار می‌کند</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-black text-white leading-tight">
+              کد‌تیک: <span class="bg-gradient-to-l from-sky-300 via-emerald-300 to-purple-300 bg-clip-text text-transparent">سازنده دائمی QR Code با لوگو و بارکد فروشگاهی</span>
+            </h1>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-500/[0.08] border border-sky-400/30 text-[11.5px] text-sky-100 leading-relaxed max-w-md shrink-0 text-right">
+            <b class="text-sky-300">🔒 تضمین عدم انقضا:</b> برخلاف سایت‌هایی که کد را از لینک واسط رد می‌کنند و بعداً پول می‌خواهند، کد‌تیک اطلاعات را مستقیماً در ماتریس کد می‌سازد و با خروجی <b>PNG چاپی</b> و <b>وکتور SVG</b> تحویل می‌دهد.
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 MAIN TABS -->
+      <nav aria-label="بخش‌های کد‌تیک" class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
+        <button id="tab-qr" type="button" onclick="switchTab('qr', true)" class="tab-btn active py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+          <span>📱</span><span>۱. ساخت QR Code دائمی (با لوگو و قاب)</span>
+        </button>
+        <button id="tab-barcode" type="button" onclick="switchTab('barcode', true)" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+          <span>🏷️</span><span>۲. سازنده بارکد (۴ استاندارد جهانی)</span>
+        </button>
+        <button id="tab-reader" type="button" onclick="switchTab('reader', true)" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+          <span>🔍</span><span>۳. خواندن و تست عکس QR / بارکد</span>
+        </button>
+      </nav>
+
+      <!-- ========================================================================= -->
+      <!-- TAB 1: PERMANENT QR CODE STUDIO WITH LOGO, FRAMES & VECTOR SVG EXPORT      -->
+      <!-- ========================================================================= -->
+      <section id="panel-qr" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT/RIGHT CONTROLS (7 cols) -->
+        <div class="lg:col-span-7 qr-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <!-- 7 Smart QR Payload Types -->
+          <div class="space-y-2 text-right">
+            <div class="text-xs font-extrabold text-slate-300">۱. چه نوع محتوایی داخل QR Code قرار بگیرد؟</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px] font-black">
+              <button id="qType-url" type="button" onclick="setQrType('url')" class="type-pill active py-2 px-2 rounded-xl bg-slate-950/85 border border-white/10">🌐 لینک / شبکه اجتماعی</button>
+              <button id="qType-wifi" type="button" onclick="setQrType('wifi')" class="type-pill py-2 px-2 rounded-xl bg-slate-950/85 border border-white/10 text-slate-300">📶 وای‌فای (Wi-Fi)</button>
+              <button id="qType-vcard" type="button" onclick="setQrType('vcard')" class="type-pill py-2 px-2 rounded-xl bg-slate-950/85 border border-white/10 text-slate-300">🪪 کارت‌ویزیت (مخاطب)</button>
+              <button id="qType-text" type="button" onclick="setQrType('text')" class="type-pill py-2 px-2 rounded-xl bg-slate-950/85 border border-white/10 text-slate-300">📝 متن / کارت بانکی</button>
+              <button id="qType-geo" type="button" onclick="setQrType('geo')" class="type-pill py-2 px-2 rounded-xl bg-slate-950/85 border border-white/10 text-slate-300">📍 موقعیت مکانی</button>
+              <button id="qType-phone" type="button" onclick="setQrType('phone')" class="type-pill py-2 px-2 rounded-xl bg-slate-950/85 border border-white/10 text-slate-300">📞 تماس یا پیامک</button>
+              <button id="qType-email" type="button" onclick="setQrType('email')" class="type-pill col-span-2 py-2 px-2 rounded-xl bg-slate-950/85 border border-white/10 text-slate-300">✉️ ارسال ایمیل آماده</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Payload Forms -->
+          <div class="p-4 rounded-2xl bg-slate-950/85 border border-white/10 space-y-3 text-xs text-right">
+            <!-- URL / INLINE SOCIAL HANDLE BUILDER (NO POPUPS!) -->
+            <div id="qrForm-url" class="space-y-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="socBtn-web" type="button" onclick="setSocialNet('web')" class="type-pill active px-2.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-bold">🌐 لینک سایت</button>
+                <button id="socBtn-ig" type="button" onclick="setSocialNet('ig')" class="type-pill px-2.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-bold text-slate-300">📸 اینستاگرام</button>
+                <button id="socBtn-tg" type="button" onclick="setSocialNet('tg')" class="type-pill px-2.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-bold text-slate-300">✈️ تلگرام</button>
+                <button id="socBtn-wa" type="button" onclick="setSocialNet('wa')" class="type-pill px-2.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-bold text-slate-300">💬 واتساپ</button>
+                <button id="socBtn-eitaa" type="button" onclick="setSocialNet('eitaa')" class="type-pill px-2.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-bold text-slate-300">🟠 ایتا</button>
+                <button id="socBtn-rubika" type="button" onclick="setSocialNet('rubika')" class="type-pill px-2.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-bold text-slate-300">🟣 روبیکا</button>
+                <button id="socBtn-bale" type="button" onclick="setSocialNet('bale')" class="type-pill px-2.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-bold text-slate-300">🔵 بله</button>
+              </div>
+              <div>
+                <label id="qrUrlLabel" for="qrUrlInput" class="block font-bold text-slate-200 mb-1.5">آدرس اینترنتی (لینک سایت یا منوی دیجیتال):</label>
+                <div class="flex items-center field-input rounded-xl overflow-hidden" dir="ltr">
+                  <span id="qrUrlPrefix" class="hidden px-3 h-10 flex items-center bg-white/[0.06] border-r border-white/10 text-xs font-bold text-slate-300 shrink-0"></span>
+                  <input id="qrUrlInput" type="text" dir="ltr" value="https://hesabtick.ir" placeholder="https://example.com" oninput="renderQrStudio()" class="w-full h-10 px-3 bg-transparent font-bold text-sky-300 outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- WIFI -->
+            <div id="qrForm-wifi" class="hidden space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="wfSsid" class="block font-bold text-slate-200 mb-1">نام شبکه وای‌فای (SSID) <span class="text-rose-400">*</span></label>
+                  <input id="wfSsid" type="text" dir="ltr" value="" placeholder="MyCafe_WiFi" oninput="renderQrStudio()" class="field-input w-full h-10 px-3 rounded-xl font-bold text-white" />
+                </div>
+                <div>
+                  <label for="wfPass" class="block font-bold text-slate-200 mb-1">رمز عبور وای‌فای</label>
+                  <input id="wfPass" type="text" dir="ltr" value="" placeholder="WiFiPassword123" oninput="renderQrStudio()" class="field-input w-full h-10 px-3 rounded-xl font-bold text-amber-300" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="wfEnc" class="block text-[11px] text-slate-300 mb-1">نوع امنیت</label>
+                  <select id="wfEnc" onchange="renderQrStudio()" class="field-input field-select w-full h-9 px-3 rounded-xl font-bold text-white">
+                    <option value="WPA" selected>WPA / WPA2 (استاندارد)</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">بدون رمز عبور (Open)</option>
+                  </select>
+                </div>
+                <div class="flex items-end pb-1.5">
+                  <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300 font-bold">
+                    <input id="wfHidden" type="checkbox" onchange="renderQrStudio()" class="accent-sky-400 w-4 h-4" />
+                    <span>شبکه مخفی است (Hidden)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- VCARD -->
+            <div id="qrForm-vcard" class="hidden space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div><label for="vcName" class="block text-[11px] text-slate-300 mb-1">نام و نام خانوادگی <span class="text-rose-400">*</span></label><input id="vcName" type="text" dir="rtl" value="" placeholder="مثلاً: آرش کریمی" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
+                <div><label for="vcOrg" class="block text-[11px] text-slate-300 mb-1">نام کسب‌وکار / سمت</label><input id="vcOrg" type="text" dir="rtl" value="" placeholder="مثلاً: مدیر فروش حساب‌تیک" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
+                <div><label for="vcMobile" class="block text-[11px] text-slate-300 mb-1">شماره موبایل</label><input id="vcMobile" type="text" dir="ltr" value="" placeholder="09120000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-emerald-300" /></div>
+                <div><label for="vcTel" class="block text-[11px] text-slate-300 mb-1">تلفن ثابت (اختیاری)</label><input id="vcTel" type="text" dir="ltr" value="" placeholder="02188000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300" /></div>
+                <div><label for="vcEmail" class="block text-[11px] text-slate-300 mb-1">ایمیل</label><input id="vcEmail" type="text" dir="ltr" value="" placeholder="info@example.ir" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
+                <div><label for="vcWeb" class="block text-[11px] text-slate-300 mb-1">وب‌سایت</label><input id="vcWeb" type="text" dir="ltr" value="" placeholder="https://hesabtick.ir" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300" /></div>
+              </div>
+              <div><label for="vcAddr" class="block text-[11px] text-slate-300 mb-1">آدرس (اختیاری)</label><input id="vcAddr" type="text" dir="rtl" value="" placeholder="تهران، ..." oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
+            </div>
+
+            <!-- FREE TEXT -->
+            <div id="qrForm-text" class="hidden space-y-2">
+              <label for="qrTextInput" class="block font-bold text-slate-200">متن دلخواه (فارسی یا انگلیسی — پشتیبانی کامل UTF-8):</label>
+              <textarea id="qrTextInput" rows="3" dir="rtl" placeholder="هر متنی که بنویسید مستقیماً داخل QR Code ذخیره می‌شود..." oninput="renderQrStudio()" class="field-input w-full p-3 rounded-xl font-bold text-white"></textarea>
+            </div>
+
+            <!-- MODERN MAP LOCATION LINK (NESHAN / BALAD / GOOGLE MAPS / WAZE) -->
+            <div id="qrForm-geo" class="hidden space-y-3">
+              <div>
+                <label for="geoLinkInput" class="block font-bold text-slate-200 mb-1.5">لینک اشتراک‌گذاری موقعیت (نشان، بلد، گوگل‌مپ یا ویز):</label>
+                <input id="geoLinkInput" type="text" dir="ltr" value="" placeholder="https://nshn.ir/... یا https://balad.ir/... یا https://maps.app.goo.gl/..." oninput="renderQrStudio()" class="field-input w-full h-10 px-3.5 rounded-xl font-bold text-emerald-300 placeholder:text-slate-600 placeholder:font-normal placeholder:text-[11px]" />
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-slate-300 leading-relaxed">
+                📍 <b>روش خیلی ساده:</b> در اپلیکیشن <b>نشان، بلد، گوگل‌مپ یا ویز</b> روی مغازه یا آدرس خودت بزن ← دکمه <b>«اشتراک‌گذاری (Share)»</b> ← <b>«کپی لینک»</b> را بزن و اینجا پیست کن!
+              </div>
+              <details class="rounded-xl bg-white/[0.02] border border-white/5 p-2.5 text-[11px]">
+                <summary class="text-slate-400 font-bold flex items-center justify-between">
+                  <span>یا ورود دستی مختصات جغرافیایی (اختیاری)</span>
+                  <span class="faq-arrow">⌄</span>
+                </summary>
+                <div class="grid grid-cols-2 gap-2.5 pt-2.5">
+                  <div><label for="geoLat" class="block text-[10.5px] text-slate-400 mb-1">عرض (Lat)</label><input id="geoLat" type="text" dir="ltr" value="" placeholder="35.6892" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.-]/g,''); renderQrStudio();" class="field-input w-full h-9 px-3 rounded-xl font-bold text-emerald-300 text-center" /></div>
+                  <div><label for="geoLng" class="block text-[10.5px] text-slate-400 mb-1">طول (Lng)</label><input id="geoLng" type="text" dir="ltr" value="" placeholder="51.3890" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.-]/g,''); renderQrStudio();" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300 text-center" /></div>
+                </div>
+              </details>
+            </div>
+
+            <!-- PHONE / SMS -->
+            <div id="qrForm-phone" class="hidden space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="phMode" class="block text-[11px] text-slate-300 mb-1">نوع عملکرد</label>
+                  <select id="phMode" onchange="toggleSmsBody()" class="field-input field-select w-full h-9 px-3 rounded-xl font-bold text-white">
+                    <option value="tel">برقراری تماس مستقیم (Call)</option>
+                    <option value="sms">ارسال پیامک آماده (SMS)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="phNum" class="block text-[11px] text-slate-300 mb-1">شماره تلفن</label>
+                  <input id="phNum" type="text" dir="ltr" value="" placeholder="09120000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-emerald-300" />
+                </div>
+              </div>
+              <div id="smsMsgWrap" class="hidden">
+                <label for="smsBody" class="block text-[11px] text-slate-300 mb-1">متن پیش‌فرض پیامک</label>
+                <input id="smsBody" type="text" dir="rtl" value="" placeholder="سلام، از طریق QR Code پیام می‌دهم..." oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" />
+              </div>
+            </div>
+
+            <!-- EMAIL -->
+            <div id="qrForm-email" class="hidden space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div><label for="emTo" class="block text-[11px] text-slate-300 mb-1">ایمیل گیرنده</label><input id="emTo" type="text" dir="ltr" value="" placeholder="info@hesabtick.ir" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300" /></div>
+                <div><label for="emSubj" class="block text-[11px] text-slate-300 mb-1">موضوع ایمیل (Subject)</label><input id="emSubj" type="text" dir="rtl" value="" placeholder="استعلام قیمت / همکاری" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
+              </div>
+              <div><label for="emBody" class="block text-[11px] text-slate-300 mb-1">متن پیام</label><input id="emBody" type="text" dir="rtl" value="" placeholder="سلام و وقت بخیر..." oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
+            </div>
+          </div>
+
+          <!-- Visual Design Studio (Dots, Eyes, Colors, Logo Upload, Frame Text) -->
+          <div class="space-y-3 text-xs text-right">
+            <div class="font-extrabold text-slate-300">۲. طراحی ظاهری، لوگو و قاب زیر کد:</div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div>
+                <label for="qrDotStyle" class="block text-[10.5px] text-slate-400 mb-1">شکل نقاط</label>
+                <select id="qrDotStyle" onchange="renderQrStudio()" class="field-input field-select w-full h-9 px-2.5 rounded-xl font-bold text-white text-[11px]">
+                  <option value="square">مربعی کلاسیک</option>
+                  <option value="rounded" selected>گرد مدرن</option>
+                  <option value="dots">نقطه‌ای / دایره‌ای</option>
+                </select>
+              </div>
+              <div>
+                <label for="qrEccLevel" class="block text-[10.5px] text-slate-400 mb-1">سطح تصحیح خطا</label>
+                <select id="qrEccLevel" onchange="renderQrStudio()" class="field-input field-select w-full h-9 px-2.5 rounded-xl font-bold text-emerald-300 text-[11px]">
+                  <option value="M">M (۱۵٪ استاندارد)</option>
+                  <option value="Q">Q (۲۵٪ مقاوم)</option>
+                  <option value="H" selected>H (۳۰٪ مخصوص لوگو)</option>
+                </select>
+              </div>
+              <div>
+                <label for="qrFgColor" class="block text-[10.5px] text-slate-400 mb-1">رنگ کد</label>
+                <div class="flex items-center gap-1.5 field-input h-9 px-2 rounded-xl">
+                  <input id="qrFgColor" type="color" value="#0F172A" oninput="renderQrStudio()" class="w-6 h-6 rounded bg-transparent cursor-pointer border-0" />
+                  <span id="qrFgHex" dir="ltr" class="num-bidi text-[10.5px] font-bold text-slate-300">#0F172A</span>
+                </div>
+              </div>
+              <div>
+                <label for="qrBgColor" class="block text-[10.5px] text-slate-400 mb-1">رنگ پس‌زمینه</label>
+                <div class="flex items-center gap-1.5 field-input h-9 px-2 rounded-xl">
+                  <input id="qrBgColor" type="color" value="#FFFFFF" oninput="renderQrStudio()" class="w-6 h-6 rounded bg-transparent cursor-pointer border-0" />
+                  <span id="qrBgHex" dir="ltr" class="num-bidi text-[10.5px] font-bold text-slate-300">#FFFFFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo Upload + Frame Caption -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div class="p-3 rounded-2xl bg-slate-950/85 border border-white/10 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-200">🖼️ لوگوی وسط کد (اختیاری)</span>
+                  <button id="qrClearLogoBtn" type="button" onclick="clearQrLogo()" class="hidden text-[10.5px] font-bold text-rose-300 hover:underline">حذف لوگو</button>
+                </div>
+                <label class="w-full py-2 px-3 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-dashed border-sky-400/40 text-center text-[11px] font-extrabold text-sky-200 cursor-pointer block transition">
+                  انتخاب فایل لوگو از دستگاه +
+                  <input id="qrLogoFile" type="file" accept="image/*" onchange="onQrLogoUpload(this)" class="hidden" />
+                </label>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-slate-950/85 border border-white/10 space-y-2">
+                <label for="qrFrameText" class="block font-bold text-slate-200">🏷️ متن قاب زیر کد (اختیاری)</label>
+                <input id="qrFrameText" type="text" dir="rtl" value="" placeholder="مثلاً: اسکن کنید / منوی دیجیتال" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white placeholder:text-slate-600 placeholder:font-normal placeholder:text-[11px]" />
+              </div>
+            </div>
+
+            <div id="qrContrastWarn" class="hidden p-3 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold leading-relaxed">
+              ⚠️ هشدار کنتراست: رنگ کد و پس‌زمینه خیلی به هم نزدیک یا معکوس هستند؛ برای اینکه همه دوربین‌ها بدون خطا اسکن کنند، کد تیره روی پس‌زمینه روشن بهترین نتیجه را دارد.
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE PREVIEW & HD DOWNLOAD PANEL (5 cols) -->
+        <div class="lg:col-span-5 qr-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-white">پیش‌نمایش زنده QR Code</span>
+            <span id="qrMetaBadge" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">دائمی • نسخه ۱</span>
+          </div>
+
+          <div class="rounded-2xl checker-stage border border-white/10 p-5 flex items-center justify-center min-h-[320px]">
+            <canvas id="qrPreviewCanvas" width="760" height="760" class="w-full max-w-[300px] h-auto rounded-2xl shadow-2xl block"></canvas>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <label for="qrExportPx" class="block text-[10.5px] text-slate-400 mb-1">ابعاد خروجی چاپی PNG</label>
+              <select id="qrExportPx" class="field-input field-select w-full h-9 px-3 rounded-xl font-bold text-white text-[11px]">
+                <option value="512">۵۱۲ × ۵۱۲ (وب و شبکه‌های اجتماعی)</option>
+                <option value="1024" selected>۱۰۲۴ × ۱۰۲۴ (کارت‌ویزیت و منو)</option>
+                <option value="2048">۲۰۴۸ × ۲۰۴۸ (بنر و چاپ بزرگ)</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="button" onclick="copyQrPngToClipboard()" class="w-full h-9 rounded-xl bg-white/[0.07] hover:bg-white/15 border border-white/15 text-white font-bold text-[11px] transition">کپی تصویر کد 📋</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="downloadQrPng()" class="py-3 px-3 rounded-xl bg-gradient-to-l from-sky-400 to-emerald-400 text-slate-950 font-black text-xs transition shadow-lg shadow-sky-500/15">
+              دانلود PNG باکیفیت 📸
+            </button>
+            <button type="button" onclick="downloadQrSvg()" class="py-3 px-3 rounded-xl bg-white/[0.08] hover:bg-white/15 border border-white/15 text-white font-black text-xs transition">
+              دانلود وکتور SVG ✒️
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================= -->
+      <!-- TAB 2: RETAIL & WAREHOUSE BARCODE GENERATOR (CODE 128 & EAN-13)           -->
+      <!-- ========================================================================= -->
+      <section id="panel-barcode" class="hidden panel-anim grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-6 qr-card rounded-3xl p-5 sm:p-6 space-y-4 text-right">
+          <div class="pb-3 border-b border-white/10">
+            <h2 class="text-[15px] font-black text-white">🏷️ سازنده بارکد استاندارد فروشگاهی و انبارداری</h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">بدون انقضا • خروجی لیبل چاپی PNG و وکتور SVG آماده لیبل‌زن و چاپخانه</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-slate-950 border border-white/10 text-[11px] font-extrabold">
+            <button id="bcFmt-code128" type="button" onclick="setBarcodeFmt('code128')" class="py-2 px-1.5 rounded-lg bg-sky-400 text-slate-950 transition">Code 128 (انبار/پست)</button>
+            <button id="bcFmt-ean13" type="button" onclick="setBarcodeFmt('ean13')" class="py-2 px-1.5 rounded-lg text-slate-300 transition">EAN-13 (فروشگاهی)</button>
+            <button id="bcFmt-ean8" type="button" onclick="setBarcodeFmt('ean8')" class="py-2 px-1.5 rounded-lg text-slate-300 transition">EAN-8 (بسته کوچک)</button>
+            <button id="bcFmt-code39" type="button" onclick="setBarcodeFmt('code39')" class="py-2 px-1.5 rounded-lg text-slate-300 transition">Code 39 (صنعتی/اداری)</button>
+          </div>
+
+          <div>
+            <label id="bcInputLabel" for="bcDataInput" class="block text-xs font-bold text-slate-200 mb-1.5">کد کالا، سریال انبار یا کد رهگیری (اعداد و حروف انگلیسی):</label>
+            <input id="bcDataInput" type="text" dir="ltr" value="HT-2026-8450" placeholder="مثلاً: SKU-10452" oninput="renderBarcodeStudio()" class="field-input w-full h-11 px-4 rounded-xl text-base font-black text-emerald-300 text-center" />
+            <div id="bcHintLine" class="text-[11px] text-slate-400 mt-1.5">Code 128 دقیق‌ترین استاندارد برای لیبل قیمت، انبارداری، فاکتور و کد رهگیری مرسولات است.</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label for="bcTopTitle" class="block text-[11px] text-slate-300 mb-1">عنوان بالای بارکد (اختیاری — مثلاً نام کالا یا قیمت)</label>
+              <input id="bcTopTitle" type="text" dir="rtl" value="" placeholder="مثلاً: پیراهن مردانه — ۱٬۲۵۰٬۰۰۰ ت" oninput="renderBarcodeStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white placeholder:text-slate-600 placeholder:font-normal" />
+            </div>
+            <div>
+              <label for="bcShowText" class="block text-[11px] text-slate-300 mb-1">نمایش عدد/متن زیر میله‌ها</label>
+              <select id="bcShowText" onchange="renderBarcodeStudio()" class="field-input field-select w-full h-9 px-3 rounded-xl font-bold text-white">
+                <option value="yes" selected>بله، نمایش داده شود</option>
+                <option value="no">خیر، فقط میله‌های بارکد</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 qr-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-white">پیش‌نمایش زنده بارکد</span>
+            <span id="bcBadge" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">Code 128 معتبر</span>
+          </div>
+
+          <div class="rounded-2xl checker-stage border border-white/10 p-6 flex items-center justify-center min-h-[240px]">
+            <canvas id="barcodeCanvas" width="760" height="320" class="w-full max-w-[440px] h-auto rounded-2xl shadow-2xl block"></canvas>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="downloadBarcodePng()" class="py-3 px-3 rounded-xl bg-gradient-to-l from-sky-400 to-emerald-400 text-slate-950 font-black text-xs transition">دانلود بارکد PNG 📸</button>
+            <button type="button" onclick="downloadBarcodeSvg()" class="py-3 px-3 rounded-xl bg-white/[0.08] hover:bg-white/15 border border-white/15 text-white font-black text-xs transition">دانلود وکتور SVG ✒️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================= -->
+      <!-- TAB 3: OFFLINE IMAGE QR & BARCODE DECODER / SCANNER                       -->
+      <!-- ========================================================================= -->
+      <section id="panel-reader" class="hidden panel-anim">
+        <div class="qr-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto space-y-5 text-center">
+          <div class="space-y-1.5">
+            <h2 class="text-lg sm:text-xl font-black text-white">🔍 خواندن و تست عکس QR Code یا بارکد (بدون نصب برنامه)</h2>
+            <p class="text-xs text-slate-300 leading-relaxed">عکس حاوی QR Code یا بارکد را از گالری انتخاب کنید تا محتوای دقیق داخل آن رمزگشایی شود (۱۰۰٪ در مرورگر شما).</p>
+          </div>
+
+          <label class="p-8 rounded-3xl bg-slate-950/85 hover:bg-slate-900/95 border-2 border-dashed border-sky-400/40 flex flex-col items-center justify-center gap-2 cursor-pointer transition">
+            <span class="text-3xl">📷</span>
+            <span class="text-sm font-black text-sky-300">انتخاب تصویر QR Code یا بارکد از دستگاه</span>
+            <span class="text-[11px] text-slate-400">پشتیبانی از PNG، JPG و WebP</span>
+            <input type="file" accept="image/*" onchange="decodeUploadedCode(this)" class="hidden" />
+          </label>
+
+          <div id="decoderResultBox" class="hidden p-4 rounded-2xl bg-slate-950/90 border border-emerald-400/40 text-right space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-black text-emerald-300">✓ محتوای رمزگشایی‌شده:</span>
+              <span id="decoderFormatTag" class="text-[10.5px] font-bold text-slate-400">QR Code</span>
+            </div>
+            <div id="decoderOutputText" class="p-3 rounded-xl bg-white/[0.04] text-xs sm:text-sm font-bold text-white break-all select-all">---</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="copyDecodedText()" class="px-4 py-2 rounded-xl bg-emerald-400 text-slate-950 font-black text-xs">کپی متن 📋</button>
+              <a id="decoderOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-black text-xs">باز کردن لینک ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SEO GUIDE, FAQ & FOOTER ==================== -->
+    <div id="qr-guide" class="mt-16 pt-10 border-t border-white/10 space-y-6">
+      <article id="guide-barcode" class="hidden qr-card rounded-3xl p-5 sm:p-7 space-y-3.5 text-xs sm:text-[13px] text-slate-300 leading-7 text-right">
+        <h2 class="text-lg font-black text-white">راهنمای انتخاب استاندارد مناسب بارکد (Code 128، EAN-13، EAN-8 و Code 39)</h2>
+        <p><b>۱. Code 128 (انبارداری و فروشگاه):</b> کامل‌ترین و فشرده‌ترین بارکد برای درج همزمان حروف انگلیسی، اعداد و خط تیره روی لیبل قیمت، کد کالا (SKU)، فاکتور و کد رهگیری مرسولات پستی.</p>
+        <p><b>۲. EAN-13 (کالاهای سوپرمارکتی و دیجی‌کالا):</b> استاندارد ۱۳ رقمی جهانی برای محصولات فروشگاهی؛ پیش‌شماره کشور ایران در سازمان GS1 عدد <b>۶۲۶</b> است و رقم سیزدهم به عنوان رقم کنترل به‌طور خودکار محاسبه می‌شود.</p>
+        <p><b>۳. EAN-8 (بسته‌بندی‌های کوچک):</b> نسخه ۸ رقمی فشرده مخصوص کالاهایی با فضای چاپ محدود (مانند محصولات آرایشی، دارویی یا خوراکی‌های کوچک).</p>
+        <p><b>۴. Code 39 (صنعتی و اداری):</b> بارکد کلاسیک و بسیار مقاوم در برابر خطای چاپ، پرکاربرد در کارخانه‌ها، کتابخانه‌ها، قطعات خودرو و کارت‌های شناسایی.</p>
+      </article>
+      <article id="guide-reader" class="hidden qr-card rounded-3xl p-5 sm:p-7 space-y-3 text-xs sm:text-[13px] text-slate-300 leading-relaxed text-right">
+        <h2 class="text-lg font-black text-white">راهنمای تست و خواندن عکس QR Code و بارکد</h2>
+        <p>پیش از ارسال طرح کارت‌ویزیت یا بسته‌بندی به چاپخانه، عکس خروجی را اینجا آپلود کنید یا با دوربین گوشی تست کنید تا از خوانا بودن کنتراست و درستی لینک یا شماره داخل کد ۱۰۰٪ مطمئن شوید.</p>
+      </article>
+      <article id="guide-qr" class="qr-card rounded-3xl p-5 sm:p-7 space-y-4 text-right">
+        <h2 class="text-lg sm:text-xl font-black text-white">چرا QR Code و بارکدهای کد‌تیک هرگز منقضی نمی‌شوند؟</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 space-y-1.5">
+            <div class="font-black text-emerald-300 text-sm">۱. رمزنگاری مستقیم (Static Matrix)</div>
+            <p>برخلاف سایت‌های اشتراکی که لینک شما را تغییر می‌دهند تا بعداً حق اشتراک بگیرند، در کد‌تیک لینک، وای‌فای یا کارت‌ویزیت مستقیماً درون خانه‌های کد حک می‌شود و تا ابد کار می‌کند.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 space-y-1.5">
+            <div class="font-black text-sky-300 text-sm">۲. تصحیح خطای ۳۰٪ برای لوگو</div>
+            <p>با الگوریتم استاندارد <bdi dir="ltr">Reed-Solomon (Level H)</bdi>، حتی وقتی لوگوی فروشگاهتان را وسط کد می‌گذارید، دوربین گوشی‌ها بدون مکث آن را اسکن می‌کنند.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 space-y-1.5">
+            <div class="font-black text-purple-300 text-sm">۳. خروجی برداری SVG مخصوص چاپ</div>
+            <p>برای چاپ روی بنر، تابلو، بسته‌بندی محصول و کارت‌ویزیت کافی است فایل <b>SVG</b> را دانلود کنید تا با هر بزرگ‌نمایی ۱۰۰٪ تیز و بدون پیکسل بماند.</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="qr-card rounded-3xl p-5 sm:p-7 space-y-3 text-right">
+        <h2 class="text-[16px] sm:text-lg font-black text-white pb-1">سوالات متداول QR Code و بارکد</h2>
+        <details class="rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>چطور برای وای‌فای مغازه یا خانه QR Code بسازم تا مهمان‌ها بدون پرسیدن رمز وصل شوند؟</span>
+            <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">در تب اول روی گزینه <b>«وای‌فای (Wi-Fi)»</b> بزنید، نام دقیق شبکه و رمز عبور را وارد کنید و کد را پرینت بگیرید. هر کسی دوربین گوشی‌اش را جلوی کد بگیرد، به‌صورت خودکار به وای‌فای متصل می‌شود.</p>
+        </details>
+        <details class="rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>پیش‌شماره بارکد کالاهای ایرانی در استاندارد EAN-13 چیست؟</span>
+            <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">کد کشور ایران در سازمان جهانی GS1 عدد <b>۶۲۶</b> است. در تب «بارکد فروشگاهی»، حالت <b>EAN-13</b> را انتخاب کرده و ۱۲ رقم اول را وارد کنید تا رقم سیزدهم (رقم کنترل) به‌طور خودکار محاسبه شود.</p>
+        </details>
+      </div>
+
+      <footer class="pt-6 border-t border-white/10 space-y-4 text-center">
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold text-slate-400">سایر ابزارهای رایگان حساب‌تیک</div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+            <a href="../" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">صفحه اصلی</a>
+            <a href="../gold/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">طلا و سکه</a>
+            <a href="../rahn/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">رهن و اجاره</a>
+            <a href="../ghesti/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">وام و قسطی</a>
+            <a href="../time/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">تایم‌تیک</a>
+            <a href="../date/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">تاریخ‌تیک</a>
+            <a href="../dong/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">دُنگ‌تیک</a>
+            <a href="../factor/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">فاکتور ساز</a>
+            <a href="../kar/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">قانون کار</a>
+            <a href="../health/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">سلامت‌تیک</a>
+            <a href="../bank/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">بانک‌تیک</a>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/qr</bdi>) — کد‌تیک</div>
+      </footer>
+    </div>
+  </main>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-sky-400/50 text-sky-300 text-xs font-extrabold shadow-2xl"></div>
+
+  <script>
+    // ==================== UTILITIES ====================
+    const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }
+    function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2700); }
+
+    // ==================== NAVIGATION ====================
+    const TAB_TITLES = {
+      qr: 'ساخت QR Code دائمی با لوگو (بدون انقضا) | کد‌تیک حساب‌تیک',
+      barcode: 'سازنده بارکد فروشگاهی Code 128 و EAN-13 | کد‌تیک حساب‌تیک',
+      reader: 'اسکنر و خواندن عکس QR Code و بارکد آنلاین | کد‌تیک حساب‌تیک'
+    };
+    function switchTab(tab, updateHash = false) {
+      if (!TAB_TITLES[tab]) tab = 'qr';
+      ['qr', 'barcode', 'reader'].forEach(k => {
+        document.getElementById('panel-' + k).classList.toggle('hidden', k !== tab);
+        document.getElementById('tab-' + k).classList.toggle('active', k === tab);
+        const g = document.getElementById('guide-' + k);
+        if (g) g.classList.toggle('hidden', k !== tab);
+      });
+      document.title = TAB_TITLES[tab];
+      if (updateHash && history.replaceState) history.replaceState(null, '', '#' + tab);
+      if (tab === 'qr') renderQrStudio();
+      if (tab === 'barcode') renderBarcodeStudio();
+    }
+
+    // ==================== PURE-JS ISO/IEC 18004 QR CODE ENGINE (VERSIONS 1..16, UTF-8 BYTE MODE) ====================
+    const QR_CORE = (function () {
+      const GF_EXP = new Uint8Array(512), GF_LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) { GF_EXP[i] = x; GF_LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+      const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+
+      function rsGenPoly(deg) {
+        let poly = [1];
+        for (let i = 0; i < deg; i++) {
+          const nxt = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) { nxt[j] ^= poly[j]; nxt[j + 1] ^= gfMul(poly[j], GF_EXP[i]); }
+          poly = nxt;
+        }
+        return poly;
+      }
+      function rsEncode(data, ecLen) {
+        const gen = rsGenPoly(ecLen), res = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const c = res[i];
+          if (c !== 0) for (let j = 1; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], c);
+        }
+        return res.slice(data.length);
+      }
+
+      // [totalDataCodewords, ecPerBlock, numBlocksGroup1, dataPerBlockG1, numBlocksGroup2, dataPerBlockG2] for V1..V16
+      const SPEC = {
+        L: [null,
+          [19,7,1,19,0,0],[34,10,1,34,0,0],[55,15,1,55,0,0],[80,20,1,80,0,0],
+          [108,26,1,108,0,0],[136,18,2,68,0,0],[156,20,2,78,0,0],[194,24,2,97,0,0],
+          [232,30,2,116,0,0],[274,18,2,68,2,69],[324,20,4,81,0,0],[370,24,2,92,2,93],
+          [428,26,4,107,0,0],[461,30,3,115,1,116],[523,22,5,87,1,88],[589,24,5,98,1,99]
+        ],
+        M: [null,
+          [16,10,1,16,0,0],[28,16,1,28,0,0],[44,26,1,44,0,0],[64,18,2,32,0,0],
+          [86,24,2,43,0,0],[108,16,4,27,0,0],[124,18,4,31,0,0],[154,22,2,38,2,39],
+          [182,22,3,36,2,37],[216,26,4,43,1,44],[254,30,1,50,4,51],[290,22,6,36,2,37],
+          [334,22,8,37,1,38],[365,24,4,40,5,41],[415,24,5,41,5,42],[453,28,7,45,3,46]
+        ],
+        Q: [null,
+          [13,13,1,13,0,0],[22,22,1,22,0,0],[34,18,2,17,0,0],[48,26,2,24,0,0],
+          [62,18,2,15,2,16],[76,24,4,19,0,0],[88,18,2,14,4,15],[110,22,4,18,2,19],
+          [132,20,4,16,4,17],[154,24,6,19,2,20],[180,28,4,22,4,23],[206,26,4,20,6,21],
+          [244,24,8,20,4,21],[261,20,11,16,5,17],[295,30,5,24,7,25],[325,24,15,19,2,20]
+        ],
+        H: [null,
+          [9,17,1,9,0,0],[16,28,1,16,0,0],[26,22,2,13,0,0],[36,16,4,9,0,0],
+          [46,22,2,11,2,12],[60,28,4,15,0,0],[66,26,4,13,1,14],[86,26,4,14,2,15],
+          [100,24,4,12,4,13],[122,28,6,15,2,16],[140,24,3,12,8,13],[158,28,7,14,4,15],
+          [180,22,12,11,4,12],[197,24,11,12,5,13],[223,24,11,12,7,13],[253,30,3,15,13,16]
+        ]
+      };
+
+      const ALIGN_CENTERS = [
+        null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54],
+        [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70], [6, 26, 50, 74]
+      ];
+
+      const ECC_BITS = { L: 1, M: 0, Q: 3, H: 2 };
+
+      function calcFormatInfo(eccLevel, maskId) {
+        const data = (ECC_BITS[eccLevel] << 3) | maskId;
+        let d = data << 10;
+        for (let i = 4; i >= 0; i--) if ((d >> (i + 10)) & 1) d ^= (0x537 << i);
+        return ((data << 10) | d) ^ 0x5412;
+      }
+
+      function calcVersionInfo(ver) {
+        let d = ver << 12;
+        for (let i = 5; i >= 0; i--) if ((d >> (i + 12)) & 1) d ^= (0x1f25 << i);
+        return (ver << 12) | d;
+      }
+
+      function generateMatrix(text, eccLevel = 'H', minVer = 1) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        const table = SPEC[eccLevel] || SPEC.H;
+        let ver = Math.max(1, minVer);
+        while (ver <= 16) {
+          const cap = table[ver][0];
+          const overhead = ver <= 9 ? 2 : 3;
+          if (bytes.length + overhead <= cap) break;
+          ver++;
+        }
+        if (ver > 16) { ver = 16; bytes.length = table[16][0] - 3; }
+
+        const [totalData, ecLen, b1, d1, b2, d2] = table[ver];
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0b0100, 4); // Byte mode
+        pushBits(bytes.length, ver <= 9 ? 8 : 16);
+        bytes.forEach(b => pushBits(b, 8));
+        const maxBits = totalData * 8;
+        pushBits(0, Math.min(4, maxBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+        const padBytes = [0xEC, 0x11];
+        let pIdx = 0;
+        while (bits.length < maxBits) { pushBits(padBytes[pIdx % 2], 8); pIdx++; }
+
+        const dataBytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+          dataBytes.push(v);
+        }
+
+        // Split into blocks & compute Reed-Solomon ECC
+        const dataBlocks = [], ecBlocks = [];
+        let offset = 0;
+        for (let i = 0; i < b1; i++) { const blk = dataBytes.slice(offset, offset + d1); offset += d1; dataBlocks.push(blk); ecBlocks.push(rsEncode(blk, ecLen)); }
+        for (let i = 0; i < b2; i++) { const blk = dataBytes.slice(offset, offset + d2); offset += d2; dataBlocks.push(blk); ecBlocks.push(rsEncode(blk, ecLen)); }
+
+        const finalBytes = [];
+        const maxD = Math.max(d1, d2);
+        for (let i = 0; i < maxD; i++) for (let b = 0; b < dataBlocks.length; b++) if (i < dataBlocks[b].length) finalBytes.push(dataBlocks[b][i]);
+        for (let i = 0; i < ecLen; i++) for (let b = 0; b < ecBlocks.length; b++) finalBytes.push(ecBlocks[b][i]);
+
+        const finalBits = [];
+        finalBytes.forEach(b => { for (let i = 7; i >= 0; i--) finalBits.push((b >> i) & 1); });
+
+        const N = ver * 4 + 17;
+        const mod = Array.from({ length: N }, () => new Int8Array(N)); // 0=unset, 1=light, 2=dark
+        const isFunc = Array.from({ length: N }, () => new Uint8Array(N));
+
+        const setFunc = (r, c, dark) => { if (r >= 0 && r < N && c >= 0 && c < N) { mod[r][c] = dark ? 2 : 1; isFunc[r][c] = 1; } };
+        const placeFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+            const dark = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setFunc(r0 + dr, c0 + dc, dark);
+          }
+        };
+        placeFinder(0, 0); placeFinder(0, N - 7); placeFinder(N - 7, 0);
+
+        const centers = ALIGN_CENTERS[ver];
+        for (const r of centers) for (const c of centers) {
+          if (isFunc[r][c]) continue;
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+            setFunc(r + dr, c + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+          }
+        }
+
+        for (let i = 8; i < N - 8; i++) { setFunc(6, i, i % 2 === 0); setFunc(i, 6, i % 2 === 0); }
+        setFunc(N - 8, 8, true);
+
+        // Reserve format & version areas
+        for (let i = 0; i < 9; i++) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+        for (let i = 0; i < 8; i++) { isFunc[8][N - 1 - i] = 1; isFunc[N - 1 - i][8] = 1; }
+        if (ver >= 7) {
+          const vInfo = calcVersionInfo(ver);
+          for (let i = 0; i < 18; i++) {
+            const bit = (vInfo >> i) & 1, r = Math.floor(i / 3), c = N - 11 + (i % 3);
+            setFunc(r, c, bit); setFunc(c, r, bit);
+          }
+        }
+
+        // Zigzag data bit placement
+        let bitIdx = 0, dirUp = true;
+        for (let right = N - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < N; step++) {
+            const r = dirUp ? (N - 1 - step) : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = right - dx;
+              if (!isFunc[r][c]) {
+                const b = bitIdx < finalBits.length ? finalBits[bitIdx++] : 0;
+                mod[r][c] = b ? 2 : 1;
+              }
+            }
+          }
+          dirUp = !dirUp;
+        }
+
+        // Evaluate 8 standard masks & pick lowest penalty
+        const maskFns = [
+          (r, c) => (r + c) % 2 === 0,
+          (r, c) => r % 2 === 0,
+          (r, c) => c % 3 === 0,
+          (r, c) => (r + c) % 3 === 0,
+          (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+          (r, c) => ((r * c) % 2 + (r * c) % 3) === 0,
+          (r, c) => (((r * c) % 2 + (r * c) % 3) % 2) === 0,
+          (r, c) => (((r + c) % 2 + (r * c) % 3) % 2) === 0
+        ];
+
+        let bestMask = 0, bestPenalty = Infinity, bestGrid = null;
+        for (let m = 0; m < 8; m++) {
+          const g = Array.from({ length: N }, (_, r) => Uint8Array.from({ length: N }, (_, c) => {
+            let dark = mod[r][c] === 2;
+            if (!isFunc[r][c] && maskFns[m](r, c)) dark = !dark;
+            return dark ? 1 : 0;
+          }));
+          const fmt = calcFormatInfo(eccLevel, m);
+          // Exact ISO/IEC 18004 Figure 25 MSB->LSB Format Info placement (Verified via OpenCV!)
+          for (let i = 0; i < 6; i++) g[8][i] = (fmt >> (14 - i)) & 1;
+          g[8][7] = (fmt >> 8) & 1; g[8][8] = (fmt >> 7) & 1; g[7][8] = (fmt >> 6) & 1;
+          for (let i = 0; i < 6; i++) g[5 - i][8] = (fmt >> (5 - i)) & 1;
+          for (let i = 0; i < 7; i++) g[N - 1 - i][8] = (fmt >> (14 - i)) & 1;
+          for (let i = 0; i < 8; i++) g[8][N - 8 + i] = (fmt >> (7 - i)) & 1;
+
+          // Score penalty
+          let pen = 0;
+          for (let r = 0; r < N; r++) {
+            let run = 1;
+            for (let c = 1; c < N; c++) { if (g[r][c] === g[r][c - 1]) { run++; if (run === 5) pen += 3; else if (run > 5) pen++; } else run = 1; }
+          }
+          for (let c = 0; c < N; c++) {
+            let run = 1;
+            for (let r = 1; r < N; r++) { if (g[r][c] === g[r - 1][c]) { run++; if (run === 5) pen += 3; else if (run > 5) pen++; } else run = 1; }
+          }
+          for (let r = 0; r < N - 1; r++) for (let c = 0; c < N - 1; c++) {
+            const s = g[r][c] + g[r + 1][c] + g[r][c + 1] + g[r + 1][c + 1];
+            if (s === 0 || s === 4) pen += 3;
+          }
+          if (pen < bestPenalty) { bestPenalty = pen; bestMask = m; bestGrid = g; }
+        }
+        return { size: N, version: ver, grid: bestGrid, eccLevel };
+      }
+
+      return { generateMatrix };
+    })();
+
+    // ==================== QR STUDIO CONTROLLER ====================
+    let qrType = 'url';
+    let qrLogoImg = null;
+    let qrLogoDataUrl = '';
+    let lastQrResult = null;
+
+    function setQrType(t) {
+      qrType = t;
+      ['url', 'wifi', 'vcard', 'text', 'geo', 'phone', 'email'].forEach(k => {
+        document.getElementById('qType-' + k).classList.toggle('active', k === t);
+        document.getElementById('qType-' + k).classList.toggle('text-slate-300', k !== t);
+        document.getElementById('qrForm-' + k).classList.toggle('hidden', k !== t);
+      });
+      renderQrStudio();
+    }
+
+    let activeSocialNet = 'web';
+    const SOCIAL_META = {
+      web:    { lbl: 'آدرس اینترنتی (لینک سایت یا منوی دیجیتال):', prefix: '', ph: 'https://hesabtick.ir' },
+      ig:     { lbl: 'آیدی پیج اینستاگرام (بدون @):', prefix: 'instagram.com/', ph: 'your_page_id' },
+      tg:     { lbl: 'آیدی کانال یا اکانت تلگرام (بدون @):', prefix: 't.me/', ph: 'your_channel' },
+      wa:     { lbl: 'شماره موبایل واتساپ (بدون صفر اول یا با صفر):', prefix: 'wa.me/98', ph: '9120000000' },
+      eitaa:  { lbl: 'آیدی کانال یا پیج ایتا (بدون @):', prefix: 'eitaa.com/', ph: 'your_channel' },
+      rubika: { lbl: 'آیدی پیج یا کانال روبیکا (بدون @):', prefix: 'rubika.ir/', ph: 'your_page' },
+      bale:   { lbl: 'آیدی کانال یا اکانت بله (بدون @):', prefix: 'ble.ir/', ph: 'your_channel' }
+    };
+
+    function setSocialNet(net) {
+      activeSocialNet = net;
+      Object.keys(SOCIAL_META).forEach(k => {
+        const b = document.getElementById('socBtn-' + k);
+        if (b) { b.classList.toggle('active', k === net); b.classList.toggle('text-slate-300', k !== net); }
+      });
+      const meta = SOCIAL_META[net];
+      document.getElementById('qrUrlLabel').textContent = meta.lbl;
+      const pref = document.getElementById('qrUrlPrefix');
+      const inp = document.getElementById('qrUrlInput');
+      if (meta.prefix) {
+        pref.textContent = meta.prefix;
+        pref.classList.remove('hidden');
+        if (inp.value.startsWith('http')) inp.value = '';
+      } else {
+        pref.classList.add('hidden');
+        if (!inp.value) inp.value = 'https://hesabtick.ir';
+      }
+      inp.placeholder = meta.ph;
+      inp.focus();
+      renderQrStudio();
+    }
+
+    function toggleSmsBody() {
+      document.getElementById('smsMsgWrap').classList.toggle('hidden', document.getElementById('phMode').value !== 'sms');
+      renderQrStudio();
+    }
+
+    function getQrPayloadString() {
+      if (qrType === 'url') {
+        const raw = document.getElementById('qrUrlInput').value.trim();
+        if (activeSocialNet === 'web') return raw || 'https://hesabtick.ir';
+        const clean = raw.replace(/^@/, '');
+        if (!clean) return 'https://hesabtick.ir';
+        if (activeSocialNet === 'wa') {
+          const digits = toEnDigits(clean).replace(/\D/g, '').replace(/^0/, '');
+          return `https://wa.me/98${digits}`;
+        }
+        return `https://${SOCIAL_META[activeSocialNet].prefix}${clean}`;
+      }
+      if (qrType === 'wifi') {
+        const s = document.getElementById('wfSsid').value.trim() || 'HesabTick_WiFi';
+        const p = document.getElementById('wfPass').value;
+        const enc = document.getElementById('wfEnc').value;
+        const hid = document.getElementById('wfHidden').checked ? 'true' : 'false';
+        return `WIFI:T:${enc};S:${s};P:${enc === 'nopass' ? '' : p};H:${hid};;`;
+      }
+      if (qrType === 'vcard') {
+        const n = document.getElementById('vcName').value.trim() || 'حساب‌تیک';
+        const org = document.getElementById('vcOrg').value.trim();
+        const mob = toEnDigits(document.getElementById('vcMobile').value).trim();
+        const tel = toEnDigits(document.getElementById('vcTel').value).trim();
+        const em = document.getElementById('vcEmail').value.trim();
+        const web = document.getElementById('vcWeb').value.trim();
+        const addr = document.getElementById('vcAddr').value.trim();
+        return ['BEGIN:VCARD', 'VERSION:3.0', `FN:${n}`, org ? `ORG:${org}` : '', mob ? `TEL;TYPE=CELL:${mob}` : '', tel ? `TEL;TYPE=WORK:${tel}` : '', em ? `EMAIL:${em}` : '', web ? `URL:${web}` : '', addr ? `ADR:;;${addr};;;;` : '', 'END:VCARD'].filter(Boolean).join('\n');
+      }
+      if (qrType === 'text') {
+        return document.getElementById('qrTextInput').value.trim() || 'hesabtick.ir/qr';
+      }
+      if (qrType === 'geo') {
+        const mapLink = document.getElementById('geoLinkInput').value.trim();
+        if (mapLink) return mapLink;
+        const lat = document.getElementById('geoLat').value.trim();
+        const lng = document.getElementById('geoLng').value.trim();
+        if (lat && lng) return `https://maps.google.com/?q=${lat},${lng}`;
+        return 'https://nshn.ir';
+      }
+      if (qrType === 'phone') {
+        const num = toEnDigits(document.getElementById('phNum').value).trim() || '09120000000';
+        if (document.getElementById('phMode').value === 'sms') {
+          const msg = document.getElementById('smsBody').value.trim();
+          return `SMSTO:${num}:${msg}`;
+        }
+        return `tel:${num}`;
+      }
+      if (qrType === 'email') {
+        const to = document.getElementById('emTo').value.trim() || 'info@hesabtick.ir';
+        const sub = encodeURIComponent(document.getElementById('emSubj').value.trim());
+        const body = encodeURIComponent(document.getElementById('emBody').value.trim());
+        return `mailto:${to}?subject=${sub}&body=${body}`;
+      }
+      return 'https://hesabtick.ir';
+    }
+
+    function onQrLogoUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          qrLogoImg = img;
+          qrLogoDataUrl = ev.target.result;
+          document.getElementById('qrEccLevel').value = 'H'; // Force 30% error recovery for logo safety!
+          document.getElementById('qrClearLogoBtn').classList.remove('hidden');
+          renderQrStudio();
+          showToast('لوگو با سطح تصحیح خطای ۳۰٪ اضافه شد ✓');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearQrLogo() {
+      qrLogoImg = null;
+      qrLogoDataUrl = '';
+      document.getElementById('qrLogoFile').value = '';
+      document.getElementById('qrClearLogoBtn').classList.add('hidden');
+      renderQrStudio();
+    }
+
+    function hexLum(hex) {
+      const h = hex.replace('#', '');
+      const r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+      const f = c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    }
+
+    function paintQrOnCanvas(canvas, pxSize) {
+      const payload = getQrPayloadString();
+      const ecc = qrLogoImg ? 'H' : document.getElementById('qrEccLevel').value;
+      const dotStyle = document.getElementById('qrDotStyle').value;
+      const fg = document.getElementById('qrFgColor').value;
+      const bg = document.getElementById('qrBgColor').value;
+      const frameTxt = document.getElementById('qrFrameText').value.trim();
+
+      const qr = QR_CORE.generateMatrix(payload, ecc, qrLogoImg ? 2 : 1);
+      lastQrResult = { qr, payload, fg, bg, dotStyle, frameTxt };
+
+      const extraH = frameTxt ? Math.round(pxSize * 0.14) : 0;
+      canvas.width = pxSize;
+      canvas.height = pxSize + extraH;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const quietModules = 4;
+      const totalMods = qr.size + quietModules * 2;
+      const modPx = pxSize / totalMods;
+      const off = quietModules * modPx;
+
+      // Logo exclusion zone in center (max 21% of matrix width -> guaranteed scannable at ECC H!)
+      const logoFrac = 0.19;
+      const logoMin = Math.floor(qr.size * (0.5 - logoFrac / 2));
+      const logoMax = Math.ceil(qr.size * (0.5 + logoFrac / 2));
+
+      ctx.fillStyle = fg;
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (!qr.grid[r][c]) continue;
+          if (qrLogoImg && r >= logoMin && r <= logoMax && c >= logoMin && c <= logoMax) continue;
+          const x = off + c * modPx, y = off + r * modPx;
+          const isFinder = (r < 7 && c < 7) || (r < 7 && c >= qr.size - 7) || (r >= qr.size - 7 && c < 7);
+          if (dotStyle === 'dots' && !isFinder) {
+            ctx.beginPath();
+            ctx.arc(x + modPx / 2, y + modPx / 2, modPx * 0.43, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (dotStyle === 'rounded' && !isFinder) {
+            const rad = modPx * 0.32;
+            ctx.beginPath();
+            ctx.moveTo(x + rad, y); ctx.arcTo(x + modPx, y, x + modPx, y + modPx, rad);
+            ctx.arcTo(x + modPx, y + modPx, x, y + modPx, rad); ctx.arcTo(x, y + modPx, x, y, rad);
+            ctx.arcTo(x, y, x + modPx, y, rad); ctx.closePath(); ctx.fill();
+          } else {
+            ctx.fillRect(Math.floor(x), Math.floor(y), Math.ceil(modPx), Math.ceil(modPx));
+          }
+        }
+      }
+
+      // Center Logo with clean safe padding
+      if (qrLogoImg) {
+        const lSize = qr.size * modPx * logoFrac;
+        const lx = (pxSize - lSize) / 2, ly = (pxSize - lSize) / 2;
+        const pad = modPx * 0.7;
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(lx - pad, ly - pad, lSize + pad * 2, lSize + pad * 2, modPx * 1.4) : ctx.fillRect(lx - pad, ly - pad, lSize + pad * 2, lSize + pad * 2);
+        ctx.fill();
+        ctx.drawImage(qrLogoImg, lx, ly, lSize, lSize);
+      }
+
+      // Frame Text Footer
+      if (frameTxt) {
+        ctx.fillStyle = fg;
+        ctx.font = `900 ${Math.round(pxSize * 0.058)}px Vazirmatn, Tahoma`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.direction = 'rtl';
+        ctx.fillText(frameTxt, pxSize / 2, pxSize + extraH * 0.44);
+      }
+    }
+
+    function renderQrStudio() {
+      const fg = document.getElementById('qrFgColor').value;
+      const bg = document.getElementById('qrBgColor').value;
+      document.getElementById('qrFgHex').textContent = fg.toUpperCase();
+      document.getElementById('qrBgHex').textContent = bg.toUpperCase();
+
+      const l1 = hexLum(fg), l2 = hexLum(bg);
+      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      document.getElementById('qrContrastWarn').classList.toggle('hidden', ratio >= 3.0 && l2 > l1);
+
+      const canvas = document.getElementById('qrPreviewCanvas');
+      paintQrOnCanvas(canvas, 760);
+      if (lastQrResult) {
+        document.getElementById('qrMetaBadge').textContent = `دائمی • نسخه ${toFaDigits(lastQrResult.qr.version)} • ECC ${lastQrResult.qr.eccLevel}`;
+      }
+    }
+
+    function downloadQrPng() {
+      const px = parseInt(document.getElementById('qrExportPx').value, 10) || 1024;
+      const tmp = document.createElement('canvas');
+      paintQrOnCanvas(tmp, px);
+      const a = document.createElement('a');
+      a.download = `hesabtick-qrcode-${px}px.png`;
+      a.href = tmp.toDataURL('image/png', 1.0);
+      a.click();
+      showToast(`فایل PNG باکیفیت (${toFaDigits(px)}×${toFaDigits(px)}) دانلود شد 📸`);
+    }
+
+    function downloadQrSvg() {
+      if (!lastQrResult) renderQrStudio();
+      const { qr, fg, bg, dotStyle, frameTxt } = lastQrResult;
+      const quiet = 4, total = qr.size + quiet * 2, cell = 10;
+      const W = total * cell, extraH = frameTxt ? 62 : 0, H = W + extraH;
+      const logoFrac = 0.19, logoMin = Math.floor(qr.size * (0.5 - logoFrac / 2)), logoMax = Math.ceil(qr.size * (0.5 + logoFrac / 2));
+
+      let shapes = `<rect width="${W}" height="${H}" fill="${bg}"/>`;
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (!qr.grid[r][c]) continue;
+          if (qrLogoImg && r >= logoMin && r <= logoMax && c >= logoMin && c <= logoMax) continue;
+          const x = (quiet + c) * cell, y = (quiet + r) * cell;
+          const isFinder = (r < 7 && c < 7) || (r < 7 && c >= qr.size - 7) || (r >= qr.size - 7 && c < 7);
+          if (dotStyle === 'dots' && !isFinder) shapes += `<circle cx="${x + cell/2}" cy="${y + cell/2}" r="${cell * 0.43}" fill="${fg}"/>`;
+          else if (dotStyle === 'rounded' && !isFinder) shapes += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3.2" fill="${fg}"/>`;
+          else shapes += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${fg}"/>`;
+        }
+      }
+      if (qrLogoImg && qrLogoDataUrl) {
+        const lSize = qr.size * cell * logoFrac;
+        const lx = (W - lSize) / 2, ly = (W - lSize) / 2, pad = cell * 0.7;
+        shapes += `<rect x="${lx - pad}" y="${ly - pad}" width="${lSize + pad * 2}" height="${lSize + pad * 2}" rx="${cell * 1.3}" fill="${bg}"/>`;
+        shapes += `<image href="${qrLogoDataUrl}" x="${lx}" y="${ly}" width="${lSize}" height="${lSize}" preserveAspectRatio="xMidYMid meet"/>`;
+      }
+      if (frameTxt) {
+        const safeTxt = frameTxt.replace(/[<>&"']/g, '');
+        shapes += `<text x="${W / 2}" y="${W + 36}" fill="${fg}" font-family="Vazirmatn, Tahoma, sans-serif" font-size="22" font-weight="900" text-anchor="middle">${safeTxt}</text>`;
+      }
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${shapes}</svg>`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+      a.download = 'hesabtick-qrcode-vector.svg';
+      a.click();
+      showToast('فایل برداری SVG مخصوص چاپ دانلود شد ✒️');
+    }
+
+    function copyQrPngToClipboard() {
+      const canvas = document.getElementById('qrPreviewCanvas');
+      if (!canvas.toBlob || !navigator.clipboard || !window.ClipboardItem) { showToast('مرورگر از کپی مستقیم تصویر پشتیبانی نمی‌کند؛ دانلود PNG را بزنید'); return; }
+      canvas.toBlob(blob => {
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(() => showToast('تصویر QR Code در کلیپ‌بورد کپی شد 📋')).catch(() => showToast('برای ذخیره از دکمه دانلود PNG استفاده کنید'));
+      });
+    }
+
+    // ==================== 2. STANDARD 4-FORMAT BARCODE ENGINE (CODE 128, EAN-13, EAN-8, CODE 39) ====================
+    const C128_PATTERNS = [
+      "212222","222122","222221","121223","121322","131222","122213","122312","132212","221213",
+      "221312","231212","112232","122132","122231","113222","123122","123221","223211","221132",
+      "221231","213212","223112","312131","311222","321122","321221","312212","322112","322211",
+      "212123","212321","232121","111323","131123","131321","112313","132113","132311","211313",
+      "231113","231311","112133","112331","132131","113123","113321","133121","313121","211331",
+      "231131","213113","213311","213131","311123","311321","331121","312113","312311","332111",
+      "314111","221411","431111","111224","111422","121124","121421","141122","141221","112214",
+      "112412","122114","122411","142112","142211","241211","221114","413111","241112","134111",
+      "111242","121142","121241","114212","124112","124211","411212","421112","421211","212141",
+      "214121","412121","111143","111341","131141","114113","114311","411113","411311","113141",
+      "114131","311141","411131","211412","211214","211232","2331112"
+    ];
+
+    const EAN_L = ["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+    const EAN_G = ["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"];
+    const EAN_R = ["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"];
+    const EAN_PARITY = ["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+
+    const C39_MAP = {
+      '0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw',
+      '5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn',
+      'A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn',
+      'F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn',
+      'K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn',
+      'P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn',
+      'U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn',
+      'Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','$':'nwnwnwnnn',
+      '/':'nwnwnnnwn','+':'nwnnnwnwn','%':'nnnwnwnwn','*':'nwnnwnwnn'
+    };
+
+    let barcodeFmt = 'code128', lastBarcodeBits = '', lastBarcodeDisplay = '', lastBarcodeGuards = [];
+
+    function setBarcodeFmt(fmt) {
+      barcodeFmt = fmt;
+      ['code128', 'ean13', 'ean8', 'code39'].forEach(k => {
+        const b = document.getElementById('bcFmt-' + k);
+        if (b) b.className = 'py-2 px-1.5 rounded-lg transition ' + (k === fmt ? 'bg-sky-400 text-slate-950' : 'text-slate-300');
+      });
+      const inp = document.getElementById('bcDataInput');
+      if (fmt === 'ean13') {
+        document.getElementById('bcInputLabel').textContent = '۱۲ رقم اول بارکد (پیش‌شماره ایران ۶۲۶ — رقم سیزدهم خودکار محاسبه می‌شود):';
+        if (!/^\d{12,13}$/.test(toEnDigits(inp.value))) inp.value = '626123456789';
+      } else if (fmt === 'ean8') {
+        document.getElementById('bcInputLabel').textContent = '۷ رقم اول بارکد کوچک (رقم هشتم کنترل به‌طور خودکار محاسبه می‌شود):';
+        if (!/^\d{7,8}$/.test(toEnDigits(inp.value))) inp.value = '6261234';
+      } else if (fmt === 'code39') {
+        document.getElementById('bcInputLabel').textContent = 'کد صنعتی / اداری (حروف بزرگ انگلیسی A-Z، اعداد و خط تیره):';
+        inp.value = 'INV-2026-01';
+      } else {
+        document.getElementById('bcInputLabel').textContent = 'کد کالا، سریال انبار یا کد رهگیری (اعداد و حروف انگلیسی):';
+        if (/^\d{7,13}$/.test(toEnDigits(inp.value))) inp.value = 'HT-2026-8450';
+      }
+      renderBarcodeStudio();
+    }
+
+    function buildCode128Bits(str) {
+      const codes = [104];
+      let sum = 104;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        const val = (ch >= 32 && ch <= 126) ? (ch - 32) : 0;
+        codes.push(val); sum += val * (i + 1);
+      }
+      codes.push(sum % 103); codes.push(106);
+      let bits = '';
+      codes.forEach(c => { const pat = C128_PATTERNS[c]; for (let i = 0; i < pat.length; i++) bits += (i % 2 === 0 ? '1' : '0').repeat(Number(pat[i])); });
+      return { bits, guards: [] };
+    }
+
+    function buildEan13Bits(rawDigits) {
+      let d = rawDigits.replace(/\D/g, '').slice(0, 12);
+      while (d.length < 12) d += '0';
+      let sum = 0;
+      for (let i = 0; i < 12; i++) sum += Number(d[i]) * (i % 2 === 0 ? 1 : 3);
+      const chk = (10 - (sum % 10)) % 10;
+      const full13 = d + String(chk);
+      const par = EAN_PARITY[Number(full13[0])];
+      let bits = '101';
+      for (let i = 1; i <= 6; i++) { const dig = Number(full13[i]); bits += par[i - 1] === 'L' ? EAN_L[dig] : EAN_G[dig]; }
+      bits += '01010';
+      for (let i = 7; i <= 12; i++) bits += EAN_R[Number(full13[i])];
+      bits += '101';
+      return { bits, full: full13, guards: [[0, 3], [45, 50], [92, 95]] };
+    }
+
+    function buildEan8Bits(rawDigits) {
+      let d = rawDigits.replace(/\D/g, '').slice(0, 7);
+      while (d.length < 7) d += '0';
+      let sum = 0;
+      for (let i = 0; i < 7; i++) sum += Number(d[i]) * (i % 2 === 0 ? 3 : 1);
+      const chk = (10 - (sum % 10)) % 10;
+      const full8 = d + String(chk);
+      let bits = '101';
+      for (let i = 0; i < 4; i++) bits += EAN_L[Number(full8[i])];
+      bits += '01010';
+      for (let i = 4; i < 8; i++) bits += EAN_R[Number(full8[i])];
+      bits += '101';
+      return { bits, full: full8, guards: [[0, 3], [31, 36], [64, 67]] };
+    }
+
+    function buildCode39Bits(raw) {
+      const clean = (raw || 'HT-2026').toUpperCase().replace(/[^0-9A-Z\-\.\ \$\/\+\%]/g, '');
+      const full = '*' + (clean || 'HT-2026') + '*';
+      let bits = '';
+      for (let ci = 0; ci < full.length; ci++) {
+        const pat = C39_MAP[full[ci]] || C39_MAP['0'];
+        for (let i = 0; i < 9; i++) {
+          const isBar = (i % 2 === 0);
+          bits += (isBar ? '1' : '0').repeat(pat[i] === 'w' ? 3 : 1);
+        }
+        if (ci < full.length - 1) bits += '0';
+      }
+      return { bits, disp: clean || 'HT-2026', guards: [] };
+    }
+
+    function isGuardIndex(idx, guards) { return guards.some(([a, b]) => idx >= a && idx < b); }
+
+    function renderBarcodeStudio() {
+      const raw = toEnDigits(document.getElementById('bcDataInput').value).trim();
+      const topTitle = document.getElementById('bcTopTitle').value.trim();
+      const showTxt = document.getElementById('bcShowText').value === 'yes';
+      const badge = document.getElementById('bcBadge'), hint = document.getElementById('bcHintLine');
+
+      let bits = '', disp = '', guards = [];
+      if (barcodeFmt === 'ean13') {
+        const res = buildEan13Bits(raw);
+        bits = res.bits; disp = res.full; guards = res.guards;
+        badge.textContent = `EAN-13 • رقم کنترل: ${disp[12]}`;
+        hint.textContent = disp.startsWith('626')
+          ? `کد ۱۳ رقمی نهایی: ${disp} (پیش‌شماره ۶۲۶ مخصوص ایران ✓)`
+          : `کد ۱۳ رقمی نهایی استاندارد GS1: ${disp}`;
+      } else if (barcodeFmt === 'ean8') {
+        const res = buildEan8Bits(raw);
+        bits = res.bits; disp = res.full; guards = res.guards;
+        badge.textContent = `EAN-8 • رقم کنترل: ${disp[7]}`;
+        hint.textContent = `کد ۸ رقمی فشرده برای بسته‌بندی‌های کوچک (دارو، آرایشی و خوراکی): ${disp}`;
+      } else if (barcodeFmt === 'code39') {
+        const res = buildCode39Bits(raw);
+        bits = res.bits; disp = res.disp; guards = [];
+        badge.textContent = 'Code 39 معتبر';
+        hint.textContent = 'استاندارد صنعتی، کارخانه‌ای، کتابخانه‌ای و کارت پرسنلی (پشتیبانی از حروف بزرگ A-Z و اعداد).';
+      } else {
+        const safe = (raw || 'HT-2026').replace(/[^\x20-\x7E]/g, '');
+        const res = buildCode128Bits(safe);
+        bits = res.bits; disp = safe; guards = [];
+        badge.textContent = 'Code 128 معتبر';
+        hint.textContent = 'پرکاربردترین استاندارد انبارداری، لیبل قیمت، فاکتور فروشگاهی و کد رهگیری مرسولات پستی.';
+      }
+      lastBarcodeBits = bits; lastBarcodeDisplay = disp; lastBarcodeGuards = guards;
+
+      const c = document.getElementById('barcodeCanvas');
+      const W = 760, H = 330, ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+
+      let topY = 28;
+      if (topTitle) {
+        ctx.fillStyle = '#0F172A'; ctx.font = '800 22px Vazirmatn, Tahoma'; ctx.textAlign = 'center'; ctx.direction = 'rtl';
+        ctx.fillText(topTitle, W / 2, 42);
+        topY = 66;
+      }
+      const baseBarH = showTxt ? (H - topY - 70) : (H - topY - 28);
+      const quietW = 54, drawW = W - quietW * 2, modW = drawW / bits.length;
+      ctx.fillStyle = '#000000';
+      for (let i = 0; i < bits.length; i++) {
+        if (bits[i] === '1') {
+          const extra = (showTxt && isGuardIndex(i, guards)) ? 14 : 0;
+          ctx.fillRect(quietW + i * modW, topY, Math.ceil(modW), baseBarH + extra);
+        }
+      }
+      if (showTxt) {
+        ctx.fillStyle = '#0F172A'; ctx.font = '900 26px Tahoma, monospace'; ctx.textAlign = 'center'; ctx.direction = 'ltr';
+        const formatted = barcodeFmt === 'ean13'
+          ? `${disp[0]}   ${disp.slice(1, 7)}   ${disp.slice(7)}`
+          : (barcodeFmt === 'ean8' ? `${disp.slice(0, 4)}   ${disp.slice(4)}` : disp);
+        ctx.fillText(formatted, W / 2, topY + baseBarH + 40);
+      }
+    }
+
+    function downloadBarcodePng() {
+      const c = document.getElementById('barcodeCanvas');
+      const a = document.createElement('a'); a.download = `hesabtick-barcode-${barcodeFmt}-${lastBarcodeDisplay}.png`; a.href = c.toDataURL('image/png', 1.0); a.click();
+      showToast('تصویر بارکد باکیفیت دانلود شد 📸');
+    }
+
+    function downloadBarcodeSvg() {
+      const bits = lastBarcodeBits, disp = lastBarcodeDisplay, guards = lastBarcodeGuards;
+      const topTitle = document.getElementById('bcTopTitle').value.trim(), showTxt = document.getElementById('bcShowText').value === 'yes';
+      const modW = 3, quiet = 30, W = bits.length * modW + quiet * 2, topY = topTitle ? 44 : 20, barH = 122, H = topY + barH + (showTxt ? 44 : 20);
+      let s = `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
+      if (topTitle) s += `<text x="${W/2}" y="28" fill="#0F172A" font-family="Vazirmatn, Tahoma" font-size="16" font-weight="800" text-anchor="middle">${topTitle.replace(/[<>&"']/g,'')}</text>`;
+      for (let i = 0; i < bits.length; i++) {
+        if (bits[i] === '1') {
+          const extra = (showTxt && isGuardIndex(i, guards)) ? 10 : 0;
+          s += `<rect x="${quiet + i * modW}" y="${topY}" width="${modW}" height="${barH + extra}" fill="#000000"/>`;
+        }
+      }
+      if (showTxt) {
+        const formatted = barcodeFmt === 'ean13' ? `${disp[0]} ${disp.slice(1,7)} ${disp.slice(7)}` : (barcodeFmt === 'ean8' ? `${disp.slice(0,4)} ${disp.slice(4)}` : disp);
+        s += `<text x="${W/2}" y="${topY + barH + 30}" fill="#0F172A" font-family="Tahoma, monospace" font-size="20" font-weight="900" text-anchor="middle">${formatted}</text>`;
+      }
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${s}</svg>`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })); a.download = `hesabtick-barcode-${barcodeFmt}-${disp}.svg`; a.click();
+      showToast('بارکد برداری SVG دانلود شد ✒️');
+    }
+
+    // ==================== 3. BUILT-IN IMAGE DECODER ====================
+    let lastDecodedStr = '';
+    function decodeUploadedCode(input) {
+      const file = input.files && input.files[0]; if (!file) return;
+      const box = document.getElementById('decoderResultBox'), out = document.getElementById('decoderOutputText'), tag = document.getElementById('decoderFormatTag'), lnk = document.getElementById('decoderOpenLink');
+      if (!('BarcodeDetector' in window)) {
+        box.classList.remove('hidden'); tag.textContent = 'راهنما';
+        out.textContent = 'مرورگر فعلی شما از موتور اسکن بومی پشتیبانی نمی‌کند؛ می‌توانید عکس کد را با دوربین گوشی یا Google Lens تست کنید.';
+        lnk.classList.add('hidden'); return;
+      }
+      const img = new Image();
+      img.onload = async () => {
+        try {
+          const detector = new BarcodeDetector();
+          const codes = await detector.detect(img);
+          box.classList.remove('hidden');
+          if (!codes.length) {
+            tag.textContent = 'پیدا نشد'; out.textContent = 'کدی در این تصویر شناسایی نشد؛ مطمئن شوید تصویر واضح و دارای حاشیه روشن است.'; lnk.classList.add('hidden');
+          } else {
+            lastDecodedStr = codes[0].rawValue;
+            tag.textContent = codes[0].format.toUpperCase();
+            out.textContent = lastDecodedStr;
+            if (/^https?:\/\//i.test(lastDecodedStr)) { lnk.href = lastDecodedStr; lnk.classList.remove('hidden'); }
+            else lnk.classList.add('hidden');
+          }
+        } catch (e) { showToast('خطا در خواندن تصویر'); }
+      };
+      img.src = URL.createObjectURL(file);
+    }
+    function copyDecodedText() { if (lastDecodedStr) navigator.clipboard.writeText(lastDecodedStr).then(() => showToast('متن رمزگشایی‌شده کپی شد 📋')).catch(() => {}); }
+
+    // ==================== INIT ====================
+    (function init() {
+      renderQrStudio();
+      renderBarcodeStudio();
+      const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase();
+      const h = (location.hash || '').replace('#', '').toLowerCase();
+      if (TAB_TITLES[q]) switchTab(q, false);
+      else if (TAB_TITLES[h]) switchTab(h, false);
+    })();
+  </script>
+</body>
+</html>

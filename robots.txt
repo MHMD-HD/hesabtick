@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /assets/fonts/README-FONT.txt
 
 Sitemap: https://hesabtick.ir/sitemap.xml

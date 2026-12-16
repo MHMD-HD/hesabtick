@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,86 +7,41 @@
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#050811" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      background: #050811;
-      background-image:
-        radial-gradient(circle at 20% 15%, rgba(16,185,129,0.16), transparent 38%),
-        radial-gradient(circle at 80% 85%, rgba(56,189,248,0.15), transparent 40%);
-      color: #F8FAFC;
-      font-family: 'Vazirmatn', system-ui, Tahoma, sans-serif;
-      display: flex; align-items: center; justify-content: center;
-      padding: 24px;
-    }
-    .card {
-      width: 100%; max-width: 560px;
-      background: linear-gradient(165deg, rgba(17,25,46,0.92), rgba(9,14,28,0.96));
-      border: 1px solid rgba(255,255,255,0.10);
-      border-radius: 28px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 30px 70px -20px rgba(0,0,0,0.85);
-    }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(16,185,129,0.14); border: 1px solid rgba(52,211,153,0.35);
-      color: #6EE7B7; font-size: 12px; font-weight: 800; margin-bottom: 18px;
-    }
-    .code {
-      font-size: clamp(56px, 12vw, 88px); font-weight: 900; line-height: 1;
-      background: linear-gradient(135deg, #34D399, #38BDF8, #C084FC);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      margin-bottom: 12px;
-    }
-    h1 { font-size: 20px; font-weight: 900; margin-bottom: 10px; }
-    p { font-size: 13.5px; color: #94A3B8; line-height: 1.8; margin-bottom: 24px; }
-    .btn-home {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 26px; border-radius: 14px;
-      background: linear-gradient(135deg, #34D399, #38BDF8);
-      color: #050811; text-decoration: none; font-weight: 900; font-size: 13.5px;
-      transition: transform 0.18s ease, opacity 0.18s ease;
-    }
-    .btn-home:hover { transform: translateY(-2px); opacity: 0.94; }
-    .links {
-      margin-top: 26px; padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
-    }
-    .links a {
-      text-decoration: none; color: #CBD5E1; font-size: 12px; font-weight: 700;
-      padding: 7px 12px; border-radius: 10px;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .links a:hover { background: rgba(255,255,255,0.13); color: #FFFFFF; }
-  </style>
   <script defer src="/assets/hesabtick-core.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <main class="card">
-    <div class="badge">✓ حساب‌تیک • hesabtick.ir</div>
-    <div class="code" dir="ltr">404</div>
-    <h1>این صفحه پیدا نشد یا آدرسش تغییر کرده!</h1>
-    <p>نگران نباش؛ تمام ابزارهای رایگان حساب‌تیک همین‌جا آماده هستن. می‌تونی برگردی صفحه اصلی یا مستقیم بری سراغ ابزاری که دنبالش بودی:</p>
-    <a class="btn-home" href="/">بازگشت به صفحه اصلی حساب‌تیک ←</a>
-    <nav class="links" aria-label="ابزارهای حساب‌تیک">
-      <a href="/gold/">🪙 طلا و سکه</a>
-      <a href="/rahn/">🏠 رهن و اجاره</a>
-      <a href="/ghesti/">🏦 وام و قسطی</a>
-      <a href="/time/">🌍 ساعت و فارکس</a>
-      <a href="/date/">📅 تقویم و سن</a>
-      <a href="/dong/">✈️ دُنگ سفر</a>
-      <a href="/factor/">🧾 فاکتور ساز</a>
-      <a href="/kar/">⚖️ قانون کار</a>
-      <a href="/media/">🖼️ ابزار عکس</a>
-    </nav>
+<body class="bg-[#050811] text-slate-100 min-h-screen flex items-center justify-center p-4" style="background-image: radial-gradient(circle at 20% 15%, rgba(16,185,129,0.14), transparent 40%), radial-gradient(circle at 80% 85%, rgba(56,189,248,0.12), transparent 40%);">
+  <main class="w-full max-w-2xl rounded-3xl bg-[#0C1324]/90 border border-white/10 p-7 sm:p-10 text-center space-y-6 shadow-2xl">
+    <div class="inline-flex w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-400 p-[2px] mx-auto">
+      <div class="w-full h-full rounded-[14px] bg-[#050811] flex items-center justify-center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <div class="text-5xl sm:text-6xl font-black bg-gradient-to-l from-emerald-300 to-sky-300 bg-clip-text text-transparent">۴۰۴</div>
+      <h1 class="text-lg sm:text-2xl font-black text-white">این صفحه پیدا نشد!</h1>
+      <p class="text-xs sm:text-sm text-slate-400">ممکن است آدرس را اشتباه وارد کرده باشید؛ از دکمه‌های زیر مستقیم وارد ابزار مورد نظرتان شوید:</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2 text-xs">
+      <a href="/" class="px-4 py-2 rounded-xl bg-gradient-to-l from-emerald-400 to-sky-400 text-[#050811] font-black">صفحه اصلی حساب‌تیک</a>
+      <a href="/gold/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">طلا و سکه</a>
+      <a href="/rahn/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">رهن و اجاره</a>
+      <a href="/ghesti/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">وام و قسطی</a>
+      <a href="/bank/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">بانک‌تیک</a>
+      <a href="/time/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">تایم‌تیک</a>
+      <a href="/date/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">تاریخ‌تیک و فال حافظ</a>
+      <a href="/dong/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">دُنگ‌تیک سفر</a>
+      <a href="/factor/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">فاکتور ساز</a>
+      <a href="/kar/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">قانون کار</a>
+      <a href="/health/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">سلامت‌تیک</a>
+      <a href="/qr/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">کد‌تیک (QR)</a>
+      <a href="/media/" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 font-bold">عکس ۳×۴ و PDF</a>
+    </div>
   </main>
 </body>
 </html>

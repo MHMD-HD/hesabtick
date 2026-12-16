@@ -3,22 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ابزار عکس ۳×۴، واترمارک امنیتی کارت ملی، تبدیل عکس به PDF و تغییر فرمت | حساب‌تیک</title>
-  <meta name="description" content="ساخت آنلاین عکس پرسنلی ۳×۴ زیر ۵۰ و ۱۰۰ کیلوبایت، درج واترمارک امنیتی روی کارت ملی و مدارک، تبدیل چند عکس به PDF و تبدیل فرمت JPG/PNG/WebP — ۱۰۰٪ آفلاین روی مرورگر شما بدون آپلود به سرور." />
-  <meta name="keywords" content="عکس ۳ در ۴ آنلاین, کاهش حجم عکس زیر ۱۰۰ کیلوبایت, کاهش حجم عکس زیر ۵۰ کیلوبایت, واترمارک روی کارت ملی, واترمارک امنیتی مدارک, تبدیل عکس به pdf آنلاین بدون آپلود, تبدیل webp به jpg, تغییر سایز عکس کنکور" />
+  <title>ابزار عکس ۳×۴، سنجش، لاتاری، پاسپورت، واترمارک کارت ملی و تبدیل عکس به PDF | حساب‌تیک</title>
+  <meta name="description" content="ساخت آنلاین عکس پرسنلی ۳×۴، کنکور سنجش (۳۰۰×۴۰۰)، لاتاری آمریکا (۶۰۰×۶۰۰)، ویزای شنگن و پاسپورت با زوم‌اوت پس‌زمینه سفید، برگه چاپ ۶ تایی ۱۰×۱۵ و کاهش حجم دقیق زیر ۵۰ و ۱۰۰ کیلوبایت، واترمارک امنیتی روی کارت ملی، تبدیل عکس به PDF و تغییر فرمت — ۱۰۰٪ آفلاین روی مرورگر شما." />
+  <meta name="keywords" content="عکس ۳ در ۴ آنلاین, تغییر سایز عکس کنکور و سنجش, عکس لاتاری 600 در 600, عکس ویزای شنگن, کاهش حجم عکس زیر ۵۰ کیلوبایت, کاهش حجم عکس زیر ۱۰۰ کیلوبایت, زوم اوت عکس پرسنلی پس زمینه سفید, واترمارک روی کارت ملی, تبدیل عکس به pdf آنلاین بدون آپلود, تبدیل webp به jpg, حساب تیک" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/media/" />
-  <meta name="theme-color" content="#070B14" />
+  <meta name="theme-color" content="#050811" />
+
+  <!-- Icons & Core Foundation -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css" />
+  <script defer src="/assets/hesabtick-core.js"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
-  <meta property="og:title" content="ابزار عکس ۳×۴، واترمارک امنیتی مدارک و تبدیل عکس به PDF بدون آپلود | حساب‌تیک" />
-  <meta property="og:description" content="پردازش ۱۰۰٪ محلی داخل مرورگر شما (صفر آپلود به سرور)؛ ساخت عکس ۳×۴ دقیق، واترمارک امنیتی روی کارت ملی و شناسنامه، ساخت PDF از چند عکس و تبدیل فرمت." />
+  <meta property="og:title" content="ابزار عکس ۳×۴، سنجش، لاتاری، واترمارک امنیتی مدارک و PDF بدون آپلود | حساب‌تیک" />
+  <meta property="og:description" content="پردازش ۱۰۰٪ محلی داخل مرورگر (صفر آپلود به سرور)؛ ساخت عکس ۳×۴ و لاتاری با زوم‌اوت پس‌زمینه سفید و چیدمان چاپ ۶ تایی، واترمارک امنیتی کارت ملی، ساخت PDF و تبدیل فرمت." />
   <meta property="og:url" content="https://hesabtick.ir/media/" />
+  <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
 
-  <!-- Font -->
+  <!-- Fallback Web Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -32,9 +41,9 @@
         extend: {
           fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
           colors: {
-            obsidian: '#070B14',
-            surface: '#0F172A',
-            panel: '#111827'
+            obsidian: '#050811',
+            surface: '#0C1324',
+            panel: '#111A30'
           }
         }
       }
@@ -48,13 +57,13 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "ابزار عکس ۳×۴، واترمارک امنیتی مدارک و PDF حساب‌تیک",
+        "name": "ابزار عکس ۳×۴، سنجش، لاتاری، واترمارک امنیتی مدارک و PDF حساب‌تیک",
         "url": "https://hesabtick.ir/media/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "All",
         "inLanguage": "fa",
         "isAccessibleForFree": true,
-        "description": "ابزار آنلاین رایگان و ۱۰۰ درصد آفلاین برای ساخت عکس پرسنلی ۳×۴ زیر ۵۰ یا ۱۰۰ کیلوبایت، درج واترمارک امنیتی روی کارت ملی و مدارک، تبدیل چند عکس به یک فایل PDF و تبدیل فرمت JPG/PNG/WebP بدون آپلود روی سرور."
+        "description": "ابزار آنلاین رایگان و ۱۰۰ درصد آفلاین برای ساخت عکس پرسنلی ۳×۴، سنجش، لاتاری آمریکا ۶۰۰×۶۰۰، شنگن و پاسپورت با زوم‌اوت و پس‌زمینه سفید، چیدمان چاپ ۶ تایی ۱۰×۱۵، واترمارک امنیتی روی کارت ملی، تبدیل چند عکس به PDF و تغییر فرمت JPG/PNG/WebP."
       },
       {
         "@type": "BreadcrumbList",
@@ -64,55 +73,22 @@
         ]
       },
       {
-        "@type": "HowTo",
-        "name": "نحوه درج واترمارک امنیتی روی عکس کارت ملی و مدارک بدون آپلود",
-        "step": [
-          { "@type": "HowToStep", "position": 1, "name": "انتخاب عکس مدرک", "text": "تصویر کارت ملی، شناسنامه یا سند را از گالری گوشی یا کامپیوتر انتخاب کنید. تصویر به هیچ سروری ارسال نمی‌شود و صرفاً در حافظه مرورگر شما پردازش می‌گردد." },
-          { "@type": "HowToStep", "position": 2, "name": "انتخاب متن هدف و تاریخ شمسی", "text": "یکی از متن‌های آماده مانند «صرفاً جهت اجاره مسکن» یا «صرفاً جهت احراز هویت» را بزنید یا متن دلخواه بنویسید و تاریخ روز را فعال کنید." },
-          { "@type": "HowToStep", "position": 3, "name": "تنظیم شفافیت و دانلود امن", "text": "شفافیت و زاویه واترمارک را طوری تنظیم کنید که اطلاعات کارت خوانا بماند و تصویر نهایی را با یک کلیک دانلود کنید." }
-        ]
-      },
-      {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "آیا عکس کارت ملی و مدارک ما روی سرور سایت ذخیره می‌شود؟",
+            "name": "آیا عکس کارت ملی و پرسنلی ما روی سرور سایت آپلود یا ذخیره می‌شود؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "خیر، به هیچ عنوان! تمام پردازش‌های عکس ۳×۴، واترمارک امنیتی، تبدیل فرمت و ساخت PDF صددرصد داخل مرورگر گوشی یا کامپیوتر خودتان انجام می‌شود و حتی اگر بعد از باز شدن صفحه اینترنت را قطع کنید ابزار کامل کار می‌کند."
+              "text": "خیر، به هیچ عنوان؛ تمام عملیات برش، زوم‌اوت، کاهش حجم، واترمارک امنیتی و ساخت PDF صددرصد داخل حافظه مرورگر خودتان اجرا می‌شود و حتی با قطع کردن اینترنت هم کامل کار می‌کند."
             }
           },
           {
             "@type": "Question",
-            "name": "چرا باید قبل از ارسال عکس کارت ملی در واتساپ یا تلگرام روی آن واترمارک امنیتی بزنیم؟",
+            "name": "اگر عکس سلفی من از فاصله نزدیک گرفته شده چطور آن را ۳×۴ یا عکس لاتاری کنم؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "برای جلوگیری از سوءاستفاده احتمالی از تصویر مدارک هویتی (مانند ثبت‌نام‌های غیرمجاز یا کلاهبرداری)، توصیه کارشناسان امنیت سایبری این است که روی تصویر کارت ملی عبارت هدف ارسال به همراه تاریخ روز را به صورت نیمه‌شفاف و مورب درج کنید."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "آیا درج واترمارک روی کپی کارت ملی منع قانونی دارد؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "خیر؛ درج عبارت توضیحی مانند «صرفاً جهت احراز هویت در ...» با شفافیت ملایم روی تصویر ارسالی (به طوری که اطلاعات و عکس کارت قابل تشخیص باقی بماند) نه تنها منع قانونی ندارد، بلکه به عنوان یک اقدام پیشگیرانه امنیتی توصیه می‌شود."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "سایز استاندارد عکس پرسنلی ۳×۴ برای ثبت‌نام کنکور، سنجش و گذرنامه چقدر است؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "برای اکثر سامانه‌های ایرانی (سنجش، دانشگاه و استخدامی)، نسبت ابعاد ۳×۴ (حدود ۳۰۰×۴۰۰ یا ۳۵۴×۴۷۲ پیکسل) با فرمت JPG و حجم کمتر از ۷۰ یا ۱۰۰ کیلوبایت استاندارد است. در ابزار حساب‌تیک می‌توانید سقف حجم را دقیقاً روی ۳۰، ۵۰، ۷۰ یا ۱۰۰ کیلوبایت قفل کنید."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "چطور چند عکس مدارک یا جزوه را به یک فایل PDF کم‌حجم تبدیل کنیم؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "در تب تبدیل عکس به PDF، همه عکس‌ها را انتخاب کنید، با دکمه‌های جابه‌جایی و چرخش ترتیب صفحات را مرتب نمایید، کیفیت کم‌حجم یا استاندارد را انتخاب کنید و فایل PDF را فوری و بدون واترمارک روی صفحات دانلود کنید."
+              "text": "اسلایدر بزرگ‌نمایی در حساب‌تیک تا ۴۵٪ زوم‌اوت (کوچک‌نمایی) دارد و حاشیه‌های اطراف را به‌صورت خودکار با پس‌زمینه سفید یکدست (با قابلیت محو کردن لبه‌ها) پر می‌کند."
             }
           }
         ]
@@ -125,50 +101,32 @@
     * { font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
-      background-color: #070B14;
+      background-color: #050811;
       background-image:
         radial-gradient(circle at 14% 8%, rgba(56, 189, 248, 0.13), transparent 36%),
-        radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.10), transparent 34%),
+        radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.11), transparent 34%),
         radial-gradient(circle at 50% 94%, rgba(139, 92, 246, 0.08), transparent 42%);
-      color: #F1F5F9;
+      color: #F8FAFC;
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
-    .num-bidi {
-      unicode-bidi: isolate;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .glass-bar {
-      background: rgba(9, 14, 26, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
+    .num-bidi { unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+    .glass-bar { background: rgba(5, 8, 17, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 
     .media-card {
       position: relative;
-      background: linear-gradient(160deg, rgba(19, 27, 46, 0.94), rgba(10, 15, 29, 0.97));
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      background: linear-gradient(162deg, rgba(16, 25, 46, 0.93), rgba(8, 13, 27, 0.97));
+      border: 1px solid rgba(255, 255, 255, 0.095);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.24s ease;
     }
-    .media-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.11), transparent 65%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-    }
-    .media-card:hover::before { opacity: 1; }
-    .media-card:hover { border-color: rgba(56, 189, 248, 0.32); }
+    .media-card:hover { border-color: rgba(56, 189, 248, 0.34); }
 
     .tab-btn { transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
     .tab-btn.active {
       background: linear-gradient(135deg, #38BDF8, #34D399);
-      color: #070B14;
+      color: #050811;
       box-shadow: 0 8px 24px -8px rgba(56, 189, 248, 0.55);
     }
     .tab-btn:not(.active) { color: #CBD5E1; }
@@ -177,101 +135,47 @@
     .field-input {
       background: rgba(3, 8, 22, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .field-input:focus {
       outline: none;
-      border-color: rgba(56, 189, 248, 0.8);
+      border-color: rgba(56, 189, 248, 0.85);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-      background: rgba(2, 6, 20, 0.98);
     }
     .field-select {
-      appearance: none;
-      -webkit-appearance: none;
+      appearance: none; -webkit-appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2338BDF8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: left 0.75rem center;
-      background-size: 1rem;
-      padding-left: 2.25rem !important;
-      cursor: pointer;
+      background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;
+      padding-left: 2.25rem !important; cursor: pointer;
     }
-
-    input[type="range"] {
-      accent-color: #38BDF8;
-      cursor: pointer;
-    }
+    input[type="range"] { accent-color: #38BDF8; cursor: pointer; }
 
     .drop-zone {
       border: 2px dashed rgba(56, 189, 248, 0.35);
       background: rgba(56, 189, 248, 0.04);
       transition: all 0.2s ease;
     }
-    .drop-zone:hover, .drop-zone.drag-over {
-      border-color: rgba(52, 211, 153, 0.8);
-      background: rgba(56, 189, 248, 0.10);
-    }
+    .drop-zone:hover, .drop-zone.drag-over { border-color: rgba(52, 211, 153, 0.8); background: rgba(56, 189, 248, 0.10); }
 
-    /* Interactive Cropper Canvas */
-    #p34Canvas {
-      touch-action: none;
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-    }
+    #p34Canvas { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
     #p34Canvas:active { cursor: grabbing; }
 
-    /* Tooltips */
     .tip-wrap { position: relative; display: inline-flex; align-items: center; }
     .tip-btn {
-      width: 18px; height: 18px;
-      border-radius: 999px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 900;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.48);
-      color: #7DD3FC;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-      flex-shrink: 0;
+      width: 18px; height: 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900; background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.48); color: #7DD3FC; cursor: pointer; flex-shrink: 0;
     }
-    .tip-btn:hover, .tip-wrap.open .tip-btn {
-      background: #38BDF8;
-      color: #070B14;
-      transform: scale(1.08);
-    }
+    .tip-btn:hover, .tip-wrap.open .tip-btn { background: #38BDF8; color: #050811; }
     .tip-pop {
-      display: none;
-      position: absolute;
-      bottom: calc(100% + 10px);
-      right: -12px;
-      width: min(280px, 78vw);
-      z-index: 60;
-      padding: 11px 13px;
-      border-radius: 16px;
-      background: #0F172A;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #E2E8F0;
-      font-size: 11.5px;
-      font-weight: 500;
-      line-height: 1.75;
-      text-align: right;
-      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.85);
-      animation: popIn 0.16s ease-out;
+      display: none; position: absolute; bottom: calc(100% + 10px); right: -12px; width: min(280px, 78vw); z-index: 60;
+      padding: 11px 13px; border-radius: 16px; background: #0F172A; border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #E2E8F0; font-size: 11.5px; font-weight: 500; line-height: 1.75; text-align: right; box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.85);
     }
     .tip-wrap.open .tip-pop { display: block; }
-    @media (hover: hover) {
-      .tip-wrap:hover .tip-pop { display: block; }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(4px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @media (hover: hover) { .tip-wrap:hover .tip-pop { display: block; } }
 
     .panel-anim { animation: panelIn 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     details summary { list-style: none; cursor: pointer; }
     details summary::-webkit-details-marker { display: none; }
@@ -279,131 +183,166 @@
     .faq-arrow { transition: transform 0.2s ease; }
 
     ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #070B14; }
-    ::-webkit-scrollbar-thumb { background: #263449; border-radius: 99px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 99px; }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
 
-  <!-- ==================== MINIMAL FOCUSED HEADER ==================== -->
+  <!-- ==================== FOCUSED HEADER ==================== -->
   <header class="sticky top-0 z-40 glass-bar border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2 min-w-0">
         <a href="../" class="inline-flex items-center gap-2 group shrink-0" title="صفحه اصلی حساب‌تیک">
           <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-500 p-[1.5px] shadow-md shadow-emerald-500/20">
             <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path d="M5 13l4 4L19 7" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
           </div>
           <span class="text-sm font-black text-white group-hover:text-emerald-300 transition">حساب‌تیک</span>
         </a>
         <span class="text-slate-500 text-xs">/</span>
-        <span class="text-xs font-extrabold text-sky-300 truncate">ابزار عکس، واترمارک و PDF</span>
+        <span class="text-xs font-extrabold text-sky-300 truncate">ابزار عکس ۳×۴، واترمارک و PDF</span>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="#seo-guide" class="text-[11px] font-bold text-slate-300 hover:text-sky-300 px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition">راهنما و امنیت</a>
+        <a href="#seo-guide" class="hidden sm:inline-flex text-[11px] font-bold text-sky-200 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/25 px-2.5 py-1.5 rounded-lg transition">🔐 راهنما و امنیت</a>
         <a href="../" class="text-[11px] font-bold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1.5 rounded-lg transition">همه ابزارها</a>
       </div>
     </div>
   </header>
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="max-w-5xl mx-auto px-4 pt-6 sm:pt-8 pb-16">
-    <div class="space-y-6">
-      <!-- Hero Title -->
-      <section class="text-center space-y-2.5 max-w-2xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-200 text-[11px] font-bold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>🔒 ۱۰۰٪ محلی داخل مرورگر شما • هیچ عکسی به هیچ سروری آپلود نمی‌شود</span>
+  <main class="max-w-6xl mx-auto px-4 pt-6 sm:pt-8 pb-16">
+    <div class="space-y-5">
+
+      <!-- Compact Hero -->
+      <section class="media-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5 text-right">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-[11px] font-extrabold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>🔒 ۱۰۰٪ آفلاین روی مرورگر شما • هیچ عکسی به هیچ سروری آپلود نمی‌شود</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-black text-white leading-tight">
+              ابزار امن <span class="bg-gradient-to-l from-sky-300 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">عکس ۳×۴، سنجش، لاتاری، واترمارک مدارک و PDF</span>
+            </h1>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-500/[0.07] border border-emerald-400/25 text-[11.5px] text-emerald-100 leading-relaxed max-w-md shrink-0 text-right">
+            <b class="text-emerald-300">✨ جدید (زوم‌اوت با پس‌زمینه سفید):</b> اگر عکس چهره‌ات نزدیک افتاده، تا ۴۵٪ زوم‌اوت کن تا حاشیه سفید یکدست ادامه پیدا کنه، یا برگه چاپ ۶ تایی عکاسی (10×15) خروجی بگیر!
+          </div>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight">
-          ابزار امن <span class="bg-gradient-to-l from-sky-300 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">عکس ۳×۴، واترمارک مدارک و PDF</span>
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          با خیال راحت روی گوشی یا کامپیوتر خودت عکس ۳×۴ زیر ۵۰ یا ۱۰۰ کیلوبایت بساز، روی کارت ملی واترمارک امنیتی بنداز، مدارکت رو PDF کن یا فرمت عکس‌ها رو تبدیل کن.
-        </p>
       </section>
 
       <!-- 4 Mode Tabs -->
       <nav aria-label="ابزارهای عکس و PDF" class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
-        <button id="tab-photo34" type="button" onclick="switchTab('photo34', true)" class="tab-btn active py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
-          <span>🪪</span><span>عکس ۳×۴ و کاهش حجم</span>
-        </button>
-        <button id="tab-watermark" type="button" onclick="switchTab('watermark', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
-          <span>🛡️</span><span>واترمارک امنیتی مدرک</span>
-        </button>
-        <button id="tab-pdf" type="button" onclick="switchTab('pdf', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
-          <span>📑</span><span>تبدیل عکس به PDF</span>
-        </button>
-        <button id="tab-convert" type="button" onclick="switchTab('convert', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
-          <span>🔄</span><span>تبدیل فرمت و سایز</span>
-        </button>
+        <button id="tab-photo34" type="button" onclick="switchTab('photo34', true)" class="tab-btn active py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5"><span>🪪</span><span>۱. عکس ۳×۴، سنجش و لاتاری</span></button>
+        <button id="tab-watermark" type="button" onclick="switchTab('watermark', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5"><span>🛡️</span><span>۲. واترمارک امنیتی مدرک</span></button>
+        <button id="tab-pdf" type="button" onclick="switchTab('pdf', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5"><span>📑</span><span>۳. تبدیل عکس به PDF</span></button>
+        <button id="tab-convert" type="button" onclick="switchTab('convert', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5"><span>🔄</span><span>۴. تبدیل فرمت و سایز</span></button>
       </nav>
 
-      <!-- ==================== TAB 1: 3x4 ID PHOTO & EXACT COMPRESSOR ==================== -->
+      <!-- ==================== TAB 1: 3x4, SANJESH, DV LOTTERY, SCHENGEN & ZOOM-OUT ==================== -->
       <section id="panel-photo34" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Controls -->
-        <div class="lg:col-span-6 media-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="lg:col-span-6 media-card rounded-3xl p-5 sm:p-6 space-y-4 text-right">
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sm">🪪</span>
-              <h2 class="text-[15px] font-black text-white">تنظیمات عکس پرسنلی و کاهش حجم</h2>
-            </div>
-            <span class="tip-wrap">
-              <button type="button" class="tip-btn" aria-label="توضیح سایز ۳×۴" onclick="toggleTip(this, event)">!</button>
-              <span class="tip-pop">برای ثبت‌نام کنکور، سنجش، گذرنامه و سامانه‌های اداری، معمولاً عکس ۳×۴ با حجم زیر ۷۰ یا ۱۰۰ کیلوبایت می‌خوان. اینجا می‌تونی با کشیدن عکس، صورت رو دقیق وسط کادر تنظیم کنی!</span>
-            </span>
+            <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sm">🪪</span><h2 class="text-[15px] font-black text-white">تنظیمات عکس پرسنلی، لاتاری و کاهش حجم</h2></div>
+            <span class="tip-wrap"><button type="button" class="tip-btn" aria-label="توضیح زوم‌اوت" onclick="toggleTip(this, event)">!</button><span class="tip-pop">برای عکس‌های سلفی نزدیک، اسلایدر بزرگ‌نمایی را به سمت چپ (زیر ۱۰۰٪) بکشید تا عکس کوچک شود و پس‌زمینه سفید اطراف ادامه پیدا کند.</span></span>
           </div>
 
-          <!-- Upload Dropzone -->
           <label id="p34Drop" class="drop-zone block w-full p-5 rounded-2xl text-center cursor-pointer">
             <input id="p34Input" type="file" accept="image/*" onchange="loadP34File(this.files[0])" class="hidden" />
             <div class="text-2xl mb-1">📷</div>
             <div class="text-xs font-black text-white">انتخاب یا رها کردن عکس از گوشی / کامپیوتر</div>
-            <div class="text-[11px] text-slate-300 mt-1">پشتیبانی از JPG، PNG و WebP — پردازش فوری بدون اینترنت</div>
+            <div class="text-[11px] text-slate-300 mt-1">پشتیبانی از JPG، PNG و WebP — پردازش فوری بدون آپلود</div>
           </label>
 
-          <!-- Preset Dimensions & Target KB -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="p34Preset" class="block text-xs font-bold text-slate-100 mb-1.5">سایز و نسبت کادر</label>
-              <select id="p34Preset" onchange="onP34SettingChange()" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white">
-                <option value="3x4">پرسنلی دقیق ۳×۴ (354×472)</option>
-                <option value="sanjesh">استاندارد سنجش و کنکور (300×400)</option>
-                <option value="4x6">عکس ۴×۶ / گذرنامه (400×600)</option>
-                <option value="square">مربعی ۱×۱ (پروفایل 600×600)</option>
-                <option value="original">حفظ ابعاد اصلی (فقط کاهش حجم)</option>
+              <label for="p34Preset" class="block text-xs font-bold text-slate-100 mb-1.5">استاندارد سایت / ابعاد کادر</label>
+              <select id="p34Preset" onchange="onP34PresetChange()" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white">
+                <option value="3x4">پرسنلی ۳×۴ اداری (354×472 — 300 DPI)</option>
+                <option value="sanjesh">کنکور و سازمان سنجش (300×400 — زیر ۷۰KB)</option>
+                <option value="dv">لاتاری گرین‌کارت آمریکا DV (600×600 — زیر ۲۴۰KB)</option>
+                <option value="schengen">ویزای شنگن 35×45mm (413×531)</option>
+                <option value="4x6">گذرنامه / پاسپورت ۴×۶ (400×600)</option>
+                <option value="sejam">سجام، سخا، ثنا و استخدامی (300×400 — زیر ۵۰KB)</option>
+                <option value="original">حفظ ابعاد اصلی (فقط کاهش حجم دقیق)</option>
               </select>
             </div>
             <div>
               <label for="p34MaxKB" class="block text-xs font-bold text-slate-100 mb-1.5">سقف حجم خروجی (کیلوبایت)</label>
-              <select id="p34MaxKB" onchange="onP34SettingChange()" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white">
+              <select id="p34MaxKB" onchange="onP34MaxKbChange()" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white">
                 <option value="30">زیر ۳۰ کیلوبایت (فوق‌سبک)</option>
-                <option value="50">زیر ۵۰ کیلوبایت (سامانه‌های سخت‌گیر)</option>
-                <option value="70">زیر ۷۰ کیلوبایت (سنجش / کنکور)</option>
+                <option value="50">زیر ۵۰ کیلوبایت (سجام / استخدامی)</option>
+                <option value="70">زیر ۷۰ کیلوبایت (سنجش و کنکور)</option>
                 <option value="100" selected>زیر ۱۰۰ کیلوبایت (استاندارد اداری)</option>
-                <option value="200">زیر ۲۰۰ کیلوبایت (کیفیت بالاتر)</option>
+                <option value="240">زیر ۲۴۰ کیلوبایت (لاتاری DV آمریکا)</option>
                 <option value="500">زیر ۵۰۰ کیلوبایت (چاپ و وب)</option>
+                <option value="custom">عدد دلخواه (کیلوبایت)...</option>
               </select>
             </div>
           </div>
 
-          <!-- Interactive Pan/Zoom/Rotate Controls -->
-          <div id="p34AdjustBox" class="hidden p-4 rounded-2xl bg-slate-950/80 border border-white/10 space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-200">بزرگ‌نمایی (Zoom): <span id="p34ZoomLbl" class="text-sky-300 font-black">۱۰۰٪</span></span>
+          <div id="p34CustomKbWrap" class="hidden">
+            <label for="p34CustomKB" class="block text-xs font-bold text-amber-300 mb-1">حداکثر حجم دلخواه (کیلوبایت):</label>
+            <input id="p34CustomKB" type="text" inputmode="numeric" dir="ltr" value="" placeholder="مثلاً 85" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,4); updateP34All();" class="field-input w-full px-3.5 py-2 rounded-xl text-sm font-black text-amber-300 text-center placeholder:text-slate-500" />
+          </div>
+
+          <div id="p34PresetHint" class="p-3 rounded-xl bg-sky-500/[0.07] border border-sky-400/25 text-[11px] text-sky-100 leading-relaxed">
+            ℹ️ استاندارد پرسنلی ۳×۴ (نسبت 3:4) مناسب ثبت‌نام دانشگاه، کارگزینی و فرم‌های اداری با پس‌زمینه سفید.
+          </div>
+
+          <!-- ZOOM-OUT + ZOOM-IN + WHITE BG EXTENSION + SOFT EDGE + BRIGHTNESS -->
+          <div id="p34AdjustBox" class="hidden p-4 rounded-2xl bg-slate-950/85 border border-white/10 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-slate-200">زوم‌اوت / زوم‌این: <span id="p34ZoomLbl" class="text-sky-300 font-black">۱۰۰٪</span></span>
               <div class="flex gap-1.5">
-                <button type="button" onclick="rotateP34()" class="px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-white/15 text-[11px] font-bold text-slate-100 transition">چرخش ۹۰° ↻</button>
-                <button type="button" onclick="resetP34View()" class="px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-white/15 text-[11px] font-bold text-slate-100 transition">مرکزیت ↺</button>
+                <button type="button" onclick="nudgeP34Zoom(-10)" title="زوم‌اوت (کوچک‌تر)" class="px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-sky-500/25 text-xs font-black text-sky-200 transition">− دورتر</button>
+                <button type="button" onclick="nudgeP34Zoom(10)" title="زوم‌این (بزرگ‌تر)" class="px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-sky-500/25 text-xs font-black text-sky-200 transition">+ نزدیک‌تر</button>
+                <button type="button" onclick="rotateP34()" class="px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-white/15 text-[11px] font-bold text-slate-100 transition">↻ ۹۰°</button>
+                <button type="button" onclick="resetP34View()" class="px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-white/15 text-[11px] font-bold text-slate-100 transition">ریست ↺</button>
               </div>
             </div>
-            <input id="p34Zoom" type="range" min="100" max="280" value="100" oninput="onP34Zoom(this.value)" class="w-full" />
-            <label class="flex items-center gap-2 text-[11.5px] text-slate-300 cursor-pointer select-none">
-              <input id="p34GuideToggle" type="checkbox" checked onchange="drawP34Preview()" class="w-4 h-4 rounded accent-sky-400" />
-              <span>نمایش خط راهنمای تنظیم چهره (در عکس نهایی چاپ نمی‌شود)</span>
+
+            <div class="space-y-1">
+              <input id="p34Zoom" type="range" min="45" max="280" value="100" oninput="onP34Zoom(this.value)" class="w-full" />
+              <div class="flex justify-between text-[10px] text-slate-400 font-bold">
+                <span>۴۵٪ (زوم‌اوت کامل + حاشیه سفید)</span>
+                <span>۱۰۰٪</span>
+                <span>۲۸۰٪ (زوم‌این)</span>
+              </div>
+            </div>
+
+            <!-- Background Fill Color & Feather Edge for Zoom-Out -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px]">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-300">رنگ ادامه پس‌زمینه:</span>
+                <button type="button" data-bgcol="#FFFFFF" onclick="setP34Bg('#FFFFFF')" class="p34-bg-btn w-6 h-6 rounded-full bg-white ring-2 ring-sky-400 transition" title="سفید خالص (استاندارد)"></button>
+                <button type="button" data-bgcol="#F3F4F6" onclick="setP34Bg('#F3F4F6')" class="p34-bg-btn w-6 h-6 rounded-full bg-gray-100 border border-white/30 transition" title="طوسی خیلی روشن"></button>
+                <button type="button" data-bgcol="#E0F2FE" onclick="setP34Bg('#E0F2FE')" class="p34-bg-btn w-6 h-6 rounded-full bg-sky-100 border border-white/30 transition" title="آبی روشن پرسنلی"></button>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-slate-200 cursor-pointer select-none">
+                <input id="p34FeatherToggle" type="checkbox" checked onchange="updateP34All()" class="w-3.5 h-3.5 rounded accent-emerald-400" />
+                <span>نرم کردن لبه‌ها هنگام زوم‌اوت</span>
+              </label>
+            </div>
+
+            <!-- Collapsible Brightness / Contrast Touch-up -->
+            <details class="pt-1 border-t border-white/10">
+              <summary class="flex items-center justify-between text-[11px] font-bold text-amber-300">
+                <span>☀️ تنظیم روشنایی و کنتراست عکس (اختیاری)</span>
+                <span class="faq-arrow text-sm">⌄</span>
+              </summary>
+              <div class="grid grid-cols-2 gap-3 pt-2.5">
+                <div><div class="flex justify-between text-[10px] text-slate-300 mb-1"><span>روشنایی:</span><span id="p34BrightLbl">۱۰۰٪</span></div><input id="p34Bright" type="range" min="75" max="135" value="100" oninput="updateP34All()" class="w-full" /></div>
+                <div><div class="flex justify-between text-[10px] text-slate-300 mb-1"><span>کنتراست:</span><span id="p34ContrastLbl">۱۰۰٪</span></div><input id="p34Contrast" type="range" min="80" max="130" value="100" oninput="updateP34All()" class="w-full" /></div>
+              </div>
+            </details>
+
+            <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer select-none">
+              <input id="p34GuideToggle" type="checkbox" checked onchange="drawP34Preview()" class="w-3.5 h-3.5 rounded accent-sky-400" />
+              <span>نمایش خط راهنمای تنظیم چهره و چشم (در عکس نهایی چاپ نمی‌شود)</span>
             </label>
           </div>
         </div>
@@ -416,49 +355,39 @@
               <span id="p34OrigBadge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300"></span>
             </div>
 
-            <div class="flex flex-col items-center justify-center min-h-[270px] p-4 rounded-2xl bg-slate-950/85 border border-white/10">
+            <div class="flex flex-col items-center justify-center min-h-[290px] p-4 rounded-2xl bg-slate-950/85 border border-white/10">
               <div id="p34Placeholder" class="text-center space-y-2 text-xs text-slate-300">
                 <div class="text-3xl opacity-75">🖼️</div>
-                <div>ابتدا یک تصویر انتخاب کنید تا کادر تعاملی ۳×۴ فعال شود.</div>
+                <div>ابتدا یک تصویر انتخاب کنید تا کادر تعاملی با زوم‌اوت پس‌زمینه سفید فعال شود.</div>
               </div>
-              <canvas id="p34Canvas" class="hidden max-w-full max-h-[300px] rounded-2xl border-2 border-sky-400/50 shadow-2xl"></canvas>
+              <canvas id="p34Canvas" class="hidden max-w-full max-h-[320px] rounded-2xl border-2 border-sky-400/50 shadow-2xl"></canvas>
             </div>
 
-            <!-- Live Stats -->
             <div id="p34Stats" class="hidden grid grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10 text-center">
-                <div class="text-[11px] text-slate-300">ابعاد نهایی خروجی</div>
-                <div id="p34DimOut" class="text-sm font-black text-white mt-0.5">---</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-400/25 text-center">
-                <div class="text-[11px] text-slate-300">حجم دقیق فایل خروجی</div>
-                <div id="p34SizeOut" class="text-sm font-black text-emerald-300 mt-0.5">---</div>
-              </div>
+              <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10 text-center"><div class="text-[11px] text-slate-300">ابعاد نهایی خروجی</div><div id="p34DimOut" class="text-sm font-black text-white mt-0.5">---</div></div>
+              <div class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-400/25 text-center"><div class="text-[11px] text-slate-300">حجم دقیق فایل خروجی</div><div id="p34SizeOut" class="text-sm font-black text-emerald-300 mt-0.5">---</div></div>
             </div>
           </div>
 
-          <button id="p34DownloadBtn" type="button" onclick="downloadP34()" disabled class="w-full py-3 rounded-xl bg-gradient-to-l from-sky-400 to-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-black text-xs sm:text-sm transition">
-            دانلود عکس آماده‌شده (JPG) ⬇️
-          </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="p34DownloadBtn" type="button" onclick="downloadP34()" disabled class="py-3 px-3 rounded-xl bg-gradient-to-l from-sky-400 to-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-black text-xs transition">
+              دانلود عکس تکی (JPG) ⬇️
+            </button>
+            <button id="p34SheetBtn" type="button" onclick="downloadP34PrintSheet()" disabled class="py-3 px-3 rounded-xl bg-white/[0.07] hover:bg-white/15 disabled:opacity-40 disabled:cursor-not-allowed border border-white/15 text-amber-200 font-extrabold text-xs transition">
+              چیدمان ۶ تایی چاپ ۱۰×۱۵ 🖨️
+            </button>
+          </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: SECURITY WATERMARK FOR ID CARDS & DOCUMENTS ==================== -->
+      <!-- ==================== TAB 2: SECURITY WATERMARK FOR ID CARDS ==================== -->
       <section id="panel-watermark" class="hidden panel-anim grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Controls -->
-        <div class="lg:col-span-6 media-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="lg:col-span-6 media-card rounded-3xl p-5 sm:p-6 space-y-4 text-right">
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-sm">🛡️</span>
-              <h2 class="text-[15px] font-black text-white">واترمارک امنیتی روی کارت ملی و مدارک</h2>
-            </div>
-            <span class="tip-wrap">
-              <button type="button" class="tip-btn" aria-label="چرا واترمارک امنیتی بزنیم؟" onclick="toggleTip(this, event)">!</button>
-              <span class="tip-pop">قبل از فرستادن عکس کارت ملی، شناسنامه یا سند تو واتساپ و تلگرام، یه متن کمرنگ مورب (مثل «صرفاً جهت اجاره خانه») روش بنداز تا هیشکی نتونه ازش سوءاستفاده کنه! این کار ۱۰۰٪ داخل گوشی خودته و هیچ عکسی آپلود نمیشه.</span>
-            </span>
+            <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-sm">🛡️</span><h2 class="text-[15px] font-black text-white">واترمارک امنیتی روی کارت ملی و مدارک</h2></div>
+            <button type="button" onclick="rotateWm()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 text-slate-200 transition">چرخش مدرک ۹۰° ↻</button>
           </div>
 
-          <!-- Upload -->
           <label id="wmDrop" class="drop-zone block w-full p-5 rounded-2xl text-center cursor-pointer">
             <input id="wmInput" type="file" accept="image/*" onchange="loadWmFile(this.files[0])" class="hidden" />
             <div class="text-2xl mb-1">🪪</div>
@@ -466,12 +395,9 @@
             <div class="text-[11px] text-emerald-300 mt-1">کاملاً آفلاین و امن — بدون ارسال تصویر به سرور</div>
           </label>
 
-          <!-- Text & Quick Presets -->
           <div class="space-y-2">
             <label for="wmText" class="block text-xs font-bold text-slate-100">متن واترمارک امنیتی</label>
-            <input id="wmText" type="text" dir="rtl" value="صرفاً جهت احراز هویت"
-              oninput="renderWatermark()"
-              class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm font-bold text-white" />
+            <input id="wmText" type="text" dir="rtl" value="" placeholder="مثلاً: صرفاً جهت احراز هویت یا اجاره مسکن..." oninput="renderWatermark()" class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm font-bold text-white placeholder:text-slate-500 placeholder:font-normal placeholder:text-xs" />
             <div class="flex flex-wrap gap-1.5 pt-0.5">
               <button type="button" onclick="setWmPreset('صرفاً جهت احراز هویت')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-sky-500/20 text-slate-200 transition">احراز هویت</button>
               <button type="button" onclick="setWmPreset('صرفاً جهت اجاره مسکن')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-sky-500/20 text-slate-200 transition">اجاره مسکن</button>
@@ -481,37 +407,16 @@
             </div>
           </div>
 
-          <!-- Auto Jalali Date & Pattern Mode -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/80 border border-white/10 text-xs text-slate-100 cursor-pointer select-none">
-              <input id="wmIncludeDate" type="checkbox" checked onchange="renderWatermark()" class="w-4 h-4 rounded accent-emerald-400 shrink-0" />
-              <span>درج خودکار تاریخ امروز شمسی</span>
-            </label>
-            <select id="wmLayout" onchange="renderWatermark()" class="field-input field-select px-3 py-2.5 rounded-xl text-xs font-bold text-white">
-              <option value="tiled" selected>تکرار مورب روی کل مدرک (حداکثر امنیت)</option>
-              <option value="single">یک خط بزرگ مورب در مرکز</option>
-            </select>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/80 border border-white/10 text-xs text-slate-100 cursor-pointer select-none"><input id="wmIncludeDate" type="checkbox" checked onchange="renderWatermark()" class="w-4 h-4 rounded accent-emerald-400 shrink-0" /><span>درج خودکار تاریخ امروز شمسی</span></label>
+            <select id="wmLayout" onchange="renderWatermark()" class="field-input field-select px-3 py-2.5 rounded-xl text-xs font-bold text-white"><option value="tiled" selected>تکرار مورب روی کل مدرک (حداکثر امنیت)</option><option value="single">یک خط بزرگ مورب در مرکز</option></select>
           </div>
 
-          <!-- Style Sliders -->
           <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10 space-y-3">
             <div class="grid grid-cols-2 gap-4">
-              <div>
-                <div class="flex justify-between text-[11px] mb-1">
-                  <span class="text-slate-300 font-bold">شفافیت متن:</span>
-                  <span id="wmAlphaLbl" class="text-sky-300 font-black">۳۰٪</span>
-                </div>
-                <input id="wmAlpha" type="range" min="12" max="70" value="30" oninput="renderWatermark()" class="w-full" />
-              </div>
-              <div>
-                <div class="flex justify-between text-[11px] mb-1">
-                  <span class="text-slate-300 font-bold">اندازه فونت:</span>
-                  <span id="wmSizeLbl" class="text-sky-300 font-black">متوسط</span>
-                </div>
-                <input id="wmSize" type="range" min="16" max="54" value="28" oninput="renderWatermark()" class="w-full" />
-              </div>
+              <div><div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300 font-bold">شفافیت متن:</span><span id="wmAlphaLbl" class="text-sky-300 font-black">۳۰٪</span></div><input id="wmAlpha" type="range" min="12" max="70" value="30" oninput="renderWatermark()" class="w-full" /></div>
+              <div><div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300 font-bold">اندازه فونت:</span><span id="wmSizeLbl" class="text-sky-300 font-black">متوسط</span></div><input id="wmSize" type="range" min="16" max="54" value="28" oninput="renderWatermark()" class="w-full" /></div>
             </div>
-
             <div class="flex items-center justify-between gap-3 flex-wrap pt-1">
               <span class="text-[11px] font-bold text-slate-300">رنگ واترمارک:</span>
               <div class="flex items-center gap-2">
@@ -524,105 +429,57 @@
           </div>
         </div>
 
-        <!-- Live Watermark Preview -->
         <div class="lg:col-span-6 media-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
           <div class="space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-white/10">
-              <h2 class="text-[15px] font-black text-white">پیش‌نمایش امنیتی مدرک</h2>
-              <span id="wmInfoBadge" class="hidden text-[11px] font-bold text-emerald-300"></span>
-            </div>
-
+            <div class="flex items-center justify-between pb-3 border-b border-white/10"><h2 class="text-[15px] font-black text-white">پیش‌نمایش امنیتی مدرک</h2><span id="wmInfoBadge" class="hidden text-[11px] font-bold text-emerald-300"></span></div>
             <div class="flex flex-col items-center justify-center min-h-[290px] p-3 rounded-2xl bg-slate-950/85 border border-white/10">
-              <div id="wmPlaceholder" class="text-center space-y-2 text-xs text-slate-300 px-4">
-                <div class="text-3xl opacity-75">🛡️</div>
-                <div>تصویر مدرک را انتخاب کنید تا واترمارک امنیتی به صورت زنده رویش نمایش داده شود.</div>
-              </div>
+              <div id="wmPlaceholder" class="text-center space-y-2 text-xs text-slate-300 px-4"><div class="text-3xl opacity-75">🛡️</div><div>تصویر مدرک را انتخاب کنید تا واترمارک امنیتی به‌صورت زنده رویش نمایش داده شود.</div></div>
               <canvas id="wmCanvas" class="hidden max-w-full max-h-[340px] rounded-xl border border-white/15 shadow-2xl"></canvas>
             </div>
-
-            <div class="p-3 rounded-2xl bg-emerald-500/[0.06] border border-emerald-400/20 text-[11px] text-slate-300 leading-relaxed">
-              <strong class="text-emerald-300">نکته:</strong> شفافیت بین ۲۰٪ تا ۳۵٪ بهترین تعادل را ایجاد می‌کند؛ هم اطلاعات کارت کاملاً خواناست و هم امکان پاک کردن واترمارک بسیار دشوار می‌شود.
-            </div>
           </div>
-
-          <button id="wmDownloadBtn" type="button" onclick="downloadWatermark()" disabled class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-black text-xs sm:text-sm transition">
-            دانلود تصویر ایمن‌شده مدرک (JPG) ⬇️
-          </button>
+          <button id="wmDownloadBtn" type="button" onclick="downloadWatermark()" disabled class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-black text-xs sm:text-sm transition">دانلود تصویر ایمن‌شده مدرک (JPG) ⬇️</button>
         </div>
       </section>
 
-      <!-- ==================== TAB 3: IMAGES TO PDF (OFFLINE PURE JS) ==================== -->
+      <!-- ==================== TAB 3: OFFLINE IMAGES TO PDF ==================== -->
       <section id="panel-pdf" class="hidden panel-anim space-y-5">
-        <div class="media-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="media-card rounded-3xl p-5 sm:p-6 space-y-5 text-right">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-sm">📑</span>
-              <h2 class="text-[15px] font-black text-white">تبدیل چند عکس به یک فایل PDF استاندارد</h2>
-            </div>
-            <span class="text-[11px] font-bold text-slate-300">بدون واترمارک روی صفحات • ۱۰۰٪ آفلاین</span>
+            <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-sm">📑</span><h2 class="text-[15px] font-black text-white">تبدیل چند عکس به یک فایل PDF استاندارد</h2></div>
+            <span class="text-[11px] font-bold text-slate-300">بدون واترمارک تبلیغاتی • ۱۰۰٪ آفلاین</span>
           </div>
 
-          <!-- Multi-file Dropzone -->
           <label id="pdfDrop" class="drop-zone block w-full p-6 rounded-2xl text-center cursor-pointer">
             <input id="pdfInput" type="file" accept="image/*" multiple onchange="addPdfFiles(this.files)" class="hidden" />
             <div class="text-2xl mb-1">📚</div>
             <div class="text-xs sm:text-sm font-black text-white">انتخاب یک یا چند عکس (پشت و روی کارت، جزوه، مدارک)</div>
-            <div class="text-[11px] text-slate-300 mt-1">می‌توانید چند بار عکس اضافه کنید، ترتیب صفحات را عوض کنید و هر صفحه را بچرخانید</div>
+            <div class="text-[11px] text-slate-300 mt-1">می‌توانید ترتیب صفحات را عوض کنید و هر صفحه را جداگانه بچرخانید</div>
           </label>
 
-          <!-- PDF Settings -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="pdfPageSize" class="block text-xs font-bold text-slate-100 mb-1.5">سایز صفحات PDF</label>
-              <select id="pdfPageSize" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white">
-                <option value="a4p" selected>A4 عمودی (استاندارد پرینت و اداری)</option>
-                <option value="a4l">A4 افقی (مناسب اسلاید و سند عریض)</option>
-                <option value="fit">هم‌سایز دقیق هر عکس (بدون حاشیه)</option>
-              </select>
-            </div>
-            <div>
-              <label for="pdfQuality" class="block text-xs font-bold text-slate-100 mb-1.5">کیفیت و حجم خروجی</label>
-              <select id="pdfQuality" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white">
-                <option value="high">کیفیت بالا (مناسب پرینت)</option>
-                <option value="medium" selected>متعادل (بهترین تعادل حجم و وضوح)</option>
-                <option value="compact">کم‌حجم (مناسب آپلود در سامانه‌ها)</option>
-              </select>
-            </div>
-            <div>
-              <label for="pdfFileName" class="block text-xs font-bold text-slate-100 mb-1.5">نام فایل خروجی (اختیاری)</label>
-              <input id="pdfFileName" type="text" dir="rtl" placeholder="مثلاً: مدارک-ثبت-نام" class="field-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white placeholder:text-slate-400/70" />
-            </div>
+            <div><label for="pdfPageSize" class="block text-xs font-bold text-slate-100 mb-1.5">سایز صفحات PDF</label><select id="pdfPageSize" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white"><option value="a4p" selected>A4 عمودی (استاندارد پرینت و اداری)</option><option value="a4l">A4 افقی (سند عریض)</option><option value="fit">هم‌سایز دقیق هر عکس (بدون حاشیه)</option></select></div>
+            <div><label for="pdfQuality" class="block text-xs font-bold text-slate-100 mb-1.5">کیفیت و حجم خروجی</label><select id="pdfQuality" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white"><option value="high">کیفیت بالا (مناسب پرینت)</option><option value="medium" selected>متعادل (بهترین تعادل حجم و وضوح)</option><option value="compact">کم‌حجم (مناسب آپلود در سامانه‌ها)</option></select></div>
+            <div><label for="pdfFileName" class="block text-xs font-bold text-slate-100 mb-1.5">نام فایل خروجی (اختیاری)</label><input id="pdfFileName" type="text" dir="rtl" value="" placeholder="مثلاً: مدارک-ثبت-نام" class="field-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white placeholder:text-slate-500" /></div>
           </div>
 
-          <!-- Pages Grid -->
           <div id="pdfPagesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
 
-          <!-- Actions -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
-            <div class="flex items-center gap-2">
-              <span id="pdfCountBadge" class="text-xs font-bold text-slate-300">۰ صفحه انتخاب‌شده</span>
-              <button id="pdfClearBtn" type="button" onclick="clearPdfPages()" class="hidden text-xs font-bold text-rose-300 hover:bg-rose-500/15 px-3 py-1.5 rounded-xl transition">پاک کردن همه</button>
-            </div>
-            <button id="pdfBuildBtn" type="button" onclick="buildAndDownloadPdf()" disabled class="px-6 py-3 rounded-xl bg-gradient-to-l from-violet-400 to-sky-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-black text-xs sm:text-sm transition">
-              ساخت و دانلود فایل PDF ⬇️
-            </button>
+            <div class="flex items-center gap-2"><span id="pdfCountBadge" class="text-xs font-bold text-slate-300">۰ صفحه انتخاب‌شده</span><button id="pdfClearBtn" type="button" onclick="clearPdfPages()" class="hidden text-xs font-bold text-rose-300 hover:bg-rose-500/15 px-3 py-1.5 rounded-xl transition">پاک کردن همه</button></div>
+            <button id="pdfBuildBtn" type="button" onclick="buildAndDownloadPdf()" disabled class="px-6 py-3 rounded-xl bg-gradient-to-l from-violet-400 to-sky-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-black text-xs sm:text-sm transition">ساخت و دانلود فایل PDF ⬇️</button>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 4: FORMAT CONVERTER & RESIZER ==================== -->
+      <!-- ==================== TAB 4: FORMAT CONVERTER, RESIZER, ROTATE & FLIP ==================== -->
       <section id="panel-convert" class="hidden panel-anim grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Controls -->
-        <div class="lg:col-span-6 media-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="lg:col-span-6 media-card rounded-3xl p-5 sm:p-6 space-y-4 text-right">
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-sm">🔄</span>
-              <h2 class="text-[15px] font-black text-white">تبدیل فرمت و تغییر سایز عکس</h2>
+            <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-sm">🔄</span><h2 class="text-[15px] font-black text-white">تبدیل فرمت، تغییر ابعاد و چرخش عکس</h2></div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="rotateConv()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 text-slate-200 transition">↻ ۹۰°</button>
+              <button type="button" onclick="flipConv()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 text-slate-200 transition">⇄ آینه</button>
             </div>
-            <span class="tip-wrap">
-              <button type="button" class="tip-btn" aria-label="توضیح فرمت WebP و JPG" onclick="toggleTip(this, event)">!</button>
-              <span class="tip-pop">خیلی از عکس‌هایی که از اینترنت دانلود می‌کنید فرمت <b>WebP</b> دارن و بعضی برنامه‌ها بازشون نمی‌کنن؛ اینجا فوری تبدیل به JPG یا PNG میشن. برعکسش هم برای کم‌حجم کردن عکس‌های سایت و فروشگاه عالیه!</span>
-            </span>
           </div>
 
           <label id="convDrop" class="drop-zone block w-full p-5 rounded-2xl text-center cursor-pointer">
@@ -633,306 +490,149 @@
           </label>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="convFormat" class="block text-xs font-bold text-slate-100 mb-1.5">فرمت خروجی</label>
-              <select id="convFormat" onchange="processConv()" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white">
-                <option value="image/jpeg">JPG (استاندارد • پس‌زمینه سفید خودکار)</option>
-                <option value="image/webp">WebP (فوق‌کم‌حجم برای سایت و سئو)</option>
-                <option value="image/png">PNG (بدون افت کیفیت • حفظ شفافیت)</option>
-              </select>
-            </div>
-            <div>
-              <label for="convMaxDim" class="block text-xs font-bold text-slate-100 mb-1.5">حداکثر عرض/ارتفاع (پیکسل)</label>
-              <select id="convMaxDim" onchange="processConv()" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white">
-                <option value="0" selected>بدون تغییر ابعاد (سایز اصلی)</option>
-                <option value="1920">حداکثر ۱۹۲۰ پیکسل (Full HD)</option>
-                <option value="1280">حداکثر ۱۲۸۰ پیکسل (وب و فروشگاه)</option>
-                <option value="800">حداکثر ۸۰۰ پیکسل (سبک و سریع)</option>
-              </select>
-            </div>
+            <div><label for="convFormat" class="block text-xs font-bold text-slate-100 mb-1.5">فرمت خروجی</label><select id="convFormat" onchange="processConv()" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white"><option value="image/jpeg">JPG (استاندارد • پس‌زمینه سفید خودکار)</option><option value="image/webp">WebP (فوق‌کم‌حجم برای سایت و سئو)</option><option value="image/png">PNG (بدون افت کیفیت • حفظ شفافیت)</option></select></div>
+            <div><label for="convMaxDim" class="block text-xs font-bold text-slate-100 mb-1.5">حداکثر عرض/ارتفاع (پیکسل)</label><select id="convMaxDim" onchange="onConvDimChange()" class="field-input field-select w-full px-3 py-2.5 rounded-xl text-xs font-bold text-white"><option value="0" selected>بدون تغییر ابعاد (سایز اصلی)</option><option value="1920">حداکثر ۱۹۲۰ پیکسل (Full HD)</option><option value="1280">حداکثر ۱۲۸۰ پیکسل (وب و فروشگاه)</option><option value="800">حداکثر ۸۰۰ پیکسل (سبک و سریع)</option><option value="custom">عرض دلخواه (با حفظ تناسب)...</option></select></div>
+          </div>
+
+          <div id="convCustomWWrap" class="hidden">
+            <label for="convCustomW" class="block text-xs font-bold text-amber-300 mb-1">عرض دلخواه خروجی (پیکسل):</label>
+            <input id="convCustomW" type="text" inputmode="numeric" dir="ltr" value="" placeholder="مثلاً 1080" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,4); processConv();" class="field-input w-full px-3.5 py-2 rounded-xl text-sm font-black text-amber-300 text-center placeholder:text-slate-500" />
           </div>
 
           <div id="convQualWrap" class="p-4 rounded-2xl bg-slate-950/80 border border-white/10 space-y-2">
-            <div class="flex justify-between text-xs">
-              <span class="font-bold text-slate-200">کیفیت فشرده‌سازی:</span>
-              <span id="convQualLbl" class="font-black text-sky-300">۸۵٪</span>
-            </div>
+            <div class="flex justify-between text-xs"><span class="font-bold text-slate-200">کیفیت فشرده‌سازی:</span><span id="convQualLbl" class="font-black text-sky-300">۸۵٪</span></div>
             <input id="convQuality" type="range" min="25" max="100" value="85" oninput="processConv()" class="w-full" />
-            <div id="convPngNote" class="hidden text-[11px] text-amber-300">فرمت PNG بدون افت کیفیت (Lossless) است و اسلایدر کیفیت روی آن اعمال نمی‌شود.</div>
+            <div id="convPngNote" class="hidden text-[11px] text-amber-300">فرمت PNG بدون افت کیفیت (Lossless) است.</div>
           </div>
         </div>
 
-        <!-- Preview & Before/After Stats -->
         <div class="lg:col-span-6 media-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
           <div class="space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-white/10">
-              <h2 class="text-[15px] font-black text-white">خروجی و مقایسه حجم</h2>
-              <span id="convSavingBadge" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35"></span>
-            </div>
-
+            <div class="flex items-center justify-between pb-3 border-b border-white/10"><h2 class="text-[15px] font-black text-white">خروجی و مقایسه حجم</h2><span id="convSavingBadge" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35"></span></div>
             <div class="flex flex-col items-center justify-center min-h-[240px] p-4 rounded-2xl bg-slate-950/85 border border-white/10">
-              <div id="convPlaceholder" class="text-center space-y-2 text-xs text-slate-300">
-                <div class="text-3xl opacity-75">✨</div>
-                <div>تصویر را انتخاب کنید تا بلافاصله تبدیل و مقایسه حجم انجام شود.</div>
-              </div>
+              <div id="convPlaceholder" class="text-center space-y-2 text-xs text-slate-300"><div class="text-3xl opacity-75">✨</div><div>تصویر را انتخاب کنید تا بلافاصله تبدیل و مقایسه حجم انجام شود.</div></div>
               <img id="convPreview" class="hidden max-h-[260px] max-w-full rounded-xl border border-white/15 shadow-xl" alt="پیش‌نمایش فایل تبدیل‌شده" />
             </div>
-
             <div id="convStats" class="hidden grid grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10 text-center">
-                <div class="text-[11px] text-slate-400">حجم اولیه فایل</div>
-                <div id="convBeforeOut" class="text-sm font-black text-slate-200 mt-0.5">---</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-400/25 text-center">
-                <div class="text-[11px] text-slate-300">حجم جدید و ابعاد</div>
-                <div id="convAfterOut" class="text-sm font-black text-emerald-300 mt-0.5">---</div>
-              </div>
+              <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10 text-center"><div class="text-[11px] text-slate-400">حجم اولیه فایل</div><div id="convBeforeOut" class="text-sm font-black text-slate-200 mt-0.5">---</div></div>
+              <div class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-400/25 text-center"><div class="text-[11px] text-slate-300">حجم جدید و ابعاد</div><div id="convAfterOut" class="text-sm font-black text-emerald-300 mt-0.5">---</div></div>
             </div>
           </div>
-
-          <a id="convDownloadBtn" href="#" class="hidden text-center w-full py-3 rounded-xl bg-gradient-to-l from-emerald-400 to-sky-400 text-slate-950 font-black text-xs sm:text-sm transition">
-            دانلود تصویر تبدیل‌شده ⬇️
-          </a>
-          <button id="convDisabledBtn" type="button" disabled class="w-full py-3 rounded-xl bg-white/10 text-slate-400 font-black text-xs sm:text-sm cursor-not-allowed">
-            ابتدا یک تصویر انتخاب کنید
-          </button>
+          <a id="convDownloadBtn" href="#" class="hidden text-center w-full py-3 rounded-xl bg-gradient-to-l from-emerald-400 to-sky-400 text-slate-950 font-black text-xs sm:text-sm transition">دانلود تصویر تبدیل‌شده ⬇️</a>
+          <button id="convDisabledBtn" type="button" disabled class="w-full py-3 rounded-xl bg-white/10 text-slate-400 font-black text-xs sm:text-sm cursor-not-allowed">ابتدا یک تصویر انتخاب کنید</button>
         </div>
       </section>
     </div>
 
-    <!-- ==================== CLEAR BREATHING SPACE BEFORE TRUST, SEO GUIDE & FAQ ==================== -->
-    <div id="seo-guide" class="mt-16 sm:mt-20 pt-10 border-t border-white/10 space-y-6">
-      <div class="flex items-center justify-center gap-3 text-[11px] font-extrabold text-slate-400">
-        <span class="h-px w-12 bg-white/10"></span>
-        <span>امنیت مدارک، راهنمای کامل و سوالات متداول</span>
-        <span class="h-px w-12 bg-white/10"></span>
-      </div>
+    <!-- ==================== CONTEXTUAL TAB-SPECIFIC GUIDES + SECURITY + 12-TOOL FOOTER ==================== -->
+    <div id="seo-guide" class="mt-14 pt-10 border-t border-white/10 space-y-6">
 
-      <!-- Privacy & Security Guarantee Box -->
-      <section aria-label="تضمین حریم خصوصی مدارک" class="rounded-3xl bg-emerald-500/[0.06] border border-emerald-400/30 p-5 flex gap-3.5 items-start">
+      <article id="guide-photo34" class="media-card rounded-3xl p-5 sm:p-7 space-y-3 text-xs sm:text-[13px] text-slate-300 leading-7 text-right">
+        <h2 class="text-lg font-black text-white">استاندارد دقیق عکس پرسنلی ۳×۴، کنکور سنجش، لاتاری DV آمریکا و ویزای شنگن</h2>
+        <p>برای ثبت‌نام <b>سازمان سنجش و کنکور</b> عکس ۳۰۰×۴۰۰ پیکسل (فرمت JPG و زیر ۷۰ کیلوبایت)، برای <b>لاتاری گرین‌کارت آمریکا (DV Lottery)</b> عکس مربعی دقیق ۶۰۰×۶۰۰ پیکسل (زیر ۲۴۰ کیلوبایت با قرارگیری چشم‌ها بین ۵۶٪ تا ۶۹٪ ارتفاع)، برای <b>ویزای شنگن</b> ابعاد ۳۵×۴۵ میلی‌متر (۴۱۳×۵۳۱ پیکسل) و برای <b>سجام و استخدامی</b> معمولاً زیر ۵۰ تا ۱۰۰ کیلوبایت نیاز است. اگر عکس شما از فاصله نزدیک گرفته شده، با قابلیت <b>زوم‌اوت تا ۴۵٪</b> و ادامه خودکار پس‌زمینه سفید، کادر استاندارد بسازید یا خروجی <b>۶ تایی روی کاغذ ۱۰×۱۵</b> برای چاپ عکاسی بگیرید.</p>
+      </article>
+
+      <article id="guide-watermark" class="hidden media-card rounded-3xl p-5 sm:p-7 space-y-3 text-xs sm:text-[13px] text-slate-300 leading-7 text-right">
+        <h2 class="text-lg font-black text-white">چرا درج واترمارک امنیتی روی تصویر کارت ملی و مدارک ضروری است؟</h2>
+        <p>پیش از ارسال عکس کارت ملی یا شناسنامه در پیام‌رسان‌ها، درج عبارت نیمه‌شفاف و مورب شامل هدف ارسال و تاریخ روز (مثلاً «صرفاً جهت اجاره مسکن — ۱۴۰۵/۰۹/۲۵») ریسک سوءاستفاده هویتی را به شدت کاهش می‌دهد. شفافیت ۲۵٪ تا ۳۵٪ بهترین تعادل بین امنیت و خوانایی مشخصات کارت است.</p>
+      </article>
+
+      <article id="guide-pdf" class="hidden media-card rounded-3xl p-5 sm:p-7 space-y-3 text-xs sm:text-[13px] text-slate-300 leading-7 text-right">
+        <h2 class="text-lg font-black text-white">تبدیل چند عکس مدارک و جزوه به یک فایل PDF استاندارد A4 بدون واترمارک</h2>
+        <p>برای ترکیب پشت و روی کارت ملی، صفحات شناسنامه، فاکتورها یا جزوه درسی در یک فایل <b>PDF کم‌حجم</b>، کافی است عکس‌ها را انتخاب کرده، ترتیب و زاویه هر صفحه را تنظیم کنید و فایل PDF کاملاً تمیز (بدون هیچ متن یا لوگوی اضافه روی مدارک) را آنی دانلود نمایید.</p>
+      </article>
+
+      <article id="guide-convert" class="hidden media-card rounded-3xl p-5 sm:p-7 space-y-3 text-xs sm:text-[13px] text-slate-300 leading-7 text-right">
+        <h2 class="text-lg font-black text-white">تبدیل فرمت WebP به JPG/PNG و بهینه‌سازی حجم عکس برای وب و سامانه‌ها</h2>
+        <p>تصاویر دانلودشده با فرمت WebP را به‌راحتی به JPG استاندارد (با پس‌زمینه سفید خودکار برای PNGهای شفاف) تبدیل کنید، یا تصاویر حجیم را به WebP کم‌حجم برای سرعت بیشتر وب‌سایت و فروشگاه اینترنتی بهینه‌سازی نمایید.</p>
+      </article>
+
+      <!-- PRIVACY & LEGAL DISCLAIMER -->
+      <section aria-label="تضمین امنیت و سلب مسئولیت" class="rounded-3xl bg-emerald-500/[0.06] border border-emerald-400/30 p-5 flex gap-3.5 items-start text-right">
         <div class="text-emerald-400 text-xl shrink-0 mt-0.5">🔐</div>
-        <div class="space-y-1.5 text-xs text-slate-200 leading-relaxed">
-          <div class="font-extrabold text-emerald-300 text-sm">تضمین ۱۰۰٪ امنیت: هیچ عکسی از گوشی شما خارج نمی‌شود!</div>
-          <p>
-            برخلاف بسیاری از سایت‌های آنلاین که تصویر کارت ملی یا عکس پرسنلی شما را روی سرورهای ناشناس آپلود می‌کنند، در ابزارهای رسانه حساب‌تیک <strong>تمامی عملیات برش، فشرده‌سازی، واترمارک امنیتی و ساخت PDF به صورت کامل در حافظه مرورگر خودتان انجام می‌شود</strong>. برای اطمینان، می‌توانید بعد از باز شدن این صفحه اینترنت گوشی را قطع کنید و ببینید که تمام ابزارها همچنان بی‌نقص کار می‌کنند!
-          </p>
+        <div class="space-y-1 text-xs text-slate-200 leading-7">
+          <div class="font-extrabold text-emerald-300 text-sm">تضمین ۱۰۰٪ حریم خصوصی: هیچ عکسی از دستگاه شما خارج نمی‌شود</div>
+          <p>تمام عملیات برش، زوم‌اوت، واترمارک امنیتی و ساخت PDF صرفاً در حافظه مرورگر خودتان انجام می‌شود و حتی با قطع اینترنت کار می‌کند. توجه داشته باشید در ثبت‌نام‌های رسمی بین‌المللی (مانند لاتاری یا ویزا)، علاوه بر ابعاد و حجم صحیح، رعایت نور یکنواخت، نبود سایه روی چهره و پس‌زمینه سفید واقعی هنگام عکاسی نیز الزامی است.</p>
         </div>
       </section>
 
-      <!-- Rich SEO Content Grid -->
-      <article class="media-card rounded-3xl p-5 sm:p-7 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-lg sm:text-xl font-black text-white">راهنمای جامع ساخت عکس ۳×۴، واترمارک امنیتی کارت ملی و PDF</h2>
-          <span class="text-[11px] font-bold text-slate-400">رایگان، سریع و بدون واترمارک تبلیغاتی روی مدارک</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-[13px] text-slate-200 leading-relaxed">
-          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2.5 flex flex-col justify-between">
-            <div class="space-y-2">
-              <h3 class="font-extrabold text-sky-300 text-sm">۱. ساخت عکس پرسنلی ۳×۴ زیر ۵۰ و ۱۰۰ کیلوبایت</h3>
-              <p>تقریباً تمام سامانه‌های ثبت‌نام کنکور (سنجش)، گذرنامه، دانشگاه و استخدامی، عکس با نسبت دقیق <strong>۳×۴</strong> و حجم کمتر از ۷۰ یا ۱۰۰ کیلوبایت می‌خواهند. با کادر تعاملی حساب‌تیک، چهره را دقیقاً وسط راهنما تنظیم کنید تا خروجی با بالاترین وضوح ممکن زیر سقف حجم انتخابی شما ساخته شود.</p>
-            </div>
-            <button type="button" onclick="jumpToTab('photo34')" class="self-start text-[11px] font-extrabold text-sky-300 hover:underline pt-1">ورود به ابزار عکس ۳×۴ ←</button>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2.5 flex flex-col justify-between">
-            <div class="space-y-2">
-              <h3 class="font-extrabold text-emerald-300 text-sm">۲. چرا واترمارک امنیتی روی کارت ملی و شناسنامه ضروری است؟</h3>
-              <p>ارسال تصویر ساده کارت ملی در پیام‌رسان‌ها می‌تواند ریسک سوءاستفاده هویتی به همراه داشته باشد. با درج یک <strong>واترمارک نیمه‌شفاف و مورب</strong> شامل هدف ارسال و تاریخ شمسی (مثلاً «صرفاً جهت اجاره مسکن — ۱۴۰۵/۰۹/۲۴»)، مدرک شما صرفاً برای همان موضوع قابل استفاده خواهد بود.</p>
-            </div>
-            <button type="button" onclick="jumpToTab('watermark')" class="self-start text-[11px] font-extrabold text-emerald-300 hover:underline pt-1">ورود به واترمارک امنیتی مدارک ←</button>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2.5 flex flex-col justify-between">
-            <div class="space-y-2">
-              <h3 class="font-extrabold text-violet-300 text-sm">۳. تبدیل عکس به PDF بدون آپلود (مناسب مدارک و جزوه)</h3>
-              <p>برای ترکیب پشت و روی کارت ملی، صفحات شناسنامه، فاکتورها یا جزوه درسی در یک فایل <strong>PDF استاندارد A4</strong>، بدون نیاز به نصب هیچ برنامه‌ای تصاویر را انتخاب، مرتب و در چند ثانیه دانلود کنید — کاملاً تمیز و بدون درج هیچ متن تبلیغاتی روی صفحات مدرک شما.</p>
-            </div>
-            <button type="button" onclick="jumpToTab('pdf')" class="self-start text-[11px] font-extrabold text-violet-300 hover:underline pt-1">ورود به تبدیل عکس به PDF ←</button>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2.5 flex flex-col justify-between">
-            <div class="space-y-2">
-              <h3 class="font-extrabold text-cyan-300 text-sm">۴. تبدیل فرمت WebP، PNG و JPG و کاهش حجم</h3>
-              <p>بسیاری از عکس‌های اینترنتی با فرمت <strong>WebP</strong> ذخیره می‌شوند که در برخی نرم‌افزارها و سامانه‌های اداری باز نمی‌شود. با ابزار تبدیل فرمت می‌توانید تصاویر را آنی به JPG (با پس‌زمینه سفید خودکار برای PNGهای شفاف) یا WebP کم‌حجم تبدیل کنید.</p>
-            </div>
-            <button type="button" onclick="jumpToTab('convert')" class="self-start text-[11px] font-extrabold text-cyan-300 hover:underline pt-1">ورود به تبدیل فرمت عکس ←</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- FAQ Accordion -->
-      <div class="media-card rounded-3xl p-5 sm:p-7 space-y-3">
-        <h2 class="text-[16px] sm:text-lg font-black text-white pb-1">سوالات متداول ابزار عکس، واترمارک و PDF</h2>
-
-        <details class="group rounded-2xl bg-slate-950/80 border border-white/10 p-4">
-          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>آیا درج واترمارک امنیتی روی تصویر کارت ملی مشکل قانونی یا اداری ایجاد می‌کند؟</span>
-            <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
-          </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-            خیر؛ اگر شفافیت متن را ملایم (حدود ۲۵٪ تا ۳۵٪) انتخاب کنید تا عکس چهره، کد ملی و مشخصات کارت کاملاً خوانا بماند، هیچ منع قانونی ندارد و یکی از بهترین روش‌های توصیه‌شده برای پیشگیری از سوءاستفاده از تصویر مدارک است.
-          </p>
-        </details>
-
-        <details class="group rounded-2xl bg-slate-950/80 border border-white/10 p-4">
-          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>چطور مطمئن شوم عکس کارت ملی یا عکس پرسنلی من جای دیگری ذخیره نمی‌شود؟</span>
-            <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
-          </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-            کافی است همین حالا اینترنت گوشی یا کامپیوترتان را قطع کنید و عکس را انتخاب کنید؛ می‌بینید که تمام ابزارها بدون نیاز به اینترنت کار می‌کنند. این یعنی هیچ داده‌ای به هیچ سروری ارسال نمی‌شود.
-          </p>
-        </details>
-
-        <details class="group rounded-2xl bg-slate-950/80 border border-white/10 p-4">
-          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>اگر حجم عکسم ۳ مگابایت باشد، واقعاً زیر ۵۰ کیلوبایت می‌شود بدون اینکه خراب شود؟</span>
-            <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
-          </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-            بله! الگوریتم فشرده‌سازی هوشمند ما ابتدا عکس را به ابعاد استاندارد ۳×۴ می‌رساند و سپس بهترین کیفیت ممکن که دقیقاً زیر ۵۰ کیلوبایت جا بگیرد را به صورت خودکار پیدا می‌کند تا وضوح چهره حفظ شود.
-          </p>
-        </details>
-
-        <details class="group rounded-2xl bg-slate-950/80 border border-white/10 p-4">
-          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>آیا در فایل PDF ساخته‌شده لوگوی سایت روی مدارک من چاپ می‌شود؟</span>
-            <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
-          </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-            خیر؛ برای اینکه مدارک رسمی شما در هیچ سامانه‌ای رد نشوند، فایل PDF کاملاً تمیز و بدون هیچ متن یا لوگوی اضافه روی صفحات تولید می‌شود.
-          </p>
-        </details>
-      </div>
-
-      <!-- Footer -->
+      <!-- COMPLETE 12-TOOL FOOTER -->
       <footer class="pt-6 border-t border-white/10 space-y-4 text-center">
         <div class="space-y-2.5">
           <div class="text-xs font-bold text-slate-400">سایر ابزارهای رایگان حساب‌تیک</div>
           <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
             <a href="../" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">صفحه اصلی</a>
-            <a href="../gold/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">محاسبه‌گر طلا و سکه</a>
-            <a href="../dong/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">دُنگ‌تیک سفر</a>
-            <a href="../ghesti/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">خرید قسطی و وام</a>
-            <a href="../rahn/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">تبدیل رهن و اجاره</a>
-            <a href="../kar/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">عیدی و قانون کار</a>
-            <a href="../market-clock/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">ساعت بازارها</a>
+            <a href="../gold/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">طلا و سکه</a>
+            <a href="../rahn/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">رهن و اجاره</a>
+            <a href="../ghesti/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">وام و قسطی</a>
+            <a href="../time/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">تایم‌تیک</a>
+            <a href="../date/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">تاریخ‌تیک</a>
+            <a href="../dong/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">دُنگ‌تیک</a>
+            <a href="../factor/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">فاکتور ساز</a>
+            <a href="../kar/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">قانون کار</a>
+            <a href="../health/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">سلامت‌تیک</a>
+            <a href="../qr/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">کد‌تیک (QR)</a>
+            <a href="../bank/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">بانک‌تیک</a>
           </div>
         </div>
-        <div class="text-[11px] text-slate-400">
-          حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/media</bdi>) — ابزارهای امن، رایگان و ۱۰۰٪ آفلاین روی دستگاه شما
-        </div>
+        <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/media</bdi>) — ابزارهای امن و ۱۰۰٪ آفلاین عکس و PDF</div>
       </footer>
     </div>
   </main>
 
-  <!-- Toast -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold shadow-2xl"></div>
 
   <script>
     // ==================== UTILITIES ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(text) { return `<bdi dir="ltr" class="num-bidi">${text}</bdi>`; }
-    function fmtBytes(bytes) {
-      if (!bytes || bytes <= 0) return '۰ KB';
-      if (bytes >= 1024 * 1024) return `${toFaDigits((bytes / (1024 * 1024)).toFixed(2))} MB`;
-      return `${toFaDigits(Math.max(1, Math.round(bytes / 1024)))} KB`;
-    }
-    function dataUrlByteSize(dataUrl) {
-      const idx = dataUrl.indexOf(',');
-      if (idx === -1) return 0;
-      const b64 = dataUrl.slice(idx + 1);
-      const pad = b64.endsWith('==') ? 2 : (b64.endsWith('=') ? 1 : 0);
-      return Math.floor((b64.length * 3) / 4) - pad;
-    }
-    function getTodayJalali() {
-      try {
-        return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-      } catch (e) {
-        return '';
-      }
-    }
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(window._tt);
-      window._tt = setTimeout(() => t.classList.add('hidden'), 2600);
-    }
+    function fmtBytes(bytes) { if (!bytes || bytes <= 0) return '۰ KB'; if (bytes >= 1048576) return `${toFaDigits((bytes / 1048576).toFixed(2))} MB`; return `${toFaDigits(Math.max(1, Math.round(bytes / 1024)))} KB`; }
+    function dataUrlByteSize(u) { const i = u.indexOf(','); if (i === -1) return 0; const b = u.slice(i + 1), p = b.endsWith('==') ? 2 : (b.endsWith('=') ? 1 : 0); return Math.floor((b.length * 3) / 4) - p; }
+    function getTodayJalali() { try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return ''; } }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2600); }
+    function toggleTip(btn, ev) { ev.stopPropagation(); const wrap = btn.closest('.tip-wrap'); const wasOpen = wrap.classList.contains('open'); document.querySelectorAll('.tip-wrap.open').forEach(w => w.classList.remove('open')); if (!wasOpen) wrap.classList.add('open'); }
+    document.addEventListener('click', () => document.querySelectorAll('.tip-wrap.open').forEach(w => w.classList.remove('open')));
 
-    // Tooltips
-    function toggleTip(btn, ev) {
-      ev.stopPropagation();
-      const wrap = btn.closest('.tip-wrap');
-      const wasOpen = wrap.classList.contains('open');
-      document.querySelectorAll('.tip-wrap.open').forEach(w => w.classList.remove('open'));
-      if (!wasOpen) wrap.classList.add('open');
-    }
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.tip-wrap.open').forEach(w => w.classList.remove('open'));
-    });
-
-    // Spotlight cursor
-    document.addEventListener('mousemove', e => {
-      document.querySelectorAll('.media-card').forEach(card => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-
-    // Drag & Drop Helper
     function bindDropZone(zoneId, onFiles) {
-      const el = document.getElementById(zoneId);
-      if (!el) return;
-      ['dragenter', 'dragover'].forEach(ev => el.addEventListener(ev, e => {
-        e.preventDefault(); el.classList.add('drag-over');
-      }));
-      ['dragleave', 'drop'].forEach(ev => el.addEventListener(ev, e => {
-        e.preventDefault(); el.classList.remove('drag-over');
-      }));
-      el.addEventListener('drop', e => {
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-          onFiles(e.dataTransfer.files);
-        }
-      });
+      const el = document.getElementById(zoneId); if (!el) return;
+      ['dragenter', 'dragover'].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.add('drag-over'); }));
+      ['dragleave', 'drop'].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.remove('drag-over'); }));
+      el.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) onFiles(e.dataTransfer.files); });
     }
 
-    // ==================== TAB SWITCHING & SEO DEEP LINKS ====================
+    // ==================== NAVIGATION + CONTEXTUAL GUIDES ====================
     const TAB_META = {
-      photo34: { title: 'ساخت عکس پرسنلی ۳×۴ زیر ۵۰ و ۱۰۰ کیلوبایت آنلاین | حساب‌تیک' },
+      photo34: { title: 'ساخت عکس پرسنلی ۳×۴، سنجش، لاتاری ۶۰۰×۶۰۰ و شنگن با زوم‌اوت | حساب‌تیک' },
       watermark: { title: 'واترمارک امنیتی روی کارت ملی و مدارک بدون آپلود | حساب‌تیک' },
       pdf: { title: 'تبدیل عکس به PDF آنلاین و آفلاین بدون واترمارک | حساب‌تیک' },
       convert: { title: 'تبدیل فرمت عکس WebP، PNG و JPG و تغییر سایز | حساب‌تیک' }
     };
-
     function switchTab(tab, updateHash = false) {
       if (!TAB_META[tab]) tab = 'photo34';
       ['photo34', 'watermark', 'pdf', 'convert'].forEach(t => {
         document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+        const g = document.getElementById('guide-' + t);
+        if (g) g.classList.toggle('hidden', t !== tab);
       });
       document.title = TAB_META[tab].title;
       if (updateHash && history.replaceState) history.replaceState(null, '', '#' + tab);
     }
-    function jumpToTab(tab) {
-      switchTab(tab, true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
 
-    // ==================== 1. TAB 1: INTERACTIVE 3x4 CROPPER & EXACT COMPRESSOR ====================
+    // ==================== 1. TAB 1: 3x4 / SANJESH / DV LOTTERY / SCHENGEN + ZOOM-OUT WHITE BG ====================
     const P34_PRESETS = {
-      '3x4': { w: 354, h: 472 },
-      'sanjesh': { w: 300, h: 400 },
-      '4x6': { w: 400, h: 600 },
-      'square': { w: 600, h: 600 }
+      '3x4':      { w: 354, h: 472, recKB: '100', hint: 'ℹ️ استاندارد پرسنلی ۳×۴ (354×472 در 300 DPI) مناسب دانشگاه، فرم‌های اداری و چاپ عکاسی.' },
+      'sanjesh':  { w: 300, h: 400, recKB: '70',  hint: '🎓 استاندارد سازمان سنجش و کنکور: ابعاد دقیق 300×400 پیکسل، فرمت JPG، حجم زیر ۷۰ کیلوبایت و پس‌زمینه سفید.' },
+      'dv':       { w: 600, h: 600, recKB: '240', hint: '🇺🇸 استاندارد رسمی لاتاری آمریکا (DV Lottery): مربعی دقیق 600×600 پیکسل، حجم زیر ۲۴۰ کیلوبایت؛ چشم‌ها باید داخل نوار سبز راهنما قرار بگیرند.' },
+      'schengen': { w: 413, h: 531, recKB: '240', hint: '🇪🇺 استاندارد ویزای شنگن: 35×45 میلی‌متر (413×531 پیکسل در 300 DPI)، چهره ۷۰ تا ۸۰٪ کادر و پس‌زمینه روشن.' },
+      '4x6':      { w: 400, h: 600, recKB: '240', hint: '🛂 استاندارد عکس ۴×۶ / گذرنامه (400×600 پیکسل) با پس‌زمینه سفید و بدون سایه.' },
+      'sejam':    { w: 300, h: 400, recKB: '50',  hint: '🏛️ استاندارد سامانه‌های سجام، سخا، ثنا و استخدامی: ابعاد 300×400 و حجم سبک زیر ۵۰ کیلوبایت.' }
     };
-    let p34Img = null, p34OrigBytes = 0;
-    let p34Zoom = 1, p34Rot = 0, p34OffX = 0, p34OffY = 0;
-    let p34Dragging = false, p34StartX = 0, p34StartY = 0;
-    let p34ExportDataUrl = '';
+
+    let p34Img = null, p34OrigBytes = 0, p34Zoom = 1, p34Rot = 0, p34OffX = 0, p34OffY = 0;
+    let p34BgColor = '#FFFFFF', p34Dragging = false, p34StartX = 0, p34StartY = 0, p34ExportDataUrl = '';
 
     function loadP34File(file) {
       if (!file || !file.type.startsWith('image/')) { showToast('لطفاً یک فایل تصویری معتبر انتخاب کنید'); return; }
@@ -941,75 +641,109 @@
       reader.onload = ev => {
         const img = new Image();
         img.onload = () => {
-          p34Img = img;
-          p34Rot = 0; p34Zoom = 1; p34OffX = 0; p34OffY = 0;
-          document.getElementById('p34Zoom').value = '100';
-          document.getElementById('p34ZoomLbl').textContent = '۱۰۰٪';
+          p34Img = img; p34Rot = 0; p34Zoom = 1; p34OffX = 0; p34OffY = 0;
+          document.getElementById('p34Zoom').value = '100'; document.getElementById('p34ZoomLbl').textContent = '۱۰۰٪';
+          document.getElementById('p34Bright').value = '100'; document.getElementById('p34Contrast').value = '100';
           document.getElementById('p34AdjustBox').classList.remove('hidden');
           document.getElementById('p34Placeholder').classList.add('hidden');
           document.getElementById('p34Canvas').classList.remove('hidden');
           document.getElementById('p34Stats').classList.remove('hidden');
-          const origBadge = document.getElementById('p34OrigBadge');
-          origBadge.innerHTML = `اصلی: ${numSpan(fmtBytes(p34OrigBytes))}`;
-          origBadge.classList.remove('hidden');
+          const ob = document.getElementById('p34OrigBadge'); ob.innerHTML = `اصلی: ${numSpan(fmtBytes(p34OrigBytes))}`; ob.classList.remove('hidden');
           document.getElementById('p34DownloadBtn').disabled = false;
+          document.getElementById('p34SheetBtn').disabled = false;
           updateP34All();
-          showToast('عکس بارگذاری شد — می‌توانید با کشیدن، چهره را تنظیم کنید ✓');
+          showToast('عکس بارگذاری شد — می‌توانید زوم‌اوت کنید یا چهره را جابه‌جا کنید ✓');
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
+    function onP34PresetChange() {
+      const k = document.getElementById('p34Preset').value;
+      const spec = P34_PRESETS[k];
+      if (spec) {
+        document.getElementById('p34PresetHint').textContent = spec.hint;
+        document.getElementById('p34MaxKB').value = spec.recKB;
+        document.getElementById('p34CustomKbWrap').classList.add('hidden');
+      } else {
+        document.getElementById('p34PresetHint').textContent = 'ℹ️ ابعاد اصلی تصویر حفظ شده و فقط حجم آن دقیقاً زیر سقف انتخابی کاهش می‌یابد.';
+      }
+      p34OffX = 0; p34OffY = 0; updateP34All();
+    }
+    function onP34MaxKbChange() {
+      const isC = document.getElementById('p34MaxKB').value === 'custom';
+      document.getElementById('p34CustomKbWrap').classList.toggle('hidden', !isC);
+      updateP34All();
+    }
+    function setP34Bg(hex) {
+      p34BgColor = hex;
+      document.querySelectorAll('.p34-bg-btn').forEach(b => { b.classList.toggle('ring-2', b.dataset.bgcol === hex); b.classList.toggle('ring-sky-400', b.dataset.bgcol === hex); });
+      updateP34All();
+    }
     function getP34TargetDims() {
       const preset = document.getElementById('p34Preset').value;
       if (preset !== 'original' && P34_PRESETS[preset]) return P34_PRESETS[preset];
       if (!p34Img) return { w: 354, h: 472 };
-      const swapped = (p34Rot % 180) !== 0;
-      const rw = swapped ? p34Img.height : p34Img.width;
-      const rh = swapped ? p34Img.width : p34Img.height;
-      const scale = Math.min(1, 1200 / Math.max(rw, rh));
-      return { w: Math.max(100, Math.round(rw * scale)), h: Math.max(100, Math.round(rh * scale)) };
+      const sw = (p34Rot % 180) !== 0, rw = sw ? p34Img.height : p34Img.width, rh = sw ? p34Img.width : p34Img.height;
+      const sc = Math.min(1, 1400 / Math.max(rw, rh));
+      return { w: Math.max(100, Math.round(rw * sc)), h: Math.max(100, Math.round(rh * sc)) };
     }
 
     function renderP34ToCanvas(canvas, drawGuide) {
       if (!p34Img) return;
       const { w, h } = getP34TargetDims();
-      canvas.width = w;
-      canvas.height = h;
+      canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#FFFFFF';
+
+      // Seamless studio background fill (extends cleanly when zooming out!)
+      ctx.fillStyle = p34BgColor || '#FFFFFF';
       ctx.fillRect(0, 0, w, h);
 
-      const swapped = (p34Rot % 180) !== 0;
-      const srcW = swapped ? p34Img.height : p34Img.width;
-      const srcH = swapped ? p34Img.width : p34Img.height;
-
-      // Cover scale so the frame is always filled cleanly
-      const baseScale = Math.max(w / srcW, h / srcH);
-      const scale = baseScale * p34Zoom;
+      const sw = (p34Rot % 180) !== 0, srcW = sw ? p34Img.height : p34Img.width, srcH = sw ? p34Img.width : p34Img.height;
+      const baseScale = Math.max(w / srcW, h / srcH), scale = baseScale * p34Zoom;
+      const bright = parseInt(document.getElementById('p34Bright').value, 10) || 100;
+      const contrast = parseInt(document.getElementById('p34Contrast').value, 10) || 100;
+      document.getElementById('p34BrightLbl').textContent = toFaDigits(bright) + '٪';
+      document.getElementById('p34ContrastLbl').textContent = toFaDigits(contrast) + '٪';
 
       ctx.save();
       ctx.translate(w / 2 + p34OffX, h / 2 + p34OffY);
       ctx.rotate((p34Rot * Math.PI) / 180);
       ctx.scale(scale, scale);
+      ctx.filter = `brightness(${bright}%) contrast(${contrast}%)`;
       ctx.drawImage(p34Img, -p34Img.width / 2, -p34Img.height / 2);
+
+      // Optional Soft Edge Feather when zoomed out (< 98%) so bright backgrounds blend smoothly into white!
+      const featherOn = document.getElementById('p34FeatherToggle').checked;
+      if (featherOn && p34Zoom < 0.99) {
+        ctx.filter = 'none';
+        const iw = p34Img.width, ih = p34Img.height, f = Math.min(iw, ih) * 0.08;
+        const makeEdge = (x0, y0, x1, y1, rx, ry, rw, rh) => {
+          const g = ctx.createLinearGradient(x0, y0, x1, y1);
+          g.addColorStop(0, p34BgColor); g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh);
+        };
+        makeEdge(-iw/2, 0, -iw/2 + f, 0, -iw/2, -ih/2, f, ih);
+        makeEdge(iw/2, 0, iw/2 - f, 0, iw/2 - f, -ih/2, f, ih);
+        makeEdge(0, -ih/2, 0, -ih/2 + f, -iw/2, -ih/2, iw, f);
+      }
       ctx.restore();
 
-      // Face alignment guide ONLY on preview (never exported!)
-      if (drawGuide && document.getElementById('p34Preset').value !== 'original') {
+      // Official Alignment Guides (Preview ONLY — NEVER exported!)
+      const preset = document.getElementById('p34Preset').value;
+      if (drawGuide && preset !== 'original') {
         ctx.save();
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
-        ctx.lineWidth = Math.max(1.5, w * 0.005);
-        ctx.setLineDash([6, 5]);
-        // Head oval
-        ctx.beginPath();
-        ctx.ellipse(w / 2, h * 0.42, w * 0.25, h * 0.23, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        // Shoulders arc
-        ctx.beginPath();
-        ctx.ellipse(w / 2, h * 1.02, w * 0.44, h * 0.26, 0, Math.PI, Math.PI * 2);
-        ctx.stroke();
+        if (preset === 'dv') {
+          // Exact US DV Lottery Eye Zone: 56% to 69% from bottom = 31% to 44% from top!
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+          ctx.fillRect(0, h * 0.31, w, h * 0.13);
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)'; ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]);
+          ctx.beginPath(); ctx.moveTo(0, h * 0.31); ctx.lineTo(w, h * 0.31); ctx.moveTo(0, h * 0.44); ctx.lineTo(w, h * 0.44); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)'; ctx.lineWidth = Math.max(1.5, w * 0.005); ctx.setLineDash([6, 5]);
+        ctx.beginPath(); ctx.ellipse(w / 2, h * 0.42, w * 0.25, h * 0.23, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(w / 2, h * 1.02, w * 0.44, h * 0.26, 0, Math.PI, Math.PI * 2); ctx.stroke();
         ctx.restore();
       }
     }
@@ -1017,502 +751,217 @@
     function compressCanvasUnderKB(sourceCanvas, maxKB) {
       const targetBytes = maxKB * 1024;
       let workCanvas = sourceCanvas;
-      let bestUrl = '';
-
-      // Try up to 4 progressive scale steps if original preset is huge
       for (let step = 0; step < 4; step++) {
-        // Binary search JPEG quality between 0.14 and 0.96
-        let lo = 0.14, hi = 0.96;
-        bestUrl = workCanvas.toDataURL('image/jpeg', hi);
-        if (dataUrlByteSize(bestUrl) <= targetBytes) {
-          return { url: bestUrl, w: workCanvas.width, h: workCanvas.height, bytes: dataUrlByteSize(bestUrl) };
-        }
+        let lo = 0.14, hi = 0.96, bestUrl = workCanvas.toDataURL('image/jpeg', hi);
+        if (dataUrlByteSize(bestUrl) <= targetBytes) return { url: bestUrl, w: workCanvas.width, h: workCanvas.height, bytes: dataUrlByteSize(bestUrl) };
         let lowUrl = workCanvas.toDataURL('image/jpeg', lo);
         if (dataUrlByteSize(lowUrl) <= targetBytes) {
           let chosen = lowUrl;
           for (let iter = 0; iter < 8; iter++) {
-            const mid = (lo + hi) / 2;
-            const url = workCanvas.toDataURL('image/jpeg', mid);
-            if (dataUrlByteSize(url) <= targetBytes) {
-              chosen = url;
-              lo = mid;
-            } else {
-              hi = mid;
-            }
+            const mid = (lo + hi) / 2, url = workCanvas.toDataURL('image/jpeg', mid);
+            if (dataUrlByteSize(url) <= targetBytes) { chosen = url; lo = mid; } else hi = mid;
           }
           return { url: chosen, w: workCanvas.width, h: workCanvas.height, bytes: dataUrlByteSize(chosen) };
         }
-        // Still larger than target even at lowest quality: downscale 78%
         const nextC = document.createElement('canvas');
-        nextC.width = Math.max(120, Math.round(workCanvas.width * 0.78));
-        nextC.height = Math.max(120, Math.round(workCanvas.height * 0.78));
-        const nctx = nextC.getContext('2d');
-        nctx.fillStyle = '#FFFFFF';
-        nctx.fillRect(0, 0, nextC.width, nextC.height);
-        nctx.drawImage(workCanvas, 0, 0, nextC.width, nextC.height);
+        nextC.width = Math.max(120, Math.round(workCanvas.width * 0.8)); nextC.height = Math.max(120, Math.round(workCanvas.height * 0.8));
+        const nctx = nextC.getContext('2d'); nctx.fillStyle = p34BgColor || '#FFFFFF'; nctx.fillRect(0, 0, nextC.width, nextC.height); nctx.drawImage(workCanvas, 0, 0, nextC.width, nextC.height);
         workCanvas = nextC;
-        bestUrl = lowUrl;
       }
-      const fallbackUrl = workCanvas.toDataURL('image/jpeg', 0.25);
-      return { url: fallbackUrl, w: workCanvas.width, h: workCanvas.height, bytes: dataUrlByteSize(fallbackUrl) };
+      const fb = workCanvas.toDataURL('image/jpeg', 0.25);
+      return { url: fb, w: workCanvas.width, h: workCanvas.height, bytes: dataUrlByteSize(fb) };
     }
 
-    function drawP34Preview() {
-      if (!p34Img) return;
-      const showGuide = document.getElementById('p34GuideToggle').checked;
-      renderP34ToCanvas(document.getElementById('p34Canvas'), showGuide);
-    }
-
+    function drawP34Preview() { if (p34Img) renderP34ToCanvas(document.getElementById('p34Canvas'), document.getElementById('p34GuideToggle').checked); }
     function updateP34All() {
       if (!p34Img) return;
       drawP34Preview();
-      const exportCanvas = document.createElement('canvas');
-      renderP34ToCanvas(exportCanvas, false);
-      const maxKB = parseInt(document.getElementById('p34MaxKB').value, 10) || 100;
-      const res = compressCanvasUnderKB(exportCanvas, maxKB);
+      const exC = document.createElement('canvas'); renderP34ToCanvas(exC, false);
+      const selKB = document.getElementById('p34MaxKB').value;
+      const maxKB = selKB === 'custom' ? Math.max(10, parseInt(document.getElementById('p34CustomKB').value, 10) || 100) : (parseInt(selKB, 10) || 100);
+      const res = compressCanvasUnderKB(exC, maxKB);
       p34ExportDataUrl = res.url;
       document.getElementById('p34DimOut').innerHTML = `${numSpan(toFaDigits(res.w) + '×' + toFaDigits(res.h))} پیکسل`;
       document.getElementById('p34SizeOut').innerHTML = numSpan(fmtBytes(res.bytes));
     }
-
-    function onP34SettingChange() { p34OffX = 0; p34OffY = 0; updateP34All(); }
-    function onP34Zoom(val) {
-      p34Zoom = Number(val) / 100;
-      document.getElementById('p34ZoomLbl').textContent = toFaDigits(val) + '٪';
-      updateP34All();
-    }
+    function onP34Zoom(val) { p34Zoom = Number(val) / 100; document.getElementById('p34ZoomLbl').textContent = toFaDigits(val) + '٪'; updateP34All(); }
+    function nudgeP34Zoom(delta) { const sl = document.getElementById('p34Zoom'); const next = Math.max(45, Math.min(280, Number(sl.value) + delta)); sl.value = String(next); onP34Zoom(next); }
     function rotateP34() { p34Rot = (p34Rot + 90) % 360; p34OffX = 0; p34OffY = 0; updateP34All(); }
-    function resetP34View() {
-      p34Zoom = 1; p34OffX = 0; p34OffY = 0;
-      document.getElementById('p34Zoom').value = '100';
-      document.getElementById('p34ZoomLbl').textContent = '۱۰۰٪';
-      updateP34All();
-    }
-    function downloadP34() {
-      if (!p34ExportDataUrl) return;
-      const preset = document.getElementById('p34Preset').value;
-      const a = document.createElement('a');
-      a.download = `hesabtick-${preset}.jpg`;
-      a.href = p34ExportDataUrl;
-      a.click();
-      showToast('عکس آماده‌شده دانلود شد ✓');
+    function resetP34View() { p34Zoom = 1; p34OffX = 0; p34OffY = 0; document.getElementById('p34Zoom').value = '100'; document.getElementById('p34ZoomLbl').textContent = '۱۰۰٪'; document.getElementById('p34Bright').value = '100'; document.getElementById('p34Contrast').value = '100'; updateP34All(); }
+    function downloadP34() { if (!p34ExportDataUrl) return; const a = document.createElement('a'); a.download = `hesabtick-${document.getElementById('p34Preset').value}.jpg`; a.href = p34ExportDataUrl; a.click(); showToast('عکس پرسنلی آماده‌شده دانلود شد ✓'); }
+
+    // 6-UP 10x15cm (1200x1800px @ 300 DPI) Print Shop Sheet!
+    function downloadP34PrintSheet() {
+      if (!p34Img) return;
+      const single = document.createElement('canvas'); renderP34ToCanvas(single, false);
+      const sheet = document.createElement('canvas'); sheet.width = 1200; sheet.height = 1800; // Standard 10x15cm photo print
+      const ctx = sheet.getContext('2d');
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 1200, 1800);
+      const cols = 2, rows = 3, cellW = 472, cellH = Math.round(cellW * (single.height / single.width));
+      const drawH = Math.min(540, cellH), drawW = Math.round(drawH * (single.width / single.height));
+      const gapX = Math.floor((1200 - cols * drawW) / (cols + 1)), gapY = Math.floor((1800 - rows * drawH) / (rows + 1));
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = gapX + c * (drawW + gapX), y = gapY + r * (drawH + gapY);
+          ctx.drawImage(single, x, y, drawW, drawH);
+          ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, drawW, drawH);
+        }
+      }
+      const a = document.createElement('a'); a.download = 'hesabtick-6up-10x15-print.jpg'; a.href = sheet.toDataURL('image/jpeg', 0.96); a.click();
+      showToast('برگه چاپ ۶ تایی استاندارد ۱۰×۱۵ دانلود شد 🖨️');
     }
 
-    // Mouse + Touch Pan on 3x4 Canvas
     (function bindP34Pan() {
       const c = document.getElementById('p34Canvas');
       const getPt = e => (e.touches && e.touches[0]) ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : { x: e.clientX, y: e.clientY };
-      const start = e => {
-        if (!p34Img) return;
-        p34Dragging = true;
-        const pt = getPt(e);
-        p34StartX = pt.x; p34StartY = pt.y;
-      };
-      const move = e => {
-        if (!p34Dragging || !p34Img) return;
-        e.preventDefault();
-        const pt = getPt(e);
-        const rect = c.getBoundingClientRect();
-        const ratioX = c.width / (rect.width || 1);
-        const ratioY = c.height / (rect.height || 1);
-        p34OffX += (pt.x - p34StartX) * ratioX;
-        p34OffY += (pt.y - p34StartY) * ratioY;
-        p34StartX = pt.x; p34StartY = pt.y;
-        drawP34Preview();
-      };
-      const end = () => {
-        if (!p34Dragging) return;
-        p34Dragging = false;
-        updateP34All();
-      };
-      c.addEventListener('mousedown', start);
-      window.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', end);
-      c.addEventListener('touchstart', start, { passive: true });
-      c.addEventListener('touchmove', move, { passive: false });
-      window.addEventListener('touchend', end);
+      const start = e => { if (!p34Img) return; p34Dragging = true; const pt = getPt(e); p34StartX = pt.x; p34StartY = pt.y; };
+      const move = e => { if (!p34Dragging || !p34Img) return; e.preventDefault(); const pt = getPt(e), rect = c.getBoundingClientRect(); p34OffX += (pt.x - p34StartX) * (c.width / (rect.width || 1)); p34OffY += (pt.y - p34StartY) * (c.height / (rect.height || 1)); p34StartX = pt.x; p34StartY = pt.y; drawP34Preview(); };
+      const end = () => { if (!p34Dragging) return; p34Dragging = false; updateP34All(); };
+      c.addEventListener('mousedown', start); window.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+      c.addEventListener('touchstart', start, { passive: true }); c.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', end);
     })();
 
-    // ==================== 2. TAB 2: SECURITY WATERMARK FOR ID CARDS ====================
-    let wmImg = null;
-    let wmColor = '#DC2626';
-
+    // ==================== 2. TAB 2: SECURITY WATERMARK ====================
+    let wmImg = null, wmColor = '#DC2626', wmRot = 0;
     function loadWmFile(file) {
       if (!file || !file.type.startsWith('image/')) { showToast('لطفاً یک فایل تصویری معتبر انتخاب کنید'); return; }
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          wmImg = img;
-          document.getElementById('wmPlaceholder').classList.add('hidden');
-          document.getElementById('wmCanvas').classList.remove('hidden');
-          document.getElementById('wmDownloadBtn').disabled = false;
-          renderWatermark();
-          showToast('مدرک بارگذاری شد — واترمارک امنیتی آماده است 🛡️');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+      const r = new FileReader();
+      r.onload = ev => { const img = new Image(); img.onload = () => { wmImg = img; wmRot = 0; document.getElementById('wmPlaceholder').classList.add('hidden'); document.getElementById('wmCanvas').classList.remove('hidden'); document.getElementById('wmDownloadBtn').disabled = false; renderWatermark(); showToast('مدرک بارگذاری شد 🛡️'); }; img.src = ev.target.result; };
+      r.readAsDataURL(file);
     }
-
-    function setWmPreset(txt) {
-      document.getElementById('wmText').value = txt;
-      renderWatermark();
-    }
-    function setWmColor(hex) {
-      wmColor = hex;
-      document.querySelectorAll('.wm-color-btn').forEach(b => {
-        b.classList.toggle('ring-2', b.dataset.wmcolor === hex);
-        b.classList.toggle('ring-white', b.dataset.wmcolor === hex);
-      });
-      renderWatermark();
-    }
-
+    function rotateWm() { if (!wmImg) return; wmRot = (wmRot + 90) % 360; renderWatermark(); }
+    function setWmPreset(txt) { document.getElementById('wmText').value = txt; renderWatermark(); }
+    function setWmColor(hex) { wmColor = hex; document.querySelectorAll('.wm-color-btn').forEach(b => { b.classList.toggle('ring-2', b.dataset.wmcolor === hex); b.classList.toggle('ring-white', b.dataset.wmcolor === hex); }); renderWatermark(); }
     function renderWatermark() {
-      const alphaVal = parseInt(document.getElementById('wmAlpha').value, 10);
-      const sizeVal = parseInt(document.getElementById('wmSize').value, 10);
+      const alphaVal = parseInt(document.getElementById('wmAlpha').value, 10), sizeVal = parseInt(document.getElementById('wmSize').value, 10);
       document.getElementById('wmAlphaLbl').textContent = toFaDigits(alphaVal) + '٪';
       document.getElementById('wmSizeLbl').textContent = sizeVal < 24 ? 'کوچک' : (sizeVal > 38 ? 'بزرگ' : 'متوسط');
-
       if (!wmImg) return;
-
-      const c = document.getElementById('wmCanvas');
-      // Cap export resolution at 1800px max side for crispness + fast mobile download
-      const scale = Math.min(1, 1800 / Math.max(wmImg.width, wmImg.height));
-      const W = Math.round(wmImg.width * scale);
-      const H = Math.round(wmImg.height * scale);
-      c.width = W;
-      c.height = H;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, W, H);
-      ctx.drawImage(wmImg, 0, 0, W, H);
+      const sw = (wmRot % 180) !== 0, srcW = sw ? wmImg.height : wmImg.width, srcH = sw ? wmImg.width : wmImg.height;
+      const scale = Math.min(1, 1800 / Math.max(srcW, srcH)), W = Math.round(srcW * scale), H = Math.round(srcH * scale);
+      const c = document.getElementById('wmCanvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+      ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate((wmRot * Math.PI) / 180); ctx.scale(scale, scale); ctx.drawImage(wmImg, -wmImg.width / 2, -wmImg.height / 2); ctx.restore();
 
       const baseText = (document.getElementById('wmText').value || '').trim() || 'صرفاً جهت احراز هویت';
-      const addDate = document.getElementById('wmIncludeDate').checked;
-      const fullText = addDate ? `${baseText} — ${getTodayJalali()}` : baseText;
-      const layout = document.getElementById('wmLayout').value;
-
-      const fontPx = Math.max(14, Math.round((Math.min(W, H) * sizeVal) / 420));
-      ctx.save();
-      ctx.globalAlpha = alphaVal / 100;
-      ctx.fillStyle = wmColor;
-      ctx.font = `900 ${fontPx}px Vazirmatn, Tahoma, sans-serif`;
-      ctx.direction = 'rtl';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      const angle = (-28 * Math.PI) / 180;
-
-      if (layout === 'single') {
-        ctx.translate(W / 2, H / 2);
-        ctx.rotate(angle);
-        ctx.font = `900 ${Math.round(fontPx * 1.45)}px Vazirmatn, Tahoma, sans-serif`;
-        ctx.fillText(fullText, 0, 0);
-      } else {
-        // Diagonal tiled security pattern across entire document
-        const diag = Math.hypot(W, H);
-        const textW = Math.max(fontPx * 5, ctx.measureText(fullText).width);
-        const stepX = textW + fontPx * 2.4;
-        const stepY = fontPx * 3.2;
-
-        ctx.translate(W / 2, H / 2);
-        ctx.rotate(angle);
-        let rowIdx = 0;
-        for (let y = -diag / 2; y <= diag / 2; y += stepY) {
-          const offsetX = (rowIdx % 2 === 0) ? 0 : stepX / 2;
-          for (let x = -diag / 2 - stepX; x <= diag / 2 + stepX; x += stepX) {
-            ctx.fillText(fullText, x + offsetX, y);
-          }
-          rowIdx++;
-        }
+      const fullText = document.getElementById('wmIncludeDate').checked ? `${baseText} — ${getTodayJalali()}` : baseText;
+      const layout = document.getElementById('wmLayout').value, fontPx = Math.max(14, Math.round((Math.min(W, H) * sizeVal) / 420));
+      ctx.save(); ctx.globalAlpha = alphaVal / 100; ctx.fillStyle = wmColor; ctx.font = `900 ${fontPx}px Vazirmatn, Tahoma, sans-serif`; ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.translate(W / 2, H / 2); ctx.rotate((-28 * Math.PI) / 180);
+      if (layout === 'single') { ctx.font = `900 ${Math.round(fontPx * 1.45)}px Vazirmatn, Tahoma, sans-serif`; ctx.fillText(fullText, 0, 0); }
+      else {
+        const diag = Math.hypot(W, H), textW = Math.max(fontPx * 5, ctx.measureText(fullText).width), stepX = textW + fontPx * 2.4, stepY = fontPx * 3.2;
+        let rowIdx = 0; for (let y = -diag / 2; y <= diag / 2; y += stepY) { const ox = (rowIdx % 2 === 0) ? 0 : stepX / 2; for (let x = -diag / 2 - stepX; x <= diag / 2 + stepX; x += stepX) ctx.fillText(fullText, x + ox, y); rowIdx++; }
       }
       ctx.restore();
-
-      const badge = document.getElementById('wmInfoBadge');
-      badge.innerHTML = `${numSpan(toFaDigits(W) + '×' + toFaDigits(H))} پیکسل`;
-      badge.classList.remove('hidden');
+      const badge = document.getElementById('wmInfoBadge'); badge.innerHTML = `${numSpan(toFaDigits(W) + '×' + toFaDigits(H))} پیکسل`; badge.classList.remove('hidden');
     }
+    function downloadWatermark() { if (!wmImg) return; const a = document.createElement('a'); a.download = 'hesabtick-safe-doc.jpg'; a.href = document.getElementById('wmCanvas').toDataURL('image/jpeg', 0.92); a.click(); showToast('مدرک ایمن‌شده دانلود شد 🛡️'); }
 
-    function downloadWatermark() {
-      if (!wmImg) return;
-      const c = document.getElementById('wmCanvas');
-      const a = document.createElement('a');
-      a.download = 'hesabtick-safe-doc.jpg';
-      a.href = c.toDataURL('image/jpeg', 0.92);
-      a.click();
-      showToast('مدرک ایمن‌شده دانلود شد 🛡️');
-    }
-
-    // ==================== 3. TAB 3: OFFLINE IMAGES TO PDF BUILDER ====================
-    let pdfPages = []; // [{ id, img, name, rot }]
-
+    // ==================== 3. TAB 3: OFFLINE IMAGES TO PDF ====================
+    let pdfPages = [];
     function addPdfFiles(fileList) {
-      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
-      if (files.length === 0) return;
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const img = new Image();
-          img.onload = () => {
-            pdfPages.push({ id: 'p_' + Math.random().toString(36).slice(2, 8), img, name: file.name, rot: 0 });
-            renderPdfGrid();
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
+      Array.from(fileList || []).filter(f => f.type.startsWith('image/')).forEach(file => {
+        const r = new FileReader(); r.onload = ev => { const img = new Image(); img.onload = () => { pdfPages.push({ id: 'p_' + Math.random().toString(36).slice(2, 8), img, name: file.name, rot: 0 }); renderPdfGrid(); }; img.src = ev.target.result; }; r.readAsDataURL(file);
       });
       document.getElementById('pdfInput').value = '';
     }
-
     function renderPdfGrid() {
-      const grid = document.getElementById('pdfPagesGrid');
-      const n = pdfPages.length;
+      const grid = document.getElementById('pdfPagesGrid'), n = pdfPages.length;
       document.getElementById('pdfCountBadge').textContent = `${toFaDigits(n)} صفحه انتخاب‌شده`;
       document.getElementById('pdfClearBtn').classList.toggle('hidden', n === 0);
       document.getElementById('pdfBuildBtn').disabled = n === 0;
+      grid.innerHTML = pdfPages.map((p, idx) => `<div class="rounded-2xl bg-slate-950/90 border border-white/10 p-2.5 space-y-2 flex flex-col justify-between"><div class="relative h-32 rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center"><img src="${p.img.src}" style="transform: rotate(${p.rot}deg)" class="max-h-full max-w-full object-contain transition-transform duration-200" alt="صفحه ${idx + 1}" /><span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-lg bg-black/80 text-[10px] font-black text-sky-300">صفحه ${toFaDigits(idx + 1)}</span><button type="button" onclick="removePdfPage(${idx})" class="absolute top-1.5 left-1.5 w-6 h-6 rounded-lg bg-black/80 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold transition">✕</button></div><div class="grid grid-cols-3 gap-1"><button type="button" onclick="movePdfPage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-bold text-slate-200">→</button><button type="button" onclick="rotatePdfPage(${idx})" class="py-1 rounded-lg bg-white/[0.06] hover:bg-sky-500/20 text-[11px] font-bold text-sky-300">↻</button><button type="button" onclick="movePdfPage(${idx}, 1)" ${idx === n - 1 ? 'disabled' : ''} class="py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-bold text-slate-200">←</button></div></div>`).join('');
+    }
+    function movePdfPage(idx, dir) { const t = idx + dir; if (t < 0 || t >= pdfPages.length) return; const tmp = pdfPages[idx]; pdfPages[idx] = pdfPages[t]; pdfPages[t] = tmp; renderPdfGrid(); }
+    function rotatePdfPage(idx) { pdfPages[idx].rot = (pdfPages[idx].rot + 90) % 360; renderPdfGrid(); }
+    function removePdfPage(idx) { pdfPages.splice(idx, 1); renderPdfGrid(); }
+    function clearPdfPages() { pdfPages = []; renderPdfGrid(); }
 
-      if (n === 0) {
-        grid.innerHTML = '';
-        return;
-      }
-      grid.innerHTML = pdfPages.map((p, idx) => `
-        <div class="rounded-2xl bg-slate-950/90 border border-white/10 p-2.5 space-y-2 flex flex-col justify-between">
-          <div class="relative h-32 rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center">
-            <img src="${p.img.src}" style="transform: rotate(${p.rot}deg)" class="max-h-full max-w-full object-contain transition-transform duration-200" alt="صفحه ${idx + 1}" />
-            <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-lg bg-black/80 text-[10px] font-black text-sky-300">صفحه ${toFaDigits(idx + 1)}</span>
-            <button type="button" onclick="removePdfPage(${idx})" title="حذف صفحه" class="absolute top-1.5 left-1.5 w-6 h-6 rounded-lg bg-black/80 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold transition">✕</button>
-          </div>
-          <div class="grid grid-cols-3 gap-1">
-            <button type="button" onclick="movePdfPage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="صفحه قبل" class="py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-bold text-slate-200">→</button>
-            <button type="button" onclick="rotatePdfPage(${idx})" title="چرخش ۹۰ درجه" class="py-1 rounded-lg bg-white/[0.06] hover:bg-sky-500/20 text-[11px] font-bold text-sky-300">↻</button>
-            <button type="button" onclick="movePdfPage(${idx}, 1)" ${idx === n - 1 ? 'disabled' : ''} title="صفحه بعد" class="py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-bold text-slate-200">←</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function movePdfPage(idx, dir) {
-      const target = idx + dir;
-      if (target < 0 || target >= pdfPages.length) return;
-      const tmp = pdfPages[idx];
-      pdfPages[idx] = pdfPages[target];
-      pdfPages[target] = tmp;
-      renderPdfGrid();
-    }
-    function rotatePdfPage(idx) {
-      pdfPages[idx].rot = (pdfPages[idx].rot + 90) % 360;
-      renderPdfGrid();
-    }
-    function removePdfPage(idx) {
-      pdfPages.splice(idx, 1);
-      renderPdfGrid();
-    }
-    function clearPdfPages() {
-      pdfPages = [];
-      renderPdfGrid();
-    }
-
-    // Pure Zero-Dependency Offline PDF-1.4 Generator (Clean Pages + Brand in PDF Metadata & Filename!)
     function buildAndDownloadPdf() {
-      if (pdfPages.length === 0) return;
-
-      const sizeMode = document.getElementById('pdfPageSize').value;
-      const qualMode = document.getElementById('pdfQuality').value;
-      const qualCfg = qualMode === 'high'
-        ? { maxPx: 1650, q: 0.90 }
-        : (qualMode === 'compact' ? { maxPx: 1000, q: 0.62 } : { maxPx: 1320, q: 0.80 });
-
-      const enc = new TextEncoder();
-      const chunks = [];
-      let offset = 0;
-      const offsets = [0];
+      if (!pdfPages.length) return;
+      const sizeMode = document.getElementById('pdfPageSize').value, qualMode = document.getElementById('pdfQuality').value;
+      const qualCfg = qualMode === 'high' ? { maxPx: 1650, q: 0.90 } : (qualMode === 'compact' ? { maxPx: 1000, q: 0.62 } : { maxPx: 1320, q: 0.80 });
+      const enc = new TextEncoder(), chunks = [], offsets = [0]; let offset = 0;
       const pushStr = s => { const b = enc.encode(s); chunks.push(b); offset += b.length; };
       const pushBin = b => { chunks.push(b); offset += b.length; };
-
       pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
-
-      const totalPages = pdfPages.length;
-      // Obj 1: Catalog, Obj 2: Pages, Obj 3: Info Metadata, then 3 objs per page (4 + i*3)
-      const firstPageObj = 4;
-      const pageIds = [];
-      for (let i = 0; i < totalPages; i++) pageIds.push(firstPageObj + i * 3);
-
-      offsets[1] = offset;
-      pushStr(`1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`);
-      offsets[2] = offset;
-      pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${totalPages} >>\nendobj\n`);
-      offsets[3] = offset;
-      pushStr(`3 0 obj\n<< /Producer (HesabTick.ir) /Creator (https://hesabtick.ir/media/) >>\nendobj\n`);
-
+      const totalPages = pdfPages.length, firstPageObj = 4, pageIds = Array.from({ length: totalPages }, (_, i) => firstPageObj + i * 3);
+      offsets[1] = offset; pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      offsets[2] = offset; pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${totalPages} >>\nendobj\n`);
+      offsets[3] = offset; pushStr('3 0 obj\n<< /Producer (HesabTick.ir) /Creator (https://hesabtick.ir/media/) >>\nendobj\n');
       pdfPages.forEach((item, i) => {
-        const swapped = (item.rot % 180) !== 0;
-        const srcW = swapped ? item.img.height : item.img.width;
-        const srcH = swapped ? item.img.width : item.img.height;
-        const scale = Math.min(1, qualCfg.maxPx / Math.max(srcW, srcH));
-        const cw = Math.max(10, Math.round(srcW * scale));
-        const ch = Math.max(10, Math.round(srcH * scale));
-
-        const c = document.createElement('canvas');
-        c.width = cw; c.height = ch;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, cw, ch);
-        ctx.save();
-        ctx.translate(cw / 2, ch / 2);
-        ctx.rotate((item.rot * Math.PI) / 180);
-        ctx.scale(scale, scale);
-        ctx.drawImage(item.img, -item.img.width / 2, -item.img.height / 2);
-        ctx.restore();
-
-        const b64 = c.toDataURL('image/jpeg', qualCfg.q).split(',')[1];
-        const binStr = atob(b64);
-        const imgBytes = new Uint8Array(binStr.length);
+        const sw = (item.rot % 180) !== 0, srcW = sw ? item.img.height : item.img.width, srcH = sw ? item.img.width : item.img.height;
+        const scale = Math.min(1, qualCfg.maxPx / Math.max(srcW, srcH)), cw = Math.max(10, Math.round(srcW * scale)), ch = Math.max(10, Math.round(srcH * scale));
+        const c = document.createElement('canvas'); c.width = cw; c.height = ch; const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cw, ch); ctx.save(); ctx.translate(cw / 2, ch / 2); ctx.rotate((item.rot * Math.PI) / 180); ctx.scale(scale, scale); ctx.drawImage(item.img, -item.img.width / 2, -item.img.height / 2); ctx.restore();
+        const b64 = c.toDataURL('image/jpeg', qualCfg.q).split(',')[1], binStr = atob(b64), imgBytes = new Uint8Array(binStr.length);
         for (let k = 0; k < binStr.length; k++) imgBytes[k] = binStr.charCodeAt(k);
-
         let pageW = 595.28, pageH = 841.89, margin = 22;
-        if (sizeMode === 'a4l') { pageW = 841.89; pageH = 595.28; }
-        else if (sizeMode === 'fit') {
-          pageW = cw * 0.75; pageH = ch * 0.75; margin = 0;
-        }
-
-        const maxW = pageW - margin * 2;
-        const maxH = pageH - margin * 2;
-        const r = Math.min(maxW / cw, maxH / ch);
-        const dw = (cw * r).toFixed(2);
-        const dh = (ch * r).toFixed(2);
-        const dx = ((pageW - dw) / 2).toFixed(2);
-        const dy = ((pageH - dh) / 2).toFixed(2);
-
-        const pId = firstPageObj + i * 3;
-        const imId = pId + 1;
-        const ctId = pId + 2;
-
-        offsets[pId] = offset;
-        pushStr(`${pId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 ${imId} 0 R >> >> /Contents ${ctId} 0 R >>\nendobj\n`);
-
-        offsets[imId] = offset;
-        pushStr(`${imId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cw} /Height ${ch} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
-        pushBin(imgBytes);
-        pushStr(`\nendstream\nendobj\n`);
-
-        const contentStream = `q\n${dw} 0 0 ${dh} ${dx} ${dy} cm\n/Im0 Do\nQ\n`;
-        offsets[ctId] = offset;
-        pushStr(`${ctId} 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+        if (sizeMode === 'a4l') { pageW = 841.89; pageH = 595.28; } else if (sizeMode === 'fit') { pageW = cw * 0.75; pageH = ch * 0.75; margin = 0; }
+        const r = Math.min((pageW - margin * 2) / cw, (pageH - margin * 2) / ch), dw = (cw * r).toFixed(2), dh = (ch * r).toFixed(2), dx = ((pageW - dw) / 2).toFixed(2), dy = ((pageH - dh) / 2).toFixed(2);
+        const pId = firstPageObj + i * 3, imId = pId + 1, ctId = pId + 2;
+        offsets[pId] = offset; pushStr(`${pId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 ${imId} 0 R >> >> /Contents ${ctId} 0 R >>\nendobj\n`);
+        offsets[imId] = offset; pushStr(`${imId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cw} /Height ${ch} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`); pushBin(imgBytes); pushStr('\nendstream\nendobj\n');
+        const st = `q\n${dw} 0 0 ${dh} ${dx} ${dy} cm\n/Im0 Do\nQ\n`;
+        offsets[ctId] = offset; pushStr(`${ctId} 0 obj\n<< /Length ${st.length} >>\nstream\n${st}endstream\nendobj\n`);
       });
-
-      const xrefPos = offset;
-      const objCount = firstPageObj + totalPages * 3;
+      const xrefPos = offset, objCount = firstPageObj + totalPages * 3;
       pushStr(`xref\n0 ${objCount}\n0000000000 65535 f \n`);
-      for (let id = 1; id < objCount; id++) {
-        pushStr(String(offsets[id]).padStart(10, '0') + ' 00000 n \n');
-      }
+      for (let id = 1; id < objCount; id++) pushStr(String(offsets[id]).padStart(10, '0') + ' 00000 n \n');
       pushStr(`trailer\n<< /Size ${objCount} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
-
       const blob = new Blob(chunks, { type: 'application/pdf' });
       const rawName = (document.getElementById('pdfFileName').value || '').trim().replace(/[\\/:*?"<>|]/g, '');
-      const dlName = rawName ? `hesabtick-${rawName}.pdf` : 'hesabtick-document.pdf';
-
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = dlName;
-      a.click();
-      showToast(`فایل PDF (${fmtBytes(blob.size)}) ساخته و دانلود شد 📑`);
+      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = rawName ? `hesabtick-${rawName}.pdf` : 'hesabtick-document.pdf'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      showToast(`فایل PDF (${fmtBytes(blob.size)}) دانلود شد 📑`);
     }
 
-    // ==================== 4. TAB 4: FORMAT CONVERTER & RESIZER ====================
-    let convImg = null, convOrigBytes = 0;
-
+    // ==================== 4. TAB 4: FORMAT CONVERTER, RESIZER, ROTATE & FLIP ====================
+    let convImg = null, convOrigBytes = 0, convRot = 0, convFlipX = false;
     function loadConvFile(file) {
       if (!file || !file.type.startsWith('image/')) { showToast('لطفاً یک فایل تصویری معتبر انتخاب کنید'); return; }
       convOrigBytes = file.size;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          convImg = img;
-          document.getElementById('convPlaceholder').classList.add('hidden');
-          document.getElementById('convPreview').classList.remove('hidden');
-          document.getElementById('convStats').classList.remove('hidden');
-          document.getElementById('convDisabledBtn').classList.add('hidden');
-          document.getElementById('convDownloadBtn').classList.remove('hidden');
-          processConv();
-          showToast('تصویر با موفقیت تبدیل شد ✓');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+      const r = new FileReader();
+      r.onload = ev => { const img = new Image(); img.onload = () => { convImg = img; convRot = 0; convFlipX = false; document.getElementById('convPlaceholder').classList.add('hidden'); document.getElementById('convPreview').classList.remove('hidden'); document.getElementById('convStats').classList.remove('hidden'); document.getElementById('convDisabledBtn').classList.add('hidden'); document.getElementById('convDownloadBtn').classList.remove('hidden'); processConv(); showToast('تصویر با موفقیت تبدیل شد ✓'); }; img.src = ev.target.result; };
+      r.readAsDataURL(file);
     }
-
+    function rotateConv() { if (!convImg) return; convRot = (convRot + 90) % 360; processConv(); }
+    function flipConv() { if (!convImg) return; convFlipX = !convFlipX; processConv(); }
+    function onConvDimChange() { document.getElementById('convCustomWWrap').classList.toggle('hidden', document.getElementById('convMaxDim').value !== 'custom'); processConv(); }
     function processConv() {
-      const mime = document.getElementById('convFormat').value;
-      const qual = parseInt(document.getElementById('convQuality').value, 10);
-      const maxDim = parseInt(document.getElementById('convMaxDim').value, 10);
-
+      const mime = document.getElementById('convFormat').value, qual = parseInt(document.getElementById('convQuality').value, 10), dimSel = document.getElementById('convMaxDim').value;
       document.getElementById('convQualLbl').textContent = toFaDigits(qual) + '٪';
-      const isPng = mime === 'image/png';
-      document.getElementById('convQuality').disabled = isPng;
-      document.getElementById('convPngNote').classList.toggle('hidden', !isPng);
-
+      const isPng = mime === 'image/png'; document.getElementById('convQuality').disabled = isPng; document.getElementById('convPngNote').classList.toggle('hidden', !isPng);
       if (!convImg) return;
-
-      let w = convImg.width, h = convImg.height;
-      if (maxDim > 0 && Math.max(w, h) > maxDim) {
-        const s = maxDim / Math.max(w, h);
-        w = Math.round(w * s);
-        h = Math.round(h * s);
-      }
-
-      const c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      const ctx = c.getContext('2d');
-      if (mime === 'image/jpeg') {
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, w, h);
-      }
-      ctx.drawImage(convImg, 0, 0, w, h);
-
-      const dataUrl = isPng ? c.toDataURL('image/png') : c.toDataURL(mime, qual / 100);
-      const newBytes = dataUrlByteSize(dataUrl);
-      const ext = mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
-
+      const sw = (convRot % 180) !== 0; let w = sw ? convImg.height : convImg.width, h = sw ? convImg.width : convImg.height;
+      if (dimSel === 'custom') { const cw = parseInt(document.getElementById('convCustomW').value, 10); if (cw >= 50) { h = Math.max(10, Math.round(h * (cw / w))); w = cw; } }
+      else { const maxD = parseInt(dimSel, 10); if (maxD > 0 && Math.max(w, h) > maxD) { const s = maxD / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); } }
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d');
+      if (mime === 'image/jpeg') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); }
+      ctx.save(); ctx.translate(w / 2, h / 2); if (convFlipX) ctx.scale(-1, 1); ctx.rotate((convRot * Math.PI) / 180);
+      const scaleX = (sw ? h : w) / convImg.width, scaleY = (sw ? w : h) / convImg.height;
+      ctx.scale(scaleX, scaleY); ctx.drawImage(convImg, -convImg.width / 2, -convImg.height / 2); ctx.restore();
+      const dataUrl = isPng ? c.toDataURL('image/png') : c.toDataURL(mime, qual / 100), newBytes = dataUrlByteSize(dataUrl), ext = isPng ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
       document.getElementById('convPreview').src = dataUrl;
       document.getElementById('convBeforeOut').innerHTML = numSpan(fmtBytes(convOrigBytes));
       document.getElementById('convAfterOut').innerHTML = `${numSpan(fmtBytes(newBytes))} (${numSpan(toFaDigits(w) + '×' + toFaDigits(h))})`;
-
       const badge = document.getElementById('convSavingBadge');
       if (convOrigBytes > 0) {
-        const diffPct = Math.round(((convOrigBytes - newBytes) / convOrigBytes) * 100);
-        badge.classList.remove('hidden');
-        if (diffPct > 0) {
-          badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35';
-          badge.textContent = `${toFaDigits(diffPct)}٪ کاهش حجم`;
-        } else if (diffPct < 0) {
-          badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35';
-          badge.textContent = `${toFaDigits(Math.abs(diffPct))}٪ بزرگ‌تر`;
-        } else {
-          badge.textContent = 'هم‌حجم';
-        }
+        const dp = Math.round(((convOrigBytes - newBytes) / convOrigBytes) * 100); badge.classList.remove('hidden');
+        badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ' + (dp >= 0 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35' : 'bg-amber-500/20 text-amber-300 border-amber-400/35');
+        badge.textContent = dp > 0 ? `${toFaDigits(dp)}٪ کاهش حجم` : (dp < 0 ? `${toFaDigits(Math.abs(dp))}٪ بزرگ‌تر` : 'هم‌حجم');
       }
-
-      const dl = document.getElementById('convDownloadBtn');
-      dl.href = dataUrl;
-      dl.download = `hesabtick-converted.${ext}`;
-      dl.textContent = `دانلود تصویر (${ext.toUpperCase()}) ⬇️`;
+      const dl = document.getElementById('convDownloadBtn'); dl.href = dataUrl; dl.download = `hesabtick-converted.${ext}`; dl.textContent = `دانلود تصویر (${ext.toUpperCase()}) ⬇️`;
     }
 
-    // ==================== INIT & DROPZONES ====================
     (function init() {
       bindDropZone('p34Drop', files => loadP34File(files[0]));
       bindDropZone('wmDrop', files => loadWmFile(files[0]));
       bindDropZone('pdfDrop', files => addPdfFiles(files));
       bindDropZone('convDrop', files => loadConvFile(files[0]));
-
-      const params = new URLSearchParams(location.search);
-      const hashTab = (location.hash || '').replace('#', '').toLowerCase();
-      const qTab = (params.get('tab') || '').toLowerCase();
-      const target = TAB_META[qTab] ? qTab : (TAB_META[hashTab] ? hashTab : 'photo34');
-      switchTab(target, false);
+      const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase(), h = (location.hash || '').replace('#', '').toLowerCase();
+      switchTab(TAB_META[q] ? q : (TAB_META[h] ? h : 'photo34'), false);
     })();
   </script>
 </body>

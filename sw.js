@@ -1,15 +1,17 @@
-/* HesabTick Lightweight Service Worker — v1.0
+/* HesabTick Lightweight Service Worker — v2.0
  * Strategy:
- * - HTML pages: Network-First (always serves newest GitHub update, falls back to cache offline)
- * - Fonts, CSS, Icons, Manifest: Cache-First (instant 0ms repeat load in Iran)
+ * - HTML pages: Network-First (updates appear immediately, falls back to cache offline)
+ * - Fonts, CSS, JS, Icons, Manifest: Cache-First (instant 0ms repeat load)
  */
-const CACHE_NAME = 'hesabtick-static-v1';
+const CACHE_NAME = 'hesabtick-static-v2';
 const CORE_ASSETS = [
   '/',
   '/404.html',
   '/favicon.svg',
   '/favicon.ico',
   '/apple-touch-icon.png',
+  '/favicon-192.png',
+  '/favicon-512.png',
   '/site.webmanifest',
   '/assets/hesabtick-core.css',
   '/assets/hesabtick-core.js'
@@ -25,9 +27,9 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -39,7 +41,7 @@ self.addEventListener('fetch', event => {
 
   const isStaticAsset =
     url.pathname.startsWith('/assets/') ||
-    /\.(woff2|woff|svg|png|ico|css|js|webmanifest)$/i.test(url.pathname);
+    /\.(woff2|woff|ttf|svg|png|jpg|webp|ico|css|js|webmanifest)$/i.test(url.pathname);
 
   if (isStaticAsset) {
     event.respondWith(
@@ -57,7 +59,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // HTML / Navigation: Network-First so updates appear immediately
+  // HTML / Navigation: Network-First so new updates always show immediately
   event.respondWith(
     fetch(req)
       .then(res => {

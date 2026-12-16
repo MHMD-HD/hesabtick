@@ -3,22 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>حساب‌تیک | جعبه ابزار هوشمند محاسبات مالی، زمان، تاریخ و کسب‌وکار</title>
-  <meta name="description" content="حساب‌تیک (hesabtick.ir): مجموعه ابزارهای آنلاین، سریع و رایگان فارسی شامل محاسبه‌گر طلا و سکه، تبدیل رهن و اجاره و کمیسیون املاک، وام و خرید قسطی، دُنگ سفر، فاکتور ساز آنلاین، ساعت ایران و فارکس، تقویم و محاسبه سن و حقوق قانون کار." />
-  <meta name="keywords" content="حساب تیک, hesabtick, محاسبه قیمت طلا و سکه, تبدیل رهن و اجاره, کمیسیون املاک, محاسبه اقساط وام, تقسیم دنگ سفر, فاکتور ساز آنلاین, ساعت دقیق ایران, ساعت فارکس, تبدیل تاریخ شمسی به میلادی, محاسبه سن دقیق, سررسید چک صیادی, حقوق قانون کار" />
+  <title>حساب‌تیک | جعبه ابزار هوشمند فارسی برای محاسبات مالی، زمان، کسب‌وکار، سلامت و رسانه</title>
+  <meta name="description" content="حساب‌تیک (hesabtick.ir): پلتفرم یکپارچه ۱۲ ابزار آنلاین، سریع، رایگان و بدون محدودیت به زبان فارسی شامل محاسبه‌گر طلا و سکه، رهن و اجاره، وام و قسطی، بانک‌تیک، تایم‌تیک و فارکس، تاریخ‌تیک و چک، دُنگ‌تیک سفر، فاکتور ساز، قانون کار، سلامت‌تیک، کد‌تیک (QR) و ابزار عکس ۳×۴ و PDF — با پردازش ۱۰۰٪ محلی و امن داخل مرورگر." />
+  <meta name="keywords" content="حساب تیک, hesabtick, ابزار آنلاین فارسی, محاسبه قیمت طلا و سکه, تبدیل رهن و اجاره, کمیسیون املاک, محاسبه اقساط وام و خرید قسطی, تبدیل شماره کارت به شبا, ساعت دقیق ایران و فارکس, تقویم شمسی و محاسبه سن, محاسبه دنگ سفر, فاکتور ساز آنلاین, حقوق قانون کار و عیدی, محاسبه BMI و کالری, ساخت QR کد رایگان, عکس ۳ در ۴ و واترمارک کارت ملی, تبدیل عکس به PDF" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/" />
   <meta name="theme-color" content="#050811" />
 
-  <!-- Open Graph -->
+  <!-- Icons, PWA Manifest & Unified Core Assets -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css" />
+  <script defer src="/assets/hesabtick-core.js"></script>
+
+  <!-- Open Graph & Twitter -->
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
-  <meta property="og:title" content="حساب‌تیک | جعبه ابزار هوشمند محاسبات مالی، زمان و کسب‌وکار" />
-  <meta property="og:description" content="۸ ابزار دقیق، سریع و رایگان بدون نیاز به ثبت‌نام؛ اجرا تماماً در مرورگر شما با خروجی عکس HD و اکسل." />
+  <meta property="og:title" content="حساب‌تیک | ۱۲ ابزار هوشمند، رایگان و امن برای محاسبات هر روز" />
+  <meta property="og:description" content="طلا و سکه، رهن و اجاره، وام و قسطی، بانک‌تیک، تایم‌تیک و کره زمین، تاریخ‌تیک، دُنگ‌تیک سفر، فاکتور ساز، قانون کار، سلامت، QR کد و عکس ۳×۴ و PDF — رایگان، نامحدود و ۱۰۰٪ محلی داخل مرورگر." />
   <meta property="og:url" content="https://hesabtick.ir/" />
+  <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="حساب‌تیک | جعبه ابزار هوشمند فارسی" />
+  <meta name="twitter:description" content="۱۲ ابزار دقیق، رایگان و بدون ثبت‌نام با پردازش ۱۰۰٪ محلی روی دستگاه شما." />
 
-  <!-- Font -->
+  <!-- Fallback Web Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -34,38 +46,57 @@
           colors: {
             obsidian: '#050811',
             surface: '#0C1324',
-            panel: '#11192E'
+            panel: '#111A30'
           }
         }
       }
     };
   </script>
 
-  <!-- Structured Data: WebSite + ItemList + FAQPage -->
+  <!-- Comprehensive Structured Data: Organization + WebSite + 12-Tool ItemList + FAQPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "name": "حساب‌تیک",
+        "alternateName": "HesabTick",
+        "url": "https://hesabtick.ir/",
+        "logo": "https://hesabtick.ir/favicon.svg",
+        "email": "info@hesabtick.ir",
+        "description": "پلتفرم مستقل و رایگان ابزارهای هوشمند آنلاین به زبان فارسی با تمرکز بر دقت محاسباتی، سرعت بالا و حفظ کامل حریم خصوصی در مرورگر کاربر."
+      },
       {
         "@type": "WebSite",
         "name": "حساب‌تیک",
         "alternateName": "HesabTick",
         "url": "https://hesabtick.ir/",
         "inLanguage": "fa",
-        "description": "جعبه ابزار آنلاین، سریع و رایگان محاسبات مالی، املاک، زمان، تاریخ و کسب‌وکار به زبان فارسی."
+        "description": "جعبه ابزار آنلاین، رایگان، بدون محدودیت و ۱۰۰ درصد محلی برای محاسبات مالی، بانکی، املاک، زمان، تقویم، کسب‌وکار، سلامت، QR کد و رسانه.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://hesabtick.ir/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
       },
       {
         "@type": "ItemList",
-        "name": "ابزارهای آنلاین حساب‌تیک",
+        "name": "۱۲ ابزار هوشمند آنلاین حساب‌تیک",
+        "numberOfItems": 12,
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "محاسبه‌گر طلا و سکه", "url": "https://hesabtick.ir/gold/" },
-          { "@type": "ListItem", "position": 2, "name": "تبدیل رهن و اجاره و کمیسیون املاک", "url": "https://hesabtick.ir/rahn/" },
-          { "@type": "ListItem", "position": 3, "name": "وام بانکی و خرید قسطی", "url": "https://hesabtick.ir/ghesti/" },
-          { "@type": "ListItem", "position": 4, "name": "تایم‌تیک — ساعت دقیق ایران، کره زمین و فارکس", "url": "https://hesabtick.ir/time/" },
-          { "@type": "ListItem", "position": 5, "name": "تاریخ‌تیک — تقویم شمسی، تبدیل تاریخ، سن و چک", "url": "https://hesabtick.ir/date/" },
-          { "@type": "ListItem", "position": 6, "name": "دُنگ‌تیک — تقسیم دُنگ سفر و دورهمی", "url": "https://hesabtick.ir/dong/" },
-          { "@type": "ListItem", "position": 7, "name": "فاکتور ساز آنلاین", "url": "https://hesabtick.ir/factor/" },
-          { "@type": "ListItem", "position": 8, "name": "محاسبه‌گر حقوق قانون کار، عیدی و سنوات", "url": "https://hesabtick.ir/kar/" }
+          { "@type": "ListItem", "position": 1,  "name": "محاسبه‌گر طلا و سکه", "url": "https://hesabtick.ir/gold/" },
+          { "@type": "ListItem", "position": 2,  "name": "تبدیل رهن و اجاره و کمیسیون املاک", "url": "https://hesabtick.ir/rahn/" },
+          { "@type": "ListItem", "position": 3,  "name": "وام بانکی و خرید قسطی", "url": "https://hesabtick.ir/ghesti/" },
+          { "@type": "ListItem", "position": 4,  "name": "بانک‌تیک — ابزار شماره کارت، شبا و سود سپرده", "url": "https://hesabtick.ir/bank/" },
+          { "@type": "ListItem", "position": 5,  "name": "تایم‌تیک — ساعت دقیق ایران، کره زمین زنده، فارکس و بورس ۱۴۰۵", "url": "https://hesabtick.ir/time/" },
+          { "@type": "ListItem", "position": 6,  "name": "تاریخ‌تیک — تقویم شمسی، تبدیل تاریخ، سن دقیق و چک صیادی", "url": "https://hesabtick.ir/date/" },
+          { "@type": "ListItem", "position": 7,  "name": "دُنگ‌تیک — محاسبه دُنگ سفر، ویلا و دورهمی با کارت عکس", "url": "https://hesabtick.ir/dong/" },
+          { "@type": "ListItem", "position": 8,  "name": "فاکتور ساز آنلاین و پیش‌فاکتور", "url": "https://hesabtick.ir/factor/" },
+          { "@type": "ListItem", "position": 9,  "name": "قانون کار — حقوق، اضافه‌کاری، عیدی، سنوات و بیمه", "url": "https://hesabtick.ir/kar/" },
+          { "@type": "ListItem", "position": 10, "name": "سلامت‌تیک — محاسبه BMI، کالری، وزن ایده‌آل و آب بدن", "url": "https://hesabtick.ir/health/" },
+          { "@type": "ListItem", "position": 11, "name": "کد‌تیک — ساخت رایگان QR کد وای‌فای، لینک و کارت ویزیت", "url": "https://hesabtick.ir/qr/" },
+          { "@type": "ListItem", "position": 12, "name": "مدیا‌تیک — عکس ۳×۴ و لاتاری، واترمارک کارت ملی و تبدیل عکس به PDF", "url": "https://hesabtick.ir/media/" }
         ]
       },
       {
@@ -73,18 +104,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "آیا استفاده از ابزارهای حساب‌تیک رایگان است و نیاز به ثبت‌نام دارد؟",
+            "name": "آیا تمام ابزارهای حساب‌تیک رایگان و بدون محدودیت هستند؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "بله؛ تمام ابزارهای حساب‌تیک کاملاً رایگان هستند و بدون نیاز به ثبت‌نام، ورود شماره موبایل یا نصب برنامه روی گوشی و کامپیوتر اجرا می‌شوند."
+              "text": "بله؛ هر ۱۲ ابزار حساب‌تیک به همراه تمامی خروجی‌های باکیفیت (عکس PNG، فایل PDF، اکسل CSV و کد QR) کاملاً رایگان، بدون محدودیت تعداد استفاده و بدون نیاز به ثبت‌نام یا ورود شماره موبایل هستند."
             }
           },
           {
             "@type": "Question",
-            "name": "آیا اطلاعات مالی و فاکتورهای من روی سرور ذخیره می‌شود؟",
+            "name": "آیا اطلاعات مالی، عکس مدارک یا فاکتورهای ما روی سرور حساب‌تیک ذخیره می‌شود؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "خیر؛ تمام پردازش‌ها و محاسبات به‌صورت کامل داخل مرورگر دستگاه شما انجام می‌شود و هیچ اطلاعات مالی یا شخصی به سرور ارسال نمی‌گردد."
+              "text": "خیر، به هیچ عنوان؛ تمام محاسبات و پردازش‌های تصویری ۱۰۰ درصد به‌صورت محلی داخل مرورگر دستگاه خود شما انجام می‌شود و هیچ داده‌ای به سرور ارسال نمی‌گردد. به همین دلیل، برای نگهداری بلندمدت یا انتقال اطلاعات (مانند سفرهای دُنگ‌تیک یا فاکتورها) باید خودتان خروجی بگیرید یا از دکمه بکاپ استفاده کنید."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "آیا می‌توانم حساب‌تیک را مثل یک اپلیکیشن روی گوشی نصب کنم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "بله؛ حساب‌تیک به‌صورت وب‌اپلیکیشن پیشرونده (PWA) طراحی شده است و در کروم اندروید و سافاری آیفون با گزینه Add to Home Screen مانند یک اپلیکیشن سبک و تمام‌صفحه روی صفحه گوشی شما قرار می‌گیرد."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چرا باید بعد از دریافت نتایج، اعداد نهایی را در معاملات رسمی مجدداً بررسی کنیم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ابزارهای حساب‌تیک با فرمول‌های استاندارد و دقیق ریاضی پیاده‌سازی شده‌اند، اما چون قوانین مالیاتی، بخشنامه‌های سالانه، نرخ‌های بانکی و شرایط قراردادها ممکن است متغیر باشند، خروجی ابزارها صرفاً کمکی و تخمینی است و جایگزین مشاوره رسمی حقوقی، مالی یا پزشکی نیست."
             }
           }
         ]
@@ -94,121 +141,135 @@
   </script>
 
   <style>
+    @view-transition { navigation: auto; }
     * { font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
       background-color: #050811;
       color: #F8FAFC;
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
-    /* Ambient Apple-Style Moving Aurora */
-    .aurora-wrap {
-      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-    }
-    .aurora-orb {
-      position: absolute; border-radius: 9999px; filter: blur(110px); opacity: 0.28;
-      will-change: transform;
-    }
-    .orb-1 { width: 520px; height: 520px; top: -140px; right: -80px; background: radial-gradient(circle, #10B981, transparent 70%); animation: floatOrb1 16s ease-in-out infinite alternate; }
-    .orb-2 { width: 560px; height: 560px; top: 80px; left: -140px; background: radial-gradient(circle, #38BDF8, transparent 70%); animation: floatOrb2 20s ease-in-out infinite alternate; }
-    .orb-3 { width: 460px; height: 460px; bottom: -160px; right: 28%; background: radial-gradient(circle, #A855F7, transparent 70%); opacity: 0.18; animation: floatOrb1 22s ease-in-out infinite alternate-reverse; }
-    @keyframes floatOrb1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-45px, 35px) scale(1.08); } }
-    @keyframes floatOrb2 { from { transform: translate(0, 0) scale(1); } to { transform: translate(55px, -30px) scale(1.1); } }
+    /* ==================== CINEMATIC AURORA & CONSTELLATION CANVAS ==================== */
+    .aurora-wrap { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+    .aurora-orb { position: absolute; border-radius: 9999px; filter: blur(115px); will-change: transform; }
+    .orb-1 { width: 560px; height: 560px; top: -180px; right: -100px; opacity: 0.28; background: radial-gradient(circle, #10B981, transparent 70%); animation: floatOrb1 16s ease-in-out infinite alternate; }
+    .orb-2 { width: 600px; height: 600px; top: 60px; left: -160px; opacity: 0.25; background: radial-gradient(circle, #38BDF8, transparent 70%); animation: floatOrb2 20s ease-in-out infinite alternate; }
+    .orb-3 { width: 500px; height: 500px; bottom: -180px; right: 26%; opacity: 0.16; background: radial-gradient(circle, #A855F7, transparent 70%); animation: floatOrb1 22s ease-in-out infinite alternate-reverse; }
+    @keyframes floatOrb1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-45px, 36px) scale(1.09); } }
+    @keyframes floatOrb2 { from { transform: translate(0, 0) scale(1); } to { transform: translate(54px, -32px) scale(1.11); } }
+
+    #constellationCanvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.42; }
 
     .subtle-grid {
       background-image:
         linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
-      background-size: 44px 44px;
+      background-size: 46px 46px;
     }
 
+    /* ==================== SMOOTH PAGE TRANSITION CURTAIN ==================== */
+    #pageCurtain {
+      position: fixed; inset: 0; z-index: 120; pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.16), rgba(5, 8, 17, 0.98) 65%);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      opacity: 0; transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    }
+    #pageCurtain.active { opacity: 1; pointer-events: auto; }
+
+    /* ==================== BRAND LOGO & PREMIUM COMPONENTS ==================== */
     .num-bidi { unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+
     .glass-nav {
-      background: rgba(5, 8, 17, 0.72);
+      background: rgba(5, 8, 17, 0.78);
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.085);
     }
 
-    /* Apple-like Glass Bento Card */
+    @keyframes logoStroke {
+      0% { stroke-dashoffset: 32; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .brand-tick-path { stroke-dasharray: 32; stroke-dashoffset: 0; animation: logoStroke 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-gradient-text {
+      background: linear-gradient(270deg, #34D399, #38BDF8, #C084FC, #34D399);
+      background-size: 260% 260%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: gradientShift 9s ease infinite;
+    }
+
     .bento-card {
       position: relative;
-      background: linear-gradient(165deg, rgba(17, 25, 46, 0.84), rgba(9, 14, 28, 0.92));
+      background: linear-gradient(164deg, rgba(16, 25, 46, 0.88), rgba(8, 13, 27, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.085);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.32s ease;
     }
     .bento-card::before {
       content: ''; position: absolute; inset: 0; border-radius: inherit;
-      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--glow, rgba(56, 189, 248, 0.14)), transparent 65%);
-      opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--glow, rgba(56, 189, 248, 0.14)), transparent 65%);
+      opacity: 0; transition: opacity 0.32s ease; pointer-events: none;
     }
     .bento-card:hover::before { opacity: 1; }
     .bento-card:hover {
       transform: translateY(-5px);
       border-color: var(--ring, rgba(255, 255, 255, 0.22));
-      box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: 0 26px 56px -22px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    /* Apple-style Scroll Reveal Transitions */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px) scale(0.985);
-      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Hero Floating Visual Deck */
     .hero-deck {
-      background: linear-gradient(180deg, rgba(16, 24, 45, 0.78), rgba(7, 11, 22, 0.90));
+      background: linear-gradient(180deg, rgba(15, 23, 44, 0.82), rgba(7, 11, 22, 0.92));
       border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: 0 40px 90px -28px rgba(0, 0, 0, 0.90), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      box-shadow: 0 38px 90px -28px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px) scale(0.985);
+      transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
 
     .cat-btn { transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
-    .cat-btn.active {
-      background: #FFFFFF;
-      color: #050811;
-      box-shadow: 0 8px 24px -6px rgba(255, 255, 255, 0.28);
-    }
+    .cat-btn.active { background: #FFFFFF; color: #050811; box-shadow: 0 8px 24px -6px rgba(255, 255, 255, 0.28); }
     .cat-btn:not(.active) { color: #94A3B8; }
     .cat-btn:not(.active):hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
 
     .search-pill {
-      background: rgba(12, 19, 36, 0.90);
+      background: rgba(11, 18, 36, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.12);
       transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .search-pill:focus-within {
-      border-color: rgba(52, 211, 153, 0.75);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
-    }
+    .search-pill:focus-within { border-color: rgba(52, 211, 153, 0.78); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15); }
 
-    .mini-link {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      transition: all 0.18s ease;
-    }
-    .mini-link:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-    }
+    .mini-link { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.18s ease; }
+    .mini-link:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
 
-    @keyframes scrollBounce {
-      0%, 100% { transform: translateY(0); opacity: 0.6; }
-      50% { transform: translateY(6px); opacity: 1; }
-    }
-    .scroll-cue { animation: scrollBounce 2.1s ease-in-out infinite; }
+    .legal-tab { transition: all 0.18s ease; }
+    .legal-tab.active { background: linear-gradient(135deg, #34D399, #38BDF8); color: #050811; }
+    .legal-tab:not(.active) { color: #CBD5E1; background: rgba(255,255,255,0.05); }
+    .legal-tab:not(.active):hover { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+
+    @keyframes scrollBounce { 0%, 100% { transform: translateY(0); opacity: 0.65; } 50% { transform: translateY(6px); opacity: 1; } }
+    .scroll-cue { animation: scrollBounce 2.2s ease-in-out infinite; }
 
     details summary { list-style: none; cursor: pointer; }
     details summary::-webkit-details-marker { display: none; }
     details[open] .faq-arrow { transform: rotate(180deg); }
     .faq-arrow { transition: transform 0.22s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .hero-gradient-text, .scroll-cue, .brand-tick-path { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      #constellationCanvas { display: none; }
+    }
 
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #050811; }
@@ -217,443 +278,574 @@
 </head>
 <body class="subtle-grid selection:bg-emerald-500/30 selection:text-emerald-100">
 
-  <!-- Ambient Moving Aurora Background -->
+  <!-- Ambient Moving Aurora + Lightweight Interactive Constellation Canvas -->
   <div class="aurora-wrap" aria-hidden="true">
     <div class="aurora-orb orb-1"></div>
     <div class="aurora-orb orb-2"></div>
     <div class="aurora-orb orb-3"></div>
   </div>
+  <canvas id="constellationCanvas" aria-hidden="true"></canvas>
 
-  <!-- ==================== ULTRA-CLEAN FLOATING NAVBAR ==================== -->
+  <!-- Smooth Branded Page Transition Curtain -->
+  <div id="pageCurtain" aria-hidden="true">
+    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-400 to-sky-400 p-[2px] shadow-2xl shadow-emerald-500/30 animate-pulse">
+      <div class="w-full h-full rounded-[14px] bg-[#050811] flex items-center justify-center">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div id="curtainLabel" class="text-xs font-black text-emerald-200 tracking-wide">در حال ورود به ابزار...</div>
+  </div>
+
+  <!-- ==================== EXECUTIVE STICKY NAVBAR ==================== -->
   <header class="sticky top-0 z-40 glass-nav">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo -->
-      <a href="./" class="inline-flex items-center gap-2.5 group shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-400 to-sky-400 p-[1.5px] shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Premium Brand Logo -->
+      <a href="./" class="inline-flex items-center gap-2.5 group shrink-0" aria-label="حساب‌تیک — صفحه اصلی">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-400 to-sky-400 p-[1.5px] shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition">
           <div class="w-full h-full rounded-[10.5px] bg-[#050811] flex items-center justify-center">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M5 13l4 4L19 7" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+              <path class="brand-tick-path" d="M5 13l4 4L19 7" stroke="url(#htLogoGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs><linearGradient id="htLogoGrad" x1="5" y1="7" x2="19" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#34D399"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
             </svg>
           </div>
         </div>
-        <div class="leading-tight">
-          <div class="text-sm font-black text-white tracking-tight">حساب‌تیک</div>
-          <div dir="ltr" class="num-bidi text-[10px] font-bold text-slate-400">hesabtick.ir</div>
+        <div class="leading-tight text-right">
+          <div class="text-[15px] font-black text-white tracking-tight">حساب‌تیک</div>
+          <div dir="ltr" class="num-bidi text-[10px] font-bold text-emerald-300/90">hesabtick.ir</div>
         </div>
       </a>
 
-      <!-- Minimal Center Links -->
-      <nav aria-label="منوی اصلی" class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-300">
-        <a href="#tools" class="hover:text-white transition">ابزارها</a>
-        <a href="#features" class="hover:text-white transition">ویژگی‌ها</a>
-        <a href="#about" class="hover:text-white transition">درباره پروژه</a>
+      <!-- Clean Center Nav -->
+      <nav aria-label="منوی اصلی حساب‌تیک" class="hidden lg:flex items-center gap-6 text-xs font-bold text-slate-300">
+        <a href="#tools" class="hover:text-white transition">۱۲ ابزار</a>
+        <a href="#why-us" class="hover:text-white transition">امنیت و ویژگی‌ها</a>
+        <a href="#about" class="hover:text-white transition">درباره حساب‌تیک</a>
         <a href="#faq" class="hover:text-white transition">سوالات متداول</a>
         <a href="#contact" class="hover:text-white transition">ارتباط با ما</a>
       </nav>
 
-      <!-- Single Crisp Properly-Formatted Live Tehran Date & Clock Pill -->
-      <a href="./time/" title="مشاهده تایم‌تیک" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.10] border border-white/10 text-[11px] transition shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="navDate" class="hidden sm:inline font-bold text-slate-200">---</span>
-        <span class="hidden sm:inline text-slate-600">|</span>
-        <span id="navClock" dir="ltr" class="num-bidi font-black text-sky-300">00:00</span>
-      </a>
+      <!-- Right Controls: Command Palette Trigger + Live Tehran Clock -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openCmdModal()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 text-[11px] font-bold text-slate-300 hover:text-white transition" title="جست‌وجوی سریع (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="hidden sm:inline">جست‌وجوی سریع</span>
+          <kbd dir="ltr" class="hidden md:inline-block px-1.5 py-0.5 rounded bg-slate-900 border border-white/15 text-[9.5px] font-black text-slate-400">Ctrl K</kbd>
+        </button>
+
+        <a href="./time/" data-transition-label="تایم‌تیک — ساعت دقیق ایران و فارکس" title="ساعت دقیق ایران — ورود به تایم‌تیک" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 text-[11px] transition shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="navDate" class="hidden xl:inline font-bold text-slate-200">---</span>
+          <span class="hidden xl:inline text-slate-600">|</span>
+          <span id="navClock" dir="ltr" class="num-bidi font-black text-sky-300">00:00</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- ========================================================================= -->
-    <!-- ACT 1: FULL-SCREEN CINEMATIC APPLE-STYLE HERO                             -->
+    <!-- ACT 1: FLAGSHIP BRAND HERO + LIVE TELEMETRY DECK                          -->
     <!-- ========================================================================= -->
-    <section class="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 sm:px-6 pt-10 pb-12 max-w-6xl mx-auto">
-      <div class="text-center max-w-3xl mx-auto space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-bold text-slate-200">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>نسل جدید ابزارهای آنلاین فارسی • سریع، رایگان و بدون نیاز به ثبت‌نام</span>
+    <section class="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 sm:px-6 pt-10 pb-12 max-w-7xl mx-auto">
+      <div class="text-center max-w-4xl mx-auto space-y-6">
+
+        <!-- Signature Illuminated Hero Brand Badge -->
+        <div class="inline-flex flex-col items-center gap-3">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[11.5px] font-extrabold text-emerald-200 shadow-lg shadow-emerald-500/10">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>۱۲ ابزار تخصصی فارسی • کاملاً رایگان، بدون محدودیت و ۱۰۰٪ محلی روی مرورگر شما</span>
+          </div>
         </div>
 
-        <h1 class="text-4xl sm:text-6xl font-black text-white leading-[1.24] tracking-tight">
+        <h1 class="text-4xl sm:text-6xl lg:text-[4.1rem] font-black text-white leading-[1.22] tracking-tight">
           دقتِ مهندسی در
-          <span class="bg-gradient-to-l from-emerald-300 via-sky-300 to-purple-300 bg-clip-text text-transparent">حساب‌وکتابِ هر روز</span>
+          <span class="hero-gradient-text">حساب‌وکتابِ هر روز</span>
         </h1>
 
-        <p class="text-sm sm:text-[16px] text-slate-300/90 leading-relaxed max-w-2xl mx-auto font-normal">
-          هشت ابزار تخصصی مالی، املاک، زمان، تقویم و کسب‌وکار؛ بدون تبلیغات مزاحم و با پردازش کاملاً امن داخل مرورگر خودت.
+        <p class="text-sm sm:text-[17px] text-slate-300/95 leading-8 max-w-2xl mx-auto font-normal">
+          به‌جای باز کردن ده سایت شلوغ و پر از تبلیغ، همه ابزارهای <strong>مالی، املاک، بانکی، زمان، کسب‌وکار، سلامت و رسانه</strong> را در یک پلتفرم یکپارچه، فوق‌سریع و امن داشته باش—بدون ثبت‌نام، بدون ذخیره روی سرور.
         </p>
 
-        <!-- Primary Apple-Style CTAs -->
+        <!-- Primary Action Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <a href="#tools" class="px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-[#050811] font-black text-xs sm:text-sm shadow-xl shadow-white/10 transition flex items-center gap-2">
-            <span>مشاهده ۸ ابزار حساب‌تیک</span>
+          <a href="#tools" class="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-emerald-400 to-sky-400 hover:opacity-95 text-[#050811] font-black text-xs sm:text-sm shadow-xl shadow-emerald-500/20 transition flex items-center gap-2">
+            <span>کاوش در ۱۲ ابزار حساب‌تیک</span>
             <span>↓</span>
           </a>
-          <a href="#features" class="px-6 py-3.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-bold text-xs sm:text-sm transition">
-            چرا حساب‌تیک؟
-          </a>
+          <button type="button" onclick="openCmdModal()" class="px-6 py-3.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2">
+            <span>⚡ پیدا کردن سریع ابزار</span>
+            <kbd dir="ltr" class="hidden sm:inline px-1.5 py-0.5 rounded bg-black/40 border border-white/15 text-[10px] text-slate-300">/</kbd>
+          </button>
+          <button id="heroInstallBtn" type="button" onclick="triggerPwaInstall()" class="hidden px-5 py-3.5 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 font-extrabold text-xs sm:text-sm transition">
+            📲 نصب وب‌اپ حساب‌تیک
+          </button>
         </div>
       </div>
 
-      <!-- Visual Glass Product Preview Deck (Symmetrical 4-Tile Live Showcase!) -->
-      <div class="w-full max-w-4xl mt-12 sm:mt-14 hero-deck rounded-[2rem] p-4 sm:p-5">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <!-- Preview Tile 1: Live Iran Time -->
-          <a href="./time/" class="group p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-900/90 border border-white/[0.07] hover:border-sky-400/40 transition flex flex-col justify-between gap-3">
+      <!-- ULTRA-MINIMAL AUTHENTIC GLASS PREVIEW DECK (SINGLE SLEEK ROW — APPLE PRESTIGE!) -->
+      <div class="w-full max-w-4xl mt-10 sm:mt-12 hero-deck rounded-[2rem] p-3.5 sm:p-4 space-y-3">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-right">
+
+          <!-- Tile 1: Refined Minimal Live Iran Clock -->
+          <a href="./time/" data-transition-label="تایم‌تیک — ساعت دقیق ایران و فارکس" class="group p-4 rounded-2xl bg-slate-950/75 hover:bg-slate-900/95 border border-white/[0.08] hover:border-sky-400/45 transition flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between">
-              <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/25 text-sky-300 flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </span>
-              <span class="text-[10px] font-bold text-emerald-300 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>زنده</span>
+              <span class="text-[10px] font-bold text-emerald-300 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>تهران • زنده</span>
             </div>
-            <div>
-              <div id="heroClock" dir="ltr" class="num-bidi text-xl sm:text-2xl font-black text-white tracking-wider">00:00:00</div>
-              <div id="heroForexMini" class="text-[10.5px] text-slate-400 mt-0.5 truncate">ساعت ایران و فارکس</div>
+            <div class="space-y-0.5">
+              <div dir="ltr" class="num-bidi flex items-baseline justify-end gap-0.5">
+                <span id="heroClockHM" class="text-xl sm:text-2xl font-black text-white tracking-wider">00:00</span>
+                <span id="heroClockSec" class="text-xs font-extrabold text-sky-300/90">:00</span>
+              </div>
+              <div id="heroMarketMini" class="text-[10.5px] text-slate-400 truncate">ساعت ایران، کره و فارکس</div>
             </div>
           </a>
 
-          <!-- Preview Tile 2: Today Clean Persian Date -->
-          <a href="./date/" class="group p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-900/90 border border-white/[0.07] hover:border-purple-400/40 transition flex flex-col justify-between gap-3">
+          <!-- Tile 2: Refined Minimal Live Persian Date -->
+          <a href="./date/" data-transition-label="تاریخ‌تیک — تقویم شمسی، سن و فال حافظ" class="group p-4 rounded-2xl bg-slate-950/75 hover:bg-slate-900/95 border border-white/[0.08] hover:border-purple-400/45 transition flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between">
-              <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="w-8 h-8 rounded-xl bg-purple-500/15 border border-purple-400/25 text-purple-300 flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </span>
-              <span class="text-[10px] font-bold text-purple-300">تاریخ‌تیک</span>
+              <span id="heroOccasionMini" class="text-[10px] font-bold text-purple-300 truncate max-w-[105px]">تاریخ‌تیک</span>
             </div>
-            <div>
+            <div class="space-y-0.5">
               <div id="heroJalaliDay" class="text-sm sm:text-[15px] font-black text-white truncate">---</div>
-              <div id="heroGregSub" dir="ltr" class="num-bidi text-[10.5px] text-slate-400 mt-0.5">---</div>
+              <div class="flex items-center gap-1.5 text-[10px] text-slate-400 truncate">
+                <span id="heroGregSub" dir="ltr" class="num-bidi">---</span>
+                <span>•</span>
+                <span id="heroHijriSub" class="truncate">---</span>
+              </div>
             </div>
           </a>
 
-          <!-- Preview Tile 3: Gold & Real Estate -->
-          <a href="./rahn/" class="group p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-900/90 border border-white/[0.07] hover:border-amber-400/40 transition flex flex-col justify-between gap-3">
+          <!-- Tile 3: Minimal Quick Launchers -->
+          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/[0.08] flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between">
-              <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>
+              <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/25 text-amber-300 flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </span>
-              <span class="text-[10px] font-bold text-amber-300">املاک و طلا</span>
+              <span class="text-[10px] font-bold text-amber-300">دسترسی سریع</span>
             </div>
-            <div>
-              <div class="text-sm sm:text-[15px] font-black text-white">رهن، اجاره و کمیسیون</div>
-              <div class="text-[10.5px] text-slate-400 mt-0.5">جدول ۵ حالته + خروجی عکس</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="./date/#hafez" data-transition-label="فال حافظ شب یلدا" class="mini-link px-2 py-1 rounded-lg text-[10.5px] font-bold text-rose-200 text-center truncate">🍉 فال حافظ</a>
+              <a href="./gold/" data-transition-label="طلا و سکه" class="mini-link px-2 py-1 rounded-lg text-[10.5px] font-bold text-amber-200 text-center truncate">طلا و سکه</a>
+              <a href="./dong/" data-transition-label="دُنگ‌تیک سفر" class="mini-link px-2 py-1 rounded-lg text-[10.5px] font-bold text-emerald-200 text-center truncate">دُنگ سفر</a>
+              <a href="./media/" data-transition-label="عکس ۳×۴ و PDF" class="mini-link px-2 py-1 rounded-lg text-[10.5px] font-bold text-sky-200 text-center truncate">عکس ۳×۴</a>
             </div>
-          </a>
+          </div>
 
-          <!-- Preview Tile 4: Business & Finance -->
-          <a href="./factor/" class="group p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-900/90 border border-white/[0.07] hover:border-emerald-400/40 transition flex flex-col justify-between gap-3">
+          <!-- Tile 4: Minimal Zero-Server Privacy -->
+          <a href="#why-us" class="group p-4 rounded-2xl bg-slate-950/75 hover:bg-slate-900/95 border border-white/[0.08] hover:border-emerald-400/45 transition flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between">
-              <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </span>
-              <span class="text-[10px] font-bold text-emerald-300">کسب‌وکار</span>
+              <span class="text-[10px] font-bold text-emerald-300">صفر آپلود</span>
             </div>
-            <div>
-              <div class="text-sm sm:text-[15px] font-black text-white">فاکتور، دُنگ و وام</div>
-              <div class="text-[10.5px] text-slate-400 mt-0.5">آماده ارسال در واتساپ و چاپ</div>
+            <div class="space-y-0.5">
+              <div class="text-sm sm:text-[15px] font-black text-white">امنیت ۱۰۰٪ محلی</div>
+              <div class="text-[10.5px] text-slate-400 truncate">اجرای کامل روی دستگاه خودت</div>
             </div>
           </a>
         </div>
+
+        <!-- Smart Recently Visited Tools Strip -->
+        <div id="recentStrip" class="hidden pt-2.5 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-extrabold text-slate-400 ml-1">آخرین ابزارهای شما:</span>
+            <div id="recentChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <button type="button" onclick="clearRecentTools()" class="text-[10px] text-slate-500 hover:text-rose-300 font-bold transition">پاک کردن سابقه</button>
+        </div>
       </div>
 
-      <!-- Subtle Scroll Down Cue -->
-      <a href="#tools" class="scroll-cue mt-10 inline-flex flex-col items-center gap-1 text-[11px] font-bold text-slate-400 hover:text-white transition">
-        <span>برای دیدن ابزارها اسکرول کنید</span>
+      <!-- Subtle Scroll Cue -->
+      <a href="#tools" class="scroll-cue mt-9 inline-flex flex-col items-center gap-1 text-[11px] font-bold text-slate-400 hover:text-white transition">
+        <span>مشاهده هر ۱۲ ابزار</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </a>
     </section>
 
     <!-- ========================================================================= -->
-    <!-- ACT 2: SCROLL-REVEAL TOOLS SHOWCASE (CLEAN SEARCH + 8 SYMMETRICAL CARDS)  -->
+    <!-- ACT 2: ALL 12 TOOLS DIRECTORY (SMART FILTER + SYMMETRICAL 4x3 / 3x4 GRID) -->
     <!-- ========================================================================= -->
-    <section id="tools" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 space-y-8 border-t border-white/[0.06]">
-      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="space-y-2">
-          <div class="text-xs font-extrabold text-emerald-300 tracking-wide">مجموعه ابزارهای حساب‌تیک</div>
-          <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">یک ابزار انتخاب کن، در ثانیه جواب بگیر.</h2>
+    <section id="tools" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 space-y-8 border-t border-white/[0.06]">
+      <div class="reveal flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+        <div class="space-y-2 text-right">
+          <div class="text-xs font-extrabold text-emerald-300 tracking-wide">مجموعه کامل ابزارهای حساب‌تیک</div>
+          <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">۱۲ ابزار تخصصی؛ انتخاب کن و در ثانیه جواب بگیر.</h2>
         </div>
 
-        <!-- Clean Minimal Search + Category Segmented Bar -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+        <!-- Search + 5 Category Filter Bar -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full xl:w-auto">
           <div class="search-pill rounded-2xl px-3.5 h-11 flex items-center gap-2 sm:w-64">
             <svg class="text-slate-400 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="toolSearch" type="text" dir="rtl" autocomplete="off"
-              placeholder="جست‌وجوی سریع ابزار..."
-              oninput="filterTools()"
-              class="w-full bg-transparent text-xs font-bold text-white placeholder:text-slate-500 outline-none" />
+            <input id="toolSearch" type="text" dir="rtl" autocomplete="off" value="" placeholder="جست‌وجو: لاتاری، شبا، چک، طلا..." oninput="filterTools()" class="w-full bg-transparent text-xs font-bold text-white placeholder:text-slate-500 outline-none" />
             <button id="clearSearchBtn" type="button" onclick="clearSearch()" class="hidden text-[11px] font-bold text-slate-400 hover:text-white">✕</button>
           </div>
 
           <div class="inline-flex items-center p-1 rounded-2xl bg-white/[0.04] border border-white/10 text-[11px] font-extrabold overflow-x-auto">
-            <button id="cat-all" type="button" onclick="setCategory('all')" class="cat-btn active px-3.5 py-2 rounded-xl whitespace-nowrap">همه (۸)</button>
-            <button id="cat-finance" type="button" onclick="setCategory('finance')" class="cat-btn px-3.5 py-2 rounded-xl whitespace-nowrap">مالی و املاک</button>
-            <button id="cat-time" type="button" onclick="setCategory('time')" class="cat-btn px-3.5 py-2 rounded-xl whitespace-nowrap">زمان و تاریخ</button>
-            <button id="cat-business" type="button" onclick="setCategory('business')" class="cat-btn px-3.5 py-2 rounded-xl whitespace-nowrap">کسب‌وکار</button>
+            <button id="cat-all" type="button" onclick="setCategory('all')" class="cat-btn active px-3 py-2 rounded-xl whitespace-nowrap">همه (۱۲)</button>
+            <button id="cat-finance" type="button" onclick="setCategory('finance')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">مالی و بانکی</button>
+            <button id="cat-business" type="button" onclick="setCategory('business')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">کسب‌وکار</button>
+            <button id="cat-time" type="button" onclick="setCategory('time')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">زمان و تاریخ</button>
+            <button id="cat-life" type="button" onclick="setCategory('life')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">سلامت و رسانه</button>
           </div>
         </div>
       </div>
 
-      <!-- 8 Clean Symmetrical Cards with Crisp Vector SVG Icons -->
-      <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      <!-- Mathematically Symmetrical Grid: 1 col mobile | 2 cols tablet | 3 cols laptop | 4 cols wide desktop -->
+      <div id="cardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
-      <div id="emptySearchState" class="hidden p-12 rounded-3xl bg-slate-950/80 border border-white/10 text-center space-y-3">
-        <div class="text-sm font-black text-white">موردی مطابق جست‌وجوی شما پیدا نشد.</div>
-        <button type="button" onclick="clearSearch()" class="px-5 py-2 rounded-xl bg-white text-[#050811] font-black text-xs">نمایش همه ابزارها</button>
+      <div id="emptySearchState" class="hidden p-12 rounded-3xl bg-slate-950/85 border border-white/10 text-center space-y-3">
+        <div class="text-sm font-black text-white">ابزاری مطابق جست‌وجوی شما پیدا نشد.</div>
+        <button type="button" onclick="clearSearch()" class="px-5 py-2 rounded-xl bg-white text-[#050811] font-black text-xs">نمایش هر ۱۲ ابزار</button>
       </div>
     </section>
 
     <!-- ========================================================================= -->
-    <!-- ACT 3: APPLE-STYLE BENTO CAPABILITIES SHOWCASE                            -->
+    <!-- ACT 3: BRAND ENGINEERING PILLARS + DATA OWNERSHIP & PWA EXPERIENCE        -->
     <!-- ========================================================================= -->
-    <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 space-y-10 border-t border-white/[0.06]">
+    <section id="why-us" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 space-y-10 border-t border-white/[0.06]">
       <div class="reveal text-center max-w-2xl mx-auto space-y-2.5">
-        <div class="text-xs font-extrabold text-sky-300">طراحی‌شده با وسواس</div>
-        <h2 class="text-2xl sm:text-4xl font-black text-white">ساده در ظاهر. قدرتمند در باطن.</h2>
-        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">تمام جزئیات حساب‌تیک طوری ساخته شده که بدون سردرگمی، سریع‌ترین و دقیق‌ترین نتیجه را تحویل بگیری.</p>
+        <div class="text-xs font-extrabold text-sky-300">معماری و استانداردهای برند حساب‌تیک</div>
+        <h2 class="text-2xl sm:text-4xl font-black text-white">ساخته‌شده برای سرعت، امنیت و شفافیت.</h2>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">چهار تعهد غیرقابل مذاکره که در تک‌تک ابزارهای حساب‌تیک رعایت شده است:</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        <!-- Bento Big 1 (7 cols) -->
-        <div class="reveal md:col-span-7 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6 overflow-hidden" style="--glow:rgba(16,185,129,0.16);--ring:rgba(52,211,153,0.38);">
-          <div class="space-y-3 max-w-lg">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 text-right">
+        <!-- Pillar 1: 100% Local Processing + User Backup Ownership (7 cols) -->
+        <div class="reveal md:col-span-7 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-5" style="--glow:rgba(16,185,129,0.16);--ring:rgba(52,211,153,0.40);">
+          <div class="space-y-3">
             <span class="inline-flex w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 items-center justify-center">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </span>
-            <h3 class="text-xl sm:text-2xl font-black text-white">حریم خصوصی ۱۰۰٪ داخل مرورگر خودت</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              وقتی فاکتور صادر می‌کنی، حقوق حسابت رو چک می‌کنی یا دُنگ سفر می‌بندی، هیچ عددی به هیچ سروری ارسال نمیشه. تمام پردازش‌ها به‌صورت محلی (Client-Side) روی گوشی یا کامپیوتر خودت اجرا میشه.
+            <h3 class="text-xl sm:text-2xl font-black text-white">صفر ذخیره‌سازی در سرور — مالکیت کامل داده‌ها با خودِ شماست</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-7">
+              در حساب‌تیک هیچ دیتابیس کاربری برای جمع‌آوری عکس کارت ملی، شماره کارت، فاکتور فروش یا حقوق شما وجود ندارد. تمام پردازش‌ها مستقیماً داخل حافظه مرورگر دستگاه شما انجام می‌شود. به همین دلیل، برای نگهداری بلندمدت اطلاعات (مثل سفرهای دُنگ‌تیک، فاکتورها یا آلارم‌ها) یا انتقال به گوشی جدید، کافی است از <strong>دکمه بکاپ و خروجی (JSON / PNG / PDF)</strong> خود ابزار استفاده کرده و فایل را نزد خود ذخیره کنید.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-emerald-200">
-            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25">بدون نیاز به ثبت‌نام</span>
-            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25">بدون ذخیره در سرور</span>
-            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25">بدون پاپ‌آپ تبلیغاتی</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25">بدون ثبت‌نام و رمز عبور</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25">بدون آپلود مدارک به سرور</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25">قابل استفاده حتی با قطع اینترنت</span>
           </div>
         </div>
 
-        <!-- Bento 2 (5 cols) -->
-        <div class="reveal md:col-span-5 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6" style="--glow:rgba(56,189,248,0.16);--ring:rgba(56,189,248,0.38);">
+        <!-- Pillar 2: Free & Unlimited (5 cols) -->
+        <div class="reveal md:col-span-5 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-5" style="--glow:rgba(56,189,248,0.16);--ring:rgba(56,189,248,0.40);">
           <div class="space-y-3">
             <span class="inline-flex w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/30 text-sky-300 items-center justify-center">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
-            <h3 class="text-xl font-black text-white">کارت عکس HD و فایل اکسل</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              خروجی تصویری شیک و آماده ارسال در واتساپ و تلگرام برای فاکتور فروش، دُنگ سفر، جدول توافق رهن و اجاره، فیش حقوقی و شناسنامه تولد.
+            <h3 class="text-xl font-black text-white">کاملاً رایگان و بدون محدودیت</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-7">
+              نه سقف استفاده روزانه داریم، نه نسخه پولی مخفی و نه واترمارک تبلیغاتی روی مدارک رسمی شما. هرچقدر بخواهید فاکتور بزنید، عکس ۳×۴ و PDF بسازید یا QR کد تولید کنید.
             </p>
           </div>
-          <div class="text-[11px] font-extrabold text-sky-300">PNG باکیفیت • CSV اکسل • کپی متن آماده</div>
+          <div class="text-[11px] font-extrabold text-sky-300">دسترسی آزاد روی موبایل، تبلت و دسکتاپ</div>
         </div>
 
-        <!-- Bento 3 (5 cols) -->
-        <div class="reveal md:col-span-5 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6" style="--glow:rgba(168,85,247,0.16);--ring:rgba(192,132,252,0.38);">
+        <!-- Pillar 3: HD Outputs & Exports (5 cols) -->
+        <div class="reveal md:col-span-5 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-5" style="--glow:rgba(168,85,247,0.16);--ring:rgba(192,132,252,0.40);">
           <div class="space-y-3">
             <span class="inline-flex w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-400/30 text-purple-300 items-center justify-center">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             </span>
-            <h3 class="text-xl font-black text-white">مستقل از VPN و دقیق</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              ساعت ایران، تقویم شمسی، تعطیلات رسمی و سشن‌های فارکس (با تنظیم خودکار DST) حتی با VPN روشن بدون یک ثانیه خطا کار می‌کنند.
+            <h3 class="text-xl font-black text-white">خروجی‌های آماده ارسال و چاپ</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-7">
+              کارت عکس‌های گرافیکی HD برای ارسال در پیام‌رسان‌ها، فایل PDF استاندارد A4، برگه چاپ ۶ تایی عکاسی ۱۰×۱۵، خروجی اکسل (CSV) و کپی متن فرمت‌شده در یک کلیک.
             </p>
           </div>
-          <div class="text-[11px] font-extrabold text-purple-300">قفل‌شده روی Asia/Tehran • کبیسه نجومی دقیق</div>
+          <div class="text-[11px] font-extrabold text-purple-300">PNG باکیفیت • PDF استاندارد • JSON بکاپ</div>
         </div>
 
-        <!-- Bento Big 4 (7 cols) -->
-        <div class="reveal md:col-span-7 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6" style="--glow:rgba(245,158,11,0.15);--ring:rgba(251,191,36,0.38);">
-          <div class="space-y-3 max-w-lg">
+        <!-- Pillar 4: Web App / PWA + VPN-Proof Precision (7 cols) -->
+        <div class="reveal md:col-span-7 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-5" style="--glow:rgba(245,158,11,0.15);--ring:rgba(251,191,36,0.40);">
+          <div class="space-y-3">
             <span class="inline-flex w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-300 items-center justify-center">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             </span>
-            <h3 class="text-xl sm:text-2xl font-black text-white">فرمول‌های شفاف به‌جای جعبه‌سیاه</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              در حساب‌تیک فقط یک عدد نهایی نشان داده نمی‌شود؛ در هر ابزار (از نرخ سود واقعی قسطی گرفته تا جدول توافق رهن و فرمول قانون کار) تمام مراحل، منطق محاسبه و نکات کاربردی به زبان ساده کنار نتیجه می‌آید.
+            <h3 class="text-xl sm:text-2xl font-black text-white">تجربه وب‌اپلیکیشن سبک + فرمول‌های شفاف و دقیق</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-7">
+              حساب‌تیک روی اندروید، آیفون، ویندوز و مک مثل یک اپلیکیشن بومی اجرا می‌شود؛ در هر ابزار به‌جای نمایش یک عدد مبهم، منطق محاسبه، نرخ‌های به‌روز ۱۴۰۵، تبدیل خودکار ساعت جهانی (DST) و نکات کلیدی به زبان ساده در اختیارتان قرار می‌گیرد.
             </p>
           </div>
-          <div class="text-[11px] font-extrabold text-amber-300">مناسب کاربری شخصی، فروشگاه‌های آنلاین، مشاوران املاک و تریدرها</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] font-bold text-amber-200">📲 قابل نصب مانند اپلیکیشن سبک روی موبایل و دسکتاپ</span>
+            <button type="button" onclick="openPwaGuide()" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-[11px] font-black text-amber-200 transition">راهنمای نصب روی گوشی ←</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================= -->
-    <!-- ACT 4: ABOUT THE PROJECT + FAQ + EMAIL-ONLY CONTACT                       -->
+    <!-- ACT 4: BRAND STORY + EMAIL CONTACT + RICH FAQ + CORPORATE LEGAL CENTER    -->
     <!-- ========================================================================= -->
-    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 space-y-12 border-t border-white/[0.06]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- About HesabTick -->
-        <div class="reveal lg:col-span-7 bento-card rounded-[2rem] p-6 sm:p-8 space-y-4 flex flex-col justify-between" style="--glow:rgba(56,189,248,0.12);--ring:rgba(255,255,255,0.18);">
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 space-y-10 border-t border-white/[0.06]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch text-right">
+        <!-- Brand Story -->
+        <div class="reveal lg:col-span-7 bento-card rounded-[2rem] p-6 sm:p-8 space-y-4 flex flex-col justify-between" style="--glow:rgba(56,189,248,0.12);--ring:rgba(255,255,255,0.20);">
           <div class="space-y-3">
-            <div class="text-xs font-extrabold text-emerald-300">درباره پروژه حساب‌تیک</div>
-            <h2 class="text-xl sm:text-2xl font-black text-white">یک جعبه ابزار تمیز، برای اینکه برای هر محاسبه ساده ۱۰ سایت مختلف باز نکنی!</h2>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              ایده <strong>حساب‌تیک (HesabTick)</strong> از یک نیاز واقعی و روزمره شکل گرفت: برای محاسبه اجرت طلا، تبدیل رهن و اجاره، تقسیم دُنگ سفر، چک کردن ساعت فارکس یا تبدیل تاریخ و محاسبه سررسید چک، همیشه مجبور بودیم سراغ سایت‌های شلوغ، کند و پر از تبلیغات برویم.
+            <div class="text-xs font-extrabold text-emerald-300">درباره برند حساب‌تیک</div>
+            <h2 class="text-xl sm:text-2xl font-black text-white leading-snug">استاندارد جدید ابزارهای وب فارسی: سبک، دقیق و بی‌حاشیه.</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-7">
+              <strong>حساب‌تیک (HesabTick)</strong> با یک هدف مشخص متولد شد: جایگزین کردن سایت‌های پراکنده، کند و پر از تبلیغات مزاحم با یک پلتفرم منسجم، مدرن و مهندسی‌شده. از محاسبه اجرت طلا و تبدیل رهن و اجاره گرفته تا ساعت تمام‌صفحه شرکتی، دُنگ سفر، فاکتور فروش، واترمارک امنیتی روی کارت ملی و ساخت عکس لاتاری—همه با یک زبان طراحی واحد و بدون کوچک‌ترین مزاحمتی در دسترس شماست.
             </p>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              هدف ما در حساب‌تیک ساخت یک پلتفرم یکپارچه، فوق‌العاده سبک، زیبا و دقیق است که به‌مرور ابزارهای کاربردی بیشتری به آن اضافه می‌شود و همیشه رایگان و بدون مزاحمت برای کاربران فارسی‌زبان باقی می‌ماند.
+            <p class="text-xs sm:text-sm text-slate-300 leading-7">
+              ما به سادگی، احترام به وقت کاربر و حفظ کامل حریم خصوصی باور داریم. حساب‌تیک به‌صورت مستمر بر اساس بازخورد واقعی کاربران و قوانین به‌روز سالانه ارتقا پیدا می‌کند.
             </p>
           </div>
-          <div class="pt-4 border-t border-white/10 flex flex-wrap gap-6 text-xs">
-            <div><div class="text-xl font-black text-white">۸+</div><div class="text-slate-400">ابزار تخصصی فعال</div></div>
-            <div><div class="text-xl font-black text-emerald-300">۱۰۰٪</div><div class="text-slate-400">رایگان و بدون ثبت‌نام</div></div>
-            <div><div class="text-xl font-black text-sky-300">۰</div><div class="text-slate-400">ذخیره‌سازی داده در سرور</div></div>
+          <div class="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 text-xs">
+            <div><div class="text-2xl font-black text-white">۱۲</div><div class="text-slate-400 mt-0.5">ابزار تخصصی کامل</div></div>
+            <div><div class="text-2xl font-black text-emerald-300">۱۰۰٪</div><div class="text-slate-400 mt-0.5">رایگان و نامحدود</div></div>
+            <div><div class="text-2xl font-black text-sky-300">۰ بایت</div><div class="text-slate-400 mt-0.5">ذخیره روی سرور</div></div>
           </div>
         </div>
 
-        <!-- Contact Card (EMAIL ONLY — NO PHONE NUMBER!) -->
-        <div id="contact" class="reveal lg:col-span-5 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6" style="--glow:rgba(16,185,129,0.14);--ring:rgba(52,211,153,0.38);">
+        <!-- Email-Only Contact Card (NO personal names, NO phone numbers!) -->
+        <div id="contact" class="reveal lg:col-span-5 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6" style="--glow:rgba(16,185,129,0.14);--ring:rgba(52,211,153,0.40);">
           <div class="space-y-3">
-            <div class="text-xs font-extrabold text-sky-300">ارتباط با ما و پیشنهاد ابزار جدید</div>
-            <h2 class="text-xl font-black text-white">پیشنهادی داری یا باگی دیدی؟</h2>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              اگر ایده‌ای برای افزودن ابزار جدید داری، پیشنهادی برای بهبود امکانات فعلی به ذهنت رسیده یا خطایی در محاسبات مشاهده کردی، خوشحال می‌شویم از طریق ایمیل با ما در ارتباط باشی:
+            <div class="text-xs font-extrabold text-sky-300">ارتباط با تیم حساب‌تیک</div>
+            <h2 class="text-xl font-black text-white">پیشنهاد ابزار جدید یا گزارش خطا</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-7">
+              نظرات شما نقشه راه توسعه حساب‌تیک است. اگر ایده‌ای برای ابزار بعدی دارید، باگی مشاهده کرده‌اید یا درباره همکاری و بهبود امکانات پیشنهادی دارید، از طریق ایمیل رسمی با ما در تماس باشید:
             </p>
           </div>
 
           <div class="space-y-3">
             <div class="p-4 rounded-2xl bg-slate-950/85 border border-white/10 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="text-[10.5px] text-slate-400">ایمیل پشتیبانی و ارتباط با حساب‌تیک</div>
+                <div class="text-[10.5px] text-slate-400">نشانی ایمیل رسمی ارتباط و پشتیبانی</div>
                 <div dir="ltr" class="num-bidi text-sm sm:text-[15px] font-black text-emerald-300 truncate mt-0.5">info@hesabtick.ir</div>
               </div>
-              <button type="button" onclick="copyEmail()" class="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/15 text-xs font-extrabold text-white shrink-0 transition">کپی 📋</button>
+              <button type="button" onclick="copyEmail()" class="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/15 text-xs font-extrabold text-white shrink-0 transition">کپی 📋</button>
             </div>
-            <a href="mailto:info@hesabtick.ir?subject=پیشنهاد%20یا%20گزارش%20در%20حساب‌تیک" class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-400 to-sky-400 text-[#050811] font-black text-xs text-center block transition hover:opacity-95">
-              ارسال ایمیل مستقیم ✉️
+            <a href="mailto:info@hesabtick.ir?subject=پیشنهاد%20یا%20ارتباط%20با%20حساب‌تیک" class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-400 to-sky-400 text-[#050811] font-black text-xs text-center block transition hover:opacity-95">
+              ارسال پیام به ایمیل حساب‌تیک ✉️
             </a>
+            <div class="text-[11px] text-slate-500 text-center">پاسخ‌گویی صرفاً از طریق ایمیل رسمی انجام می‌شود.</div>
           </div>
         </div>
       </div>
 
-      <!-- FAQ Accordion -->
-      <div id="faq" class="reveal bento-card rounded-[2rem] p-6 sm:p-8 space-y-3.5" style="--glow:rgba(168,85,247,0.08);--ring:rgba(255,255,255,0.15);">
+      <!-- Rich FAQ Section -->
+      <div id="faq" class="reveal bento-card rounded-[2rem] p-6 sm:p-8 space-y-3.5 text-right" style="--glow:rgba(168,85,247,0.08);--ring:rgba(255,255,255,0.16);">
         <div class="pb-1">
-          <div class="text-xs font-extrabold text-purple-300">پاسخ سریع</div>
-          <h2 class="text-lg sm:text-xl font-black text-white mt-0.5">سوالات متداول</h2>
+          <div class="text-xs font-extrabold text-purple-300">شفافیت کامل پیش از استفاده</div>
+          <h2 class="text-lg sm:text-xl font-black text-white mt-0.5">سوالات متداول حساب‌تیک</h2>
         </div>
 
         <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] p-4">
           <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>آیا استفاده از تمام ابزارها واقعاً رایگان است و نیازی به عضویت نیست؟</span>
+            <span>آیا استفاده از ابزارها واقعاً رایگان و بدون محدودیت تعداد است؟</span>
             <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
           </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-relaxed">بله؛ تمامی امکانات، خروجی‌های تصویری (PNG) و فایل‌های اکسل (CSV) در حساب‌تیک بدون نیاز به ساخت حساب کاربری و به‌صورت رایگان در دسترس هستند.</p>
+          <p class="text-xs text-slate-300 mt-3 leading-7">بله؛ تمام ۱۲ ابزار، قابلیت‌های پیشرفته (مثل استودیوی تمام‌صفحه تایم‌تیک، کارت‌های عکس دُنگ‌تیک، ساخت PDF و QR کد و چیدمان چاپ ۶ تایی عکس ۳×۴) بدون نیاز به اشتراک، ثبت‌نام یا محدودیت روزانه در اختیار همه کاربران است.</p>
         </details>
 
         <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] p-4">
           <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>آیا اطلاعات فاکتورها، حقوق یا دُنگ‌های من جای دیگری ذخیره می‌شود؟</span>
+            <span>اگر داده‌ها در سرور شما ذخیره نمی‌شود، چطور به محاسبات قبلی خودم دسترسی داشته باشم؟</span>
             <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
           </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-relaxed">خیر؛ تمام محاسبات صرفاً در مرورگر دستگاه خود شما اجرا می‌شوند. تنظیماتی هم که برای راحتی شما ذخیره می‌مانند (مثل آلارم‌ها یا فهرست شهرها) فقط روی حافظه محلی مرورگر خودتان (LocalStorage) نگهداری می‌شوند.</p>
+          <p class="text-xs text-slate-300 mt-3 leading-7">برخی ابزارها (مثل دُنگ‌تیک، فاکتور ساز و آلارم‌های تایم‌تیک) اطلاعات را موقتاً در حافظه محلی مرورگر خودِ گوشی شما (LocalStorage) نگه می‌دارند تا با بستن صفحه نپرند؛ اما اگر کش مرورگر پاک شود یا گوشی عوض کنید، چون هیچ نسخه‌ای روی سرور ما نیست، امکان بازیابی از سمت ما وجود ندارد. بنابراین حتماً از دکمه‌های <b>بکاپ (فایل JSON یا لینک بکاپ)</b> و <b>دانلود عکس/PDF</b> برای نگهداری دائمی نزد خودتان استفاده کنید.</p>
         </details>
 
         <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] p-4">
           <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>آیا می‌توانم ابزارهای حساب‌تیک را روی صفحه اصلی گوشی‌ام داشته باشم؟</span>
+            <span>آیا آپلود کردن عکس کارت ملی یا عکس پرسنلی در مدیا‌تیک امن است؟</span>
             <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
           </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-relaxed">بله؛ در مرورگر کروم (اندروید) یا سافاری (آیفون)، گزینه «Add to Home Screen» را بزنید تا آیکون حساب‌تیک مثل یک اپلیکیشن سبک روی صفحه گوشی شما قرار بگیرد.</p>
+          <p class="text-xs text-slate-300 mt-3 leading-7">بله ۱۰۰٪؛ هیچ فایلی به هیچ سروری ارسال نمی‌شود. حتی می‌توانید پس از باز شدن صفحه ابزار رسانه، اینترنت دستگاه خود را به‌طور کامل قطع کنید و ببینید که ابزار واترمارک، عکس ۳×۴ و ساخت PDF کاملاً آفلاین کار می‌کنند.</p>
+        </details>
+
+        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>آیا می‌توان به خروجی ابزارهای مالی، ملکی، کارگری و سلامت به عنوان سند رسمی یا تجویز استناد کرد؟</span>
+            <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-7">خیر؛ تمام ابزارهای حساب‌تیک صرفاً ابزارهای کمکی، محاسباتی و اطلاع‌رسانی بر اساس فرمول‌های استاندارد و ارقام ورودی کاربر هستند و جایگزین مشاوره رسمی حقوقی، مالیاتی، بانکی، سرمایه‌گذاری یا پزشکی محسوب نمی‌شوند.</p>
         </details>
       </div>
 
-      <!-- Concise Legal Disclaimer Banner -->
-      <div class="reveal p-5 rounded-3xl bg-slate-950/80 border border-white/10 text-xs text-slate-300 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="font-black text-amber-300">⚖️ سلب مسئولیت و راهنمای استفاده</div>
+      <!-- Corporate Legal, Copyright & Disclaimer Strip -->
+      <div class="reveal p-5 sm:p-6 rounded-3xl bg-slate-950/85 border border-amber-400/20 text-xs text-slate-300 leading-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-right">
+        <div class="space-y-1 max-w-3xl">
+          <div class="font-black text-amber-300 flex items-center gap-1.5"><span>⚖️</span><span>ضوابط، سلب مسئولیت و مالکیت معنوی حساب‌تیک</span></div>
           <p class="text-slate-400">
-            تمامی محاسبه‌گرهای حساب‌تیک صرفاً ابزارهای کمکی و آموزشی بر مبنای فرمول‌های ریاضی، عرف بازار و اعداد ورودی کاربر هستند و جایگزین مشاوره رسمی حقوقی، مالیاتی، سرمایه‌گذاری یا قراردادهای محضری نیستند. مسئولیت نهایی بررسی ارقام و تصمیم‌گیری معاملاتی بر عهده کاربر است.
+            تمامی محاسبه‌گرها و ابزارهای حساب‌تیک به‌صورت «همان‌گونه که هست» (As-Is) جهت تسهیل محاسبات روزمره ارائه می‌شوند و جایگزین مشاوره تخصصی حقوقی، مالیاتی، بانکی، سرمایه‌گذاری یا پزشکی نیستند. حفظ نسخه پشتیبان از داده‌های محلی و راستی‌آزمایی ارقام نهایی در معاملات رسمی بر عهده کاربر است.
           </p>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="openLegalModal('terms')" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">قوانین و مقررات</button>
-          <button type="button" onclick="openLegalModal('privacy')" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">حریم خصوصی</button>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="openLegalModal('terms')" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">شرایط استفاده</button>
+          <button type="button" onclick="openLegalModal('privacy')" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">حریم خصوصی</button>
+          <button type="button" onclick="openLegalModal('disclaimer')" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">سلب مسئولیت</button>
+          <button type="button" onclick="openLegalModal('copyright')" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">کپی‌رایت</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== PROFESSIONAL FOOTER ==================== -->
-  <footer class="border-t border-white/10 bg-[#04070F]/90">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+  <!-- ==================== EXECUTIVE CORPORATE FOOTER (ALL 12 TOOLS) ==================== -->
+  <footer class="border-t border-white/10 bg-[#03060E]/95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-9 text-right">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 text-xs">
-        <div class="md:col-span-5 space-y-3">
-          <div class="inline-flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-sky-400 flex items-center justify-center text-[#050811] font-black text-xs">✓</div>
+        <!-- Brand Manifesto -->
+        <div class="md:col-span-4 space-y-3.5">
+          <a href="./" class="inline-flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-400 to-sky-400 p-[1.5px]">
+              <div class="w-full h-full rounded-[10.5px] bg-[#050811] flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
             <div>
               <div class="text-sm font-black text-white">حساب‌تیک</div>
               <div dir="ltr" class="num-bidi text-[10px] font-bold text-emerald-300">hesabtick.ir</div>
             </div>
-          </div>
-          <p class="text-slate-400 leading-relaxed max-w-sm">
-            مجموعه ابزارهای تحت وب دقیق، رایگان و سریع برای محاسبات مالی، املاک، زمان، تقویم و کسب‌وکار به زبان فارسی.
+          </a>
+          <p class="text-slate-400 leading-7 max-w-sm">
+            پلتفرم یکپارچه ۱۲ ابزار هوشمند آنلاین فارسی؛ رایگان، بدون محدودیت، بدون نیاز به ثبت‌نام و با پردازش ۱۰۰٪ محلی داخل مرورگر شما.
           </p>
-        </div>
-
-        <div class="md:col-span-4 space-y-2.5">
-          <div class="font-black text-white">دسترسی سریع به ابزارها</div>
-          <div class="grid grid-cols-2 gap-1.5 text-slate-400">
-            <a href="./gold/" class="hover:text-white transition">طلا و سکه</a>
-            <a href="./rahn/" class="hover:text-white transition">رهن و اجاره</a>
-            <a href="./ghesti/" class="hover:text-white transition">وام و قسطی</a>
-            <a href="./time/" class="hover:text-white transition">تایم‌تیک (فارکس)</a>
-            <a href="./date/" class="hover:text-white transition">تاریخ‌تیک (تقویم و سن)</a>
-            <a href="./dong/" class="hover:text-white transition">دُنگ‌تیک سفر</a>
-            <a href="./factor/" class="hover:text-white transition">فاکتور ساز</a>
-            <a href="./kar/" class="hover:text-white transition">قانون کار و حقوق</a>
+          <div class="inline-flex items-center gap-2 text-[11px] text-emerald-300 font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>ارتباط رسمی: <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi hover:underline">info@hesabtick.ir</a></span>
           </div>
         </div>
 
-        <div class="md:col-span-3 space-y-2.5">
-          <div class="font-black text-white">قوانین و ارتباط</div>
-          <div class="flex flex-col gap-1.5 text-slate-400 items-start">
-            <button type="button" onclick="openLegalModal('terms')" class="hover:text-white transition">قوانین و مقررات استفاده</button>
+        <!-- Column 1: Finance & Banking -->
+        <div class="md:col-span-2 space-y-2.5">
+          <div class="font-black text-white">مالی و بانکی</div>
+          <div class="flex flex-col gap-2 text-slate-400">
+            <a href="./gold/" data-transition-label="طلا و سکه" class="hover:text-emerald-300 transition">محاسبه‌گر طلا و سکه</a>
+            <a href="./rahn/" data-transition-label="رهن و اجاره" class="hover:text-emerald-300 transition">رهن، اجاره و املاک</a>
+            <a href="./ghesti/" data-transition-label="وام و قسطی" class="hover:text-emerald-300 transition">وام بانکی و قسطی</a>
+            <a href="./bank/" data-transition-label="بانک‌تیک" class="hover:text-emerald-300 transition">بانک‌تیک (شبا و کارت)</a>
+          </div>
+        </div>
+
+        <!-- Column 2: Business & Productivity -->
+        <div class="md:col-span-2 space-y-2.5">
+          <div class="font-black text-white">کسب‌وکار و گروه</div>
+          <div class="flex flex-col gap-2 text-slate-400">
+            <a href="./factor/" data-transition-label="فاکتور ساز آنلاین" class="hover:text-emerald-300 transition">فاکتور ساز آنلاین</a>
+            <a href="./kar/" data-transition-label="قانون کار و حقوق" class="hover:text-emerald-300 transition">قانون کار و عیدی</a>
+            <a href="./dong/" data-transition-label="دُنگ‌تیک سفر" class="hover:text-emerald-300 transition">دُنگ‌تیک سفر و ویلا</a>
+            <a href="./qr/" data-transition-label="کد‌تیک (QR)" class="hover:text-emerald-300 transition">کد‌تیک (ساخت QR)</a>
+          </div>
+        </div>
+
+        <!-- Column 3: Time, Health & Media -->
+        <div class="md:col-span-2 space-y-2.5">
+          <div class="font-black text-white">زمان، سلامت و رسانه</div>
+          <div class="flex flex-col gap-2 text-slate-400">
+            <a href="./time/" data-transition-label="تایم‌تیک" class="hover:text-emerald-300 transition">تایم‌تیک (ایران و فارکس)</a>
+            <a href="./date/" data-transition-label="تاریخ‌تیک" class="hover:text-emerald-300 transition">تاریخ‌تیک (تقویم و سن)</a>
+            <a href="./health/" data-transition-label="سلامت‌تیک" class="hover:text-emerald-300 transition">سلامت‌تیک (BMI و کالری)</a>
+            <a href="./media/" data-transition-label="مدیا‌تیک" class="hover:text-emerald-300 transition">عکس ۳×۴، واترمارک و PDF</a>
+          </div>
+        </div>
+
+        <!-- Column 4: Policies & Legal -->
+        <div class="md:col-span-2 space-y-2.5">
+          <div class="font-black text-white">ضوابط و قوانین</div>
+          <div class="flex flex-col gap-2 text-slate-400 items-start">
+            <button type="button" onclick="openLegalModal('terms')" class="hover:text-white transition">شرایط و ضوابط استفاده</button>
             <button type="button" onclick="openLegalModal('privacy')" class="hover:text-white transition">سیاست حریم خصوصی</button>
-            <button type="button" onclick="openLegalModal('disclaimer')" class="hover:text-white transition">سلب مسئولیت محاسباتی</button>
-            <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi text-emerald-300 hover:underline font-bold pt-1">info@hesabtick.ir</a>
+            <button type="button" onclick="openLegalModal('disclaimer')" class="hover:text-white transition">سلب مسئولیت کامل</button>
+            <button type="button" onclick="openLegalModal('copyright')" class="hover:text-white transition">کپی‌رایت و محدودیت‌ها</button>
           </div>
         </div>
       </div>
 
       <div class="pt-6 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
-        <div>© ۱۴۰۵ حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir</bdi>) — تمامی حقوق مادی و معنوی محفوظ است.</div>
-        <div>ساخته‌شده با دقت، تقارن و احترام به حریم خصوصی کاربر</div>
+        <div>© ۱۴۰۵ برند حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir</bdi>) — تمامی حقوق طراحی، نام تجاری و کدهای اختصاصی محفوظ است.</div>
+        <div>پردازش ۱۰۰٪ محلی در مرورگر • رایگان و بدون محدودیت</div>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== LEGAL MODAL (TERMS / PRIVACY / DISCLAIMER) ==================== -->
-  <div id="legalModal" class="hidden fixed inset-0 z-[90] bg-black/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeLegalModal()">
-    <div class="w-full max-w-xl rounded-3xl bg-[#0C1324] border border-white/15 p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-white/10">
-        <h3 id="legalModalTitle" class="text-[16px] font-black text-white">قوانین و مقررات</h3>
+  <!-- ==================== SPOTLIGHT COMMAND PALETTE MODAL (Ctrl+K / /) ==================== -->
+  <div id="cmdModal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4" onclick="if(event.target===this) closeCmdModal()">
+    <div class="w-full max-w-xl rounded-3xl bg-[#0B1222] border border-emerald-400/35 shadow-[0_30px_90px_rgba(0,0,0,0.9)] overflow-hidden text-right">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
+        <svg class="text-emerald-400 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="cmdInput" type="text" dir="rtl" autocomplete="off" value="" placeholder="نام ابزار یا کار مورد نظر را بنویسید (مثلاً: لاتاری، شبا، چک، دنگ، فارکس)..." oninput="renderCmdList()" onkeydown="handleCmdKey(event)" class="w-full bg-transparent text-sm font-bold text-white placeholder:text-slate-500 outline-none" />
+        <button type="button" onclick="closeCmdModal()" class="px-2 py-1 rounded-lg bg-white/10 text-[10px] font-black text-slate-300">Esc</button>
+      </div>
+      <div id="cmdList" class="max-h-[55vh] overflow-y-auto p-2 space-y-1"></div>
+      <div class="px-4 py-2.5 border-t border-white/10 bg-slate-950/80 flex items-center justify-between text-[10.5px] text-slate-400">
+        <span>حرکت با کلیدهای ↑ ↓ و ورود با Enter</span>
+        <span>۱۲ ابزار آماده اجرا</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CORPORATE LEGAL CENTER MODAL (4 TABS) ==================== -->
+  <div id="legalModal" class="hidden fixed inset-0 z-[95] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeLegalModal()">
+    <div class="w-full max-w-2xl rounded-3xl bg-[#0B1222] border border-white/15 p-5 sm:p-6 space-y-4 shadow-2xl max-h-[86vh] overflow-y-auto text-right">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10 gap-2">
+        <h3 id="legalModalTitle" class="text-[16px] font-black text-white">مرکز قوانین و ضوابط حساب‌تیک</h3>
         <button type="button" onclick="closeLegalModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-black text-white transition">✕</button>
       </div>
-      <div id="legalModalBody" class="text-xs sm:text-[13px] text-slate-300 leading-relaxed space-y-3"></div>
-      <div class="pt-2 text-left">
+
+      <div class="flex flex-wrap gap-1.5">
+        <button id="ltab-terms" type="button" onclick="switchLegalTab('terms')" class="legal-tab px-3 py-1.5 rounded-xl text-[11px] font-black">شرایط استفاده</button>
+        <button id="ltab-privacy" type="button" onclick="switchLegalTab('privacy')" class="legal-tab px-3 py-1.5 rounded-xl text-[11px] font-black">حریم خصوصی و ذخیره محلی</button>
+        <button id="ltab-disclaimer" type="button" onclick="switchLegalTab('disclaimer')" class="legal-tab px-3 py-1.5 rounded-xl text-[11px] font-black">سلب مسئولیت کامل</button>
+        <button id="ltab-copyright" type="button" onclick="switchLegalTab('copyright')" class="legal-tab px-3 py-1.5 rounded-xl text-[11px] font-black">کپی‌رایت و محدودیت‌ها</button>
+      </div>
+
+      <div id="legalModalBody" class="text-xs sm:text-[13px] text-slate-300 leading-7 space-y-3 pt-1"></div>
+
+      <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-500">آخرین بازبینی: ۱۴۰۵ • hesabtick.ir</span>
         <button type="button" onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-white text-[#050811] font-black text-xs">متوجه شدم ✓</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold shadow-2xl"></div>
+  <!-- ==================== OPTIONAL PWA INSTALL GUIDE MODAL ==================== -->
+  <div id="pwaModal" class="hidden fixed inset-0 z-[98] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closePwaModal()">
+    <div class="w-full max-w-md rounded-3xl bg-[#0B1222] border border-emerald-400/35 p-5 sm:p-6 space-y-4 shadow-2xl text-right">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="text-[15px] font-black text-white">📲 افزودن حساب‌تیک به صفحه اصلی گوشی</h3>
+        <button type="button" onclick="closePwaModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-black text-white">✕</button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-300 leading-7">
+        <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 space-y-1">
+          <div class="font-black text-emerald-300">🤖 در گوشی‌های اندروید (مرورگر کروم):</div>
+          <p>روی منوی سه‌نقطه بالای مرورگر بزنید و گزینه <b>«افزودن به صفحه اصلی» (Add to Home screen / Install)</b> را انتخاب کنید.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 space-y-1">
+          <div class="font-black text-sky-300">🍎 در آیفون (مرورگر سافاری):</div>
+          <p>دکمه اشتراک‌گذاری <b>(Share)</b> در پایین صفحه را لمس کرده و گزینه <b>«Add to Home Screen»</b> را انتخاب کنید.</p>
+        </div>
+      </div>
+      <button type="button" onclick="closePwaModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-emerald-400 to-sky-400 text-[#050811] font-black text-xs">متوجه شدم ✓</button>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold shadow-2xl"></div>
 
   <script>
-    // ==================== UTILITIES & PROPER PERSIAN DATE FORMATTER ====================
+    // ==================== UTILITIES & BIDI-SAFE FORMATTERS ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function pad2(n) { return String(Math.floor(Math.abs(n))).padStart(2, '0'); }
+    function normFa(s) { return String(s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u064B-\u065F]/g, '').trim(); }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2600); }
 
-    // Explicitly assemble Persian date from formatToParts so Chrome NEVER reverses order!
     function formatProperPersianDate(date) {
       try {
-        const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
-          timeZone: 'Asia/Tehran', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-        }).formatToParts(date);
-        const o = {};
-        parts.forEach(p => { if (p.type !== 'literal') o[p.type] = p.value; });
+        const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(date);
+        const o = {}; parts.forEach(p => { if (p.type !== 'literal') o[p.type] = p.value; });
         return `${o.weekday}، ${o.day} ${o.month} ${o.year}`;
       } catch (e) { return '---'; }
     }
-
     function getTzParts(date, timeZone) {
       const fmt = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
       const o = {}; fmt.formatToParts(date).forEach(p => { if (p.type !== 'literal') o[p.type] = p.value; });
@@ -663,103 +855,195 @@
     function getTzOffset(date, timeZone) { const p = getTzParts(date, timeZone); return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - date.getTime()) / 60000); }
     function isMinInRange(m, s, e) { return s < e ? (m >= s && m < e) : (m >= s || m < e); }
 
-    // ==================== 8 CLEAN TOOLS WITH CUSTOM GEOMETRIC VECTOR ICONS ====================
+    // ==================== ALL 12 FLAGSHIP TOOLS REGISTRY ====================
     const TOOLS = [
       {
-        id: 'gold', cat: 'finance', tag: 'مالی',
+        id: 'gold', cat: 'finance', tag: 'طلا و سکه',
         title: 'محاسبه‌گر طلا و سکه',
-        desc: 'محاسبه دقیق قیمت نهایی طلای ۱۸ و ۲۴ عیار، اجرت ساخت، سود فروشنده، مالیات و حباب واقعی سکه.',
+        desc: 'محاسبه دقیق قیمت نهایی طلای ۱۸ و ۲۴ عیار، اجرت ساخت، سود فروشنده، مالیات، آب‌شده و حباب واقعی سکه.',
         url: './gold/', accent: 'text-amber-300', iconCls: 'bg-amber-500/15 border-amber-400/30 text-amber-300',
         glow: 'rgba(245, 158, 11, 0.16)', ring: 'rgba(251, 191, 36, 0.45)',
-        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-        keywords: 'طلا سکه اجرت حباب مثقال گرم عیار مالیات خرید فروش',
-        links: [{ label: 'قیمت طلا', href: './gold/' }, { label: 'حباب سکه', href: './gold/' }]
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        keywords: 'طلا سکه اجرت حباب مثقال گرم عیار مالیات آبشده خرید فروش مظنه',
+        links: [{ label: 'محاسبه طلا', href: './gold/' }, { label: 'حباب سکه', href: './gold/#coin' }]
       },
       {
         id: 'rahn', cat: 'finance', tag: 'املاک',
         title: 'رهن، اجاره و املاک',
-        desc: 'تبدیل رهن و اجاره با جدول توافق ۵ حالته و خروجی عکس، تحلیل رهن یا اجاره، کمیسیون املاک و تمدید.',
+        desc: 'تبدیل رهن و اجاره با جدول توافق ۵ حالته و خروجی عکس، مقایسه رهن یا اجاره، کمیسیون املاک و تمدید قرارداد.',
         url: './rahn/', accent: 'text-emerald-300', iconCls: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300',
         glow: 'rgba(16, 185, 129, 0.16)', ring: 'rgba(52, 211, 153, 0.45)',
-        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/><path d="M9.5 21v-6a1 1 0 011-1h3a1 1 0 011 1v6"/></svg>',
-        keywords: 'رهن اجاره تبدیل املاک خانه مسکن کمیسیون مشاور املاک تمدید اسباب کشی',
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/><path d="M9.5 21v-6a1 1 0 011-1h3a1 1 0 011 1v6"/></svg>',
+        keywords: 'رهن اجاره تبدیل املاک خانه مسکن کمیسیون مشاور املاک تمدید ودیعه مستاجر',
         links: [{ label: 'تبدیل رهن', href: './rahn/?tab=convert' }, { label: 'کمیسیون املاک', href: './rahn/?tab=commission' }]
       },
       {
         id: 'ghesti', cat: 'finance', tag: 'وام و قسط',
         title: 'وام بانکی و خرید قسطی',
-        desc: 'محاسبه اقساط وام، تحلیل سرویس‌های خرید قسطی (دیجی‌پی، اسنپ‌پی، ازکی‌وام) و کشف نرخ سود واقعی.',
+        desc: 'محاسبه اقساط وام بانکی، تحلیل سرویس‌های خرید قسطی (دیجی‌پی، اسنپ‌پی، ازکی‌وام) و کشف نرخ سود واقعی.',
         url: './ghesti/', accent: 'text-teal-300', iconCls: 'bg-teal-500/15 border-teal-400/30 text-teal-300',
         glow: 'rgba(20, 184, 166, 0.16)', ring: 'rgba(45, 212, 191, 0.45)',
-        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
-        keywords: 'وام قسط اقساط بانکی خرید قسطی دیجی پی اسنپ پی ازکی وام تارا سود واقعی',
-        links: [{ label: 'وام بانکی', href: './ghesti/' }, { label: 'خرید قسطی', href: './ghesti/' }]
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+        keywords: 'وام قسط اقساط بانکی خرید قسطی دیجی پی اسنپ پی ازکی وام تارا سود واقعی بازپرداخت',
+        links: [{ label: 'وام بانکی', href: './ghesti/?tab=loan' }, { label: 'خرید قسطی', href: './ghesti/?tab=bnpl' }]
       },
       {
-        id: 'time', cat: 'time', tag: 'زمان و بازار',
-        title: 'تایم‌تیک (ساعت و فارکس)',
-        desc: 'کره زمین سه‌بعدی زنده شب و روز، ساعت دقیق تهران مستقل از VPN، سشن‌های فارکس، بورس ۱۴۰۵ و پومودورو.',
-        url: './time/', accent: 'text-sky-300', iconCls: 'bg-sky-500/15 border-sky-400/30 text-sky-300',
-        glow: 'rgba(56, 189, 248, 0.16)', ring: 'rgba(56, 189, 248, 0.45)',
-        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-        keywords: 'ساعت ایران تهران کره زمین فارکس سشن لندن نیویورک توکیو بورس صندوق طلا جهانی آلارم پومودورو کرنومتر',
-        links: [{ label: 'ساعت فارکس', href: './time/?tab=forex' }, { label: 'آلارم و تمرکز', href: './time/?tab=tools' }]
-      },
-      {
-        id: 'date', cat: 'time', tag: 'تقویم و سن',
-        title: 'تاریخ‌تیک (تقویم، سن و چک)',
-        desc: 'تقویم شمسی ۱۴۰۵، تبدیل تاریخ ۳طرفه، محاسبه سن + ماه شب تولد و کارت شناسنامه، و سررسید چک صیادی.',
-        url: './date/', accent: 'text-purple-300', iconCls: 'bg-purple-500/15 border-purple-400/30 text-purple-300',
-        glow: 'rgba(168, 85, 247, 0.16)', ring: 'rgba(192, 132, 252, 0.45)',
-        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-        keywords: 'تقویم شمسی میلادی قمری تبدیل تاریخ محاسبه سن تولد ماه شب تولد اختلاف سن سالگرد ازدواج سررسید چک صیادی',
-        links: [{ label: 'محاسبه سن', href: './date/?tab=age' }, { label: 'سررسید چک', href: './date/?tab=cheque' }]
+        id: 'bank', cat: 'finance', tag: 'بانکی',
+        title: 'بانک‌تیک (شبا، کارت و سود)',
+        desc: 'تشخیص بانک و اعتبارسنجی شماره کارت و شبای ایران، محاسبه سود سپرده روزشمار و بلندمدت و تفکیک کارمزدها.',
+        url: './bank/', accent: 'text-blue-300', iconCls: 'bg-blue-500/15 border-blue-400/30 text-blue-300',
+        glow: 'rgba(59, 130, 246, 0.16)', ring: 'rgba(96, 165, 250, 0.45)',
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>',
+        keywords: 'بانک شبا شماره کارت تشخیص بانک سود سپرده بانکی پایا ساتنا کارمزد کارت به کارت IBAN',
+        links: [{ label: 'کارت و شبا', href: './bank/' }, { label: 'سود سپرده', href: './bank/?tab=deposit' }]
       },
       {
         id: 'dong', cat: 'business', tag: 'سفر و گروه',
-        title: 'دُنگ‌تیک (تقسیم دُنگ سفر)',
-        desc: 'مدیریت خرج‌های گروهی سفر و دورهمی با کمترین تعداد کارت‌به‌کارت + دانلود کارت تسویه و لینک اشتراک.',
+        title: 'دُنگ‌تیک (دُنگ سفر و ویلا)',
+        desc: 'تقسیم ۳ حالته تا تک‌تومان، حالت مادرخرج یا مستقیم، تیک تسویه، پین لوکیشن، کارت عکس نموداردار و لینک بیننده.',
         url: './dong/', accent: 'text-rose-300', iconCls: 'bg-rose-500/15 border-rose-400/30 text-rose-300',
         glow: 'rgba(244, 63, 94, 0.16)', ring: 'rgba(251, 113, 133, 0.45)',
-        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-        keywords: 'دنگ دونگ سفر دورهمی تقسیم هزینه تسویه حساب گروهی همخانه',
-        links: [{ label: 'شروع دُنگ جدید', href: './dong/' }]
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        keywords: 'دنگ دونگ سفر ویلا دورهمی تقسیم هزینه مادرخرج تسویه حساب گروهی همخانه',
+        links: [{ label: 'ثبت هزینه‌ها', href: './dong/?tab=expenses' }, { label: 'تسویه و عکس', href: './dong/?tab=settle' }]
       },
       {
         id: 'factor', cat: 'business', tag: 'فروشگاه',
         title: 'فاکتور ساز آنلاین',
-        desc: 'صدور سریع فاکتور فروش و پیش‌فاکتور حرفه‌ای با لوگوی فروشگاه، تخفیف، هزینه ارسال و خروجی عکس و چاپ.',
+        desc: 'صدور فوری فاکتور فروش و پیش‌فاکتور رسمی با لوگوی فروشگاه، تخفیف، مالیات، هزینه ارسال و خروجی عکس HD و چاپ.',
         url: './factor/', accent: 'text-cyan-300', iconCls: 'bg-cyan-500/15 border-cyan-400/30 text-cyan-300',
         glow: 'rgba(6, 182, 212, 0.16)', ring: 'rgba(34, 211, 238, 0.45)',
-        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
         keywords: 'فاکتور پیش فاکتور فروش آنلاین فروشگاه اینستاگرام رسید ارسال تیپاکس پست چاپ pdf png',
-        links: [{ label: 'صدور فاکتور', href: './factor/' }]
+        links: [{ label: 'صدور فاکتور جدید', href: './factor/' }]
       },
       {
         id: 'kar', cat: 'business', tag: 'قانون کار',
-        title: 'حقوق قانون کار، عیدی و سنوات',
+        title: 'حقوق قانون کار و عیدی',
         desc: 'محاسبه فیش حقوقی، اضافه‌کاری، شب‌کاری، جمعه‌کاری، بیمه ۷٪ و ۲۳٪، عیدی پایان سال، سنوات و بازخرید مرخصی.',
         url: './kar/', accent: 'text-indigo-300', iconCls: 'bg-indigo-500/15 border-indigo-400/30 text-indigo-300',
         glow: 'rgba(99, 102, 241, 0.16)', ring: 'rgba(129, 140, 248, 0.45)',
-        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M5 7l-2 7h6l-2-7z"/><path d="M19 7l-2 7h6l-2-7z"/></svg>',
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M5 7l-2 7h6l-2-7z"/><path d="M19 7l-2 7h6l-2-7z"/></svg>',
         keywords: 'حقوق قانون کار اضافه کاری شب کاری جمعه کاری عیدی سنوات مرخصی بیمه تامین اجتماعی مالیات فیش حقوقی',
         links: [{ label: 'فیش حقوقی', href: './kar/?tab=salary' }, { label: 'عیدی و سنوات', href: './kar/?tab=eydi' }]
+      },
+      {
+        id: 'qr', cat: 'business', tag: 'QR کد',
+        title: 'کد‌تیک (ساخت QR کد)',
+        desc: 'ساخت QR کد اختصاصی و بدون انقضا برای لینک، وای‌فای، کارت ویزیت، لوکیشن و شماره تماس با رنگ و لوگوی دلخواه.',
+        url: './qr/', accent: 'text-fuchsia-300', iconCls: 'bg-fuchsia-500/15 border-fuchsia-400/30 text-fuchsia-300',
+        glow: 'rgba(217, 70, 239, 0.16)', ring: 'rgba(232, 121, 249, 0.45)',
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/><path d="M14 20h2"/></svg>',
+        keywords: 'qr کد کیو آر بارکد وای فای wifi لینک سایت کارت ویزیت اینستاگرام واتساپ لوکیشن رایگان',
+        links: [{ label: 'ساخت QR کد', href: './qr/' }]
+      },
+      {
+        id: 'time', cat: 'time', tag: 'زمان و بازار',
+        title: 'تایم‌تیک (ایران، کره و فارکس)',
+        desc: 'ساعت دقیق ایران مستقل از VPN، کره زمین و نقشه شب و روز، استودیو تمام‌صفحه شرکتی ۴ حالته، فارکس DST و بورس ۱۴۰۵.',
+        url: './time/', accent: 'text-sky-300', iconCls: 'bg-sky-500/15 border-sky-400/30 text-sky-300',
+        glow: 'rgba(56, 189, 248, 0.16)', ring: 'rgba(56, 189, 248, 0.45)',
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        keywords: 'ساعت ایران تهران کره زمین نقشه شب و روز فارکس سشن لندن نیویورک بورس صندوق طلا تمام صفحه شرکتی آلارم پومودورو کرنومتر',
+        links: [{ label: 'ساعت فارکس', href: './time/?tab=forex' }, { label: 'بورس ۱۴۰۵', href: './time/?tab=bourse' }]
+      },
+      {
+        id: 'date', cat: 'time', tag: 'تقویم و سن',
+        title: 'تاریخ‌تیک (تقویم، سن و چک)',
+        desc: 'تقویم شمسی ۱۴۰۵، تبدیل تاریخ ۳ طرفه، محاسبه سن دقیق + فاز ماه شب تولد و کارت شناسنامه، و سررسید چک صیادی.',
+        url: './date/', accent: 'text-purple-300', iconCls: 'bg-purple-500/15 border-purple-400/30 text-purple-300',
+        glow: 'rgba(168, 85, 247, 0.16)', ring: 'rgba(192, 132, 252, 0.45)',
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+        keywords: 'تقویم شمسی میلادی قمری تبدیل تاریخ محاسبه سن تولد ماه شب تولد اختلاف سن سالگرد ازدواج سررسید چک صیادی راس گیری',
+        links: [{ label: 'محاسبه سن', href: './date/?tab=age' }, { label: 'سررسید چک', href: './date/?tab=cheque' }]
+      },
+      {
+        id: 'health', cat: 'life', tag: 'سلامت',
+        title: 'سلامت‌تیک (BMI و کالری)',
+        desc: 'محاسبه شاخص توده بدنی (BMI)، وزن ایده‌آل، کالری روزانه (TDEE و BMR)، میزان آب مورد نیاز بدن و شاخص‌های تناسب اندام.',
+        url: './health/', accent: 'text-lime-300', iconCls: 'bg-lime-500/15 border-lime-400/30 text-lime-300',
+        glow: 'rgba(132, 204, 22, 0.16)', ring: 'rgba(163, 230, 53, 0.45)',
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+        keywords: 'سلامت bmi وزن ایده آل کالری رژیم لاغری چاقی آب بدن bmr tdee تناسب اندام قد وزن',
+        links: [{ label: 'محاسبه BMI', href: './health/?tab=bmi' }, { label: 'کالری روزانه', href: './health/?tab=calorie' }]
+      },
+      {
+        id: 'media', cat: 'life', tag: 'عکس و PDF',
+        title: 'مدیا‌تیک (عکس ۳×۴ و PDF)',
+        desc: 'ساخت عکس ۳×۴، سنجش، لاتاری ۶۰۰×۶۰۰ و شنگن با زوم‌اوت پس‌زمینه سفید، چاپ ۶ تایی، واترمارک کارت ملی و عکس به PDF.',
+        url: './media/', accent: 'text-violet-300', iconCls: 'bg-violet-500/15 border-violet-400/30 text-violet-300',
+        glow: 'rgba(139, 92, 246, 0.16)', ring: 'rgba(167, 139, 250, 0.45)',
+        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+        keywords: 'عکس 3 در 4 پرسنلی سنجش کنکور لاتاری پاسپورت شنگن زوم اوت پس زمینه سفید کاهش حجم واترمارک کارت ملی تبدیل عکس به pdf webp jpg',
+        links: [{ label: 'عکس ۳×۴ و لاتاری', href: './media/?tab=photo34' }, { label: 'واترمارک مدارک', href: './media/?tab=watermark' }, { label: 'عکس به PDF', href: './media/?tab=pdf' }]
       }
     ];
 
+    // ==================== SMOOTH PAGE TRANSITION + RECENT TOOLS TRACKER ====================
+    const RECENT_KEY = 'hesabtick_recent_tools_v1';
+    function recordRecentTool(url) {
+      const hit = TOOLS.find(t => url.startsWith(t.url));
+      if (!hit) return;
+      try {
+        let arr = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+        arr = [hit.id, ...arr.filter(id => id !== hit.id)].slice(0, 4);
+        localStorage.setItem(RECENT_KEY, JSON.stringify(arr));
+      } catch (e) {}
+    }
+    function renderRecentStrip() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+        const valid = arr.map(id => TOOLS.find(t => t.id === id)).filter(Boolean);
+        const strip = document.getElementById('recentStrip');
+        if (!valid.length) { strip.classList.add('hidden'); return; }
+        strip.classList.remove('hidden');
+        document.getElementById('recentChips').innerHTML = valid.map(t =>
+          `<a href="${t.url}" data-transition-label="${t.title}" class="mini-link px-2.5 py-1 rounded-lg font-bold text-slate-200 hover:text-emerald-300">${t.title}</a>`
+        ).join('');
+      } catch (e) {}
+    }
+    function clearRecentTools() {
+      try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+      document.getElementById('recentStrip').classList.add('hidden');
+      showToast('سابقه محلی ابزارها پاک شد ✓');
+    }
+
+    function navigateSmooth(url, label) {
+      recordRecentTool(url);
+      const curtain = document.getElementById('pageCurtain');
+      document.getElementById('curtainLabel').textContent = label ? `در حال ورود به ${label}...` : 'در حال انتقال...';
+      curtain.classList.add('active');
+      setTimeout(() => { location.href = url; }, 190);
+    }
+
+    // Intercept internal tool clicks for buttery smooth exit transition (ignoring modifier keys / new tabs)
+    document.addEventListener('click', e => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (!href.startsWith('./') || href === './' || a.target === '_blank') return;
+      e.preventDefault();
+      navigateSmooth(href, a.dataset.transitionLabel || a.textContent.trim());
+    });
+
+    // Always hide curtain cleanly if user navigates back (bfcache safety)
+    window.addEventListener('pageshow', () => {
+      document.getElementById('pageCurtain').classList.remove('active');
+      renderRecentStrip();
+    });
+
+    // ==================== DIRECTORY FILTER & RENDERING ====================
     let activeCat = 'all';
     function setCategory(cat) {
       activeCat = cat;
-      ['all', 'finance', 'time', 'business'].forEach(k => document.getElementById('cat-' + k).classList.toggle('active', k === cat));
+      ['all', 'finance', 'business', 'time', 'life'].forEach(k => document.getElementById('cat-' + k).classList.toggle('active', k === cat));
       filterTools();
     }
     function clearSearch() {
       document.getElementById('toolSearch').value = '';
-      activeCat = 'all';
-      ['all', 'finance', 'time', 'business'].forEach(k => document.getElementById('cat-' + k).classList.toggle('active', k === 'all'));
-      filterTools();
+      setCategory('all');
     }
-    function normFa(s) { return String(s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u064B-\u065F]/g, '').trim(); }
 
     function filterTools() {
       const q = normFa(document.getElementById('toolSearch').value);
@@ -768,33 +1052,33 @@
       const list = TOOLS.filter(t => {
         if (activeCat !== 'all' && t.cat !== activeCat) return false;
         if (!q) return true;
-        const hay = normFa(`${t.title} ${t.desc} ${t.keywords} ${t.links.map(l => l.label).join(' ')}`);
+        const hay = normFa(`${t.title} ${t.desc} ${t.tag} ${t.keywords} ${t.links.map(l => l.label).join(' ')}`);
         return q.split(/\s+/).every(tok => hay.includes(tok));
       });
 
       const container = document.getElementById('cardsContainer');
       const emptyEl = document.getElementById('emptySearchState');
-      if (list.length === 0) { container.innerHTML = ''; emptyEl.classList.remove('hidden'); return; }
+      if (!list.length) { container.innerHTML = ''; emptyEl.classList.remove('hidden'); return; }
       emptyEl.classList.add('hidden');
 
       container.innerHTML = list.map((t, idx) => `
-        <article class="reveal visible bento-card rounded-[1.75rem] p-5 flex flex-col justify-between gap-5" style="--glow:${t.glow};--ring:${t.ring};transition-delay:${idx * 35}ms;">
+        <article class="reveal visible bento-card rounded-[1.75rem] p-5 flex flex-col justify-between gap-5 text-right" style="--glow:${t.glow};--ring:${t.ring};transition-delay:${Math.min(idx, 7) * 30}ms;">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <a href="${t.url}" class="w-11 h-11 rounded-2xl border ${t.iconCls} flex items-center justify-center shrink-0">${t.svg}</a>
+              <a href="${t.url}" data-transition-label="${t.title}" class="w-11 h-11 rounded-2xl border ${t.iconCls} flex items-center justify-center shrink-0">${t.svg}</a>
               <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/[0.08] text-slate-300">${t.tag}</span>
             </div>
             <div class="space-y-1.5">
-              <h3 class="text-[16px] font-black text-white leading-snug"><a href="${t.url}" class="hover:${t.accent} transition">${t.title}</a></h3>
-              <p class="text-xs text-slate-400 leading-relaxed">${t.desc}</p>
+              <h3 class="text-[15.5px] font-black text-white leading-snug"><a href="${t.url}" data-transition-label="${t.title}" class="hover:${t.accent} transition">${t.title}</a></h3>
+              <p class="text-xs text-slate-400 leading-6">${t.desc}</p>
             </div>
           </div>
 
           <div class="space-y-3 pt-3.5 border-t border-white/[0.07]">
             <div class="flex flex-wrap gap-1.5">
-              ${t.links.map(l => `<a href="${l.href}" class="mini-link px-2.5 py-1 rounded-lg text-[10.5px] font-bold text-slate-300">${l.label}</a>`).join('')}
+              ${t.links.map(l => `<a href="${l.href}" data-transition-label="${l.label}" class="mini-link px-2.5 py-1 rounded-lg text-[10.5px] font-bold text-slate-300">${l.label}</a>`).join('')}
             </div>
-            <a href="${t.url}" class="w-full py-2.5 px-3.5 rounded-xl bg-white/[0.06] hover:bg-white text-white hover:text-[#050811] flex items-center justify-between text-xs font-black transition">
+            <a href="${t.url}" data-transition-label="${t.title}" class="w-full py-2.5 px-3.5 rounded-xl bg-white/[0.06] hover:bg-white text-white hover:text-[#050811] flex items-center justify-between text-xs font-black transition">
               <span>ورود به ابزار</span>
               <span class="text-sm">←</span>
             </a>
@@ -803,81 +1087,184 @@
       `).join('');
     }
 
-    // ==================== LEGAL MODAL CONTENT ====================
+    // ==================== COMMAND PALETTE (Ctrl+K / /) ====================
+    let cmdItems = [], cmdSelected = 0;
+    function openCmdModal() {
+      document.getElementById('cmdModal').classList.remove('hidden');
+      const inp = document.getElementById('cmdInput'); inp.value = ''; cmdSelected = 0;
+      renderCmdList();
+      setTimeout(() => inp.focus(), 40);
+    }
+    function closeCmdModal() { document.getElementById('cmdModal').classList.add('hidden'); }
+    function renderCmdList() {
+      const q = normFa(document.getElementById('cmdInput').value);
+      cmdItems = TOOLS.filter(t => !q || q.split(/\s+/).every(tok => normFa(`${t.title} ${t.desc} ${t.tag} ${t.keywords}`).includes(tok)));
+      if (cmdSelected >= cmdItems.length) cmdSelected = 0;
+      const listEl = document.getElementById('cmdList');
+      if (!cmdItems.length) { listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">ابزاری با این عبارت یافت نشد.</div>`; return; }
+      listEl.innerHTML = cmdItems.map((t, idx) => `
+        <a href="${t.url}" data-transition-label="${t.title}" onmouseenter="cmdSelected=${idx};highlightCmd();" class="cmd-row flex items-center justify-between gap-3 p-3 rounded-2xl border transition ${idx === cmdSelected ? 'bg-emerald-500/15 border-emerald-400/45' : 'bg-transparent border-transparent hover:bg-white/[0.05]'}">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-xl border ${t.iconCls} flex items-center justify-center shrink-0">${t.svg}</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-black text-white truncate">${t.title}</div>
+              <div class="text-[10.5px] text-slate-400 truncate">${t.desc}</div>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-white/[0.06] text-slate-300 shrink-0">${t.tag}</span>
+        </a>`).join('');
+    }
+    function highlightCmd() {
+      document.querySelectorAll('#cmdList .cmd-row').forEach((el, idx) => {
+        el.className = 'cmd-row flex items-center justify-between gap-3 p-3 rounded-2xl border transition ' + (idx === cmdSelected ? 'bg-emerald-500/15 border-emerald-400/45' : 'bg-transparent border-transparent hover:bg-white/[0.05]');
+      });
+    }
+    function handleCmdKey(e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (cmdItems.length) { cmdSelected = (cmdSelected + 1) % cmdItems.length; highlightCmd(); } }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (cmdItems.length) { cmdSelected = (cmdSelected - 1 + cmdItems.length) % cmdItems.length; highlightCmd(); } }
+      else if (e.key === 'Enter' && cmdItems[cmdSelected]) { e.preventDefault(); closeCmdModal(); navigateSmooth(cmdItems[cmdSelected].url, cmdItems[cmdSelected].title); }
+    }
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdModal(); }
+      else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); openCmdModal(); }
+      else if (e.key === 'Escape') { closeCmdModal(); closeLegalModal(); closePwaModal(); }
+    });
+
+    // ==================== CORPORATE LEGAL CENTER MODAL ====================
     const LEGAL_DOCS = {
       terms: {
-        title: 'قوانین و مقررات استفاده از حساب‌تیک',
+        title: 'شرایط و ضوابط استفاده از پلتفرم حساب‌تیک',
         html: `
-          <p>استفاده از ابزارها و صفحات وب‌سایت <b>حساب‌تیک (hesabtick.ir)</b> به معنای پذیرش شرایط زیر است:</p>
-          <p>۱. تمامی ابزارهای ارائه‌شده در حساب‌تیک به‌صورت رایگان جهت تسهیل محاسبات روزمره، مالی، املاک، زمان و کسب‌وکار طراحی شده‌اند.</p>
-          <p>۲. دقت خروجی هر محاسبه‌گر مستقیماً وابسته به صحت ارقام، نرخ‌ها و شرایط واردشده توسط کاربر است؛ در بخش‌هایی که نرخ‌های سالانه (مانند بخشنامه‌های کار، مالیات یا تعرفه اتحادیه) متغیر هستند، مسئولیت تطبیق ارقام با آخرین مصوبات رسمی بر عهده کاربر است.</p>
-          <p>۳. کپی‌برداری تجاری از کدها و طراحی اختصاصی حساب‌تیک بدون ذکر منبع و کسب اجازه کتبی مجاز نیست، اما اشتراک‌گذاری خروجی‌های تولیدشده (عکس فاکتور، دُنگ، کارت تولد و جدول رهن) کاملاً آزاد است.</p>`
+          <p>استفاده از هر یک از ابزارها و صفحات <b>حساب‌تیک (hesabtick.ir)</b> به معنای مطالعه و پذیرش کامل شرایط زیر است:</p>
+          <p><b>۱. دسترسی رایگان و نامحدود:</b> کلیه ۱۲ ابزار حساب‌تیک و خروجی‌های آن (تصویر، PDF، فایل اکسل و QR کد) به‌صورت کاملاً رایگان و بدون محدودیت تعداد استفاده در اختیار کاربران قرار می‌گیرد.</p>
+          <p><b>۲. دقت ورودی‌ها و تطبیق نرخ‌ها:</b> خروجی هر محاسبه‌گر مستقیماً تابع اعداد و نرخ‌های واردشده توسط کاربر است. در حوزه‌هایی که نرخ‌های قانونی یا عرفی سالانه تغییر می‌کنند (مانند حقوق قانون کار، سقف مالیات، کمیسیون املاک یا تعرفه بانکی)، تطبیق نهایی با آخرین بخشنامه رسمی بر عهده کاربر است.</p>
+          <p><b>۳. استفاده مشروع:</b> کاربر متعهد می‌شود از ابزارهای حساب‌تیک (از جمله فاکتور ساز، واترمارک مدارک و کد QR) صرفاً برای مقاصد قانونی و مشروع استفاده نماید.</p>`
       },
       privacy: {
-        title: 'سیاست حفظ حریم خصوصی کاربران',
+        title: 'سیاست حریم خصوصی و مالکیت داده‌های محلی',
         html: `
-          <p>در <b>حساب‌تیک</b> احترام به حریم خصوصی کاربران یک اصل بنیادی است:</p>
-          <p>۱. <b>پردازش ۱۰۰٪ محلی:</b> تمام محاسبات (فاکتورها، حقوق، مبالغ وام، رهن و تاریخ تولد) مستقیماً داخل مرورگر خود شما اجرا می‌شود و هیچ‌یک از این داده‌ها به سرورهای ما ارسال یا ذخیره نمی‌شود.</p>
-          <p>۲. <b>ذخیره اختیاری روی دستگاه شما:</b> برخی ابزارها (مانند آلارم‌ها، لیست شهرها یا تنظیمات بخشنامه) صرفاً برای راحتی شما در مراجعات بعدی از حافظه محلی مرورگر (LocalStorage) استفاده می‌کنند که هر زمان بخواهید از تنظیمات مرورگر قابل پاک‌سازی است.</p>
-          <p>۳. ما برای استفاده از ابزارها هیچ شماره موبایل، کد ملی یا اطلاعات بانکی از شما دریافت نمی‌کنیم.</p>`
+          <p>در <b>حساب‌تیک</b> امنیت و حریم خصوصی با معماری «صفر ذخیره در سرور» تضمین شده است:</p>
+          <p><b>۱. پردازش ۱۰۰٪ محلی (Client-Side):</b> تمام محاسبات مالی، عکس‌های پرسنلی، تصویر کارت ملی و مدارک، فاکتورها و اطلاعات سفر صرفاً در حافظه مرورگر خود دستگاه شما پردازش می‌شوند و هیچ فایلی به سرورهای ما آپلود یا ارسال نمی‌شود.</p>
+          <p><b>۲. مسئولیت نگهداری و پشتیبان‌گیری توسط کاربر:</b> به دلیل نبود حساب کاربری و نبود پایگاه داده ابری، اطلاعات ذخیره‌شده در حافظه موقت مرورگر شما (LocalStorage) با پاک کردن کش مرورگر یا تعویض دستگاه از بین می‌رود و حساب‌تیک هیچ دسترسی یا نسخه‌ای برای بازیابی آن ندارد. برای حفظ سوابق مهم (مانند سفرهای دُنگ‌تیک یا فاکتورها) حتماً از گزینه‌های <b>دانلود بکاپ (JSON)</b>، <b>لینک بکاپ</b> یا <b>ذخیره عکس/PDF</b> روی دستگاه خود استفاده کنید.</p>
+          <p><b>۳. عدم جمع‌آوری اطلاعات هویتی:</b> برای استفاده از هیچ ابزاری شماره موبایل، کد ملی، رمز بانکی یا اطلاعات شخصی دریافت نمی‌شود.</p>`
       },
       disclaimer: {
-        title: 'سلب مسئولیت محاسباتی و حقوقی',
+        title: 'سلب مسئولیت کامل محاسباتی، مالی و تخصصی',
         html: `
-          <p>کلیه محاسبات، جدول‌ها و راهنماهای متنی موجود در وب‌سایت <b>حساب‌تیک</b> صرفاً جنبه کمکی، اطلاع‌رسانی و تخمینی دارند و به هیچ عنوان جایگزین مشاوره رسمی حقوقی، وکالت، مشاوره مالیاتی، سرمایه‌گذاری یا قراردادهای رسمی محسوب نمی‌شوند.</p>
-          <p>حساب‌تیک هیچ‌گونه مسئولیتی در قبال سود، زیان یا اختلافات ناشی از استناد انحصاری به خروجی ابزارها در معاملات بانکی، ملکی، کارگری یا بازارهای مالی بر عهده نمی‌گیرد.</p>`
+          <p>کلیه ابزارها، نمودارها، جداول و راهنماهای متنی موجود در <b>حساب‌تیک</b> به‌صورت «همان‌گونه که هست» (As-Is) و صرفاً با هدف تسهیل محاسبات روزمره و اطلاع‌رسانی عمومی ارائه شده‌اند:</p>
+          <p><b>۱. مالی، بانکی، بورس و املاک:</b> نتایج محاسبه‌گرهای طلا، رهن و اجاره، وام و قسطی، بانک‌تیک، تایم‌تیک (ساعات بازارها) و قانون کار جایگزین مشاوره رسمی حقوقی، مالیاتی، کارشناسی رسمی، وکالت یا استعلام از بانک و کارگزاری نیستند.</p>
+          <p><b>۲. سلامت و تناسب اندام:</b> نتایج سلامت‌تیک (BMI، کالری و آب بدن) صرفاً شاخص‌های عمومی علمی هستند و به‌هیچ‌وجه جایگزین تشخیص، تجویز یا برنامه پزشک و متخصص تغذیه نیستند.</p>
+          <p><b>۳. مسئولیت تصمیم‌گیری:</b> حساب‌تیک هیچ‌گونه مسئولیتی در قبال سود، زیان، اختلافات معاملاتی یا خطاهای ناشی از استناد انحصاری به خروجی ابزارها در قراردادها و تصمیمات رسمی بر عهده نمی‌گیرد.</p>`
+      },
+      copyright: {
+        title: 'کپی‌رایت، مالکیت معنوی و محدودیت‌های استفاده',
+        html: `
+          <p><b>۱. حقوق مالکیت معنوی:</b> نام تجاری «حساب‌تیک» (HesabTick)، نشان گرافیکی، رابط کاربری، کدهای اختصاصی و محتوای آموزشی این وب‌سایت متعلق به مجموعه حساب‌تیک است. هرگونه کپی‌برداری تجاری، بازنشر کدها یا شبیه‌سازی وب‌سایت بدون اجازه کتبی ممنوع است.</p>
+          <p><b>۲. آزادی کامل خروجی‌های شما:</b> تمامی خروجی‌هایی که خودتان با ابزارهای ما تولید می‌کنید (مانند عکس فاکتور، کارت دُنگ سفر، عکس ۳×۴، فایل PDF مدارک و کد QR) کاملاً متعلق به خودتان است و استفاده شخصی و تجاری از آن‌ها آزاد است.</p>
+          <p><b>۳. محدودیت‌های فنی:</b> حساب‌تیک حق به‌روزرسانی، تغییر یا بهبود امکانات ابزارها را بدون اطلاع قبلی برای ارتقای کیفیت و امنیت پلتفرم محفوظ می‌دارد.</p>`
       }
     };
-
-    function openLegalModal(key) {
+    function openLegalModal(key) { switchLegalTab(key); document.getElementById('legalModal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    function switchLegalTab(key) {
       const doc = LEGAL_DOCS[key] || LEGAL_DOCS.terms;
       document.getElementById('legalModalTitle').textContent = doc.title;
       document.getElementById('legalModalBody').innerHTML = doc.html;
-      document.getElementById('legalModal').classList.remove('hidden');
+      ['terms', 'privacy', 'disclaimer', 'copyright'].forEach(k => document.getElementById('ltab-' + k).classList.toggle('active', k === key));
+    }
+    function closeLegalModal() { document.getElementById('legalModal').classList.add('hidden'); document.body.style.overflow = ''; }
+    function copyEmail() { navigator.clipboard.writeText('info@hesabtick.ir').then(() => showToast('ایمیل info@hesabtick.ir کپی شد 📋')).catch(() => {}); }
+
+    // ==================== PWA INSTALL PROMPT SUPPORT ====================
+    let deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault(); deferredPwaPrompt = e;
+      document.getElementById('heroInstallBtn').classList.remove('hidden');
+    });
+    function triggerPwaInstall() {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      deferredPwaPrompt.userChoice.finally(() => { deferredPwaPrompt = null; document.getElementById('heroInstallBtn').classList.add('hidden'); });
+    }
+
+    function openPwaGuide() {
+      if (deferredPwaPrompt) { triggerPwaInstall(); return; }
+      document.getElementById('pwaModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
-    function closeLegalModal() {
-      document.getElementById('legalModal').classList.add('hidden');
+    function closePwaModal() {
+      document.getElementById('pwaModal').classList.add('hidden');
       document.body.style.overflow = '';
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegalModal(); });
 
-    function copyEmail() {
-      navigator.clipboard.writeText('info@hesabtick.ir').then(() => showToast('ایمیل info@hesabtick.ir کپی شد 📋')).catch(() => {});
-    }
-
-    // ==================== LIVE TEHRAN CLOCK + CLEAN PERSIAN DATE + FOREX ====================
+    // ==================== LIVE TEHRAN CLOCK + HIJRI + FOREX TELEMETRY ====================
     let lastMin = -1;
     function tickLive() {
-      const now = new Date();
-      const teh = getTzParts(now, 'Asia/Tehran');
-      document.getElementById('navClock').textContent = `${pad2(teh.hour)}:${pad2(teh.minute)}`;
-      document.getElementById('heroClock').textContent = `${pad2(teh.hour)}:${pad2(teh.minute)}:${pad2(teh.second)}`;
-
+      const now = new Date(), teh = getTzParts(now, 'Asia/Tehran');
+      const hm = `${pad2(teh.hour)}:${pad2(teh.minute)}`;
+      document.getElementById('navClock').textContent = hm;
+      document.getElementById('heroClockHM').textContent = hm;
+      document.getElementById('heroClockSec').textContent = `:${pad2(teh.second)}`;
       if (teh.totalMins !== lastMin) {
         lastMin = teh.totalMins;
-        const properJal = formatProperPersianDate(now);
-        document.getElementById('navDate').textContent = properJal;
-        document.getElementById('heroJalaliDay').textContent = properJal;
+        const jal = formatProperPersianDate(now);
+        document.getElementById('navDate').textContent = jal;
+        document.getElementById('heroJalaliDay').textContent = jal;
         try {
-          const greg = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Tehran' }).format(now);
-          document.getElementById('heroGregSub').textContent = greg;
+          document.getElementById('heroGregSub').textContent = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Tehran' }).format(now);
+          document.getElementById('heroHijriSub').textContent = new Intl.DateTimeFormat('fa-IR-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Tehran' }).format(now);
+          // Dynamic Yalda highlight during Azar!
+          const jp = new Intl.DateTimeFormat('en-US-u-ca-persian', { month: 'numeric', day: 'numeric', timeZone: 'Asia/Tehran' }).formatToParts(now);
+          const jm = Number((jp.find(p => p.type === 'month') || {}).value || 0), jd = Number((jp.find(p => p.type === 'day') || {}).value || 0);
+          const occ = document.getElementById('heroOccasionMini');
+          if (jm === 9 && jd < 30) occ.textContent = `🍉 ${toFaDigits(30 - jd)} روز تا یلدا`;
+          else if (jm === 9 && jd === 30) occ.textContent = '🍉 شب یلدا مبارک';
+          else occ.textContent = 'تاریخ‌تیک';
         } catch (e) {}
 
         const ny = getTzParts(now, 'America/New_York');
-        const weekend = ny.weekday === 6 || (ny.weekday === 5 && ny.totalMins >= 17 * 60) || (ny.weekday === 0 && ny.totalMins < 17 * 60);
-        const fxMini = document.getElementById('heroForexMini');
-        if (weekend) { fxMini.textContent = 'فارکس بسته (آخر هفته)'; }
+        const wknd = ny.weekday === 6 || (ny.weekday === 5 && ny.totalMins >= 17 * 60) || (ny.weekday === 0 && ny.totalMins < 17 * 60);
+        const mkEl = document.getElementById('heroMarketMini');
+        if (wknd) mkEl.textContent = '🌙 فارکس تعطیل آخر هفته • کره زنده فعال';
         else {
           const sessions = [{ n: 'سیدنی', tz: 'Australia/Sydney', s: 8, e: 17 }, { n: 'توکیو', tz: 'Asia/Tokyo', s: 9, e: 18 }, { n: 'لندن', tz: 'Europe/London', s: 8, e: 17 }, { n: 'نیویورک', tz: 'America/New_York', s: 8, e: 17 }];
           const tehOff = getTzOffset(now, 'Asia/Tehran');
           const open = sessions.filter(ss => { const sh = tehOff - getTzOffset(now, ss.tz); return isMinInRange(teh.totalMins, ((ss.s * 60 + sh) % 1440 + 1440) % 1440, ((ss.e * 60 + sh) % 1440 + 1440) % 1440); }).map(x => x.n);
-          fxMini.textContent = (open.includes('لندن') && open.includes('نیویورک')) ? 'هم‌پوشانی لندن و نیویورک ●' : (open.length ? `سشن فعال: ${open.join(' و ')}` : 'ساعت تهران و فارکس');
+          mkEl.textContent = (open.includes('لندن') && open.includes('نیویورک')) ? '🔥 هم‌پوشانی لندن و نیویورک فعال است' : (open.length ? `⚡ سشن فعال فارکس: ${open.join(' و ')}` : '🌍 ساعت دقیق ایران و کره زنده');
         }
       }
     }
 
-    // ==================== MOUSE GLOW + APPLE-STYLE SCROLL REVEAL ====================
+    // ==================== LIGHTWEIGHT AMBIENT CONSTELLATION CANVAS ====================
+    function initConstellation() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const c = document.getElementById('constellationCanvas'); if (!c) return;
+      const ctx = c.getContext('2d');
+      let W = 0, H = 0, pts = [];
+      const resize = () => {
+        W = c.width = window.innerWidth; H = c.height = window.innerHeight;
+        const cnt = W < 640 ? 18 : 32;
+        pts = Array.from({ length: cnt }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28, r: Math.random() * 1.6 + 0.7 }));
+      };
+      resize(); window.addEventListener('resize', resize);
+      const draw = () => {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, W, H);
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i]; p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(110, 231, 183, 0.55)'; ctx.fill();
+            for (let j = i + 1; j < pts.length; j++) {
+              const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+              if (d < 135) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 135) * 0.16})`; ctx.lineWidth = 0.8; ctx.stroke(); }
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    }
+
+    // ==================== SPOTLIGHT MOUSE GLOW + SCROLL REVEAL ====================
     document.addEventListener('mousemove', e => {
       document.querySelectorAll('.bento-card').forEach(card => {
         const r = card.getBoundingClientRect();
@@ -887,21 +1274,22 @@
     });
 
     function initScrollReveal() {
-      if (!('IntersectionObserver' in window)) {
-        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-        return;
-      }
+      if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')); return; }
       const obs = new IntersectionObserver(entries => {
         entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
-      }, { threshold: 0.10, rootMargin: '0px 0px -30px 0px' });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
       document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     }
 
     (function init() {
+      const qParam = new URLSearchParams(location.search).get('q');
+      if (qParam) { document.getElementById('toolSearch').value = qParam; }
       filterTools();
+      renderRecentStrip();
       tickLive();
       setInterval(tickLive, 1000);
       initScrollReveal();
+      initConstellation();
     })();
   </script>
 </body>

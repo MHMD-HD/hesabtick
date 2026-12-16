@@ -1,14 +1,21 @@
 {
-  "name": "حساب‌تیک — جعبه ابزار هوشمند محاسبات مالی، سلامت و روزمره",
+  "name": "حساب‌تیک — جعبه ابزار هوشمند فارسی",
   "short_name": "حساب‌تیک",
-  "description": "مجموعه ابزارهای آنلاین، سریع و رایگان فارسی بدون نیاز به ثبت‌نام؛ اجرا تماماً در مرورگر کاربر.",
+  "description": "۱۲ ابزار آنلاین، سریع، رایگان و ۱۰۰٪ محلی برای محاسبات مالی، بانکی، املاک، زمان، تقویم، کسب‌وکار، سلامت و رسانه.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "dir": "rtl",
   "lang": "fa",
   "background_color": "#050811",
   "theme_color": "#050811",
+  "categories": [
+    "finance",
+    "utilities",
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "/favicon-192.png",
@@ -21,6 +28,33 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "دُنگ‌تیک سفر",
+      "short_name": "دُنگ سفر",
+      "url": "/dong/"
+    },
+    {
+      "name": "فال حافظ و تقویم",
+      "short_name": "تاریخ‌تیک",
+      "url": "/date/#hafez"
+    },
+    {
+      "name": "تایم‌تیک و فارکس",
+      "short_name": "تایم‌تیک",
+      "url": "/time/"
+    },
+    {
+      "name": "عکس ۳×۴ و PDF",
+      "short_name": "مدیا‌تیک",
+      "url": "/media/"
     }
   ]
 }
