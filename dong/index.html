@@ -1,0 +1,3000 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>دُنگ‌تیک | محاسبه آنلاین دُنگ سفر و دورهمی بدون ثبت‌نام + کارت عکس هوشمند</title>
+  <meta name="description" content="ساده‌ترین و دقیق‌ترین ابزار آنلاین محاسبه دُنگ سفر، ویلا و دورهمی بدون ثبت‌نام؛ تقسیم ۳ حالته تا تک‌تومان، حالت مادرخرج‌دار یا بدون مادرخرج، تیک تسویه، پین لوکیشن ویلا، کارت عکس گرافیکی با نمودار و لینک اختصاصی برای هر همسفر." />
+  <meta name="keywords" content="محاسبه دنگ سفر, دنگ سفر آنلاین, برنامه دنگ انداختن, تقسیم هزینه سفر, دنگ دونگ, دنگ تیک, محاسبه دنگ دورهمی, مادرخرج سفر, جدول دنگ سفر" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hesabtick.ir/dong/" />
+  <meta name="theme-color" content="#070B14" />
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="حساب‌تیک" />
+  <meta property="og:title" content="دُنگ‌تیک | محاسبه‌گر هوشمند دُنگ سفر و دورهمی با کارت عکس گرافیکی" />
+  <meta property="og:description" content="خرج سفر و دورهمی رو بی‌دردسر و تا تک‌تومان دقیق حساب کن؛ با نمودار تفکیک هزینه‌ها، تیک تسویه، پین لوکیشن، جدول هوشمند ریز خریدها و لینک اختصاصی برای هر همسفر." />
+  <meta property="og:url" content="https://hesabtick.ir/dong/" />
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (No custom color named "base"!) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
+          colors: {
+            obsidian: '#070B14',
+            surface: '#0F172A',
+            panel: '#111827'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Structured Data: WebApplication + Breadcrumb + HowTo + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "دُنگ‌تیک — محاسبه‌گر آنلاین دُنگ سفر حساب‌تیک",
+        "url": "https://hesabtick.ir/dong/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "fa",
+        "isAccessibleForFree": true,
+        "description": "ابزار آنلاین و رایگان محاسبه دُنگ سفر و دورهمی با تقسیم ۳ حالته دقیق، پشتیبانی از حالت مادرخرج و بدون مادرخرج، تیک تسویه، پین لوکیشن سفر، کارت عکس گرافیکی با نمودار و جدول هوشمند و لینک اختصاصی برای هر همسفر."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "حساب‌تیک", "item": "https://hesabtick.ir/" },
+          { "@type": "ListItem", "position": 2, "name": "دُنگ‌تیک — محاسبه دُنگ سفر", "item": "https://hesabtick.ir/dong/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "نحوه محاسبه دُنگ سفر در ۳ قدم ساده با دُنگ‌تیک",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "سفر جدید بساز و همسفرها را اضافه کن", "text": "نام سفر را وارد کن، مشخص کن سفر مادرخرج دارد یا نه و اسامی همسفرها را یکی‌یکی با کلید Enter اضافه کن." },
+          { "@type": "HowToStep", "position": 2, "name": "هزینه‌ها را با ۳ روش هوشمند ثبت کن", "text": "هر خریدی انجام شد ثبت کن: مساوی بین همه، انتخابی برای بخشی از جمع، یا مبلغ دقیق با تقسیم خودکار باقی‌مانده و امکان درج توضیحات هزینه." },
+          { "@type": "HowToStep", "position": 3, "name": "کارت عکس گرافیکی یا لینک اختصاصی را بفرست تو گروه", "text": "گزارش جامع سفر با نمودار تفکیک بخش‌ها، وضعیت تسویه هر نفر و جدول ریز هزینه‌ها را با ابعاد هوشمند دانلود کن و در گروه بفرست." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "اطلاعات سفر چندروزه ما کجا ذخیره می‌شود و آیا با بستن صفحه پاک می‌شود؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "تمام اطلاعات به صورت لحظه‌ای در حافظه امن مرورگر گوشی شما ذخیره می‌شود و با بستن صفحه یا خاموش شدن گوشی پاک نمی‌شود. برای اطمینان ۱۰۰ درصدی در سفرهای چندروزه می‌توانید لینک بکاپ یا فایل JSON سفر را در Saved Messages تلگرام خود نگه دارید."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "آیا همسفرهایی که لینک بیننده را باز می‌کنند می‌توانند هزینه‌ها را تغییر دهند؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "خیر؛ لینک بیننده کاملاً فقط‌خواندنی و قفل‌شده است. همسفرها صرفاً گزارش کامل، نمودار بخش‌ها، ریز خریدها، سهم خود و شماره کارت را می‌بینند و می‌توانند تصویر گزارش را ذخیره کنند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "در سفر مادرخرج‌دار، اگر نفر دیگری بیشتر از سهمش خرج کرده باشد چطور تسویه می‌شود؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "دُنگ‌تیک به صورت خودکار و دقیق محاسبه می‌کند؛ بدهکاران سهم خود را به کارت مادرخرج واریز می‌کنند و سیستم دقیقاً مشخص می‌کند مادرخرج چه مبلغی را باید به همسفر بستانکار (طلبکار) پرداخت کند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چرا نمی‌توان همسفری که در فاکتورها شریک بوده را حذف کرد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "برای جلوگیری از به هم ریختن حساب‌کتاب و خطای مالی، تا زمانی که یک همسفر در هزینه‌ای پرداخت‌کننده یا شریک باشد امکان حذف او قفل است و فقط می‌توانید نام یا شماره کارت او را ویرایش کنید."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "اگر ۳۰ یا ۴۰ فاکتور در سفر داشته باشیم، کارت عکس خراب نمی‌شود؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "خیر؛ موتور هوشمند تولید تصویر دُنگ‌تیک با توجه به تعداد فاکتورها، تصویر را به صورت خودکار به جدول ۲ ستونه یا ۳ ستونه عریض تبدیل می‌کند تا حتی ۴۰ فاکتور هم خوانا، شیک و بدون بریدگی در یک تصویر جا بگیرد."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    * { font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #070B14;
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(16, 185, 129, 0.13), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(6, 182, 212, 0.10), transparent 34%),
+        radial-gradient(circle at 50% 94%, rgba(16, 185, 129, 0.06), transparent 42%);
+      color: #F1F5F9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .num-bidi {
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .glass-bar {
+      background: rgba(9, 14, 26, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .dong-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(19, 27, 46, 0.94), rgba(10, 15, 29, 0.97));
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dong-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.11), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .dong-card:hover::before { opacity: 1; }
+    .dong-card:hover { border-color: rgba(16, 185, 129, 0.32); }
+
+    .tab-btn { transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #10B981, #22D3EE);
+      color: #070B14;
+      box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.55);
+    }
+    .tab-btn:not(.active) { color: #CBD5E1; }
+    .tab-btn:not(.active):hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
+
+    .field-input {
+      background: rgba(3, 8, 22, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: rgba(52, 211, 153, 0.8);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+      background: rgba(2, 6, 20, 0.98);
+    }
+    .field-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2334D399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 0.75rem center;
+      background-size: 1rem;
+      padding-left: 2.25rem !important;
+      cursor: pointer;
+    }
+
+    /* Tooltips */
+    .tip-wrap { position: relative; display: inline-flex; align-items: center; }
+    .tip-btn {
+      width: 18px; height: 18px;
+      border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #6EE7B7;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .tip-btn:hover, .tip-wrap.open .tip-btn {
+      background: #10B981;
+      color: #070B14;
+      transform: scale(1.08);
+    }
+    .tip-pop {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 10px);
+      right: -12px;
+      width: min(275px, 78vw);
+      z-index: 60;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: #0F172A;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #E2E8F0;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.75;
+      text-align: right;
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.85);
+      animation: popIn 0.16s ease-out;
+    }
+    .tip-wrap.open .tip-pop { display: block; }
+    @media (hover: hover) {
+      .tip-wrap:hover .tip-pop { display: block; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .panel-anim { animation: panelIn 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-arrow { transform: rotate(180deg); }
+    .faq-arrow { transition: transform 0.2s ease; }
+
+    .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #070B14; }
+    ::-webkit-scrollbar-thumb { background: #263449; border-radius: 99px; }
+  </style>
+</head>
+<body class="selection:bg-emerald-500/30 selection:text-emerald-100">
+
+  <!-- ==================== MINIMAL FOCUSED HEADER ==================== -->
+  <header class="sticky top-0 z-40 glass-bar border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../" class="inline-flex items-center gap-2 group shrink-0" title="صفحه اصلی حساب‌تیک">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-500 p-[1.5px] shadow-md shadow-emerald-500/20">
+            <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M5 13l4 4L19 7" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <span class="text-sm font-black text-white group-hover:text-emerald-300 transition">حساب‌تیک</span>
+        </a>
+        <span class="text-slate-500 text-xs">/</span>
+        <span class="text-xs font-extrabold text-emerald-300 truncate">دُنگ‌تیک سفر</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#seo-guide" class="text-[11px] font-bold text-slate-300 hover:text-emerald-300 px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition">راهنما و سوالات</a>
+        <a href="../" class="text-[11px] font-bold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1.5 rounded-lg transition">همه ابزارها</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN APP CONTAINER ==================== -->
+  <main class="max-w-5xl mx-auto px-4 pt-6 sm:pt-8 pb-16">
+
+    <!-- ==================== 1. STRICT READ-ONLY GUEST / VIEWER MODE ==================== -->
+    <section id="guestViewSection" class="hidden panel-anim space-y-5">
+      <div class="rounded-2xl bg-cyan-500/10 border border-cyan-400/35 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs text-cyan-100">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse shrink-0"></span>
+          <span id="guestBannerText" class="font-bold">گزارش شفاف و قفل‌شده سفر (فقط مشاهده) — ساخته‌شده با دُنگ‌تیک</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="guestBackToEditBtn" type="button" onclick="exitGuestPreview()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs transition">
+            بازگشت به حالت مدیریت ←
+          </button>
+          <button id="guestRestoreBackupBtn" type="button" onclick="restoreSharedTripToMyDevice()" class="hidden px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition">
+            بازیابی این بکاپ روی گوشی من ♻️
+          </button>
+          <button type="button" onclick="downloadGuestPng('summary')" class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 hover:opacity-95 text-slate-950 font-black text-xs transition">
+            ذخیره کارت گزارش جامع 📸
+          </button>
+          <button type="button" onclick="downloadGuestPng('items')" class="px-3.5 py-2 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/40 text-violet-100 font-extrabold text-xs transition">
+            کارت ریز خریدها 📋
+          </button>
+          <button id="guestStartOwnBtn" type="button" onclick="exitGuestToOwnApp()" class="hidden px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs transition">
+            ساخت سفر برای خودم 🎒
+          </button>
+        </div>
+      </div>
+
+      <!-- Personalized Companion Greeting (Shown when opened via #view=...&for=mid) -->
+      <div id="gPersonalCard" class="hidden rounded-3xl bg-gradient-to-l from-emerald-500/15 via-cyan-500/10 to-slate-900/90 border border-emerald-400/40 p-5 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div id="gPersonalGreeting" class="text-[16px] sm:text-lg font-black text-white">---</div>
+            <div id="gPersonalSub" class="text-xs text-slate-200 mt-1">---</div>
+          </div>
+          <div id="gPersonalBadge" class="text-xs sm:text-sm font-black px-3.5 py-2 rounded-2xl border">---</div>
+        </div>
+      </div>
+
+      <!-- Pinned Trip Location & Schedule (Shown only if Manager added one) -->
+      <div id="gPinBox" class="hidden rounded-2xl bg-amber-500/[0.08] border border-amber-400/35 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="text-xs font-black text-amber-300 flex items-center gap-1.5">
+            <span>📍</span><span id="gPinTitle">لوکیشن و برنامه سفر</span>
+          </div>
+          <div id="gPinNote" class="text-xs text-slate-200 leading-relaxed"></div>
+        </div>
+        <a id="gPinLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shrink-0 transition">
+          مسیریابی روی نقشه 🗺️
+        </a>
+      </div>
+
+      <!-- Hero Summary + Visual Donut Chart -->
+      <div class="dong-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
+          <div>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">🔒 گزارش فقط‌خواندنی دُنگ‌تیک</span>
+            <h1 id="gTripName" class="text-xl sm:text-2xl font-black text-white mt-2">---</h1>
+            <div id="gTripMeta" class="text-xs text-slate-300 mt-1">---</div>
+          </div>
+          <div class="text-right sm:text-left p-3.5 rounded-2xl bg-slate-950/85 border border-emerald-400/25">
+            <div class="text-[11px] text-slate-300">مجموع کل هزینه‌های سفر</div>
+            <div id="gTripTotal" class="text-xl sm:text-2xl font-black text-emerald-300 mt-0.5">۰ تومان</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-4 flex justify-center">
+            <div id="gDonutWrap" class="relative w-40 h-40 flex items-center justify-center"></div>
+          </div>
+          <div class="md:col-span-8 space-y-2.5">
+            <div class="text-xs font-extrabold text-amber-300">هزینه‌ها به تفکیک بخش (کجا چقدر خرج شد؟)</div>
+            <div id="gCatBars" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEMIZED EXPENSES ABOVE SETTLEMENT -->
+      <div class="dong-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+          <h2 class="text-[15px] font-black text-white">لیست ریز خریدها و هزینه‌ها</h2>
+          <span id="gExpCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300"></span>
+        </div>
+        <div id="gExpensesList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- SETTLEMENT & BANK CARDS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="dong-card rounded-3xl p-5 space-y-3.5">
+            <h2 class="text-[15px] font-black text-white pb-2 border-b border-white/10">برنامه تسویه نهایی (کی به کی واریز کنه؟)</h2>
+            <div id="gTransfersList" class="space-y-3"></div>
+          </div>
+
+          <div class="dong-card rounded-3xl p-5 space-y-3">
+            <h2 class="text-[15px] font-black text-white pb-2 border-b border-white/10">سهم کل و پرداختی هر همسفر</h2>
+            <div id="gPeopleList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 dong-card rounded-3xl p-5 space-y-4">
+          <h2 class="text-[15px] font-black text-white pb-2 border-b border-white/10">شماره کارت جهت تسویه</h2>
+          <div id="gCardsContainer" class="space-y-3"></div>
+          <div id="gNoteBox" class="p-4 rounded-2xl bg-slate-950/80 border border-white/10 text-xs text-slate-200 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FRIENDLY WELCOME ONBOARDING ==================== -->
+    <section id="welcomeScreen" class="hidden panel-anim">
+      <div class="dong-card rounded-3xl p-6 sm:p-10 text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs font-extrabold">
+          <span>🎒 سفر خوش بگذره رفیق! حساب‌کتابش با ما</span>
+        </div>
+
+        <div class="space-y-3 max-w-2xl mx-auto">
+          <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            دُنگ سفر رو با <span class="bg-gradient-to-l from-emerald-300 via-teal-300 to-cyan-300 bg-clip-text text-transparent">دُنگ‌تیک</span> تمیز و بی‌دردسر ببند!
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            دیگه نه کاغذ و خودکار لازمه، نه اکسل و ماشین‌حساب! خرج‌های سفر یا دورهمی رو تو چند ثانیه ثبت کن، آخر سفر هم یه کارت عکس گرافیکی خفن با نمودار و شماره کارت مستقیم بفرست تو گروه.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-right max-w-3xl mx-auto">
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10 space-y-1.5">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-sm font-black text-emerald-300">۱</div>
+            <div class="text-sm font-black text-white">سفر بساز و جمع رو ببند</div>
+            <p class="text-xs text-slate-300 leading-relaxed">اسم سفر رو بنویس، بگو مادرخرج داره یا نه، و اسم همسفرها رو یکی‌یکی با Enter اضافه کن.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10 space-y-1.5">
+            <div class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-sm font-black text-cyan-300">۲</div>
+            <div class="text-sm font-black text-white">خرج‌ها رو راحت ثبت کن</div>
+            <p class="text-xs text-slate-300 leading-relaxed">مساوی بین همه، فقط چند نفر خاص، یا مبلغ جداگانه برای هر نفر؛ تا آخرین تک‌تومان تراز میشه.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10 space-y-1.5">
+            <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-sm font-black text-amber-300">۳</div>
+            <div class="text-sm font-black text-white">کارت عکس خفن بفرست تو گروه</div>
+            <p class="text-xs text-slate-300 leading-relaxed">حتی اگه ۴۰ تا فاکتور باشه، دُنگ‌تیک هوشمندانه جدول شیک و نمودار رنگی برات خروجی می‌گیره.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button type="button" onclick="openNewTripModal()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-emerald-400 to-cyan-400 hover:opacity-95 text-slate-950 font-black text-sm shadow-xl shadow-emerald-500/25 transition">
+            شروع و ساخت سفر جدید 🎒
+          </button>
+          <label class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-slate-100 font-extrabold text-xs cursor-pointer transition text-center">
+            بازیابی سفر از فایل بکاپ (.json) ⬆️
+            <input type="file" accept=".json,application/json" onchange="importBackupFile(this)" class="hidden" />
+          </label>
+        </div>
+
+        <div class="text-[11px] text-slate-400">
+          بدون ثبت‌نام و شماره موبایل • ۱۰۰٪ رایگان • ذخیره خودکار و امن روی گوشی خودت
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MANAGER WORKSPACE ==================== -->
+    <section id="managerWorkspace" class="hidden space-y-5">
+
+      <!-- Active Trip Dashboard -->
+      <div class="dong-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2.5 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="tripSwitcher" onchange="switchActiveTrip(this.value)" aria-label="انتخاب سفر" class="field-input field-select px-3.5 py-2 rounded-xl text-sm font-black text-white max-w-[230px] truncate"></select>
+              <button type="button" onclick="openNewTripModal()" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 font-extrabold text-xs transition">+ سفر جدید</button>
+              <button type="button" onclick="openBackupModal()" class="px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 text-cyan-200 font-bold text-xs transition">بکاپ امن 🛡️</button>
+              <button type="button" onclick="confirmDeleteActiveTrip()" title="حذف این سفر" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-bold text-xs transition">حذف سفر 🗑️</button>
+            </div>
+            <div class="flex items-center gap-2.5 flex-wrap text-xs text-slate-300">
+              <span class="inline-flex items-center gap-1.5 text-emerald-300 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>ذخیره خودکار</span>
+              </span>
+              <span class="text-slate-600">•</span>
+              <span id="metaModeBadge" class="font-bold text-amber-300">---</span>
+              <span class="text-slate-600">•</span>
+              <span id="metaMembersCount" class="font-bold">۰ همسفر</span>
+              <span class="text-slate-600">•</span>
+              <span id="metaExpensesCount" class="font-bold">۰ هزینه</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10">
+            <div class="text-right sm:text-left sm:pl-3 sm:border-l border-white/10">
+              <div class="text-[11px] text-slate-300">جمع کل سفر</div>
+              <div id="headerTotalAmount" class="text-lg sm:text-xl font-black text-emerald-300">۰ تومان</div>
+            </div>
+            <button type="button" onclick="openExpenseModal(null)" class="px-4 py-3 rounded-2xl bg-gradient-to-l from-emerald-400 to-cyan-400 hover:opacity-95 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition shrink-0">
+              + ثبت هزینه
+            </button>
+          </div>
+        </div>
+
+        <div id="topCategoryStrip" class="hidden pt-3 border-t border-white/10 space-y-2">
+          <div id="topCatProgress" class="w-full h-2.5 rounded-full bg-slate-950 overflow-hidden flex gap-0.5"></div>
+          <div id="topCatLegend" class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-300"></div>
+        </div>
+      </div>
+
+      <!-- 3 Main Tabs -->
+      <nav aria-label="بخش‌های دُنگ‌تیک" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
+        <button id="tab-expenses" type="button" onclick="switchTab('expenses')" class="tab-btn active py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+          <span>🧾</span><span>هزینه‌ها</span>
+        </button>
+        <button id="tab-members" type="button" onclick="switchTab('members')" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+          <span>👥</span><span>همسفرها</span>
+        </button>
+        <button id="tab-settle" type="button" onclick="switchTab('settle')" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+          <span>📸</span><span>تسویه و کارت عکس</span>
+        </button>
+      </nav>
+
+      <!-- ==================== TAB 1: EXPENSES ==================== -->
+      <section id="panel-expenses" class="panel-anim space-y-3">
+        <div id="expensesList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ==================== TAB 2: MEMBERS ==================== -->
+      <section id="panel-members" class="hidden panel-anim grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 dong-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-sm">👥</span>
+              <h2 class="text-[15px] font-black text-white">لیست همسفرها</h2>
+            </div>
+            <span class="tip-wrap">
+              <button type="button" class="tip-btn" aria-label="توضیح ویرایش و کارت" onclick="toggleTip(this, event)">!</button>
+              <span class="tip-pop">برای ثبت یا تغییر <b>شماره کارت و نام مالک کارت</b> هر همسفر، روی دکمه «ویرایش ✏️» کنار اسمش بزنید. نفراتی که تو فاکتوری شریک هستن برای حفظ دقت حساب‌ها قفل حذف دارن.</span>
+            </span>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="quickMemberInput" type="text" dir="rtl"
+              placeholder="نام همسفر جدید را بنویسید و Enter بزنید..."
+              onkeydown="if(event.key==='Enter'){event.preventDefault();addQuickMember();}"
+              class="field-input flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400/70" />
+            <button type="button" onclick="addQuickMember()" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-black text-xs shrink-0 transition">
+              افزودن +
+            </button>
+          </div>
+
+          <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-slate-950/75 border border-white/10 text-xs text-slate-200 cursor-pointer select-none">
+            <input id="includeNewInOld" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded accent-emerald-400 shrink-0" />
+            <span class="leading-relaxed">
+              همسفر جدید در هزینه‌های قبلی (حالت «همه مساوی») هم شریک شود
+              <span class="block text-[11px] text-slate-400 mt-0.5">اگر وسط سفر اضافه شده، تیک را بردارید تا در خرج‌های قبلی حساب نشود.</span>
+            </span>
+          </label>
+
+          <div id="membersList" class="space-y-2"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="dong-card rounded-3xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between pb-2.5 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-sm">⚙️</span>
+                <h2 class="text-[15px] font-black text-white">تنظیمات تسویه سفر</h2>
+              </div>
+              <span class="tip-wrap">
+                <button type="button" class="tip-btn" aria-label="توضیح مادرخرج" onclick="toggleTip(this, event)">!</button>
+                <span class="tip-pop"><b>مادرخرج دارد:</b> همه بدهکارها فقط به کارت مادرخرج می‌ریزن و مادرخرج طلب نفرات بستانکار رو پرداخت می‌کنه.<br><b>مادرخرج ندارد:</b> کمترین کارت‌به‌کارت مستقیم حساب میشه.</span>
+              </span>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold text-slate-200">آیا این سفر مادرخرج دارد؟</div>
+              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950 border border-white/10">
+                <button id="toggleHasMgrYes" type="button" onclick="setTripHasManager(true)" class="py-2 rounded-lg text-xs font-extrabold transition">بله، مادرخرج دارد</button>
+                <button id="toggleHasMgrNo" type="button" onclick="setTripHasManager(false)" class="py-2 rounded-lg text-xs font-extrabold transition">خیر، بدون مادرخرج</button>
+              </div>
+              <div id="managerSelectRow" class="flex items-center gap-2 pt-1">
+                <label for="managerSelect" class="text-xs font-bold text-slate-300 shrink-0">مادرخرج:</label>
+                <select id="managerSelect" onchange="changeManagerFromSelect(this.value)" class="field-input field-select flex-1 px-3 py-2 rounded-xl text-xs font-bold text-emerald-300"></select>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                شماره کارت و نام مالک کارت هر نفر از طریق دکمه <strong class="text-amber-300">«ویرایش ✏️»</strong> کنار اسمش در لیست همسفرها قابل ثبت و تغییر است.
+              </p>
+            </div>
+          </div>
+
+          <!-- Optional Pinned Location / Schedule -->
+          <div class="dong-card rounded-3xl p-5 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sm">📍</span>
+                <h2 class="text-sm font-black text-white">پین لوکیشن و برنامه سفر (اختیاری)</h2>
+              </div>
+              <span class="tip-wrap">
+                <button type="button" class="tip-btn" aria-label="توضیح پین لوکیشن" onclick="toggleTip(this, event)">!</button>
+                <span class="tip-pop">می‌تونی لینک گوگل‌مپ یا نشانِ ویلا/رستوران و یه یادداشت کوتاه (مثلاً ساعت حرکت یا تحویل ویلا) بذاری تا بالای صفحه بیننده برای همه همسفرها پین بشه! اگه خالی بذاری، اصلاً نمایش داده نمیشه.</span>
+              </span>
+            </div>
+            <input id="pinTitleInput" type="text" dir="rtl" maxlength="70" placeholder="عنوان (مثلاً: لوکیشن ویلای کیش...)"
+              oninput="updateTripPin()"
+              class="field-input w-full px-3 py-2 rounded-xl text-xs text-white placeholder:text-slate-500" />
+            <input id="pinUrlInput" type="url" dir="ltr" maxlength="300" placeholder="https://maps.app.goo.gl/... (لینک نقشه اختیاری)"
+              oninput="updateTripPin()"
+              class="field-input w-full px-3 py-2 rounded-xl text-xs text-sky-300 placeholder:text-slate-500" />
+            <input id="pinNoteInput" type="text" dir="rtl" maxlength="160" placeholder="یادداشت یا ساعت قرار (مثلاً: تحویل ویلا ساعت ۱۴)"
+              oninput="updateTripPin()"
+              class="field-input w-full px-3 py-2 rounded-xl text-xs text-slate-200 placeholder:text-slate-500" />
+          </div>
+
+          <div class="dong-card rounded-3xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-black text-white">لینک گزارش برای همسفرها (فقط بیننده)</span>
+              <span class="tip-wrap">
+                <button type="button" class="tip-btn" aria-label="توضیح لینک بیننده" onclick="toggleTip(this, event)">!</button>
+                <span class="tip-pop">این لینک کاملاً <b>قفل‌شده و فقط‌خواندنی</b> هست؛ هیچ‌کس تو گروه نمی‌تونه هزینه‌ها رو دستکاری کنه و فقط گزارش، نمودار، ریز خریدها و شماره کارت رو می‌بینه!</span>
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">بفرست تو گروه تا همه با شفافیت کامل ریز خریدها و دُنگشون رو ببینن و شماره کارت رو کپی کنن.</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="copyGuestLink()" class="py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 font-black text-xs transition">کپی لینک بیننده 🔗</button>
+              <button type="button" onclick="openGuestPreview()" class="py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-white font-bold text-xs transition">پیش‌نمایش 👁️</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: SETTLEMENT & SMART PNG STUDIO ==================== -->
+      <section id="panel-settle" class="hidden panel-anim space-y-5">
+        <div class="dong-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div class="space-y-1">
+              <h2 class="text-[15px] font-black text-white">تسویه نهایی و خروجی کارت عکس هوشمند</h2>
+              <p id="settleModeDesc" class="text-xs text-slate-300">---</p>
+            </div>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 self-start sm:self-center">دقت ۱۰۰٪ حسابداری • چیدمان هوشمند ✨</span>
+          </div>
+
+          <div id="settleVisualOverview" class="hidden grid grid-cols-1 md:grid-cols-12 gap-5 items-center pb-3 border-b border-white/10">
+            <div class="md:col-span-4 flex justify-center">
+              <div id="settleDonutWrap" class="relative w-36 h-36 flex items-center justify-center"></div>
+            </div>
+            <div class="md:col-span-8 space-y-2.5">
+              <div class="text-xs font-extrabold text-amber-300">خلاصه هزینه‌های سفر به تفکیک بخش</div>
+              <div id="settleCatGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            </div>
+          </div>
+
+          <div id="missingCardHint" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/35 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-100">
+            <span id="missingCardText">برای درج شماره کارت روی تصویر، کارت دریافت‌کننده را وارد کنید.</span>
+            <div id="missingCardBtns" class="flex gap-1.5 flex-wrap"></div>
+          </div>
+
+          <div class="space-y-3">
+            <div id="transfersSummaryBox" class="space-y-3"></div>
+            <div id="managerBalanceNote" class="hidden p-3.5 rounded-2xl bg-cyan-500/[0.07] border border-cyan-400/25 text-xs text-cyan-100 leading-relaxed"></div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-white/10">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <label for="noteTextarea" class="text-xs font-bold text-slate-200">متن باحال و صمیمانه زیر کارت عکس</label>
+              <div class="flex gap-1.5 flex-wrap">
+                <button type="button" onclick="setPresetNote('warm')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/10 text-slate-200 transition">صمیمانه 💛</button>
+                <button type="button" onclick="setPresetNote('fun')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/10 text-slate-200 transition">رفاقتی و شوخ 😄</button>
+                <button type="button" onclick="setPresetNote('formal')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/10 text-slate-200 transition">رسمی ✨</button>
+              </div>
+            </div>
+            <textarea id="noteTextarea" rows="2" dir="rtl"
+              oninput="activeTrip().customMessage=this.value; saveStore();"
+              class="field-input w-full px-3.5 py-2.5 rounded-xl text-xs text-slate-100 leading-relaxed"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <button type="button" onclick="downloadSummaryPng(activeTrip())" class="py-3 px-4 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 hover:opacity-95 text-slate-950 font-black text-xs transition">
+              دانلود کارت گزارش جامع (با نمودار) 📸
+            </button>
+            <button type="button" onclick="downloadItemizedPng(activeTrip())" class="py-3 px-4 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/40 text-violet-100 font-extrabold text-xs transition">
+              دانلود کارت جدول ریز هزینه‌ها 📋
+            </button>
+            <button type="button" onclick="copyTextReport()" class="py-3 px-4 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-white font-bold text-xs transition">
+              کپی گزارش متنی برای گروه 📝
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-black text-white px-1">حساب اختصاصی هر همسفر + دانلود کارت و لینک اختصاصی</h3>
+          <div id="personSettleGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== CLEAR VISUAL BREATHING SPACE BEFORE INFO & SEO ==================== -->
+    <div id="seo-guide" class="mt-16 sm:mt-20 pt-10 border-t border-white/10 space-y-6">
+      <div class="flex items-center justify-center gap-3 text-[11px] font-extrabold text-slate-400">
+        <span class="h-px w-12 bg-white/10"></span>
+        <span>راهنما، امنیت اطلاعات و سوالات متداول دُنگ‌تیک</span>
+        <span class="h-px w-12 bg-white/10"></span>
+      </div>
+
+      <section aria-label="امنیت و نگهداری اطلاعات" class="rounded-3xl bg-emerald-500/[0.06] border border-emerald-400/25 p-5 flex gap-3.5 items-start">
+        <div class="text-emerald-400 text-xl shrink-0 mt-0.5">🛡️</div>
+        <div class="space-y-1.5 text-xs text-slate-200 leading-relaxed">
+          <div class="font-extrabold text-emerald-300 text-sm">خیالت از اطلاعات سفرهای چندروزه راحت باشه!</div>
+          <p>
+            اطلاعات سفر و شماره کارت‌ها <strong>فقط روی مرورگر گوشی خودت</strong> ذخیره میشه و به هیچ سروری ارسال نمیشه؛ با بستن صفحه یا خاموش کردن گوشی هم نمی‌‌پره. برای اطمینان ۱۰۰ درصدی توی سفرهای چندروزه، هر شب از دکمه <strong>«بکاپ امن»</strong> لینک بکاپ یا فایل JSON سفر رو تو <em>Saved Messages</em> تلگرام خودت بفرست تا حتی اگه گوشی عوض کردی، بدون کوچک‌ترین خطایی بازیابی بشه.
+          </p>
+        </div>
+      </section>
+
+      <article class="dong-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-black text-white">چرا دُنگ‌تیک بهترین رفیق سفرهای دوستانه و خانوادگیه؟</h2>
+          <span class="text-[11px] font-bold text-slate-400">سریع، شفاف و بدون ثبت‌نام</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2">
+            <div class="text-lg">🏕️</div>
+            <h3 class="font-extrabold text-emerald-300 text-sm">هم با مادرخرج، هم بدون مادرخرج</h3>
+            <p>اگر تو سفرتون یک نفر مسئول جمع کردن دُنگ‌هاست، حالت <strong>مادرخرج‌دار</strong> هم واریزی بدهکاران به مادرخرج و هم پرداختی مادرخرج به طلبکاران رو شفاف نشون میده. تازه می‌تونی تیک تسویه بزنی و لوکیشن ویلا رو هم پین کنی!</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2">
+            <div class="text-lg">🧮</div>
+            <h3 class="font-extrabold text-cyan-300 text-sm">تقسیم ۳ حالته تا تک‌تومان دقیق</h3>
+            <p>از خرج‌های مساوی گرفته تا حذف نفراتی که تو یه تفریح نبودن یا غذای جداگونه تو رستوران (حتی با یادداشت و توضیحات هزینه)؛ جمع سهم افراد تا آخرین تک‌تومان با کل هزینه‌های سفر یکیه.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2">
+            <div class="text-lg">📊</div>
+            <h3 class="font-extrabold text-amber-300 text-sm">کارت عکس گرافیکی + لینک اختصاصی</h3>
+            <p>فرقی نداره ۴ تا فاکتور داشته باشی یا ۴۰ تا؛ دُنگ‌تیک خودکار نمودار دایره‌ای و جدول چندستونه خوانا می‌سازه و حتی می‌تونی برای هر همسفر یه لینک اختصاصی با اسم خودش بفرستی.</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="dong-card rounded-3xl p-5 sm:p-7 space-y-3">
+        <h2 class="text-[16px] sm:text-lg font-black text-white pb-1">سوالات پرتکرار دُنگ‌تیک</h2>
+
+        <details class="group rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>تو سفر مادرخرج‌دار، اگه یه نفر دیگه بیشتر از سهمش خرج کنه چطوری تسویه میشه؟</span>
+            <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+            دُنگ‌تیک دقیق حساب می‌کنه! مثلاً اگه سهم هر نفر ۴ میلیون باشه ولی علی ۱۰ میلیون خرج کرده باشه، علی ۶ میلیون طلبکاره. همه بدهکارها دُنگشون رو به کارت مادرخرج می‌زنن و تو بخش <b>«پرداختی مادرخرج به طلبکاران»</b> دقیق نوشته میشه مادرخرج باید ۶ میلیون به علی پرداخت کنه.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>تیک «واریز شد» و لینک اختصاصی هر همسفر چطوری کار می‌کنه؟</span>
+            <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+            هر کسی دُنگش رو واریز کرد، کافیه کنار ردیف تسویه‌ش روی دکمه <b>«تیک تسویه»</b> بزنی تا سبز شه (هم روی گزارش جدید و هم روی عکس نهایی دیده میشه). کنار اسم هر نفر هم دکمه لینک اختصاصی هست که با باز کردنش، بالای صفحه با اسم خودش بهش خوش‌آمد میگه و دقیق مبلغ خودش رو نشون میده.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>اگر لینک بیننده رو تو گروه بفرستیم، کسی می‌تونه هزینه‌ها رو دستکاری کنه؟</span>
+            <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+            اصلاً! لینک بیننده کاملاً قفل‌شده و فقط‌خواندنی هست. همسفرها فقط گزارش جامع، نمودار بخش‌ها، لیست ریز خریدها و شماره کارت رو می‌بینن و می‌تونن عکس گزارش رو ذخیره یا شماره کارت رو کپی کنن.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>اگه ۳۰ یا ۴۰ تا فاکتور تو یه سفر چندروزه ثبت کنیم، کارت عکس به هم نمی‌ریزه؟</span>
+            <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+            نه! دُنگ‌تیک هوشمندانه تعداد فاکتورها رو می‌سنجه‌؛ برای فاکتورهای کم تصویر جمع‌وجور و با نمودار میده، و اگه فاکتورها زیاد بشن (مثلاً بالای ۲۵ تا) خودش تصویر رو به یه جدول چندستونه عریض و خوانا تبدیل می‌کنه.
+          </p>
+        </details>
+      </div>
+
+      <footer class="pt-6 border-t border-white/10 space-y-4 text-center">
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold text-slate-400">سایر ابزارهای رایگان حساب‌تیک</div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+            <a href="../" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">صفحه اصلی</a>
+            <a href="../gold/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">محاسبه‌گر طلا و سکه</a>
+            <a href="../factor/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">فاکتور ساز آنلاین</a>
+            <a href="../ghesti/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">خرید قسطی و وام</a>
+            <a href="../rahn/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">تبدیل رهن و اجاره</a>
+            <a href="../media/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">عکس ۳×۴ و PDF</a>
+            <a href="../kar/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">عیدی و قانون کار</a>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400">
+          حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/dong</bdi>) — رفیق بی‌دردسر سفرهای شما
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL 1: NEW TRIP ==================== -->
+  <div id="newTripModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-md max-h-[92vh] overflow-y-auto glass-bar bg-[#0B1120] rounded-t-3xl sm:rounded-3xl border border-white/15 p-5 space-y-4 safe-bottom">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-[15px] font-black text-white">ساخت سفر جدید در دُنگ‌تیک 🎒</h3>
+        <button type="button" onclick="closeModal('newTripModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button>
+      </div>
+      <form onsubmit="submitNewTrip(event)" class="space-y-3.5">
+        <div>
+          <label for="ntName" class="block text-xs font-bold text-slate-100 mb-1.5">نام سفر یا دورهمی <span class="text-rose-400">*</span></label>
+          <input id="ntName" type="text" required dir="rtl" placeholder="مثلاً: سفر کیش بهمن، ویلای شمال..." class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm text-white placeholder:text-slate-400/70" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-slate-100">این سفر مادرخرج دارد؟</label>
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950 border border-white/10">
+            <button id="ntHasMgrYes" type="button" onclick="setNtHasManager(true)" class="py-2 rounded-lg text-xs font-extrabold bg-emerald-400 text-slate-950 transition">بله، مادرخرج دارد</button>
+            <button id="ntHasMgrNo" type="button" onclick="setNtHasManager(false)" class="py-2 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white transition">خیر، بدون مادرخرج</button>
+          </div>
+          <p id="ntMgrModeHint" class="text-[11px] text-slate-300">همه تسویه‌ها روی کارت مادرخرج متمرکز می‌شود.</p>
+        </div>
+
+        <div>
+          <label id="ntFirstPersonLbl" for="ntManager" class="block text-xs font-bold text-slate-100 mb-1.5">نام مادرخرج (خودتان) <span class="text-rose-400">*</span></label>
+          <input id="ntManager" type="text" required dir="rtl" placeholder="مثلاً: امیر" class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm text-white placeholder:text-slate-400/70" />
+        </div>
+
+        <div id="ntCardFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <label for="ntCard" class="text-xs font-bold text-slate-200">شماره کارت ۱۶ رقمی</label>
+              <span id="ntBankLbl" class="text-[10px] font-extrabold text-amber-300"></span>
+            </div>
+            <input id="ntCard" type="text" inputmode="numeric" maxlength="19" dir="ltr" placeholder="6104 3389 8621 5789"
+              oninput="onStrictCardInput(this, 'ntBankLbl')"
+              class="field-input w-full px-3 py-2.5 rounded-xl text-xs font-black text-amber-300 text-center tracking-wider placeholder:text-slate-500" />
+          </div>
+          <div>
+            <label for="ntCardHolder" class="block text-xs font-bold text-slate-200 mb-1.5">نام مالک کارت (به نام)</label>
+            <input id="ntCardHolder" type="text" dir="rtl" placeholder="مثلاً: امیر رضایی" class="field-input w-full px-3 py-2.5 rounded-xl text-xs text-white placeholder:text-slate-400/70" />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="ntCompInput" class="block text-xs font-bold text-slate-100">افزودن بقیه همسفرها (اسم بنویس و Enter یا افزودن بزن)</label>
+          <div class="flex gap-2">
+            <input id="ntCompInput" type="text" dir="rtl" placeholder="نام همسفر..."
+              onkeydown="if(event.key==='Enter'){event.preventDefault();addNtCompanion();}"
+              class="field-input flex-1 px-3.5 py-2.5 rounded-xl text-sm text-white placeholder:text-slate-400/70" />
+            <button type="button" onclick="addNtCompanion()" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-black text-xs shrink-0 transition">افزودن +</button>
+          </div>
+          <div id="ntCompChips" class="flex flex-wrap gap-1.5 min-h-[42px] p-2.5 rounded-xl bg-slate-950/80 border border-white/10">
+            <span class="text-[11px] text-slate-400">هنوز همسفری اضافه نشده است...</span>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 text-slate-950 font-black text-sm">ساخت سفر و شروع ✓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: EDIT MEMBER ==================== -->
+  <div id="editMemberModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-sm glass-bar bg-[#0B1120] rounded-t-3xl sm:rounded-3xl border border-white/15 p-5 space-y-4 safe-bottom">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-[15px] font-black text-white">ویرایش همسفر و شماره کارت ✏️</h3>
+        <button type="button" onclick="closeModal('editMemberModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button>
+      </div>
+      <form onsubmit="submitEditMember(event)" class="space-y-3.5">
+        <div>
+          <label for="emName" class="block text-xs font-bold text-slate-100 mb-1.5">نام همسفر <span class="text-rose-400">*</span></label>
+          <input id="emName" type="text" required dir="rtl" class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm text-white" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1.5">
+            <label for="emCard" class="text-xs font-bold text-slate-200">شماره کارت ۱۶ رقمی (اختیاری)</label>
+            <span id="emBankLbl" class="text-[10px] font-extrabold text-amber-300"></span>
+          </div>
+          <input id="emCard" type="text" inputmode="numeric" maxlength="19" dir="ltr" placeholder="6104 3389 8621 5789"
+            oninput="onStrictCardInput(this, 'emBankLbl')"
+            class="field-input w-full px-3 py-2.5 rounded-xl text-sm font-black text-amber-300 text-center tracking-widest placeholder:text-slate-500" />
+        </div>
+        <div>
+          <label for="emHolder" class="block text-xs font-bold text-slate-200 mb-1.5">نام مالک کارت (به نام)</label>
+          <input id="emHolder" type="text" dir="rtl" placeholder="مثلاً: علی محمدی" class="field-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white placeholder:text-slate-400/70" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 text-slate-950 font-black text-sm">ذخیره تغییرات ✓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: ADD / EDIT EXPENSE ==================== -->
+  <div id="expenseModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto glass-bar bg-[#0B1120] rounded-t-3xl sm:rounded-3xl border border-white/15 p-5 space-y-4 safe-bottom">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 id="expModalTitle" class="text-[15px] font-black text-white">ثبت هزینه جدید</h3>
+        <button type="button" onclick="closeModal('expenseModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button>
+      </div>
+      <form onsubmit="submitExpense(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1.5">دسته‌بندی هزینه</label>
+          <div id="expCatPicker" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="expTitle" class="block text-xs font-bold text-slate-100 mb-1.5">عنوان هزینه <span class="text-rose-400">*</span></label>
+            <input id="expTitle" type="text" required dir="rtl" placeholder="مثلاً: شام، ویلا، کافه..." class="field-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400/70" />
+          </div>
+          <div>
+            <label for="expAmount" class="block text-xs font-bold text-slate-100 mb-1.5">مبلغ کل (تومان) <span class="text-rose-400">*</span></label>
+            <input id="expAmount" type="text" inputmode="numeric" required autocomplete="off" dir="rtl" placeholder="مبلغ به تومان..."
+              oninput="handleMoneyInput(this, onExpAmountChange)"
+              class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm font-black text-emerald-300 text-right placeholder:text-slate-400/70 placeholder:font-normal" />
+            <div id="expAmountWords" class="text-[10.5px] text-emerald-200/80 mt-1 min-h-[14px]"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="expDesc" class="block text-xs font-bold text-slate-200 mb-1.5">توضیحات هزینه (اختیاری)</label>
+          <input id="expDesc" type="text" dir="rtl" maxlength="120" placeholder="مثلاً: روز اول، رستوران ساحلی، خرید سوپرمارکت..." class="field-input w-full px-3.5 py-2 rounded-xl text-xs text-slate-100 placeholder:text-slate-500" />
+        </div>
+
+        <div>
+          <label for="expPayer" class="block text-xs font-bold text-slate-100 mb-1.5">پرداخت‌کننده (چه کسی کارت کشید؟)</label>
+          <select id="expPayer" class="field-input field-select w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-white"></select>
+        </div>
+
+        <div class="space-y-2.5">
+          <label class="block text-xs font-bold text-slate-100">روش تقسیم بین همسفرها</label>
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-950 border border-white/10">
+            <button type="button" id="splitBtn-all" onclick="setModalSplitMode('all')" class="py-2 rounded-lg text-[11px] font-extrabold transition">همه مساوی</button>
+            <button type="button" id="splitBtn-selected" onclick="setModalSplitMode('selected')" class="py-2 rounded-lg text-[11px] font-extrabold transition">انتخابی (حذف نفر)</button>
+            <button type="button" id="splitBtn-exact" onclick="setModalSplitMode('exact')" class="py-2 rounded-lg text-[11px] font-extrabold transition">مبلغ دقیق + باقی</button>
+          </div>
+
+          <div id="splitSelectedWrap" class="hidden space-y-2 p-3 rounded-2xl bg-slate-950/85 border border-white/10">
+            <div class="flex items-center justify-between text-[11px] text-slate-300">
+              <span>روی اسم کسانی که شریک نبودند بزنید تا خط بخورند:</span>
+              <span id="splitSelCount" class="font-extrabold text-emerald-300"></span>
+            </div>
+            <div id="splitSelectedChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div id="splitExactWrap" class="hidden space-y-2.5 p-3 rounded-2xl bg-slate-950/85 border border-white/10">
+            <div id="exactHintBox" class="text-[11px] text-cyan-200 leading-relaxed">برای نفراتی که مبلغ متفاوتی دارند عدد بزنید؛ باقی‌مانده خودکار بین بقیه تقسیم می‌شود!</div>
+            <div id="exactRowsWrap" class="space-y-2 max-h-52 overflow-y-auto pl-1"></div>
+          </div>
+        </div>
+
+        <button id="expSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 text-slate-950 font-black text-sm">ثبت در حساب سفر ✓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: SAFE BACKUP & RESTORE ==================== -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-md max-h-[92vh] overflow-y-auto glass-bar bg-[#0B1120] rounded-t-3xl sm:rounded-3xl border border-white/15 p-5 space-y-4 safe-bottom">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-[15px] font-black text-white">بکاپ امن و بازیابی سفر 🛡️</h3>
+        <button type="button" onclick="closeModal('backupModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-200">
+        <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 space-y-2.5">
+          <div class="font-extrabold text-emerald-300">روش ۱: لینک بکاپ شخصی (برای Saved Messages تلگرام)</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">این لینک فقط برای خودتونه (با لینک بیننده فرق داره) و کل سفر رو تو خودش نگه می‌داره. هر وقت روی هر گوشی بازش کنی می‌تونی کامل بازیابیش کنی.</p>
+          <button type="button" onclick="copyBackupLink()" class="w-full py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-black text-xs">کپی لینک بکاپ شخصی 🔐</button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 space-y-2.5">
+          <div class="font-extrabold text-white">روش ۲: دانلود و بازیابی فایل بکاپ (.json)</div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">هنگام بازیابی، سلامت فایل کامل بررسی میشه و به عنوان سفر جدید اضافه میشه (سفرهای قبلی پاک نمیشن).</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="downloadBackupFile()" class="py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 font-extrabold text-xs">دانلود فایل بکاپ ⬇️</button>
+            <label class="py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-white font-extrabold text-xs text-center cursor-pointer">
+              بازیابی فایل ⬆️
+              <input type="file" accept=".json,application/json" onchange="importBackupFile(this)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: CUSTOM CONFIRM DIALOG ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm glass-bar bg-[#0B1120] rounded-3xl border border-rose-500/35 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center text-lg shrink-0">⚠️</div>
+        <div>
+          <h3 id="confirmTitle" class="text-[15px] font-black text-white">تأیید حذف</h3>
+          <p id="confirmDesc" class="text-xs text-slate-300 mt-0.5 leading-relaxed">آیا از انجام این کار مطمئن هستید؟</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="closeModal('confirmModal')" class="py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/15 text-slate-200 font-bold text-xs transition">انصراف</button>
+        <button id="confirmOkBtn" type="button" onclick="runPendingConfirm()" class="py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs transition">بله، حذف شود</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold shadow-2xl"></div>
+
+  <script>
+    // ==================== UTILITIES & BIDI-SAFE FORMATTING ====================
+    const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+
+    function toEnDigits(str) {
+      return String(str || '')
+        .replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/[٫،]/g, '.');
+    }
+    function toFaDigits(str) {
+      return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]);
+    }
+    function numSpan(text) {
+      return `<bdi dir="ltr" class="num-bidi">${text}</bdi>`;
+    }
+    function fmtTomanRaw(num) {
+      if (num === null || num === undefined || isNaN(num)) return '۰';
+      const r = Math.round(num);
+      return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US'));
+    }
+    function fmtTomanHtml(num) { return numSpan(fmtTomanRaw(num)); }
+    function parseMoney(val) {
+      const c = toEnDigits(val).replace(/[^\d]/g, '');
+      return c ? parseInt(c, 10) : 0;
+    }
+    function syncInputDir(el) {
+      el.dir = el.value.trim().length > 0 ? 'ltr' : 'rtl';
+    }
+    function handleMoneyInput(el, cb) {
+      const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14);
+      el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : '';
+      syncInputDir(el);
+      if (cb) cb();
+    }
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function uid(p='id') { return p + '_' + Math.random().toString(36).slice(2, 9); }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    let pendingConfirmAction = null;
+    function askConfirm(title, desc, btnLabel, actionFn) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmDesc').textContent = desc;
+      document.getElementById('confirmOkBtn').textContent = btnLabel || 'بله، حذف شود';
+      pendingConfirmAction = actionFn;
+      openModal('confirmModal');
+    }
+    function runPendingConfirm() {
+      closeModal('confirmModal');
+      const fn = pendingConfirmAction;
+      pendingConfirmAction = null;
+      if (typeof fn === 'function') fn();
+    }
+
+    function numToPersianWords(n) {
+      n = Math.round(Math.abs(n || 0));
+      if (n === 0 || n >= 1e15) return '';
+      const ones = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+      const teens = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+      const tens = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+      const hundreds = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+      const scales = ['', 'هزار', 'میلیون', 'میلیارد', 'هزار میلیارد'];
+      function three(num) {
+        const p = [];
+        const h = Math.floor(num / 100), rem = num % 100;
+        if (h) p.push(hundreds[h]);
+        if (rem >= 10 && rem < 20) p.push(teens[rem - 10]);
+        else {
+          const t = Math.floor(rem / 10), o = rem % 10;
+          if (t) p.push(tens[t]);
+          if (o) p.push(ones[o]);
+        }
+        return p.join(' و ');
+      }
+      const g = [];
+      let idx = 0;
+      while (n > 0) {
+        const chunk = n % 1000;
+        if (chunk > 0) {
+          const txt = three(chunk);
+          g.unshift(scales[idx] ? txt + ' ' + scales[idx] : txt);
+        }
+        n = Math.floor(n / 1000);
+        idx++;
+      }
+      return g.join(' و ') + ' تومان';
+    }
+
+    // Modern UTF-8 Safe Base64URL
+    function encodeTripSafe(trip) {
+      const payload = { v: 6, trip };
+      const bytes = new TextEncoder().encode(JSON.stringify(payload));
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function decodeTripSafe(str) {
+      let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const parsed = JSON.parse(new TextDecoder().decode(bytes));
+      return parsed && parsed.trip ? parsed.trip : parsed;
+    }
+
+    // Strict Validator & Normalizer
+    function validateAndNormalizeTrip(raw) {
+      if (!raw || typeof raw !== 'object') throw new Error('invalid');
+      const name = String(raw.name || '').trim();
+      if (!name) throw new Error('missing name');
+      if (!Array.isArray(raw.members) || raw.members.length === 0) throw new Error('missing members');
+
+      const seenIds = new Set();
+      const members = [];
+      raw.members.forEach(m => {
+        if (!m || !String(m.name || '').trim()) return;
+        let id = String(m.id || uid('m'));
+        while (seenIds.has(id)) id = uid('m');
+        seenIds.add(id);
+        members.push({
+          id,
+          name: String(m.name).trim().slice(0, 60),
+          isManager: Boolean(m.isManager),
+          card: toEnDigits(m.card || '').replace(/\D/g, '').slice(0, 16),
+          cardHolder: String(m.cardHolder || '').trim().slice(0, 60)
+        });
+      });
+      if (members.length === 0) throw new Error('no valid members');
+
+      const hasManager = raw.hasManager !== undefined
+        ? Boolean(raw.hasManager)
+        : (raw.settlementMode !== 'direct');
+      if (hasManager && !members.some(m => m.isManager)) members[0].isManager = true;
+
+      const validCatIds = new Set(CATS.map(c => c.id));
+      const expenses = [];
+      if (Array.isArray(raw.expenses)) {
+        raw.expenses.forEach(e => {
+          if (!e || !String(e.title || '').trim()) return;
+          const amount = Math.round(Number(e.amount) || 0);
+          if (amount <= 0) return;
+          const payerId = seenIds.has(e.payerId) ? e.payerId : members[0].id;
+          const cat = validCatIds.has(e.cat) ? e.cat : 'other';
+          const splitMode = ['all', 'selected', 'exact'].includes(e.splitMode) ? e.splitMode : 'all';
+          const participants = Array.isArray(e.participants)
+            ? e.participants.filter(pid => seenIds.has(pid))
+            : [];
+          const exact = {};
+          if (e.exact && typeof e.exact === 'object') {
+            Object.keys(e.exact).forEach(mid => {
+              if (!seenIds.has(mid)) return;
+              const entry = e.exact[mid];
+              if (entry && typeof entry === 'object') {
+                const a = Math.max(0, Math.round(Number(entry.amount) || 0));
+                const n = String(entry.note || '').trim().slice(0, 60);
+                if (a > 0 || n) exact[mid] = { amount: a, note: n };
+              }
+            });
+          }
+          expenses.push({
+            id: String(e.id || uid('e')),
+            cat,
+            title: String(e.title).trim().slice(0, 100),
+            desc: String(e.desc || '').trim().slice(0, 120),
+            amount,
+            payerId,
+            splitMode,
+            participants,
+            exact
+          });
+        });
+      }
+
+      const settledKeys = {};
+      if (raw.settledKeys && typeof raw.settledKeys === 'object') {
+        Object.keys(raw.settledKeys).forEach(k => {
+          if (raw.settledKeys[k] === true) settledKeys[String(k).slice(0, 90)] = true;
+        });
+      }
+      const rawPin = (raw.pin && typeof raw.pin === 'object') ? raw.pin : {};
+      let safePinUrl = String(rawPin.url || '').trim().slice(0, 300);
+      if (safePinUrl && !/^https?:\/\//i.test(safePinUrl)) safePinUrl = '';
+
+      return {
+        id: String(raw.id || uid('trip')),
+        name: name.slice(0, 80),
+        hasManager,
+        customMessage: String(raw.customMessage || PRESET_NOTES.warm).slice(0, 260),
+        pin: {
+          title: String(rawPin.title || '').trim().slice(0, 70),
+          url: safePinUrl,
+          note: String(rawPin.note || '').trim().slice(0, 160)
+        },
+        settledKeys,
+        members,
+        expenses
+      };
+    }
+
+    // Tooltips
+    function toggleTip(btn, ev) {
+      ev.stopPropagation();
+      const wrap = btn.closest('.tip-wrap');
+      const wasOpen = wrap.classList.contains('open');
+      document.querySelectorAll('.tip-wrap.open').forEach(w => w.classList.remove('open'));
+      if (!wasOpen) wrap.classList.add('open');
+    }
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.tip-wrap.open').forEach(w => w.classList.remove('open'));
+    });
+
+    // Spotlight cursor
+    document.addEventListener('mousemove', e => {
+      document.querySelectorAll('.dong-card').forEach(card => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // Iranian Bank BIN Detection
+    const IRAN_BANKS = {
+      '603799': 'بانک ملی', '589210': 'بانک سپه', '627648': 'توسعه صادرات', '627961': 'صنعت و معدن',
+      '603770': 'کشاورزی', '628023': 'مسکن', '627760': 'پست بانک', '502908': 'توسعه تعاون',
+      '627412': 'اقتصاد نوین', '622106': 'پارسیان', '502229': 'پاسارگاد', '627488': 'کارآفرین',
+      '621986': 'سامان / بلو', '639346': 'سینا', '639607': 'سرمایه', '502806': 'شهر',
+      '502938': 'دی', '603769': 'صادرات', '610433': 'بانک ملت', '627353': 'تجارت',
+      '589463': 'رفاه', '627381': 'سپه (انصار)', '639599': 'قوامین', '505785': 'ایران‌زمین',
+      '606373': 'مهر ایران', '636214': 'آینده', '504172': 'رسالت', '505416': 'گردشگری',
+      '585983': 'تجارت', '639370': 'مهر اقتصاد', '505801': 'کوثر', '628157': 'موسسه توسعه'
+    };
+    function detectBank(digits) {
+      const clean = toEnDigits(digits).replace(/\D/g, '');
+      if (clean.length < 6) return '';
+      return IRAN_BANKS[clean.slice(0, 6)] || 'بانک ایرانی';
+    }
+    function formatCardSpaced(digits) {
+      const clean = toEnDigits(digits).replace(/\D/g, '').slice(0, 16);
+      return clean.replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+    function onStrictCardInput(el, lblId) {
+      const digits = toEnDigits(el.value).replace(/\D/g, '').slice(0, 16);
+      el.value = formatCardSpaced(digits);
+      if (lblId) document.getElementById(lblId).textContent = detectBank(digits);
+    }
+
+    // ==================== DATA STORE & CATEGORIES ====================
+    const STORE_KEY = 'hesabtick_dong_store_v3';
+    const CATS = [
+      { id: 'stay', label: 'اقامت', emoji: '🏡', color: '#38BDF8' },
+      { id: 'food', label: 'غذا و کافه', emoji: '🍽️', color: '#F59E0B' },
+      { id: 'shop', label: 'خرید', emoji: '🛍️', color: '#A78BFA' },
+      { id: 'fun', label: 'تفریح', emoji: '🎡', color: '#EC4899' },
+      { id: 'other', label: 'سایر', emoji: '📦', color: '#34D399' }
+    ];
+    const PRESET_NOTES = {
+      warm: 'ممنون از همسفری فوق‌العاده‌تون 💛 جای همه‌تون تو قلبمونه! لطفاً بعد از واریز، رسیدش رو توی گروه بفرستید.',
+      fun: 'دم همه‌تون گرم، سفر محشری بود 😄 هر کی زودتر تسویه کنه، سفر بعدی صندلی جلو مال خودشه!',
+      formal: 'سپاس از همراهی صمیمانه شما ✨ جهت تسویه حساب سفر، لطفاً مبلغ نهایی را به کارت درج‌شده واریز فرمایید.'
+    };
+
+    let store = loadStore();
+    let currentTab = 'expenses';
+    let ntHasManager = true;
+    let ntCompanions = [];
+    let editingMemberId = null;
+    let editingExpId = null, modalCat = 'stay', modalSplitMode = 'all', modalSelSet = new Set();
+    let currentGuestTrip = null;
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.trips)) {
+            const validTrips = [];
+            parsed.trips.forEach(t => {
+              try { validTrips.push(validateAndNormalizeTrip(t)); } catch (e) {}
+            });
+            return { activeTripId: parsed.activeTripId || (validTrips[0] ? validTrips[0].id : null), trips: validTrips };
+          }
+        }
+      } catch (e) {}
+      return { activeTripId: null, trips: [] };
+    }
+    function saveStore() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+    function activeTrip() {
+      if (store.trips.length === 0) return null;
+      let t = store.trips.find(x => x.id === store.activeTripId);
+      if (!t) { t = store.trips[0]; store.activeTripId = t.id; }
+      return t;
+    }
+
+    // ==================== EXACT ACCOUNTING ENGINE (100% ZERO-DRIFT) ====================
+    function distributeEqual(amount, ids, shares, cursorObj) {
+      const n = ids.length;
+      if (n === 0 || amount <= 0) return;
+      const base = Math.floor(amount / n);
+      const rem = amount - base * n;
+      const start = cursorObj ? (cursorObj.idx % n) : 0;
+      for (let i = 0; i < n; i++) shares[ids[i]] += base;
+      for (let r = 0; r < rem; r++) shares[ids[(start + r) % n]] += 1;
+      if (cursorObj && rem > 0) cursorObj.idx = (start + rem) % n;
+    }
+
+    function computeExpenseShares(exp, members, cursorObj) {
+      const shares = {};
+      members.forEach(m => shares[m.id] = 0);
+      const total = Math.round(exp.amount || 0);
+      if (total <= 0 || members.length === 0) return shares;
+
+      if (exp.splitMode === 'all') {
+        distributeEqual(total, members.map(m => m.id), shares, cursorObj);
+      } else if (exp.splitMode === 'selected') {
+        const valid = (exp.participants || []).filter(id => Object.prototype.hasOwnProperty.call(shares, id));
+        if (valid.length > 0) distributeEqual(total, valid, shares, cursorObj);
+      } else if (exp.splitMode === 'exact') {
+        let fixedSum = 0;
+        const restIds = [];
+        members.forEach(m => {
+          const entry = exp.exact && exp.exact[m.id];
+          if (entry && entry.amount > 0) {
+            const v = Math.round(entry.amount);
+            shares[m.id] = v;
+            fixedSum += v;
+          } else {
+            restIds.push(m.id);
+          }
+        });
+        const remaining = total - fixedSum;
+        if (remaining > 0 && restIds.length > 0) {
+          distributeEqual(remaining, restIds, shares, cursorObj);
+        } else if (remaining !== 0 && restIds.length === 0) {
+          const firstId = members[0].id;
+          shares[firstId] = Math.max(0, shares[firstId] + remaining);
+        }
+      }
+      return shares;
+    }
+
+    function isMemberLockedInExpenses(trip, memberId) {
+      return trip.expenses.some(exp => {
+        if (exp.payerId === memberId) return true;
+        if (exp.splitMode === 'all') return true;
+        if (exp.splitMode === 'selected' && Array.isArray(exp.participants) && exp.participants.includes(memberId)) return true;
+        if (exp.splitMode === 'exact') {
+          const shares = computeExpenseShares(exp, trip.members);
+          if ((shares[memberId] || 0) > 0) return true;
+          if (exp.exact && exp.exact[memberId]) return true;
+        }
+        return false;
+      });
+    }
+
+    function computeAccounting(trip) {
+      const stats = {};
+      trip.members.forEach(m => {
+        stats[m.id] = { member: m, paid: 0, share: 0, net: 0, items: [] };
+      });
+      let grandTotal = 0;
+      const catTotals = {};
+      CATS.forEach(c => catTotals[c.id] = 0);
+
+      const remCursor = { idx: 0 };
+      trip.expenses.forEach(exp => {
+        const amt = Math.round(exp.amount || 0);
+        grandTotal += amt;
+        catTotals[exp.cat] = (catTotals[exp.cat] || 0) + amt;
+        if (stats[exp.payerId]) stats[exp.payerId].paid += amt;
+        const shares = computeExpenseShares(exp, trip.members, remCursor);
+        Object.keys(shares).forEach(mid => {
+          if (shares[mid] > 0 && stats[mid]) {
+            stats[mid].share += shares[mid];
+            const personNote = (exp.splitMode === 'exact' && exp.exact && exp.exact[mid] && exp.exact[mid].note) ? exp.exact[mid].note : '';
+            const combinedNote = [exp.desc || '', personNote].filter(Boolean).join(' • ');
+            stats[mid].items.push({ title: exp.title, cat: exp.cat, amount: shares[mid], note: combinedNote });
+          }
+        });
+      });
+
+      Object.values(stats).forEach(s => { s.net = s.paid - s.share; });
+
+      const transfers = [];
+      const toManagerTransfers = [];
+      const fromManagerTransfers = [];
+      const mgr = trip.hasManager ? (trip.members.find(m => m.isManager) || trip.members[0]) : null;
+
+      if (trip.hasManager && mgr) {
+        trip.members.forEach(m => {
+          if (m.id === mgr.id) return;
+          const net = stats[m.id].net;
+          if (net < 0) {
+            const tr = { from: m, to: mgr, amount: Math.abs(net), phase: 'toManager' };
+            transfers.push(tr);
+            toManagerTransfers.push(tr);
+          } else if (net > 0) {
+            const tr = { from: mgr, to: m, amount: net, phase: 'fromManager' };
+            transfers.push(tr);
+            fromManagerTransfers.push(tr);
+          }
+        });
+      } else {
+        const debtors = Object.values(stats).filter(s => s.net < 0).map(s => ({ m: s.member, amt: Math.abs(s.net) })).sort((a, b) => b.amt - a.amt);
+        const creditors = Object.values(stats).filter(s => s.net > 0).map(s => ({ m: s.member, amt: s.net })).sort((a, b) => b.amt - a.amt);
+        let i = 0, j = 0;
+        while (i < debtors.length && j < creditors.length) {
+          const pay = Math.min(debtors[i].amt, creditors[j].amt);
+          if (pay > 0) transfers.push({ from: debtors[i].m, to: creditors[j].m, amount: pay, phase: 'direct' });
+          debtors[i].amt -= pay;
+          creditors[j].amt -= pay;
+          if (debtors[i].amt === 0) i++;
+          if (creditors[j].amt === 0) j++;
+        }
+      }
+
+      let receivers = [];
+      if (trip.hasManager && mgr) {
+        if (toManagerTransfers.length > 0 || transfers.length === 0) receivers.push(mgr);
+      } else {
+        const recMap = new Map();
+        transfers.forEach(tr => recMap.set(tr.to.id, tr.to));
+        receivers = Array.from(recMap.values());
+      }
+
+      return { stats, grandTotal, catTotals, transfers, toManagerTransfers, fromManagerTransfers, manager: mgr, receivers };
+    }
+
+    // ==================== PAID CHECKMARK HELPERS ====================
+    function transferKey(tr) {
+      return `${tr.from.id}__${tr.to.id}__${Math.round(tr.amount)}`;
+    }
+    function isTransferPaid(trip, tr) {
+      return Boolean(trip && trip.settledKeys && trip.settledKeys[transferKey(tr)]);
+    }
+    function toggleTransferPaid(key) {
+      const trip = activeTrip();
+      if (!trip) return;
+      if (!trip.settledKeys) trip.settledKeys = {};
+      if (trip.settledKeys[key]) delete trip.settledKeys[key];
+      else trip.settledKeys[key] = true;
+      saveStore();
+      renderApp();
+    }
+
+    function renderTransfersHtml(trip, acc, interactive = false) {
+      if (acc.transfers.length === 0) {
+        return `<div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 text-xs text-emerald-300 text-center font-bold">همه حساب‌های سفر کاملاً تسویه است ✓</div>`;
+      }
+
+      const renderRow = (tr, styleKind) => {
+        const key = transferKey(tr);
+        const paid = isTransferPaid(trip, tr);
+        const rowBg = paid
+          ? 'bg-emerald-500/[0.08] border-emerald-400/35 opacity-85'
+          : (styleKind === 'fromMgr' ? 'bg-cyan-500/[0.08] border-cyan-400/35' : 'bg-slate-950/85 border-rose-500/20');
+        const labelHtml = styleKind === 'fromMgr'
+          ? `<span class="font-black text-amber-300">${esc(tr.from.name)} (مادرخرج)</span> <span class="text-slate-300">باید پرداخت کند به</span> <span class="font-black text-cyan-200">${esc(tr.to.name)}</span>`
+          : `<span class="font-black text-rose-300">${esc(tr.from.name)}</span> <span class="text-slate-400">${styleKind === 'toMgr' ? 'باید واریز کند به' : 'واریز کند به'}</span> <span class="font-black text-emerald-300">${esc(tr.to.name)}</span>`;
+
+        const statusControl = interactive
+          ? `<button type="button" onclick="toggleTransferPaid('${key}')" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold border shrink-0 transition ${paid ? 'bg-emerald-400 text-slate-950 border-emerald-300' : 'bg-white/[0.05] hover:bg-emerald-500/20 text-slate-300 border-white/15'}">${paid ? '✓ واریز شد' : 'تیک تسویه'}</button>`
+          : (paid ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 shrink-0">✓ تسویه شد</span>` : '');
+
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl border text-xs ${rowBg}">
+            <div class="flex items-center gap-1.5 flex-wrap ${paid ? 'line-through decoration-emerald-400/60' : ''}">${labelHtml}</div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-black ${paid ? 'text-emerald-300' : (styleKind === 'fromMgr' ? 'text-emerald-300' : 'text-white')}">${fmtTomanHtml(tr.amount)} ت</span>
+              ${statusControl}
+            </div>
+          </div>
+        `;
+      };
+
+      if (trip.hasManager && acc.manager) {
+        let htmlOut = '';
+        if (acc.toManagerTransfers.length > 0) {
+          htmlOut += `
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-rose-300 flex items-center justify-between gap-2 flex-wrap">
+                <span>⬇️ واریزی همسفرهای بدهکار به مادرخرج (${esc(acc.manager.name)}):</span>
+                ${interactive ? '<span class="text-[10.5px] font-normal text-slate-400">بعد از دریافت پول، تیک تسویه بزن</span>' : ''}
+              </div>
+              ${acc.toManagerTransfers.map(tr => renderRow(tr, 'toMgr')).join('')}
+            </div>
+          `;
+        }
+        if (acc.fromManagerTransfers.length > 0) {
+          htmlOut += `
+            <div class="space-y-2 pt-1">
+              <div class="text-xs font-extrabold text-cyan-300">⬆️ پرداختی مادرخرج (${esc(acc.manager.name)}) به همسفرهای طلبکار (بستانکار):</div>
+              ${acc.fromManagerTransfers.map(tr => renderRow(tr, 'fromMgr')).join('')}
+            </div>
+          `;
+        }
+        return htmlOut;
+      }
+
+      return `
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-cyan-300 flex items-center justify-between gap-2 flex-wrap">
+            <span>برنامه تسویه مستقیم (کمترین تعداد کارت‌به‌کارت):</span>
+            ${interactive ? '<span class="text-[10.5px] font-normal text-slate-400">هر واریزی انجام شد تیک بزن</span>' : ''}
+          </div>
+          ${acc.transfers.map(tr => renderRow(tr, 'direct')).join('')}
+        </div>
+      `;
+    }
+
+    function buildDonutSvg(acc, expCount) {
+      if (acc.grandTotal <= 0) {
+        return `<div class="w-full h-full rounded-full border-8 border-slate-800 flex flex-col items-center justify-center text-center"><span class="text-xs text-slate-400">بدون هزینه</span></div>`;
+      }
+      const r = 56, cx = 72, cy = 72, circ = 2 * Math.PI * r;
+      let offset = 0;
+      const segs = CATS.map(c => {
+        const val = acc.catTotals[c.id] || 0;
+        if (!val) return '';
+        const frac = val / acc.grandTotal;
+        const dash = frac * circ;
+        const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent" stroke="${c.color}" stroke-width="18" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" />`;
+        offset += dash;
+        return el;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 144 144" class="w-full h-full drop-shadow-lg">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent" stroke="rgba(255,255,255,0.06)" stroke-width="18" />
+          ${segs}
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+          <span class="text-lg font-black text-white">${toFaDigits(expCount)}</span>
+          <span class="text-[10px] font-bold text-slate-300">فاکتور</span>
+        </div>
+      `;
+    }
+
+    // ==================== MAIN RENDERING ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      ['expenses', 'members', 'settle'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      });
+      renderApp();
+    }
+
+    function switchActiveTrip(tripId) {
+      store.activeTripId = tripId;
+      saveStore();
+      renderApp();
+      showToast(`سفر «${activeTrip().name}» انتخاب شد`);
+    }
+
+    function renderApp() {
+      const trip = activeTrip();
+      const welcomeEl = document.getElementById('welcomeScreen');
+      const managerEl = document.getElementById('managerWorkspace');
+      const guestEl = document.getElementById('guestViewSection');
+
+      if (!guestEl.classList.contains('hidden')) return;
+
+      if (!trip) {
+        welcomeEl.classList.remove('hidden');
+        managerEl.classList.add('hidden');
+        return;
+      }
+
+      welcomeEl.classList.add('hidden');
+      managerEl.classList.remove('hidden');
+
+      const acc = computeAccounting(trip);
+
+      document.getElementById('tripSwitcher').innerHTML = store.trips.map(t =>
+        `<option value="${t.id}" ${t.id === trip.id ? 'selected' : ''}>${esc(t.name)}</option>`
+      ).join('');
+      document.getElementById('metaModeBadge').textContent = trip.hasManager
+        ? `مادرخرج: ${acc.manager ? acc.manager.name : '---'}`
+        : 'بدون مادرخرج (تسویه مستقیم)';
+      document.getElementById('metaMembersCount').textContent = toFaDigits(trip.members.length) + ' همسفر';
+      document.getElementById('metaExpensesCount').textContent = toFaDigits(trip.expenses.length) + ' هزینه';
+      document.getElementById('headerTotalAmount').innerHTML = `${fmtTomanHtml(acc.grandTotal)} تومان`;
+
+      const catStrip = document.getElementById('topCategoryStrip');
+      if (acc.grandTotal > 0) {
+        catStrip.classList.remove('hidden');
+        document.getElementById('topCatProgress').innerHTML = CATS.map(c => {
+          const val = acc.catTotals[c.id] || 0;
+          const pct = (val / acc.grandTotal) * 100;
+          return pct > 0 ? `<div style="width:${pct.toFixed(2)}%;background:${c.color}" class="h-full"></div>` : '';
+        }).join('');
+        document.getElementById('topCatLegend').innerHTML = CATS.map(c => {
+          const val = acc.catTotals[c.id] || 0;
+          if (!val) return '';
+          const pct = Math.round((val / acc.grandTotal) * 100);
+          return `<span class="inline-flex items-center gap-1"><span style="background:${c.color}" class="w-2 h-2 rounded-full"></span>${c.emoji} ${c.label}: <b class="text-white">${fmtTomanHtml(val)}</b> (${numSpan(toFaDigits(pct) + '٪')})</span>`;
+        }).join('');
+      } else {
+        catStrip.classList.add('hidden');
+      }
+
+      // TAB 1: Expenses
+      const expEl = document.getElementById('expensesList');
+      if (trip.expenses.length === 0) {
+        expEl.innerHTML = `
+          <div class="dong-card rounded-3xl p-8 text-center space-y-3">
+            <div class="text-3xl">🧾</div>
+            <div class="text-sm font-black text-white">هنوز هزینه‌ای ثبت نکردی!</div>
+            <p class="text-xs text-slate-300">روی دکمه سبز <b>«+ ثبت هزینه»</b> بالا بزن تا اولین خرید سفر ثبت بشه.</p>
+          </div>
+        `;
+      } else {
+        expEl.innerHTML = trip.expenses.map((e, idx) => {
+          const cat = CATS.find(c => c.id === e.cat) || CATS[4];
+          const payer = trip.members.find(m => m.id === e.payerId);
+          const modeLabel = e.splitMode === 'all'
+            ? 'مساوی بین همه'
+            : (e.splitMode === 'selected' ? `انتخابی (${toFaDigits((e.participants || []).length)} نفر)` : 'مبلغ دقیق + باقی‌مانده');
+          return `
+            <div class="dong-card rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="relative w-11 h-11 rounded-2xl bg-slate-950 border border-white/10 flex items-center justify-center text-xl shrink-0">
+                  <span>${cat.emoji}</span>
+                  <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-800 border border-white/15 text-[10px] font-black text-emerald-300 flex items-center justify-center">${toFaDigits(idx + 1)}</span>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-black text-white truncate">${esc(e.title)}</div>
+                  ${e.desc ? `<div class="text-[11px] text-amber-200/90 mt-0.5 truncate">📝 ${esc(e.desc)}</div>` : ''}
+                  <div class="text-[11px] text-slate-300 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                    <span>پرداخت: <b class="text-white">${esc(payer ? payer.name : '---')}</b></span>
+                    <span class="text-slate-600">•</span>
+                    <span class="text-cyan-300">${modeLabel}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-sm font-black text-emerald-300 ml-1">${fmtTomanHtml(e.amount)} تومان</span>
+                <button type="button" onclick="openExpenseModal('${e.id}')" title="ویرایش هزینه" class="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-amber-500/20 border border-white/10 text-amber-300 text-xs transition">✏️</button>
+                <button type="button" onclick="confirmDeleteExpense('${e.id}')" title="حذف هزینه" class="w-8 h-8 rounded-xl bg-rose-500/10 hover:bg-rose-500/25 border border-rose-500/25 text-rose-300 text-xs font-bold transition">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // TAB 2: Members & Settings & Pin
+      document.getElementById('toggleHasMgrYes').className = 'py-2 rounded-lg text-xs font-extrabold transition ' + (trip.hasManager ? 'bg-emerald-400 text-slate-950' : 'text-slate-300 hover:text-white');
+      document.getElementById('toggleHasMgrNo').className = 'py-2 rounded-lg text-xs font-extrabold transition ' + (!trip.hasManager ? 'bg-emerald-400 text-slate-950' : 'text-slate-300 hover:text-white');
+      document.getElementById('managerSelectRow').classList.toggle('hidden', !trip.hasManager);
+      if (trip.hasManager) {
+        document.getElementById('managerSelect').innerHTML = trip.members.map(m =>
+          `<option value="${m.id}" ${m.isManager ? 'selected' : ''}>${esc(m.name)}</option>`
+        ).join('');
+      }
+
+      document.getElementById('membersList').innerHTML = trip.members.map((m, i) => {
+        const locked = isMemberLockedInExpenses(trip, m.id);
+        const canDelete = !locked && trip.members.length > 1;
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-950/80 border border-white/10">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-lg bg-white/10 text-[11px] font-black flex items-center justify-center text-slate-200 shrink-0">${toFaDigits(i + 1)}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs sm:text-sm font-extrabold text-white truncate">${esc(m.name)}</span>
+                  ${trip.hasManager && m.isManager ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 font-bold shrink-0">مادرخرج</span>' : ''}
+                </div>
+                ${m.card ? `<div class="text-[10.5px] text-amber-300/90 mt-0.5">${detectBank(m.card)} • <bdi dir="ltr" class="num-bidi">${formatCardSpaced(m.card)}</bdi></div>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openEditMemberModal('${m.id}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-amber-500/20 text-amber-200 transition">ویرایش ✏️</button>
+              ${canDelete
+                ? `<button type="button" onclick="removeMember('${m.id}')" class="text-[11px] font-bold text-rose-300 hover:bg-rose-500/20 px-2 py-1 rounded-lg transition">حذف</button>`
+                : `<span title="چون در فاکتورها شریک است، فقط قابل ویرایش است" class="text-[10px] px-2 py-1 rounded-lg bg-white/[0.04] text-slate-400 border border-white/5 cursor-help">🔒</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const pin = trip.pin || { title: '', url: '', note: '' };
+      if (document.activeElement !== document.getElementById('pinTitleInput')) document.getElementById('pinTitleInput').value = pin.title || '';
+      if (document.activeElement !== document.getElementById('pinUrlInput')) document.getElementById('pinUrlInput').value = pin.url || '';
+      if (document.activeElement !== document.getElementById('pinNoteInput')) document.getElementById('pinNoteInput').value = pin.note || '';
+
+      // TAB 3: Settlement & Visuals
+      document.getElementById('settleModeDesc').textContent = trip.hasManager
+        ? `حالت فعلی: سفر مادرخرج دارد (${acc.manager ? acc.manager.name : ''}) — بدهکارها به مادرخرج می‌ریزن و مادرخرج طلب بستانکارها رو پرداخت می‌کنه.`
+        : 'حالت فعلی: بدون مادرخرج — کمترین تعداد واریز مستقیم بین همسفرها محاسبه شده است.';
+      if (document.activeElement !== document.getElementById('noteTextarea')) {
+        document.getElementById('noteTextarea').value = trip.customMessage || PRESET_NOTES.warm;
+      }
+
+      const usedCats = CATS.filter(c => (acc.catTotals[c.id] || 0) > 0);
+      const visOver = document.getElementById('settleVisualOverview');
+      visOver.classList.toggle('hidden', usedCats.length === 0);
+      if (usedCats.length > 0) {
+        document.getElementById('settleDonutWrap').innerHTML = buildDonutSvg(acc, trip.expenses.length);
+        document.getElementById('settleCatGrid').innerHTML = usedCats.map(c => {
+          const val = acc.catTotals[c.id];
+          const pct = Math.round((val / acc.grandTotal) * 100);
+          return `
+            <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10 space-y-1">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-200">${c.emoji} ${c.label}</span>
+                <span style="color:${c.color}" class="font-black">${numSpan(toFaDigits(pct) + '٪')}</span>
+              </div>
+              <div class="text-xs font-black text-white">${fmtTomanHtml(val)} تومان</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const missingRecs = acc.receivers.filter(r => r && !r.card);
+      const missBox = document.getElementById('missingCardHint');
+      if (missingRecs.length > 0 && acc.transfers.length > 0) {
+        missBox.classList.remove('hidden');
+        document.getElementById('missingCardText').textContent = 'برای نمایش شماره کارت روی تصویر، کارت دریافت‌کننده را ثبت کنید:';
+        document.getElementById('missingCardBtns').innerHTML = missingRecs.map(r =>
+          `<button type="button" onclick="openEditMemberModal('${r.id}')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-[11px]">ثبت کارت ${esc(r.name)} 💳</button>`
+        ).join('');
+      } else {
+        missBox.classList.add('hidden');
+      }
+
+      document.getElementById('transfersSummaryBox').innerHTML = renderTransfersHtml(trip, acc, true);
+
+      const mgrNoteEl = document.getElementById('managerBalanceNote');
+      if (trip.hasManager && acc.manager && acc.fromManagerTransfers.length > 0) {
+        const mgrStat = acc.stats[acc.manager.id];
+        const totalIn = acc.toManagerTransfers.reduce((s, t) => s + t.amount, 0);
+        const totalOut = acc.fromManagerTransfers.reduce((s, t) => s + t.amount, 0);
+        let explain = `💡 <b>تراز دقیق مادرخرج (${esc(acc.manager.name)}):</b> `;
+        if (mgrStat.net < 0) {
+          explain += `مجموع دریافتی از بدهکاران (${fmtTomanHtml(totalIn)} ت) + بدهی سهم خود مادرخرج (${fmtTomanHtml(Math.abs(mgrStat.net))} ت) = دقیقاً <b>${fmtTomanHtml(totalOut)} تومان</b> که به طلبکاران پرداخت می‌شود.`;
+        } else if (mgrStat.net > 0) {
+          explain += `از مجموع ${fmtTomanHtml(totalIn)} ت دریافتی از بدهکاران، ${fmtTomanHtml(totalOut)} ت به طلبکاران پرداخت می‌شود و دقیقاً <b>${fmtTomanHtml(mgrStat.net)} تومان</b> بابت طلب خود مادرخرج باقی می‌ماند.`;
+        } else {
+          explain += `مجموع دریافتی از بدهکاران (${fmtTomanHtml(totalIn)} ت) دقیقاً برابر پرداختی به طلبکاران (${fmtTomanHtml(totalOut)} ت) است و خود مادرخرج تسویه است.`;
+        }
+        mgrNoteEl.innerHTML = explain;
+        mgrNoteEl.classList.remove('hidden');
+      } else {
+        mgrNoteEl.classList.add('hidden');
+      }
+
+      document.getElementById('personSettleGrid').innerHTML = trip.members.map(m => {
+        const s = acc.stats[m.id];
+        const statusCls = s.net < 0 ? 'text-rose-300 bg-rose-500/15 border-rose-400/30' : (s.net > 0 ? 'text-emerald-300 bg-emerald-500/15 border-emerald-400/30' : 'text-slate-300 bg-white/5 border-white/10');
+        const statusLbl = s.net < 0 ? `بدهکار: ${fmtTomanHtml(Math.abs(s.net))} ت` : (s.net > 0 ? `بستانکار: ${fmtTomanHtml(s.net)} ت` : 'تسویه کامل ✓');
+        let actionSub = '';
+        if (trip.hasManager && acc.manager && m.id !== acc.manager.id && s.net > 0) {
+          actionSub = `<div class="text-[11px] font-bold text-cyan-300 mt-1">مادرخرج (${esc(acc.manager.name)}) باید این مبلغ را به ${esc(m.name)} پرداخت کند</div>`;
+        }
+        return `
+          <div class="dong-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-sm font-black text-white flex items-center gap-1.5">
+                  <span>${esc(m.name)}</span>
+                  ${trip.hasManager && m.isManager ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">مادرخرج</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">
+                  سهم کل: <b>${fmtTomanHtml(s.share)}</b> ت • پرداختی: <b>${fmtTomanHtml(s.paid)}</b> ت
+                </div>
+                ${actionSub}
+              </div>
+              <span class="text-[11px] font-black px-2.5 py-1 rounded-xl border shrink-0 ${statusCls}">${statusLbl}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 pt-2.5 border-t border-white/10">
+              <button type="button" onclick="downloadPersonPng('${m.id}', true)" class="py-2 px-1 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 font-extrabold text-[10.5px] transition">کارت جزئیات 📸</button>
+              <button type="button" onclick="downloadPersonPng('${m.id}', false)" class="py-2 px-1 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-slate-100 font-bold text-[10.5px] transition">کارت خلاصه 📸</button>
+              <button type="button" onclick="copyPersonalGuestLink('${m.id}')" class="py-2 px-1 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 font-extrabold text-[10.5px] transition truncate">لینک ${esc(m.name)} 🔗</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== NEW TRIP MODAL ====================
+    function setNtHasManager(yes) {
+      ntHasManager = yes;
+      document.getElementById('ntHasMgrYes').className = 'py-2 rounded-lg text-xs font-extrabold transition ' + (yes ? 'bg-emerald-400 text-slate-950' : 'text-slate-300 hover:text-white');
+      document.getElementById('ntHasMgrNo').className = 'py-2 rounded-lg text-xs font-extrabold transition ' + (!yes ? 'bg-emerald-400 text-slate-950' : 'text-slate-300 hover:text-white');
+      document.getElementById('ntCardFields').classList.toggle('hidden', !yes);
+      document.getElementById('ntFirstPersonLbl').innerHTML = yes
+        ? 'نام مادرخرج (خودتان) <span class="text-rose-400">*</span>'
+        : 'نام خودتان (نفر اول) <span class="text-rose-400">*</span>';
+      document.getElementById('ntMgrModeHint').textContent = yes
+        ? 'همه تسویه‌ها روی کارت مادرخرج متمرکز می‌شود.'
+        : 'بدون مادرخرج! شماره کارت نفرات بستانکار را از ویرایش همسفرها ثبت می‌کنید.';
+    }
+
+    function openNewTripModal() {
+      ntCompanions = [];
+      ['ntName', 'ntManager', 'ntCard', 'ntCardHolder', 'ntCompInput'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('ntBankLbl').textContent = '';
+      setNtHasManager(true);
+      renderNtChips();
+      openModal('newTripModal');
+    }
+    function addNtCompanion() {
+      const inp = document.getElementById('ntCompInput');
+      const name = inp.value.trim();
+      if (!name) return;
+      if (!ntCompanions.includes(name)) ntCompanions.push(name);
+      inp.value = '';
+      inp.focus();
+      renderNtChips();
+    }
+    function removeNtCompanion(idx) {
+      ntCompanions.splice(idx, 1);
+      renderNtChips();
+    }
+    function renderNtChips() {
+      const wrap = document.getElementById('ntCompChips');
+      if (ntCompanions.length === 0) {
+        wrap.innerHTML = `<span class="text-[11px] text-slate-400">هنوز همسفری اضافه نشده است...</span>`;
+        return;
+      }
+      wrap.innerHTML = ntCompanions.map((n, i) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/35 text-emerald-100 text-xs font-bold">
+          <span>${esc(n)}</span>
+          <button type="button" onclick="removeNtCompanion(${i})" class="text-slate-300 hover:text-rose-300 font-black">✕</button>
+        </span>
+      `).join('');
+    }
+    function submitNewTrip(e) {
+      e.preventDefault();
+      addNtCompanion();
+      const name = document.getElementById('ntName').value.trim();
+      const mgrName = document.getElementById('ntManager').value.trim();
+      const card = ntHasManager ? toEnDigits(document.getElementById('ntCard').value).replace(/\D/g, '').slice(0, 16) : '';
+      const holder = ntHasManager ? (document.getElementById('ntCardHolder').value.trim() || mgrName) : '';
+      const members = [{ id: uid('m'), name: mgrName, isManager: ntHasManager, card, cardHolder: holder }];
+      ntCompanions.forEach(n => {
+        if (n !== mgrName) members.push({ id: uid('m'), name: n, isManager: false, card: '', cardHolder: '' });
+      });
+      const newTrip = {
+        id: uid('trip'), name, hasManager: ntHasManager,
+        customMessage: PRESET_NOTES.warm,
+        pin: { title: '', url: '', note: '' },
+        settledKeys: {},
+        members, expenses: []
+      };
+      store.trips.unshift(newTrip);
+      store.activeTripId = newTrip.id;
+      saveStore();
+      closeModal('newTripModal');
+      switchTab('expenses');
+      showToast(`سفر «${name}» ساخته شد 🎒`);
+    }
+
+    // ==================== MEMBER & PIN ACTIONS ====================
+    function setTripHasManager(yes) {
+      const trip = activeTrip();
+      trip.hasManager = yes;
+      if (yes && !trip.members.some(m => m.isManager) && trip.members[0]) {
+        trip.members[0].isManager = true;
+      }
+      saveStore();
+      renderApp();
+      showToast(yes ? 'حالت مادرخرج‌دار فعال شد' : 'حالت بدون مادرخرج (تسویه مستقیم) فعال شد');
+    }
+    function changeManagerFromSelect(mid) {
+      const trip = activeTrip();
+      trip.members.forEach(m => m.isManager = (m.id === mid));
+      saveStore();
+      renderApp();
+      showToast('مادرخرج تغییر کرد ✓');
+    }
+    function updateTripPin() {
+      const trip = activeTrip();
+      if (!trip) return;
+      const title = document.getElementById('pinTitleInput').value.trim().slice(0, 70);
+      let url = document.getElementById('pinUrlInput').value.trim().slice(0, 300);
+      if (url && !/^https?:\/\//i.test(url)) url = '';
+      const note = document.getElementById('pinNoteInput').value.trim().slice(0, 160);
+      trip.pin = { title, url, note };
+      saveStore();
+    }
+    function addQuickMember() {
+      const inp = document.getElementById('quickMemberInput');
+      const name = inp.value.trim();
+      if (!name) return;
+      const trip = activeTrip();
+      const includeInOld = document.getElementById('includeNewInOld').checked;
+
+      if (!includeInOld && trip.expenses.length > 0) {
+        const oldMemberIds = trip.members.map(m => m.id);
+        trip.expenses.forEach(exp => {
+          if (exp.splitMode === 'all') {
+            exp.splitMode = 'selected';
+            exp.participants = [...oldMemberIds];
+          }
+        });
+      }
+      trip.members.push({ id: uid('m'), name, isManager: false, card: '', cardHolder: '' });
+      inp.value = '';
+      saveStore();
+      renderApp();
+      showToast(includeInOld ? `${name} اضافه شد ✓` : `${name} اضافه شد (بدون مشارکت در خرج‌های قبلی) ✓`);
+    }
+    function openEditMemberModal(mid) {
+      const trip = activeTrip();
+      const m = trip.members.find(x => x.id === mid);
+      if (!m) return;
+      editingMemberId = mid;
+      document.getElementById('emName').value = m.name;
+      document.getElementById('emCard').value = formatCardSpaced(m.card || '');
+      document.getElementById('emBankLbl').textContent = detectBank(m.card || '');
+      document.getElementById('emHolder').value = m.cardHolder || '';
+      openModal('editMemberModal');
+    }
+    function submitEditMember(e) {
+      e.preventDefault();
+      const trip = activeTrip();
+      const m = trip.members.find(x => x.id === editingMemberId);
+      if (!m) return;
+      const newName = document.getElementById('emName').value.trim();
+      if (!newName) return;
+      m.name = newName;
+      m.card = toEnDigits(document.getElementById('emCard').value).replace(/\D/g, '').slice(0, 16);
+      m.cardHolder = document.getElementById('emHolder').value.trim();
+      saveStore();
+      closeModal('editMemberModal');
+      renderApp();
+      showToast('اطلاعات همسفر ذخیره شد ✓');
+    }
+    function removeMember(id) {
+      const trip = activeTrip();
+      if (isMemberLockedInExpenses(trip, id)) {
+        showToast('این همسفر در هزینه‌ها شریک است و قابل حذف نیست؛ فقط قابل ویرایش است 🔒');
+        return;
+      }
+      if (trip.members.length <= 1) {
+        showToast('حداقل یک همسفر باید باقی بماند.');
+        return;
+      }
+      trip.members = trip.members.filter(m => m.id !== id);
+      if (trip.hasManager && !trip.members.some(m => m.isManager) && trip.members[0]) {
+        trip.members[0].isManager = true;
+      }
+      saveStore();
+      renderApp();
+      showToast('همسفر حذف شد');
+    }
+    function setPresetNote(key) {
+      activeTrip().customMessage = PRESET_NOTES[key];
+      saveStore();
+      renderApp();
+    }
+
+    // ==================== EXPENSE MODAL ====================
+    function openExpenseModal(expId) {
+      const trip = activeTrip();
+      editingExpId = expId;
+      const exp = expId ? trip.expenses.find(e => e.id === expId) : null;
+
+      document.getElementById('expModalTitle').textContent = exp ? 'ویرایش هزینه ✏️' : 'ثبت هزینه جدید';
+      document.getElementById('expSubmitBtn').textContent = exp ? 'ذخیره تغییرات هزینه ✓' : 'ثبت در حساب سفر ✓';
+
+      modalCat = exp ? exp.cat : 'stay';
+      modalSplitMode = exp ? exp.splitMode : 'all';
+      modalSelSet = new Set(exp && exp.splitMode === 'selected' ? exp.participants : trip.members.map(m => m.id));
+
+      document.getElementById('expTitle').value = exp ? exp.title : '';
+      document.getElementById('expDesc').value = exp ? (exp.desc || '') : '';
+      const amtInp = document.getElementById('expAmount');
+      amtInp.value = exp ? Math.round(exp.amount).toLocaleString('en-US') : '';
+      syncInputDir(amtInp);
+      onExpAmountChange();
+
+      document.getElementById('expPayer').innerHTML = trip.members.map(m =>
+        `<option value="${m.id}" ${exp && exp.payerId === m.id ? 'selected' : ''}>${esc(m.name)}</option>`
+      ).join('');
+
+      renderModalCatPicker();
+      setModalSplitMode(modalSplitMode, exp ? exp.exact : null);
+      openModal('expenseModal');
+    }
+    function renderModalCatPicker() {
+      document.getElementById('expCatPicker').innerHTML = CATS.map(c => `
+        <button type="button" onclick="modalCat='${c.id}';renderModalCatPicker();" class="py-2 rounded-xl border text-center transition ${modalCat === c.id ? 'bg-emerald-500/20 border-emerald-400 text-white' : 'bg-slate-950 border-white/10 text-slate-300'}">
+          <div class="text-[16px]">${c.emoji}</div>
+          <div class="text-[10px] font-bold mt-0.5 truncate px-0.5">${c.label}</div>
+        </button>
+      `).join('');
+    }
+    function onExpAmountChange() {
+      const amt = parseMoney(document.getElementById('expAmount').value);
+      document.getElementById('expAmountWords').textContent = amt > 0 ? numToPersianWords(amt) : '';
+      updateExactHint();
+    }
+    function setModalSplitMode(mode, prefillExact = null) {
+      modalSplitMode = mode;
+      ['all', 'selected', 'exact'].forEach(k => {
+        document.getElementById('splitBtn-' + k).className = 'py-2 rounded-lg text-[11px] font-extrabold transition ' + (k === mode ? 'bg-emerald-400 text-slate-950' : 'text-slate-300 hover:text-white');
+      });
+      document.getElementById('splitSelectedWrap').classList.toggle('hidden', mode !== 'selected');
+      document.getElementById('splitExactWrap').classList.toggle('hidden', mode !== 'exact');
+      if (mode === 'selected') renderSplitSelectedChips();
+      if (mode === 'exact') renderExactRows(prefillExact);
+    }
+    function renderSplitSelectedChips() {
+      const trip = activeTrip();
+      document.getElementById('splitSelCount').textContent = toFaDigits(modalSelSet.size) + ' نفر انتخاب‌شده';
+      document.getElementById('splitSelectedChips').innerHTML = trip.members.map(m => {
+        const on = modalSelSet.has(m.id);
+        return `<button type="button" onclick="toggleModalSel('${m.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${on ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100' : 'bg-slate-900 border-white/10 text-slate-500 line-through'}">${esc(m.name)}</button>`;
+      }).join('');
+    }
+    function toggleModalSel(id) {
+      if (modalSelSet.has(id)) modalSelSet.delete(id); else modalSelSet.add(id);
+      renderSplitSelectedChips();
+    }
+    function renderExactRows(prefillExact) {
+      const trip = activeTrip();
+      document.getElementById('exactRowsWrap').innerHTML = trip.members.map(m => {
+        const entry = prefillExact && prefillExact[m.id];
+        const amtVal = entry && entry.amount > 0 ? Math.round(entry.amount).toLocaleString('en-US') : '';
+        const noteVal = entry && entry.note ? entry.note : '';
+        return `
+          <div class="grid grid-cols-12 gap-2 items-center">
+            <span class="col-span-3 text-xs font-bold text-slate-100 truncate">${esc(m.name)}</span>
+            <input data-exact-amt="${m.id}" type="text" inputmode="numeric" value="${amtVal}" dir="${amtVal ? 'ltr' : 'rtl'}" placeholder="باقی‌مانده خودکار"
+              oninput="handleMoneyInput(this, updateExactHint)"
+              class="col-span-5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs font-bold text-emerald-300 text-right placeholder:text-slate-500" />
+            <input data-exact-note="${m.id}" type="text" dir="rtl" value="${esc(noteVal)}" placeholder="توضیح (مثلاً کباب)"
+              class="col-span-4 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-[11px] text-slate-200 placeholder:text-slate-500" />
+          </div>
+        `;
+      }).join('');
+      updateExactHint();
+    }
+    function updateExactHint() {
+      const box = document.getElementById('exactHintBox');
+      if (!box || modalSplitMode !== 'exact') return;
+      const total = parseMoney(document.getElementById('expAmount').value);
+      let fixed = 0, restCnt = 0;
+      document.querySelectorAll('[data-exact-amt]').forEach(inp => {
+        const v = parseMoney(inp.value);
+        if (v > 0) fixed += v; else restCnt++;
+      });
+      if (!total) { box.textContent = 'ابتدا مبلغ کل هزینه را وارد کنید.'; return; }
+      const rem = total - fixed;
+      if (rem < 0) {
+        box.innerHTML = `<span class="text-rose-300 font-bold">⚠️ جمع مبالغ واردشده ${fmtTomanHtml(Math.abs(rem))} تومان بیشتر از مبلغ کل است!</span>`;
+      } else if (restCnt > 0) {
+        box.innerHTML = `باقی‌مانده: <b>${fmtTomanHtml(rem)} تومان</b> ← سهم هر یک از ${numSpan(toFaDigits(restCnt))} نفر دیگر: <b class="text-emerald-300">${fmtTomanHtml(Math.round(rem / restCnt))} تومان</b>`;
+      } else {
+        box.innerHTML = rem === 0
+          ? `<span class="text-emerald-300 font-bold">✓ جمع مبالغ دقیقاً برابر مبلغ کل است.</span>`
+          : `<span class="text-rose-300 font-bold">⚠️ جمع مبالغ دقیق ${fmtTomanHtml(rem)} تومان کمتر از مبلغ کل است!</span>`;
+      }
+    }
+    function submitExpense(e) {
+      e.preventDefault();
+      const trip = activeTrip();
+      const title = document.getElementById('expTitle').value.trim();
+      const desc = document.getElementById('expDesc').value.trim().slice(0, 120);
+      const amount = parseMoney(document.getElementById('expAmount').value);
+      const payerId = document.getElementById('expPayer').value;
+      if (!title || amount <= 0) return;
+      if (modalSplitMode === 'selected' && modalSelSet.size === 0) {
+        showToast('حداقل یک نفر باید در هزینه شریک باشد!');
+        return;
+      }
+      const exact = {};
+      if (modalSplitMode === 'exact') {
+        let fixedSum = 0, restCnt = 0;
+        document.querySelectorAll('[data-exact-amt]').forEach(inp => {
+          const mid = inp.dataset.exactAmt;
+          const v = parseMoney(inp.value);
+          if (v > 0) fixedSum += v; else restCnt++;
+          const noteEl = document.querySelector(`[data-exact-note="${mid}"]`);
+          const note = noteEl ? noteEl.value.trim() : '';
+          if (v > 0 || note) exact[mid] = { amount: v, note };
+        });
+        if (fixedSum > amount) {
+          showToast('جمع مبالغ دقیق نباید بیشتر از مبلغ کل هزینه باشد!');
+          return;
+        }
+        if (restCnt === 0 && fixedSum !== amount) {
+          showToast(`جمع مبالغ دقیق (${fmtTomanRaw(fixedSum)} ت) با مبلغ کل (${fmtTomanRaw(amount)} ت) برابر نیست!`);
+          return;
+        }
+      }
+      const payload = {
+        id: editingExpId || uid('e'),
+        cat: modalCat, title, desc, amount, payerId,
+        splitMode: modalSplitMode,
+        participants: Array.from(modalSelSet),
+        exact
+      };
+      if (editingExpId) {
+        const idx = trip.expenses.findIndex(x => x.id === editingExpId);
+        if (idx !== -1) trip.expenses[idx] = payload;
+      } else {
+        trip.expenses.push(payload);
+      }
+      saveStore();
+      closeModal('expenseModal');
+      renderApp();
+      showToast(editingExpId ? 'هزینه با موفقیت ویرایش شد ✓' : 'هزینه در حساب سفر ثبت شد ✓');
+    }
+
+    function confirmDeleteExpense(id) {
+      const trip = activeTrip();
+      const exp = trip.expenses.find(e => e.id === id);
+      if (!exp) return;
+      askConfirm(
+        'حذف این فاکتور؟',
+        `آیا مطمئن هستید که هزینه «${exp.title}» (${fmtTomanRaw(exp.amount)} تومان) حذف شود؟`,
+        'بله، حذف کن',
+        () => {
+          trip.expenses = trip.expenses.filter(e => e.id !== id);
+          saveStore();
+          renderApp();
+          showToast('هزینه حذف شد');
+        }
+      );
+    }
+
+    function confirmDeleteActiveTrip() {
+      const cur = activeTrip();
+      if (!cur) return;
+      askConfirm(
+        'حذف کامل این سفر؟',
+        `آیا مطمئن هستید که سفر «${cur.name}» و تمام ${toFaDigits(cur.expenses.length)} هزینه ثبت‌شده آن حذف شود؟`,
+        'بله، سفر حذف شود',
+        () => {
+          store.trips = store.trips.filter(t => t.id !== cur.id);
+          store.activeTripId = store.trips[0] ? store.trips[0].id : null;
+          saveStore();
+          renderApp();
+          showToast('سفر با موفقیت حذف شد');
+        }
+      );
+    }
+
+    // ==================== STRICT READ-ONLY GUEST VIEW & SAFE BACKUP ====================
+    function copyGuestLink() {
+      const url = location.href.split('#')[0] + '#view=' + encodeTripSafe(activeTrip());
+      navigator.clipboard.writeText(url)
+        .then(() => showToast('لینک فقط‌خواندنی بیننده کپی شد 🔗'))
+        .catch(() => showToast('کپی انجام نشد'));
+    }
+    function copyPersonalGuestLink(memberId) {
+      const trip = activeTrip();
+      const m = trip.members.find(x => x.id === memberId);
+      const url = location.href.split('#')[0] + '#view=' + encodeTripSafe(trip) + '&for=' + encodeURIComponent(memberId);
+      navigator.clipboard.writeText(url)
+        .then(() => showToast(`لینک اختصاصی «${m ? m.name : ''}» با پیام خوش‌آمد کپی شد 🔗`))
+        .catch(() => showToast('کپی انجام نشد'));
+    }
+    function copyBackupLink() {
+      const url = location.href.split('#')[0] + '#backup=' + encodeTripSafe(activeTrip());
+      navigator.clipboard.writeText(url)
+        .then(() => showToast('لینک بکاپ شخصی کپی شد — در تلگرام خودت ذخیره کن 🔐'))
+        .catch(() => showToast('کپی انجام نشد'));
+    }
+
+    function openGuestPreview() { showGuestView(activeTrip(), 'preview', null); }
+    function exitGuestPreview() {
+      document.getElementById('guestViewSection').classList.add('hidden');
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function exitGuestToOwnApp() {
+      if (history.replaceState) history.replaceState(null, '', location.pathname);
+      document.getElementById('guestViewSection').classList.add('hidden');
+      renderApp();
+    }
+    function restoreSharedTripToMyDevice() {
+      if (!currentGuestTrip) return;
+      try {
+        const clean = validateAndNormalizeTrip(currentGuestTrip);
+        clean.id = uid('trip');
+        store.trips.unshift(clean);
+        store.activeTripId = clean.id;
+        saveStore();
+        exitGuestToOwnApp();
+        showToast(`سفر «${clean.name}» بدون خطا بازیابی شد ✓`);
+      } catch (err) {
+        showToast('خطا در بازیابی سفر!');
+      }
+    }
+    function downloadGuestPng(type) {
+      if (!currentGuestTrip) return;
+      if (type === 'items') downloadItemizedPng(currentGuestTrip);
+      else downloadSummaryPng(currentGuestTrip);
+    }
+
+    function showGuestView(trip, mode, focusMemberId = null) {
+      currentGuestTrip = trip;
+      const acc = computeAccounting(trip);
+
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('managerWorkspace').classList.add('hidden');
+      document.getElementById('guestViewSection').classList.remove('hidden');
+
+      document.getElementById('guestBackToEditBtn').classList.toggle('hidden', mode !== 'preview');
+      document.getElementById('guestRestoreBackupBtn').classList.toggle('hidden', mode !== 'backup');
+      document.getElementById('guestStartOwnBtn').classList.toggle('hidden', mode === 'preview');
+
+      const bannerTexts = {
+        preview: 'حالت پیش‌نمایش بیننده (همسفرها فقط این صفحه قفل‌شده را می‌بینند و هیچ دسترسی ویرایشی ندارند):',
+        view: 'گزارش شفاف و فقط‌خواندنی سفر (بدون امکان تغییر) — ساخته‌شده با دُنگ‌تیک',
+        backup: 'نسخه بکاپ شخصی سفر آماده است! برای ادامه ویرایش روی «بازیابی این بکاپ» بزنید.'
+      };
+      document.getElementById('guestBannerText').textContent = bannerTexts[mode];
+
+      // Personalized Greeting Card
+      const pCard = document.getElementById('gPersonalCard');
+      const focusMember = focusMemberId ? trip.members.find(m => m.id === focusMemberId) : null;
+      if (focusMember && acc.stats[focusMember.id]) {
+        const ps = acc.stats[focusMember.id];
+        pCard.classList.remove('hidden');
+        document.getElementById('gPersonalGreeting').textContent = `${focusMember.name} جان، ممنون از همسفری فوق‌العاده‌ت 💛`;
+        document.getElementById('gPersonalSub').innerHTML = `سهم کل تو از سفر «${esc(trip.name)}»: <b>${fmtTomanHtml(ps.share)} تومان</b> • پرداختی تو: <b>${fmtTomanHtml(ps.paid)} تومان</b>`;
+        const bEl = document.getElementById('gPersonalBadge');
+        if (ps.net < 0) {
+          bEl.className = 'text-xs sm:text-sm font-black px-3.5 py-2 rounded-2xl border bg-rose-500/15 border-rose-400/35 text-rose-200';
+          bEl.innerHTML = `مبلغ قابل واریز تو: ${fmtTomanHtml(Math.abs(ps.net))} تومان`;
+        } else if (ps.net > 0) {
+          bEl.className = 'text-xs sm:text-sm font-black px-3.5 py-2 rounded-2xl border bg-emerald-500/15 border-emerald-400/35 text-emerald-200';
+          bEl.innerHTML = `طلب (بستانکاری) تو: ${fmtTomanHtml(ps.net)} تومان`;
+        } else {
+          bEl.className = 'text-xs sm:text-sm font-black px-3.5 py-2 rounded-2xl border bg-emerald-500/15 border-emerald-400/35 text-emerald-200';
+          bEl.textContent = 'حساب تو کاملاً تسویه است ✓';
+        }
+      } else {
+        pCard.classList.add('hidden');
+      }
+
+      // Pinned Location & Schedule Card
+      const pinBox = document.getElementById('gPinBox');
+      const pin = trip.pin || {};
+      if (pin.title || pin.note || pin.url) {
+        pinBox.classList.remove('hidden');
+        document.getElementById('gPinTitle').textContent = pin.title || 'لوکیشن و برنامه سفر';
+        document.getElementById('gPinNote').textContent = pin.note || '';
+        document.getElementById('gPinNote').classList.toggle('hidden', !pin.note);
+        const btn = document.getElementById('gPinLinkBtn');
+        if (pin.url && /^https?:\/\//i.test(pin.url)) {
+          btn.href = pin.url;
+          btn.classList.remove('hidden');
+        } else {
+          btn.classList.add('hidden');
+        }
+      } else {
+        pinBox.classList.add('hidden');
+      }
+
+      document.getElementById('gTripName').textContent = trip.name;
+      document.getElementById('gTripMeta').textContent = `${toFaDigits(trip.members.length)} همسفر • ${toFaDigits(trip.expenses.length)} هزینه ثبت‌شده`;
+      document.getElementById('gTripTotal').innerHTML = `${fmtTomanHtml(acc.grandTotal)} تومان`;
+      document.getElementById('gDonutWrap').innerHTML = buildDonutSvg(acc, trip.expenses.length);
+
+      document.getElementById('gCatBars').innerHTML = CATS.map(c => {
+        const val = acc.catTotals[c.id] || 0;
+        if (!val) return '';
+        const pct = Math.round((val / acc.grandTotal) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-bold text-slate-100">${c.emoji} ${c.label}</span>
+              <span class="text-slate-200">${fmtTomanHtml(val)} تومان (${numSpan(toFaDigits(pct) + '٪')})</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-slate-950 overflow-hidden"><div style="width:${pct}%;background:${c.color}" class="h-full rounded-full"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('gExpCountBadge').textContent = `${toFaDigits(trip.expenses.length)} مورد`;
+      document.getElementById('gExpensesList').innerHTML = trip.expenses.length === 0
+        ? `<div class="col-span-full text-xs text-slate-400 text-center py-3">هزینه‌ای ثبت نشده است.</div>`
+        : trip.expenses.map((e, idx) => {
+            const cat = CATS.find(c => c.id === e.cat) || CATS[4];
+            const payer = trip.members.find(m => m.id === e.payerId);
+            return `
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-950/80 border border-white/10 text-xs">
+                <div class="flex items-start gap-2 min-w-0">
+                  <span class="w-5 h-5 rounded-md bg-white/10 text-[10px] font-black text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">${toFaDigits(idx + 1)}</span>
+                  <div class="min-w-0">
+                    <div class="truncate">${cat.emoji} <b class="text-white">${esc(e.title)}</b> <span class="text-slate-400">(${esc(payer ? payer.name : '')})</span></div>
+                    ${e.desc ? `<div class="text-[10.5px] text-amber-200/85 mt-0.5 truncate">📝 ${esc(e.desc)}</div>` : ''}
+                  </div>
+                </div>
+                <span class="font-extrabold text-emerald-300 shrink-0">${fmtTomanHtml(e.amount)} ت</span>
+              </div>
+            `;
+          }).join('');
+
+      document.getElementById('gTransfersList').innerHTML = renderTransfersHtml(trip, acc, false);
+
+      document.getElementById('gPeopleList').innerHTML = trip.members.map(m => {
+        const s = acc.stats[m.id];
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5 text-xs">
+            <span class="font-black text-white">${esc(m.name)}</span>
+            <span class="text-slate-300">سهم: <b class="text-white">${fmtTomanHtml(s.share)}</b> ت • پرداختی: <b class="text-emerald-300">${fmtTomanHtml(s.paid)}</b> ت</span>
+          </div>
+        `;
+      }).join('');
+
+      const cardsWithNum = acc.receivers.filter(r => r && r.card);
+      document.getElementById('gCardsContainer').innerHTML = cardsWithNum.length === 0
+        ? `<div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 text-xs text-slate-400 text-center">شماره کارتی ثبت نشده است.</div>`
+        : cardsWithNum.map(rec => `
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-amber-400/35 space-y-2.5">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-amber-300 font-extrabold">${detectBank(rec.card) || 'کارت بانکی'}</span>
+                <span class="text-slate-400">واریز به ${esc(rec.name)}</span>
+              </div>
+              <div dir="ltr" class="num-bidi text-lg font-black text-white text-center tracking-widest py-1">${formatCardSpaced(rec.card)}</div>
+              <div class="flex items-center justify-between pt-2.5 border-t border-white/10 gap-2">
+                <span class="text-xs font-bold text-slate-100">به نام: ${esc(rec.cardHolder || rec.name)}</span>
+                <button type="button" onclick="navigator.clipboard.writeText('${rec.card}');showToast('شماره کارت ${esc(rec.name)} کپی شد ✓')" class="text-[11px] px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black">کپی کارت 📋</button>
+              </div>
+            </div>
+          `).join('');
+
+      document.getElementById('gNoteBox').textContent = trip.customMessage || PRESET_NOTES.warm;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openBackupModal() { openModal('backupModal'); }
+    function downloadBackupFile() {
+      const trip = activeTrip();
+      const backupObj = { app: 'HesabTick-DongTick', version: 6, exportedAt: new Date().toISOString(), trip };
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `dongtick-backup-${trip.name}.json`;
+      a.click();
+      showToast('فایل بکاپ امن دانلود شد 💾');
+    }
+    function importBackupFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const candidate = parsed && parsed.trip ? parsed.trip : parsed;
+          const cleanTrip = validateAndNormalizeTrip(candidate);
+          cleanTrip.id = uid('trip');
+          store.trips.unshift(cleanTrip);
+          store.activeTripId = cleanTrip.id;
+          saveStore();
+          closeModal('backupModal');
+          renderApp();
+          showToast(`سفر «${cleanTrip.name}» (${toFaDigits(cleanTrip.expenses.length)} هزینه) بدون خطا بازیابی شد ✓`);
+        } catch (err) {
+          showToast('فایل بکاپ معتبر یا کامل نیست — سفرهای فعلی شما بدون تغییر ماند.');
+        }
+      };
+      reader.readAsText(file);
+      input.value = '';
+    }
+
+    function copyTextReport() {
+      const trip = activeTrip();
+      const acc = computeAccounting(trip);
+      let txt = `🎒 گزارش جامع سفر: ${trip.name}\n`;
+      txt += `💰 جمع کل هزینه‌ها: ${fmtTomanRaw(acc.grandTotal)} تومان (${toFaDigits(trip.members.length)} همسفر)\n\n`;
+      const usedCats = CATS.filter(c => (acc.catTotals[c.id] || 0) > 0);
+      if (usedCats.length) {
+        txt += `📊 تفکیک بخش‌ها:\n`;
+        usedCats.forEach(c => { txt += `• ${c.emoji} ${c.label}: ${fmtTomanRaw(acc.catTotals[c.id])} تومان\n`; });
+        txt += `\n`;
+      }
+      if (trip.hasManager && acc.manager) {
+        if (acc.toManagerTransfers.length) {
+          txt += `⬇️ واریزی بدهکاران به مادرخرج (${acc.manager.name}):\n`;
+          acc.toManagerTransfers.forEach(tr => {
+            const paidTag = isTransferPaid(trip, tr) ? ' ✅ (واریز شد)' : '';
+            txt += `• ${tr.from.name} ← ${tr.to.name}: ${fmtTomanRaw(tr.amount)} تومان${paidTag}\n`;
+          });
+          txt += `\n`;
+        }
+        if (acc.fromManagerTransfers.length) {
+          txt += `⬆️ پرداختی مادرخرج (${acc.manager.name}) به طلبکاران:\n`;
+          acc.fromManagerTransfers.forEach(tr => {
+            const paidTag = isTransferPaid(trip, tr) ? ' ✅ (پرداخت شد)' : '';
+            txt += `• ${tr.from.name} باید پرداخت کند به ${tr.to.name}: ${fmtTomanRaw(tr.amount)} تومان${paidTag}\n`;
+          });
+          txt += `\n`;
+        }
+      } else {
+        txt += `📌 برنامه تسویه مستقیم:\n`;
+        if (acc.transfers.length === 0) txt += `همه تسویه هستند ✓\n`;
+        else acc.transfers.forEach(tr => {
+          const paidTag = isTransferPaid(trip, tr) ? ' ✅ (تسویه شد)' : '';
+          txt += `• ${tr.from.name} ← ${tr.to.name}: ${fmtTomanRaw(tr.amount)} تومان${paidTag}\n`;
+        });
+      }
+      const cards = acc.receivers.filter(r => r && r.card);
+      if (cards.length) {
+        txt += `\n💳 اطلاعات کارت جهت واریز:\n`;
+        cards.forEach(rec => {
+          txt += `${detectBank(rec.card)} (${rec.cardHolder || rec.name}): ${formatCardSpaced(rec.card)}\n`;
+        });
+      }
+      txt += `\nساخته‌شده با دُنگ‌تیک • hesabtick.ir/dong`;
+      navigator.clipboard.writeText(txt)
+        .then(() => showToast('گزارش متنی کامل کپی شد 📝'))
+        .catch(() => showToast('کپی انجام نشد'));
+    }
+
+    // ==================== SMART ADAPTIVE CANVAS PNG ENGINE ====================
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function wrapTextLines(ctx, text, maxW) {
+      const words = String(text || '').split(/\s+/);
+      const lines = [];
+      let line = '';
+      words.forEach(w => {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+        else line = test;
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+    function drawBgGradient(ctx, W, H) {
+      ctx.fillStyle = '#070B14';
+      ctx.fillRect(0, 0, W, H);
+      const g1 = ctx.createRadialGradient(W * 0.85, H * 0.08, 20, W * 0.85, H * 0.08, W * 0.65);
+      g1.addColorStop(0, 'rgba(16, 185, 129, 0.16)');
+      g1.addColorStop(1, 'rgba(7, 11, 20, 0)');
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+      const g2 = ctx.createRadialGradient(W * 0.15, H * 0.88, 20, W * 0.15, H * 0.88, W * 0.6);
+      g2.addColorStop(0, 'rgba(6, 182, 212, 0.12)');
+      g2.addColorStop(1, 'rgba(7, 11, 20, 0)');
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    }
+
+    // PIXEL-SYMMETRIC PRECISION LOGO BADGE (Dynamically fits measured text width -> ZERO dead space!)
+    function drawTopHeaderBrand(ctx, x, y) {
+      ctx.save();
+      const H = 64, iconS = 42, padRight = 11, gap = 12, padLeft = 18;
+
+      ctx.font = '900 20px Vazirmatn, Tahoma';
+      const titleW = ctx.measureText('دُنگ‌تیک').width;
+      ctx.font = '700 13px Vazirmatn, Tahoma';
+      const urlW = ctx.measureText('hesabtick.ir/dong').width;
+      const textBlockW = Math.ceil(Math.max(titleW, urlW));
+
+      const W = padLeft + textBlockW + gap + iconS + padRight;
+      const r = 18;
+
+      const bgGrad = ctx.createLinearGradient(x, y, x + W, y + H);
+      bgGrad.addColorStop(0, 'rgba(13, 25, 39, 0.96)');
+      bgGrad.addColorStop(1, 'rgba(8, 20, 28, 0.96)');
+      drawRoundedRect(ctx, x, y, W, H, r);
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
+
+      const borderGrad = ctx.createLinearGradient(x, y, x + W, y);
+      borderGrad.addColorStop(0, 'rgba(34, 211, 238, 0.52)');
+      borderGrad.addColorStop(1, 'rgba(52, 211, 153, 0.72)');
+      ctx.strokeStyle = borderGrad;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Right-side squircle icon (equal 11px top, bottom & right margins!)
+      const iconX = x + W - padRight - iconS;
+      const iconY = y + (H - iconS) / 2;
+      const iconGrad = ctx.createLinearGradient(iconX, iconY, iconX + iconS, iconY + iconS);
+      iconGrad.addColorStop(0, '#34D399');
+      iconGrad.addColorStop(1, '#22D3EE');
+      drawRoundedRect(ctx, iconX, iconY, iconS, iconS, 12);
+      ctx.fillStyle = iconGrad;
+      ctx.fill();
+
+      // Optically centered checkmark inside 42x42 squircle
+      ctx.strokeStyle = '#070B14';
+      ctx.lineWidth = 3.8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(iconX + 11.5, iconY + 21.5);
+      ctx.lineTo(iconX + 18.5, iconY + 28.5);
+      ctx.lineTo(iconX + 31.0, iconY + 14.0);
+      ctx.stroke();
+
+      // Optically centered stacked text block between padLeft and icon
+      const textCenterX = x + padLeft + textBlockW / 2;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 20px Vazirmatn, Tahoma';
+      ctx.fillText('دُنگ‌تیک', textCenterX, y + H / 2 - 10);
+
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#6EE7B7';
+      ctx.font = '700 13px Vazirmatn, Tahoma';
+      ctx.fillText('hesabtick.ir/dong', textCenterX, y + H / 2 + 12);
+
+      ctx.restore();
+    }
+
+    function drawCanvasDonut(ctx, cx, cy, radius, thickness, acc, expCount) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = thickness;
+      ctx.stroke();
+
+      if (acc.grandTotal > 0) {
+        let start = -Math.PI / 2;
+        CATS.forEach(cat => {
+          const val = acc.catTotals[cat.id] || 0;
+          if (!val) return;
+          const sweep = (val / acc.grandTotal) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, start + 0.02, start + sweep - 0.02);
+          ctx.strokeStyle = cat.color;
+          ctx.lineWidth = thickness;
+          ctx.lineCap = 'butt';
+          ctx.stroke();
+          start += sweep;
+        });
+      }
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Vazirmatn, Tahoma';
+      ctx.fillText(toFaDigits(expCount), cx, cy + 4);
+      ctx.fillStyle = '#94A3B8'; ctx.font = '700 16px Vazirmatn, Tahoma';
+      ctx.fillText('فاکتور', cx, cy + 28);
+    }
+
+    function drawBankCard(ctx, x, y, w, h, cardDigits, holderName, roleLabel) {
+      const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+      grad.addColorStop(0, '#1E293B');
+      grad.addColorStop(1, '#0F172A');
+      drawRoundedRect(ctx, x, y, w, h, 24);
+      ctx.fillStyle = grad; ctx.fill();
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)'; ctx.lineWidth = 2; ctx.stroke();
+
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#FCD34D'; ctx.font = '800 22px Vazirmatn, Tahoma'; ctx.textAlign = 'right';
+      ctx.fillText(detectBank(cardDigits) || 'کارت بانکی', x + w - 30, y + 42);
+
+      ctx.fillStyle = '#CBD5E1'; ctx.font = '600 18px Vazirmatn, Tahoma'; ctx.textAlign = 'left';
+      ctx.fillText(roleLabel || 'واریز به حساب', x + 30, y + 42);
+
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 34px Vazirmatn, Tahoma'; ctx.textAlign = 'center';
+      ctx.fillText(formatCardSpaced(cardDigits), x + w / 2, y + 102);
+
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#F1F5F9'; ctx.font = '700 22px Vazirmatn, Tahoma'; ctx.textAlign = 'right';
+      ctx.fillText('به نام: ' + (holderName || '---'), x + w - 30, y + h - 24);
+    }
+
+    function downloadCanvasPng(canvas, filename) {
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = canvas.toDataURL('image/png', 1.0);
+      a.click();
+      showToast('کارت عکس هوشمند باکیفیت دانلود شد 📸');
+    }
+
+    // 1. SMART SUMMARY PNG
+    function downloadSummaryPng(trip) {
+      const acc = computeAccounting(trip);
+      const usedCats = CATS.filter(c => (acc.catTotals[c.id] || 0) > 0);
+      const cards = acc.receivers.filter(r => r && r.card);
+
+      const isMgr = Boolean(trip.hasManager && acc.manager);
+      const grpToMgr = isMgr ? acc.toManagerTransfers : acc.transfers;
+      const grpFromMgr = isMgr ? acc.fromManagerTransfers : [];
+
+      const twoColTo = grpToMgr.length > 8;
+      const toRows = twoColTo ? Math.ceil(grpToMgr.length / 2) : grpToMgr.length;
+      const fromRows = grpFromMgr.length;
+
+      const W = twoColTo ? 1280 : 1080;
+      const pad = 60;
+      const innerW = W - pad * 2;
+      const chartSectionH = usedCats.length > 0 ? Math.max(255, 65 + usedCats.length * 46) : 0;
+
+      const settleSectionH = acc.transfers.length === 0
+        ? 95
+        : (grpToMgr.length ? (52 + toRows * 62 + 18) : 0) + (grpFromMgr.length ? (52 + fromRows * 62 + 22) : 0);
+
+      const H =
+        145 +
+        148 +
+        (chartSectionH ? chartSectionH + 34 : 0) +
+        settleSectionH +
+        (cards.length ? (cards.length * 182 + 14) : 0) +
+        120 +
+        50;
+
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      drawBgGradient(ctx, W, H);
+
+      let y = 44;
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#34D399'; ctx.font = '800 24px Vazirmatn, Tahoma'; ctx.textAlign = 'right';
+      ctx.fillText('گزارش جامع و شفاف سفر', W - pad, y + 28);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 44px Vazirmatn, Tahoma';
+      ctx.fillText(trip.name, W - pad, y + 84);
+      drawTopHeaderBrand(ctx, pad, y + 16);
+      y += 124;
+
+      drawRoundedRect(ctx, pad, y, innerW, 126, 26);
+      ctx.fillStyle = '#111827'; ctx.fill();
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#CBD5E1'; ctx.font = '600 21px Vazirmatn, Tahoma';
+      ctx.fillText(`مجموع کل هزینه سفر (${toFaDigits(trip.members.length)} همسفر • ${toFaDigits(trip.expenses.length)} فاکتور)`, W / 2, y + 44);
+      ctx.fillStyle = '#34D399'; ctx.font = '900 46px Vazirmatn, Tahoma';
+      ctx.fillText(fmtTomanRaw(acc.grandTotal) + ' تومان', W / 2, y + 100);
+      y += 152;
+
+      if (usedCats.length > 0) {
+        drawRoundedRect(ctx, pad, y, innerW, chartSectionH, 26);
+        ctx.fillStyle = '#0F172A'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+        drawCanvasDonut(ctx, pad + 145, y + chartSectionH / 2, 86, 22, acc, trip.expenses.length);
+
+        const listXRight = W - pad - 30;
+        const listW = innerW - 320;
+        let cy = y + 44;
+        ctx.textAlign = 'right'; ctx.fillStyle = '#FCD34D'; ctx.font = '800 21px Vazirmatn, Tahoma';
+        ctx.fillText('تفکیک هزینه‌ها به ازای هر بخش:', listXRight, cy);
+        cy += 34;
+
+        usedCats.forEach(cat => {
+          const val = acc.catTotals[cat.id];
+          const pct = acc.grandTotal > 0 ? Math.round((val / acc.grandTotal) * 100) : 0;
+          ctx.textAlign = 'right'; ctx.fillStyle = '#F8FAFC'; ctx.font = '700 19px Vazirmatn, Tahoma';
+          ctx.fillText(`${cat.emoji} ${cat.label}`, listXRight, cy);
+
+          ctx.textAlign = 'left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 18px Vazirmatn, Tahoma';
+          ctx.fillText(`${fmtTomanRaw(val)} ت (${toFaDigits(pct)}٪)`, listXRight - listW, cy);
+
+          drawRoundedRect(ctx, listXRight - listW, cy + 10, listW, 7, 3.5);
+          ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill();
+          const barW = Math.max(8, listW * (pct / 100));
+          drawRoundedRect(ctx, listXRight - barW, cy + 10, barW, 7, 3.5);
+          ctx.fillStyle = cat.color; ctx.fill();
+          cy += 44;
+        });
+
+        y += chartSectionH + 34;
+      }
+
+      if (acc.transfers.length === 0) {
+        drawRoundedRect(ctx, pad, y, innerW, 58, 16);
+        ctx.fillStyle = '#0F172A'; ctx.fill();
+        ctx.textAlign = 'center'; ctx.fillStyle = '#34D399'; ctx.font = '800 21px Vazirmatn, Tahoma';
+        ctx.fillText('همه حساب‌های سفر کاملاً تسویه است ✓', W / 2, y + 36);
+        y += 80;
+      } else {
+        if (grpToMgr.length > 0) {
+          ctx.textAlign = 'right'; ctx.fillStyle = '#FB7185'; ctx.font = '800 22px Vazirmatn, Tahoma';
+          ctx.fillText(isMgr ? `واریزی همسفرهای بدهکار به مادرخرج (${acc.manager.name}):` : 'برنامه تسویه مستقیم (کی به کی واریز کنه؟):', W - pad, y + 22);
+          y += 42;
+
+          const gap = 16;
+          const colW = twoColTo ? (innerW - gap) / 2 : innerW;
+          grpToMgr.forEach((tr, idx) => {
+            const col = twoColTo ? (idx % 2) : 0;
+            const row = twoColTo ? Math.floor(idx / 2) : idx;
+            const rx = twoColTo ? (col === 0 ? W - pad - colW : pad) : pad;
+            const ry = y + row * 62;
+
+            const paid = isTransferPaid(trip, tr);
+            drawRoundedRect(ctx, rx, ry, colW, 52, 14);
+            ctx.fillStyle = paid ? 'rgba(16, 185, 129, 0.12)' : '#111827'; ctx.fill();
+            ctx.strokeStyle = paid ? 'rgba(52, 211, 153, 0.45)' : 'rgba(244,63,94,0.22)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+            ctx.textAlign = 'right'; ctx.fillStyle = paid ? '#A7F3D0' : '#F8FAFC'; ctx.font = '800 19px Vazirmatn, Tahoma';
+            ctx.fillText(`${paid ? '✓ ' : ''}${tr.from.name}  ←  واریز به  ${tr.to.name}`, rx + colW - 20, ry + 33);
+
+            ctx.textAlign = 'left'; ctx.fillStyle = paid ? '#34D399' : '#FB7185'; ctx.font = '900 19px Vazirmatn, Tahoma';
+            ctx.fillText(fmtTomanRaw(tr.amount) + (paid ? ' ت (تسویه شد)' : ' تومان'), rx + 20, ry + 33);
+          });
+          y += toRows * 62 + 18;
+        }
+
+        if (grpFromMgr.length > 0) {
+          ctx.textAlign = 'right'; ctx.fillStyle = '#38BDF8'; ctx.font = '800 22px Vazirmatn, Tahoma';
+          ctx.fillText(`پرداختی مادرخرج (${acc.manager.name}) به همسفرهای طلبکار (بستانکار):`, W - pad, y + 22);
+          y += 42;
+
+          grpFromMgr.forEach(tr => {
+            const paid = isTransferPaid(trip, tr);
+            drawRoundedRect(ctx, pad, y, innerW, 52, 14);
+            ctx.fillStyle = paid ? 'rgba(16, 185, 129, 0.12)' : 'rgba(6, 182, 212, 0.10)'; ctx.fill();
+            ctx.strokeStyle = paid ? 'rgba(52, 211, 153, 0.45)' : 'rgba(56, 189, 248, 0.42)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+            ctx.textAlign = 'right'; ctx.fillStyle = paid ? '#A7F3D0' : '#F8FAFC'; ctx.font = '800 19px Vazirmatn, Tahoma';
+            ctx.fillText(`${paid ? '✓ ' : ''}${tr.from.name} (مادرخرج)  ←  باید پرداخت کند به  ${tr.to.name}`, W - pad - 20, y + 33);
+
+            ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '900 19px Vazirmatn, Tahoma';
+            ctx.fillText(fmtTomanRaw(tr.amount) + (paid ? ' ت (پرداخت شد)' : ' تومان'), pad + 20, y + 33);
+            y += 62;
+          });
+          y += 22;
+        }
+      }
+
+      cards.forEach(rec => {
+        const role = trip.hasManager ? 'کارت مادرخرج' : `کارت ${rec.name}`;
+        drawBankCard(ctx, pad, y, innerW, 164, rec.card, rec.cardHolder || rec.name, role);
+        y += 182;
+      });
+
+      drawRoundedRect(ctx, pad, y, innerW, 102, 20);
+      ctx.fillStyle = '#0F172A'; ctx.fill();
+      ctx.textAlign = 'center'; ctx.fillStyle = '#E2E8F0'; ctx.font = '500 20px Vazirmatn, Tahoma';
+      wrapTextLines(ctx, trip.customMessage || PRESET_NOTES.warm, innerW - 60).slice(0, 2).forEach((ln, i) => {
+        ctx.fillText(ln, W / 2, y + 42 + i * 34);
+      });
+
+      downloadCanvasPng(c, `dongtick-report-${trip.name}.png`);
+    }
+
+    // 2. SMART ADAPTIVE ITEMIZED EXPENSES PNG
+    function downloadItemizedPng(trip) {
+      const acc = computeAccounting(trip);
+      const exps = trip.expenses;
+      const n = exps.length;
+      const hasAnyDesc = exps.some(e => e.desc);
+
+      let cols = 1, W = 1080, rowH = hasAnyDesc ? 68 : 58, fontSize = 20;
+      if (n >= 25) {
+        cols = 3; W = 1920; rowH = hasAnyDesc ? 62 : 52; fontSize = 17;
+      } else if (n >= 11) {
+        cols = 2; W = 1480; rowH = hasAnyDesc ? 64 : 54; fontSize = 18;
+      }
+
+      const pad = 56;
+      const innerW = W - pad * 2;
+      const gap = 16;
+      const colW = (innerW - gap * (cols - 1)) / cols;
+      const rowsPerCol = Math.max(1, Math.ceil(n / cols));
+      const usedCats = CATS.filter(c => (acc.catTotals[c.id] || 0) > 0);
+      const stripH = usedCats.length > 0 ? 58 : 0;
+
+      const H = 155 + stripH + (rowsPerCol * (rowH + 10)) + 125;
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      drawBgGradient(ctx, W, H);
+
+      let y = 44;
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#38BDF8'; ctx.font = '800 24px Vazirmatn, Tahoma'; ctx.textAlign = 'right';
+      ctx.fillText('لیست ریز هزینه‌های سفر', W - pad, y + 28);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 42px Vazirmatn, Tahoma';
+      ctx.fillText(trip.name, W - pad, y + 82);
+      drawTopHeaderBrand(ctx, pad, y + 16);
+      y += 120;
+
+      if (usedCats.length > 0) {
+        drawRoundedRect(ctx, pad, y, innerW, 14, 7);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill();
+        let bx = W - pad;
+        usedCats.forEach(cat => {
+          const wSeg = innerW * (acc.catTotals[cat.id] / acc.grandTotal);
+          bx -= wSeg;
+          ctx.fillStyle = cat.color;
+          ctx.fillRect(bx, y, Math.max(2, wSeg - 2), 14);
+        });
+        let lx = W - pad;
+        ctx.font = '700 15px Vazirmatn, Tahoma';
+        ctx.textAlign = 'right';
+        usedCats.forEach(cat => {
+          const pct = Math.round((acc.catTotals[cat.id] / acc.grandTotal) * 100);
+          const txt = `${cat.emoji} ${cat.label} (${toFaDigits(pct)}٪)`;
+          ctx.fillStyle = '#CBD5E1';
+          ctx.fillText(txt, lx, y + 36);
+          lx -= (ctx.measureText(txt).width + 26);
+        });
+        y += stripH;
+      }
+
+      if (n === 0) {
+        ctx.textAlign = 'center'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 22px Vazirmatn, Tahoma';
+        ctx.fillText('هنوز هزینه‌ای ثبت نشده است.', W / 2, y + 36);
+      } else {
+        exps.forEach((e, idx) => {
+          const cat = CATS.find(k => k.id === e.cat) || CATS[4];
+          const payer = trip.members.find(m => m.id === e.payerId);
+          const colIdx = Math.floor(idx / rowsPerCol);
+          const rowIdx = idx % rowsPerCol;
+          const rx = W - pad - colW - colIdx * (colW + gap);
+          const ry = y + rowIdx * (rowH + 10);
+
+          drawRoundedRect(ctx, rx, ry, colW, rowH, 14);
+          ctx.fillStyle = rowIdx % 2 === 0 ? '#0F172A' : '#111827'; ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1; ctx.stroke();
+
+          const maxTitleChars = cols === 3 ? 19 : (cols === 2 ? 25 : 40);
+          const rawTitle = e.title.length > maxTitleChars ? e.title.slice(0, maxTitleChars - 1) + '…' : e.title;
+
+          ctx.textAlign = 'right'; ctx.fillStyle = '#F8FAFC'; ctx.font = `700 ${fontSize}px Vazirmatn, Tahoma`;
+          const titleY = e.desc ? ry + rowH * 0.42 : ry + rowH / 2 + 7;
+          ctx.fillText(`${toFaDigits(idx + 1)}. ${cat.emoji} ${rawTitle} (${payer ? payer.name : ''})`, rx + colW - 18, titleY);
+
+          if (e.desc) {
+            const maxDesc = cols === 3 ? 28 : (cols === 2 ? 36 : 56);
+            const cleanDesc = e.desc.length > maxDesc ? e.desc.slice(0, maxDesc - 1) + '…' : e.desc;
+            ctx.fillStyle = '#FDE68A'; ctx.font = `500 ${Math.max(12, fontSize - 5)}px Vazirmatn, Tahoma`;
+            ctx.fillText(`📝 ${cleanDesc}`, rx + colW - 20, ry + rowH * 0.80);
+          }
+
+          ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = `800 ${fontSize}px Vazirmatn, Tahoma`;
+          ctx.fillText(fmtTomanRaw(e.amount) + (cols === 3 ? ' ت' : ' تومان'), rx + 18, ry + rowH / 2 + 7);
+        });
+      }
+
+      y += rowsPerCol * (rowH + 10) + 18;
+      drawRoundedRect(ctx, pad, y, innerW, 74, 20);
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.14)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.textAlign = 'right'; ctx.fillStyle = '#FCD34D'; ctx.font = '900 25px Vazirmatn, Tahoma';
+      ctx.fillText(`جمع کل سفر (${toFaDigits(n)} فاکتور):`, W - pad - 28, y + 46);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '900 28px Vazirmatn, Tahoma';
+      ctx.fillText(fmtTomanRaw(acc.grandTotal) + ' تومان', pad + 28, y + 46);
+
+      downloadCanvasPng(c, `dongtick-items-${trip.name}.png`);
+    }
+
+    // 3. SMART PER-PERSON PNG
+    function downloadPersonPng(memberId, detailed) {
+      const trip = activeTrip();
+      const acc = computeAccounting(trip);
+      const s = acc.stats[memberId];
+      if (!s) return;
+      const items = detailed ? s.items : [];
+      const twoColItems = items.length > 10;
+
+      const myPays = acc.transfers.filter(tr => tr.from.id === memberId);
+      const cardsToDraw = [];
+      if (s.net < 0) {
+        if (trip.hasManager && acc.manager && acc.manager.card) {
+          cardsToDraw.push({ rec: acc.manager, role: 'کارت مادرخرج' });
+        } else {
+          myPays.forEach(tr => {
+            if (tr.to && tr.to.card) cardsToDraw.push({ rec: tr.to, role: `واریز به ${tr.to.name}` });
+          });
+        }
+      }
+
+      const isCreditorUnderMgr = Boolean(trip.hasManager && acc.manager && memberId !== acc.manager.id && s.net > 0);
+      const mgrPayouts = (trip.hasManager && acc.manager && memberId === acc.manager.id) ? acc.fromManagerTransfers : [];
+
+      const W = twoColItems ? 1360 : 1040;
+      const pad = 56, innerW = W - pad * 2;
+      const itemRows = twoColItems ? Math.ceil(items.length / 2) : items.length;
+      const H =
+        148 +
+        (isCreditorUnderMgr ? 235 : 215) +
+        (mgrPayouts.length ? (52 + mgrPayouts.length * 56 + 20) : 0) +
+        (items.length ? (66 + itemRows * 54 + 34) : 0) +
+        (cardsToDraw.length ? (cardsToDraw.length * 182 + 12) : 0) +
+        125 +
+        40;
+
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      drawBgGradient(ctx, W, H);
+
+      let y = 44;
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#34D399'; ctx.font = '800 24px Vazirmatn, Tahoma'; ctx.textAlign = 'right';
+      ctx.fillText(trip.name, W - pad, y + 28);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 44px Vazirmatn, Tahoma';
+      ctx.fillText('حساب ' + s.member.name, W - pad, y + 84);
+      drawTopHeaderBrand(ctx, pad, y + 16);
+      y += 124;
+
+      const heroH = isCreditorUnderMgr ? 215 : 190;
+      drawRoundedRect(ctx, pad, y, innerW, heroH, 26);
+      ctx.fillStyle = '#111827'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 2; ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#CBD5E1'; ctx.font = '600 22px Vazirmatn, Tahoma';
+      const titleTxt = s.net < 0 ? 'مبلغ قابل پرداخت (تسویه)' : (s.net > 0 ? 'مبلغ بستانکاری (طلبکار)' : 'وضعیت حساب');
+      ctx.fillText(titleTxt, W / 2, y + 44);
+
+      ctx.fillStyle = s.net < 0 ? '#FB7185' : '#34D399';
+      ctx.font = '900 50px Vazirmatn, Tahoma';
+      ctx.fillText(s.net === 0 ? 'تسویه کامل' : fmtTomanRaw(Math.abs(s.net)) + ' تومان', W / 2, y + 108);
+
+      ctx.fillStyle = '#CBD5E1'; ctx.font = '600 20px Vazirmatn, Tahoma';
+      ctx.fillText(`سهم کل: ${fmtTomanRaw(s.share)} تومان   |   پرداختی: ${fmtTomanRaw(s.paid)} تومان`, W / 2, y + 158);
+
+      if (isCreditorUnderMgr) {
+        ctx.fillStyle = '#38BDF8'; ctx.font = '800 19px Vazirmatn, Tahoma';
+        ctx.fillText(`مادرخرج (${acc.manager.name}) باید این مبلغ را به ${s.member.name} پرداخت کند`, W / 2, y + 194);
+      }
+      y += heroH + 26;
+
+      if (mgrPayouts.length > 0) {
+        ctx.textAlign = 'right'; ctx.fillStyle = '#38BDF8'; ctx.font = '800 21px Vazirmatn, Tahoma';
+        ctx.fillText('مبالغی که مادرخرج باید به طلبکاران پرداخت کند:', W - pad, y + 22);
+        y += 42;
+        mgrPayouts.forEach(tr => {
+          drawRoundedRect(ctx, pad, y, innerW, 48, 12);
+          ctx.fillStyle = 'rgba(6, 182, 212, 0.12)'; ctx.fill();
+          ctx.textAlign = 'right'; ctx.fillStyle = '#F8FAFC'; ctx.font = '700 19px Vazirmatn, Tahoma';
+          ctx.fillText(`پرداخت به ${tr.to.name}`, W - pad - 20, y + 31);
+          ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '800 19px Vazirmatn, Tahoma';
+          ctx.fillText(fmtTomanRaw(tr.amount) + ' تومان', pad + 20, y + 31);
+          y += 56;
+        });
+        y += 18;
+      }
+
+      if (items.length) {
+        ctx.textAlign = 'right'; ctx.fillStyle = '#FCD34D'; ctx.font = '800 22px Vazirmatn, Tahoma';
+        ctx.fillText('ریز هزینه‌های مشارکت‌داشته‌شده:', W - pad, y + 24);
+        y += 44;
+
+        const gap = 14;
+        const colW = twoColItems ? (innerW - gap) / 2 : innerW;
+        items.forEach((it, idx) => {
+          const cat = CATS.find(k => k.id === it.cat) || CATS[4];
+          const col = twoColItems ? Math.floor(idx / itemRows) : 0;
+          const row = twoColItems ? (idx % itemRows) : idx;
+          const rx = W - pad - colW - col * (colW + gap);
+          const ry = y + row * 54;
+
+          drawRoundedRect(ctx, rx, ry, colW, 46, 12);
+          ctx.fillStyle = '#0F172A'; ctx.fill();
+
+          ctx.textAlign = 'right'; ctx.fillStyle = '#F8FAFC'; ctx.font = '600 18px Vazirmatn, Tahoma';
+          const lbl = `${cat.emoji} ${it.title}${it.note ? ' (' + it.note + ')' : ''}`;
+          const maxLen = twoColItems ? 34 : 58;
+          ctx.fillText(lbl.length > maxLen ? lbl.slice(0, maxLen - 1) + '…' : lbl, rx + colW - 18, ry + 30);
+          ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '800 18px Vazirmatn, Tahoma';
+          ctx.fillText(fmtTomanRaw(it.amount) + ' ت', rx + 18, ry + 30);
+        });
+        y += itemRows * 54 + 26;
+      }
+
+      cardsToDraw.forEach(item => {
+        drawBankCard(ctx, pad, y, innerW, 164, item.rec.card, item.rec.cardHolder || item.rec.name, item.role);
+        y += 182;
+      });
+
+      drawRoundedRect(ctx, pad, y, innerW, 102, 20);
+      ctx.fillStyle = '#0F172A'; ctx.fill();
+      ctx.textAlign = 'center'; ctx.fillStyle = '#E2E8F0'; ctx.font = '500 20px Vazirmatn, Tahoma';
+      wrapTextLines(ctx, trip.customMessage || PRESET_NOTES.warm, innerW - 60).slice(0, 2).forEach((ln, i) => {
+        ctx.fillText(ln, W / 2, y + 42 + i * 34);
+      });
+
+      downloadCanvasPng(c, `dongtick-${s.member.name}.png`);
+    }
+
+    // ==================== INIT & HASH ROUTING ====================
+    (function init() {
+      if (location.hash.startsWith('#view=')) {
+        try {
+          const rawHash = location.hash.slice(6);
+          const ampIdx = rawHash.indexOf('&for=');
+          const encoded = ampIdx !== -1 ? rawHash.slice(0, ampIdx) : rawHash;
+          const focusMid = ampIdx !== -1 ? decodeURIComponent(rawHash.slice(ampIdx + 5)) : null;
+          const trip = validateAndNormalizeTrip(decodeTripSafe(encoded));
+          showGuestView(trip, 'view', focusMid);
+          return;
+        } catch (e) {}
+      } else if (location.hash.startsWith('#backup=')) {
+        try {
+          const trip = validateAndNormalizeTrip(decodeTripSafe(location.hash.slice(8)));
+          showGuestView(trip, 'backup', null);
+          return;
+        } catch (e) {}
+      }
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
