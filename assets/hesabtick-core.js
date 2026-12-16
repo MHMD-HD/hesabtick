@@ -1,5 +1,5 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v4.1)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v4.2)
  * Features:
  *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
  *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
@@ -88,7 +88,23 @@
       metaTheme.setAttribute('content', THEME_META[eff].chromeColor);
     }
 
+    // Tell Service Worker the active theme so the NEXT page arrives pre-themed from byte 0 (ZERO flash!)
+    syncThemeToSW(eff);
     updateSwitcherUI(pref, eff);
+  }
+
+  function syncThemeToSW(eff) {
+    try {
+      if ('serviceWorker' in navigator) {
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage({ type: 'HT_SET_THEME', theme: eff });
+        } else if (navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(function (reg) {
+            if (reg && reg.active) reg.active.postMessage({ type: 'HT_SET_THEME', theme: eff });
+          }).catch(function () {});
+        }
+      }
+    } catch (e) {}
   }
 
   function updateSwitcherUI(pref, eff) {
@@ -305,8 +321,9 @@
         var lbl = (a.textContent || '').trim();
         var tEl = curtain.querySelector('.ht-c-text');
         if (tEl) tEl.textContent = (lbl && lbl.length < 36) ? ('ورود به ' + lbl + '...') : 'در حال انتقال...';
+        syncThemeToSW(resolveEffectiveTheme(getSessionPref()));
         curtain.classList.add('active');
-        setTimeout(function () { location.href = dest.href; }, 165);
+        setTimeout(function () { location.href = dest.href; }, 75);
       } catch (err) {}
     });
 
@@ -318,6 +335,10 @@
   function onDomReady() {
     injectThemeSwitcher();
     initGlobalTransitions();
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a) syncThemeToSW(resolveEffectiveTheme(getSessionPref()));
+    }, true);
   }
 
   if (document.readyState === 'loading') {

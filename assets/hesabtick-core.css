@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v4.0)
+   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v4.2)
    Themes:
      1) dark  — شب کهکشانی (Vivid Obsidian — Crisp Contrast on Android & Desktop)
      2) light — سفید ابریشمی (Porcelain Silk — Smart High-Contrast Jewel Palette)
@@ -53,12 +53,24 @@ html {
   background-color: #050811;
 }
 
+/* Instant Zero-Flash Guard for OS-Light Devices before JS/SW runs */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) {
+    background-color: #F4F7FC !important;
+    color-scheme: light;
+  }
+  html:not([data-theme]) body {
+    background-color: #F4F7FC !important;
+    color: #0B1221 !important;
+  }
+}
+
+
 body {
   font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
   overflow-x: clip;
   min-height: 100dvh;
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  animation: htPageFadeIn 0.20s ease-out;
   transition: background-color 0.3s ease, color 0.25s ease;
 }
 
@@ -383,11 +395,19 @@ html[data-theme="light"] [class*="bg-[#03060E]"] {
   border-color: rgba(15, 23, 42, 0.10) !important;
 }
 
-/* Keep brand logo inner square crisp dark jewel */
-html[data-theme="light"] header a [class*="bg-[#050811]"],
-html[data-theme="light"] header a .bg-slate-950,
-html[data-theme="light"] footer a [class*="bg-[#050811]"] {
-  background-color: #0F172A !important;
+/* Razor-Sharp Concentric 3D Brand Logo in Light Mode (Fixes 1.5px subpixel blur) */
+html[data-theme="light"] header a > div:first-child,
+html[data-theme="light"] footer a > div:first-child {
+  padding: 2px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #10B981 0%, #0EA5E9 100%) !important;
+  box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.34), 0 2px 5px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.50) !important;
+}
+html[data-theme="light"] header a > div:first-child > div,
+html[data-theme="light"] footer a > div:first-child > div {
+  background: linear-gradient(160deg, #13203A 0%, #070C18 100%) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.14) !important;
 }
 
 /* Light Modals, Tooltips, Keyboard Caps, Flip Clock & Toast */
@@ -697,8 +717,8 @@ html[data-theme="glass"] .estate-card,
 html[data-theme="glass"] .time-card,
 html[data-theme="glass"] .hero-deck {
   background: linear-gradient(148deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.036) 54%, rgba(255, 255, 255, 0.068) 100%) !important;
-  backdrop-filter: blur(22px) saturate(175%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow: 0 20px 48px -18px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
 }
@@ -721,9 +741,7 @@ html[data-theme="glass"] [class*="bg-[#0B1222]"],
 html[data-theme="glass"] [class*="bg-[#0B1120]"],
 html[data-theme="glass"] [class*="bg-[#091020]"],
 html[data-theme="glass"] [class*="bg-[#070E1E]"] {
-  background-color: rgba(255, 255, 255, 0.062) !important;
-  backdrop-filter: blur(16px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  background-color: rgba(255, 255, 255, 0.068) !important;
   border-color: rgba(255, 255, 255, 0.17) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
