@@ -1,9 +1,9 @@
-/* HesabTick Lightweight Service Worker — v2.0
+/* HesabTick Lightweight Service Worker — v3.0
  * Strategy:
  * - HTML pages: Network-First (updates appear immediately, falls back to cache offline)
  * - Fonts, CSS, JS, Icons, Manifest: Cache-First (instant 0ms repeat load)
  */
-const CACHE_NAME = 'hesabtick-static-v2';
+const CACHE_NAME = 'hesabtick-static-v3';
 const CORE_ASSETS = [
   '/',
   '/404.html',
@@ -40,8 +40,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   const isStaticAsset =
-    url.pathname.startsWith('/assets/') ||
-    /\.(woff2|woff|ttf|svg|png|jpg|webp|ico|css|js|webmanifest)$/i.test(url.pathname);
+    /\.(woff2|woff|ttf|svg|png|jpg|webp|ico|webmanifest)$/i.test(url.pathname);
 
   if (isStaticAsset) {
     event.respondWith(
