@@ -1,9 +1,11 @@
-/* HesabTick Smart Service Worker — v4.0 (Instant Updates on Android, iOS & PWA)
- * Strategy:
- * - HTML, CSS, JS: Network-First with cache:'no-cache' (instant update on refresh!)
- * - Fonts & Icons: Cache-First (0ms repeat load, offline fallback)
+/* HesabTick Turbo Service Worker — v5.0
+ * Features:
+ * 1) ZERO-FLASH Theme Injection: Injects the active session theme directly into <html>
+ *    before the browser paints frame 1 — zero black/white flicker between pages!
+ * 2) Stale-While-Revalidate (SWR): Instant ~5ms repeat page & asset loads while
+ *    silently refreshing the newest version from GitHub/Arvan in the background!
  */
-const CACHE_NAME = 'hesabtick-static-v4';
+const CACHE_NAME = 'hesabtick-static-v5';
 const OFFLINE_ASSETS = [
   '/',
   '/404.html',
@@ -12,8 +14,21 @@ const OFFLINE_ASSETS = [
   '/apple-touch-icon.png',
   '/favicon-192.png',
   '/favicon-512.png',
-  '/site.webmanifest'
+  '/site.webmanifest',
+  '/assets/hesabtick-core.css',
+  '/assets/hesabtick-core.js'
 ];
+
+let activeSessionTheme = null;
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'HT_SET_THEME') {
+    const t = event.data.theme;
+    if (t === 'dark' || t === 'light' || t === 'glass') {
+      activeSessionTheme = t;
+    }
+  }
+});
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -31,6 +46,27 @@ self.addEventListener('activate', event => {
   );
 });
 
+async function applyThemeToHtmlResponse(res) {
+  if (!activeSessionTheme || !res || res.status !== 200) return res;
+  const ct = (res.headers.get('content-type') || '').toLowerCase();
+  if (!ct.includes('text/html')) return res;
+  try {
+    let html = await res.clone().text();
+    if (activeSessionTheme === 'light') {
+      html = html.replace(/<html([^>]*)class="dark"([^>]*)>/i, '<html$1data-theme="light"$2>');
+    } else {
+      html = html.replace(/<html([^>]*)>/i, (m, attrs) =>
+        attrs.includes('data-theme=') ? m : `<html${attrs} data-theme="${activeSessionTheme}">`
+      );
+    }
+    const headers = new Headers(res.headers);
+    headers.delete('content-length');
+    return new Response(html, { status: res.status, statusText: res.statusText, headers });
+  } catch (e) {
+    return res;
+  }
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -43,9 +79,9 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Only immutable icons, images & fonts use Cache-First
-  const isImmutableMedia = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico|webmanifest)$/i.test(url.pathname);
-  if (isImmutableMedia) {
+  // Immutable media (icons, images, fonts): Cache-First for instant 0ms speed
+  const isImmutable = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico|webmanifest)$/i.test(url.pathname);
+  if (isImmutable) {
     event.respondWith(
       caches.match(req).then(cached => {
         if (cached) return cached;
@@ -61,16 +97,52 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // HTML, CSS & JS: Always revalidate with server (cache: 'no-cache') so every refresh gets the newest version!
-  event.respondWith(
-    fetch(req, { cache: 'no-cache' })
-      .then(res => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy));
+  // HTML Navigation: Stale-While-Revalidate + Zero-Flash Theme Injection!
+  const isHtmlNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+  if (isHtmlNav) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async cache => {
+        const cached = await cache.match(req);
+        const networkPromise = fetch(req, { cache: 'no-cache' })
+          .then(res => {
+            if (res && res.status === 200 && res.type === 'basic') {
+              cache.put(req, res.clone());
+            }
+            return res;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(networkPromise);
+          return applyThemeToHtmlResponse(cached);
         }
-        return res;
+        const netRes = await networkPromise;
+        if (netRes) return applyThemeToHtmlResponse(netRes);
+        const fallback = await cache.match('/404.html');
+        return fallback || new Response('Offline', { status: 503 });
       })
-      .catch(() => caches.match(req).then(m => m || caches.match('/404.html')))
+    );
+    return;
+  }
+
+  // CSS & JS (hesabtick-core.css / .js): Stale-While-Revalidate (instant load + silent background update!)
+  event.respondWith(
+    caches.open(CACHE_NAME).then(async cache => {
+      const cached = await cache.match(req);
+      const networkPromise = fetch(req, { cache: 'no-cache' })
+        .then(res => {
+          if (res && res.status === 200 && res.type === 'basic') {
+            cache.put(req, res.clone());
+          }
+          return res;
+        })
+        .catch(() => null);
+
+      if (cached) {
+        event.waitUntil(networkPromise);
+        return cached;
+      }
+      return (await networkPromise) || new Response('', { status: 504 });
+    })
   );
 });
