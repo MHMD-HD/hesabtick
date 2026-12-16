@@ -1,0 +1,96 @@
+/* ==========================================================================
+   HesabTick Core Foundation CSS — hesabtick.ir
+   Cross-Device Safety (Mobile -> Tablet -> Laptop -> Desktop -> 4K/TV)
+   ========================================================================== */
+
+/* Local Vazirmatn Font Slot (Drop Vazirmatn-Variable.woff2 into /assets/fonts/ for 0ms Iran load!) */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/assets/fonts/Vazirmatn-Variable.woff2') format('woff2-variations'),
+       url('/assets/fonts/Vazirmatn-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ht-bg: #050811;
+  --ht-surface: #0C1324;
+  --ht-text: #F8FAFC;
+  --ht-emerald: #34D399;
+  --ht-sky: #38BDF8;
+}
+
+/* Global overflow & box protection across all screens */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+  overflow-x: clip;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Never allow images, SVGs, canvases or tables to break mobile layout */
+img, svg, canvas, video {
+  max-width: 100%;
+}
+
+/* Strict RTL/LTR isolation for numbers, dates & English labels */
+.num-bidi {
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile ergonomics: Prevent iOS Safari auto-zoom on inputs & ensure thumb-friendly touch targets */
+@media (max-width: 640px) {
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: max(14px, 1em);
+  }
+  button, a.btn, [role="button"] {
+    min-height: 40px;
+  }
+}
+
+/* Ultrawide & 4K / Smart TV scaling: keep layout centered, crisp & comfortably readable */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+}
+@media (min-width: 2560px) {
+  html {
+    font-size: 21px;
+  }
+}
+
+/* Respect user reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean print output */
+@media print {
+  header, nav, footer, #toast { display: none !important; }
+  body { background: #FFFFFF !important; color: #0F172A !important; }
+}
