@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>دُنگ‌تیک | محاسبه آنلاین دُنگ سفر، ویلا و دورهمی بدون ثبت‌نام + کارت عکس هوشمند | حساب‌تیک</title>
-  <meta name="description" content="دقیق‌ترین ابزار آنلاین محاسبه دُنگ سفر، ویلا و دورهمی بدون ثبت‌نام؛ تقسیم ۳ حالته تا تک‌تومان (مساوی، انتخابی و مبلغ دقیق)، حالت مادرخرج‌دار یا بدون مادرخرج، تیک تسویه، پین لوکیشن ویلا، کارت عکس گرافیکی با نمودار و جدول چندستونه و لینک اختصاصی برای هر همسفر." />
-  <meta name="keywords" content="محاسبه دنگ سفر, دنگ سفر آنلاین, برنامه دنگ انداختن, تقسیم هزینه سفر, دنگ دونگ, دنگ تیک, محاسبه دنگ دورهمی, مادرخرج سفر, جدول دنگ سفر, تقسیم خرج ویلا, حساب تیک" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
+  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');}catch(x){}})();</script>
+  <title>دُنگ‌تیک | محاسبه و تقسیم دُنگ سفر و دورهمی | حساب‌تیک</title>
+  <meta name="description" content="تقسیم عادلانه و سریع هزینه‌های سفر، ویلا و دورهمی با کمترین تعداد واریزی، صدور کارت تسویه‌حساب HD و لینک بیننده؛ بدون نیاز به نصب و ثبت‌نام." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/dong/" />
   <meta name="theme-color" content="#050811" />
@@ -15,6 +19,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -26,13 +31,16 @@
   <meta property="og:description" content="خرج سفر و دورهمی رو بی‌دردسر و تا تک‌تومان دقیق حساب کن؛ با نمودار تفکیک هزینه‌ها، تیک تسویه، پین لوکیشن، جدول هوشمند ریز خریدها و لینک اختصاصی برای هر همسفر." />
   <meta property="og:url" content="https://hesabtick.ir/dong/" />
   <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="دُنگ‌تیک | محاسبه و تقسیم دُنگ سفر و دورهمی | حساب‌تیک" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="دُنگ‌تیک | محاسبه و تقسیم دُنگ سفر و دورهمی | حساب‌تیک" />
+  <meta name="twitter:description" content="تقسیم عادلانه و سریع هزینه‌های سفر، ویلا و دورهمی با کمترین تعداد واریزی، صدور کارت تسویه‌حساب HD و لینک بیننده؛ بدون نیاز به نصب و ثبت‌نام." />
+  <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS (No custom color named "base"!) -->
+<!-- Tailwind CSS (No custom color named "base"!) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -132,7 +140,7 @@
         radial-gradient(circle at 86% 12%, rgba(6, 182, 212, 0.11), transparent 34%),
         radial-gradient(circle at 50% 94%, rgba(16, 185, 129, 0.06), transparent 42%);
       color: #F8FAFC;
-      min-height: 100vh;
+      min-height: 100vh; min-height: 100dvh;
       overflow-x: clip;
     }
 
@@ -268,7 +276,7 @@
         <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
           <div>
             <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">🔒 گزارش فقط‌خواندنی دُنگ‌تیک</span>
-            <h1 id="gTripName" class="text-xl sm:text-2xl font-black text-white mt-2">---</h1>
+            <h2 id="gTripName" class="text-xl sm:text-2xl font-black text-white mt-2">---</h2>
             <div id="gTripMeta" class="text-xs text-slate-300 mt-1">---</div>
           </div>
           <div class="text-right sm:text-left p-3.5 rounded-2xl bg-slate-950/85 border border-emerald-400/25">
@@ -467,6 +475,10 @@
           <div class="dong-card rounded-3xl p-5 space-y-3">
             <div class="text-sm font-black text-white">لینک گزارش برای همسفرها (فقط بیننده)</div>
             <p class="text-xs text-slate-300 leading-relaxed">بفرست تو گروه تا همه با شفافیت کامل ریز خریدها و دُنگشون رو ببینن و شماره کارت رو کپی کنن.</p>
+            <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer select-none">
+              <input id="guestIncludeCards" type="checkbox" checked class="w-4 h-4 accent-cyan-400 rounded" />
+              <span>شماره کارت‌ها هم داخل لینک بیننده نمایش داده شود</span>
+            </label>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" onclick="copyGuestLink()" class="py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 font-black text-xs transition">کپی لینک بیننده 🔗</button>
               <button type="button" onclick="openGuestPreview()" class="py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-white font-bold text-xs transition">پیش‌نمایش 👁️</button>
@@ -599,6 +611,12 @@
           </div>
         </div>
         <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/dong</bdi>) — دُنگ‌تیک: محاسبه آنلاین دُنگ سفر و دورهمی</div>
+      
+        <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+          <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">🤖 پشتیبانی و پیشنهاد ابزار در تلگرام (@HesabTickBot)</a>
+          <span class="text-slate-600">•</span>
+          <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi text-emerald-300 hover:underline">info@hesabtick.ir</a>
+        </div>
       </footer>
     </div>
   </main>
@@ -748,7 +766,17 @@
     }
 
     function encodeTripSafe(trip) { const bytes = new TextEncoder().encode(JSON.stringify({ v: 6, trip })); let bin = ''; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
-    function decodeTripSafe(str) { let b64 = str.replace(/-/g, '+').replace(/_/g, '/'); while (b64.length % 4) b64 += '='; const bin = atob(b64), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); const p = JSON.parse(new TextDecoder().decode(bytes)); return p && p.trip ? p.trip : p; }
+    function decodeTripSafe(str) {
+      if (typeof str !== 'string' || !str.length || str.length > 120000) throw new Error('payload_limit');
+      let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      if (bin.length > 90000) throw new Error('decoded_limit');
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const p = JSON.parse(new TextDecoder().decode(bytes));
+      return p && p.trip ? p.trip : p;
+    }
 
     function toggleTip(btn, ev) { ev.stopPropagation(); const wrap = btn.closest('.tip-wrap'); const wasOpen = wrap.classList.contains('open'); document.querySelectorAll('.tip-wrap.open').forEach(w => w.classList.remove('open')); if (!wasOpen) wrap.classList.add('open'); }
     document.addEventListener('click', () => document.querySelectorAll('.tip-wrap.open').forEach(w => w.classList.remove('open')));
@@ -772,51 +800,88 @@
       formal: 'سپاس از همراهی صمیمانه شما ✨ جهت تسویه حساب سفر، لطفاً مبلغ نهایی را به کارت درج‌شده واریز فرمایید.'
     };
 
-    function validateAndNormalizeTrip(raw) {
+    function validateAndNormalizeTrip(raw, preserveIds = false) {
       if (!raw || typeof raw !== 'object') throw new Error('invalid');
       const name = String(raw.name || '').trim();
       if (!name || !Array.isArray(raw.members) || raw.members.length === 0) throw new Error('missing');
-      const seenIds = new Set(), members = [];
-      raw.members.forEach(m => {
+      const SAFE_ID_RE = /^[a-zA-Z0-9_-]{2,40}$/;
+      const idMap = new Map(), seenIds = new Set(), members = [];
+      raw.members.slice(0, 60).forEach(m => {
         if (!m || !String(m.name || '').trim()) return;
-        let id = String(m.id || uid('m')); while (seenIds.has(id)) id = uid('m'); seenIds.add(id);
-        members.push({ id, name: String(m.name).trim().slice(0, 60), isManager: Boolean(m.isManager), card: toEnDigits(m.card || '').replace(/\D/g, '').slice(0, 16), cardHolder: String(m.cardHolder || '').trim().slice(0, 60) });
+        const oldId = String(m.id || '');
+        let newId = (preserveIds && SAFE_ID_RE.test(oldId) && !seenIds.has(oldId)) ? oldId : uid('m');
+        while (seenIds.has(newId)) newId = uid('m');
+        seenIds.add(newId);
+        if (oldId) idMap.set(oldId, newId);
+        members.push({
+          id: newId,
+          name: String(m.name).trim().slice(0, 60),
+          isManager: Boolean(m.isManager),
+          card: toEnDigits(m.card || '').replace(/\D/g, '').slice(0, 16),
+          cardHolder: String(m.cardHolder || '').trim().slice(0, 60)
+        });
       });
       if (!members.length) throw new Error('no members');
       const hasManager = raw.hasManager !== undefined ? Boolean(raw.hasManager) : (raw.settlementMode !== 'direct');
       if (hasManager && !members.some(m => m.isManager)) members[0].isManager = true;
       const validCatIds = new Set(CATS.map(c => c.id)), expenses = [];
       if (Array.isArray(raw.expenses)) {
-        raw.expenses.forEach(e => {
+        raw.expenses.slice(0, 500).forEach(e => {
           if (!e || !String(e.title || '').trim()) return;
-          const amount = Math.round(Number(e.amount) || 0); if (amount <= 0) return;
-          const payerId = seenIds.has(e.payerId) ? e.payerId : members[0].id;
+          const rawAmt = Number(e.amount);
+          if (!Number.isFinite(rawAmt)) return;
+          const amount = Math.round(rawAmt);
+          if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 1e13) return;
+          const mappedPayer = idMap.get(String(e.payerId || ''));
+          const payerId = (mappedPayer && seenIds.has(mappedPayer)) ? mappedPayer : members[0].id;
           const cat = validCatIds.has(e.cat) ? e.cat : 'other';
           const splitMode = ['all', 'selected', 'exact'].includes(e.splitMode) ? e.splitMode : 'all';
-          const participants = Array.isArray(e.participants) ? e.participants.filter(pid => seenIds.has(pid)) : [];
+          const participants = Array.isArray(e.participants)
+            ? e.participants.slice(0, 60).map(pid => idMap.get(String(pid || ''))).filter(pid => pid && seenIds.has(pid))
+            : [];
           const exact = {};
           if (e.exact && typeof e.exact === 'object') {
-            Object.keys(e.exact).forEach(mid => {
-              if (!seenIds.has(mid)) return;
-              const entry = e.exact[mid];
-              if (entry && typeof entry === 'object') { const a = Math.max(0, Math.round(Number(entry.amount) || 0)), n = String(entry.note || '').trim().slice(0, 60); if (a > 0 || n) exact[mid] = { amount: a, note: n }; }
+            Object.keys(e.exact).slice(0, 60).forEach(oldMid => {
+              const newMid = idMap.get(String(oldMid));
+              if (!newMid || !seenIds.has(newMid)) return;
+              const entry = e.exact[oldMid];
+              if (entry && typeof entry === 'object') {
+                const rawA = Number(entry.amount);
+                const a = (Number.isFinite(rawA) && rawA > 0 && rawA <= 1e13) ? Math.round(rawA) : 0;
+                const n = String(entry.note || '').trim().slice(0, 60);
+                if (a > 0 || n) exact[newMid] = { amount: a, note: n };
+              }
             });
           }
-          expenses.push({ id: String(e.id || uid('e')), cat, title: String(e.title).trim().slice(0, 100), desc: String(e.desc || '').trim().slice(0, 120), amount, payerId, splitMode, participants, exact });
+          const oldEid = String(e.id || '');
+          const eid = (preserveIds && SAFE_ID_RE.test(oldEid)) ? oldEid : uid('e');
+          expenses.push({ id: eid, cat, title: String(e.title).trim().slice(0, 100), desc: String(e.desc || '').trim().slice(0, 120), amount, payerId, splitMode, participants, exact });
         });
       }
       const settledKeys = {};
-      if (raw.settledKeys && typeof raw.settledKeys === 'object') Object.keys(raw.settledKeys).forEach(k => { if (raw.settledKeys[k] === true) settledKeys[String(k).slice(0, 90)] = true; });
+      if (raw.settledKeys && typeof raw.settledKeys === 'object') {
+        Object.keys(raw.settledKeys).slice(0, 200).forEach(k => {
+          if (raw.settledKeys[k] !== true) return;
+          const parts = String(k).split('__');
+          if (parts.length === 3) {
+            const nf = idMap.get(parts[0]), nt = idMap.get(parts[1]), amt = parseInt(parts[2], 10);
+            if (nf && nt && Number.isSafeInteger(amt) && amt > 0) settledKeys[`${nf}__${nt}__${amt}`] = true;
+          }
+        });
+      }
       const rawPin = (raw.pin && typeof raw.pin === 'object') ? raw.pin : {};
-      let safePinUrl = String(rawPin.url || '').trim().slice(0, 300); if (safePinUrl && !/^https?:\/\//i.test(safePinUrl)) safePinUrl = '';
-      return { id: String(raw.id || uid('trip')), name: name.slice(0, 80), hasManager, customMessage: String(raw.customMessage || PRESET_NOTES.warm).slice(0, 260), pin: { title: String(rawPin.title || '').trim().slice(0, 70), url: safePinUrl, note: String(rawPin.note || '').trim().slice(0, 160) }, settledKeys, members, expenses };
+      let safePinUrl = String(rawPin.url || '').trim().slice(0, 300);
+      if (safePinUrl && !/^https?:\/\//i.test(safePinUrl)) safePinUrl = '';
+      const rawTripId = String(raw.id || '');
+      const tripId = (preserveIds && SAFE_ID_RE.test(rawTripId)) ? rawTripId : uid('trip');
+      return { id: tripId, name: name.slice(0, 80), hasManager, customMessage: String(raw.customMessage || PRESET_NOTES.warm).slice(0, 260), pin: { title: String(rawPin.title || '').trim().slice(0, 70), url: safePinUrl, note: String(rawPin.note || '').trim().slice(0, 160) }, settledKeys, members, expenses };
     }
 
     let store = (() => {
       try {
         const parsed = JSON.parse(localStorage.getItem(STORE_KEY));
         if (parsed && Array.isArray(parsed.trips)) {
-          const valid = []; parsed.trips.forEach(t => { try { valid.push(validateAndNormalizeTrip(t)); } catch (e) {} });
+          const valid = []; parsed.trips.forEach(t => { try { valid.push(validateAndNormalizeTrip(t, true)); } catch (e) {} });
           return { activeTripId: parsed.activeTripId || (valid[0] ? valid[0].id : null), trips: valid };
         }
       } catch (e) {}
@@ -916,6 +981,20 @@
     function isTransferPaid(trip, tr) { return Boolean(trip && trip.settledKeys && trip.settledKeys[transferKey(tr)]); }
     function toggleTransferPaid(key) { const trip = activeTrip(); if (!trip) return; if (!trip.settledKeys) trip.settledKeys = {}; if (trip.settledKeys[key]) delete trip.settledKeys[key]; else trip.settledKeys[key] = true; saveStore(); renderApp(); }
 
+    document.addEventListener('click', ev => {
+      const tBtn = ev.target.closest && ev.target.closest('[data-toggle-transfer]');
+      if (tBtn) { toggleTransferPaid(tBtn.getAttribute('data-toggle-transfer')); return; }
+      const mBtn = ev.target.closest && ev.target.closest('[data-edit-member]');
+      if (mBtn) { openEditMemberModal(mBtn.getAttribute('data-edit-member')); return; }
+      const cBtn = ev.target.closest && ev.target.closest('[data-copy-card]');
+      if (cBtn) {
+        const card = cBtn.getAttribute('data-copy-card') || '';
+        const nm = cBtn.getAttribute('data-copy-card-name') || '';
+        navigator.clipboard.writeText(card).then(() => showToast(`شماره کارت ${nm} کپی شد ✓`)).catch(() => {});
+      }
+    });
+
+
     function renderTransfersHtml(trip, acc, interactive = false) {
       if (acc.transfers.length === 0) return `<div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 text-xs text-emerald-300 text-center font-bold">همه حساب‌های سفر کاملاً تسویه است ✓</div>`;
       const renderRow = (tr, styleKind) => {
@@ -925,7 +1004,7 @@
           ? `<span class="font-black text-amber-300">${esc(tr.from.name)} (مادرخرج)</span> <span class="text-slate-300">باید پرداخت کند به</span> <span class="font-black text-cyan-200">${esc(tr.to.name)}</span>`
           : `<span class="font-black text-rose-300">${esc(tr.from.name)}</span> <span class="text-slate-400">${styleKind === 'toMgr' ? 'باید واریز کند به' : 'واریز کند به'}</span> <span class="font-black text-emerald-300">${esc(tr.to.name)}</span>`;
         const statusControl = interactive
-          ? `<button type="button" onclick="toggleTransferPaid('${key}')" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold border shrink-0 transition ${paid ? 'bg-emerald-400 text-slate-950 border-emerald-300' : 'bg-white/[0.05] hover:bg-emerald-500/20 text-slate-300 border-white/15'}">${paid ? '✓ واریز شد' : 'تیک تسویه'}</button>`
+          ? `<button type="button" data-toggle-transfer="${esc(key)}" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold border shrink-0 transition ${paid ? 'bg-emerald-400 text-slate-950 border-emerald-300' : 'bg-white/[0.05] hover:bg-emerald-500/20 text-slate-300 border-white/15'}">${paid ? '✓ واریز شد' : 'تیک تسویه'}</button>`
           : (paid ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 shrink-0">✓ تسویه شد</span>` : '');
         return `<div class="flex items-center justify-between gap-2 p-3 rounded-xl border text-xs ${rowBg}"><div class="flex items-center gap-1.5 flex-wrap ${paid ? 'line-through decoration-emerald-400/60' : ''}">${labelHtml}</div><div class="flex items-center gap-2 shrink-0"><span class="font-black ${paid ? 'text-emerald-300' : (styleKind === 'fromMgr' ? 'text-emerald-300' : 'text-white')}">${fmtTomanHtml(tr.amount)} ت</span>${statusControl}</div></div>`;
       };
@@ -1016,7 +1095,7 @@
 
       const missingRecs = acc.receivers.filter(r => r && !r.card);
       document.getElementById('missingCardHint').classList.toggle('hidden', !(missingRecs.length > 0 && acc.transfers.length > 0));
-      if (missingRecs.length > 0 && acc.transfers.length > 0) document.getElementById('missingCardBtns').innerHTML = missingRecs.map(r => `<button type="button" onclick="openEditMemberModal('${r.id}')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-[11px]">ثبت کارت ${esc(r.name)} 💳</button>`).join('');
+      if (missingRecs.length > 0 && acc.transfers.length > 0) document.getElementById('missingCardBtns').innerHTML = missingRecs.map(r => `<button type="button" data-edit-member="${esc(r.id)}" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-[11px]">ثبت کارت ${esc(r.name)} 💳</button>`).join('');
 
       document.getElementById('transfersSummaryBox').innerHTML = renderTransfersHtml(trip, acc, true);
 
@@ -1138,8 +1217,15 @@
     function confirmDeleteActiveTrip() { const c = activeTrip(); if (!c) return; askConfirm('حذف کامل این سفر؟', `آیا مطمئن هستید که سفر «${c.name}» و تمام ${toFaDigits(c.expenses.length)} هزینه آن حذف شود؟`, 'بله، سفر حذف شود', () => { store.trips = store.trips.filter(t => t.id !== c.id); store.activeTripId = store.trips[0] ? store.trips[0].id : null; saveStore(); renderApp(); showToast('سفر حذف شد'); }); }
 
     // ==================== GUEST VIEW, BACKUP & TEXT REPORT ====================
-    function copyGuestLink() { const t = activeTrip(); if (!t) return; navigator.clipboard.writeText(location.href.split('#')[0] + '#view=' + encodeTripSafe(t)).then(() => showToast('لینک فقط‌خواندنی بیننده کپی شد 🔗')).catch(() => {}); }
-    function copyPersonalGuestLink(mid) { const t = activeTrip(); if (!t) return; const m = t.members.find(x => x.id === mid); navigator.clipboard.writeText(location.href.split('#')[0] + '#view=' + encodeTripSafe(t) + '&for=' + encodeURIComponent(mid)).then(() => showToast(`لینک اختصاصی «${m ? m.name : ''}» کپی شد 🔗`)).catch(() => {}); }
+    function stripCardsIfPrivate(t) {
+      const inc = document.getElementById('guestIncludeCards');
+      if (!inc || inc.checked) return t;
+      const clone = JSON.parse(JSON.stringify(t));
+      clone.members = (clone.members || []).map(m => ({ ...m, card: '', cardHolder: '' }));
+      return clone;
+    }
+    function copyGuestLink() { const t = activeTrip(); if (!t) return; const payload = stripCardsIfPrivate(t); navigator.clipboard.writeText(location.href.split('#')[0] + '#view=' + encodeTripSafe(payload)).then(() => showToast('لینک فقط‌خواندنی بیننده کپی شد 🔗')).catch(() => {}); }
+    function copyPersonalGuestLink(mid) { const t = activeTrip(); if (!t) return; const m = t.members.find(x => x.id === mid); const payload = stripCardsIfPrivate(t); navigator.clipboard.writeText(location.href.split('#')[0] + '#view=' + encodeTripSafe(payload) + '&for=' + encodeURIComponent(mid)).then(() => showToast(`لینک اختصاصی «${m ? m.name : ''}» کپی شد 🔗`)).catch(() => {}); }
     function copyBackupLink() { const t = activeTrip(); if (!t) return; navigator.clipboard.writeText(location.href.split('#')[0] + '#backup=' + encodeTripSafe(t)).then(() => showToast('لینک بکاپ شخصی کپی شد 🔐')).catch(() => {}); }
     function openGuestPreview() { const t = activeTrip(); if (t) showGuestView(t, 'preview', null); }
     function exitGuestPreview() { document.getElementById('guestViewSection').classList.add('hidden'); renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -1183,7 +1269,7 @@
       document.getElementById('gTransfersList').innerHTML = renderTransfersHtml(trip, acc, false);
       document.getElementById('gPeopleList').innerHTML = trip.members.map(m => { const s = acc.stats[m.id]; return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5 text-xs"><span class="font-black text-white">${esc(m.name)}</span><span class="text-slate-300">سهم: <b class="text-white">${fmtTomanHtml(s.share)}</b> ت • پرداختی: <b class="text-emerald-300">${fmtTomanHtml(s.paid)}</b> ت</span></div>`; }).join('');
       const cardsWithNum = acc.receivers.filter(r => r && r.card);
-      document.getElementById('gCardsContainer').innerHTML = !cardsWithNum.length ? `<div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 text-xs text-slate-400 text-center">شماره کارتی ثبت نشده است.</div>` : cardsWithNum.map(rec => `<div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-amber-400/35 space-y-2.5"><div class="flex justify-between text-[11px]"><span class="text-amber-300 font-extrabold">${detectBank(rec.card) || 'کارت بانکی'}</span><span class="text-slate-400">واریز به ${esc(rec.name)}</span></div><div dir="ltr" class="num-bidi text-lg font-black text-white text-center tracking-widest py-1">${formatCardSpaced(rec.card)}</div><div class="flex items-center justify-between pt-2.5 border-t border-white/10 gap-2"><span class="text-xs font-bold text-slate-100">به نام: ${esc(rec.cardHolder || rec.name)}</span><button type="button" onclick="navigator.clipboard.writeText('${rec.card}');showToast('شماره کارت ${esc(rec.name)} کپی شد ✓')" class="text-[11px] px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black">کپی کارت 📋</button></div></div>`).join('');
+      document.getElementById('gCardsContainer').innerHTML = !cardsWithNum.length ? `<div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 text-xs text-slate-400 text-center">شماره کارتی ثبت نشده است.</div>` : cardsWithNum.map(rec => `<div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-amber-400/35 space-y-2.5"><div class="flex justify-between text-[11px]"><span class="text-amber-300 font-extrabold">${detectBank(rec.card) || 'کارت بانکی'}</span><span class="text-slate-400">واریز به ${esc(rec.name)}</span></div><div dir="ltr" class="num-bidi text-lg font-black text-white text-center tracking-widest py-1">${formatCardSpaced(rec.card)}</div><div class="flex items-center justify-between pt-2.5 border-t border-white/10 gap-2"><span class="text-xs font-bold text-slate-100">به نام: ${esc(rec.cardHolder || rec.name)}</span><button type="button" data-copy-card="${esc(rec.card)}" data-copy-card-name="${esc(rec.name)}" class="text-[11px] px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black">کپی کارت 📋</button></div></div>`).join('');
       document.getElementById('gNoteBox').textContent = trip.customMessage || PRESET_NOTES.warm;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
