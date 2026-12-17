@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>فاکتورساز آنلاین رایگان | ساخت فاکتور فروش، پیش‌فاکتور و برچسب پستی (PNG و PDF) | حساب‌تیک</title>
-  <meta name="description" content="فاکتورساز آنلاین رایگان بدون ثبت‌نام برای آنلاین‌شاپ‌ها، بازاری‌ها و فریلنسرها؛ ساخت فاکتور فروش و پیش‌فاکتور با لوگو، امضای دیجیتال، ثبت چک صیادی، وضعیت پس‌کرایه و لیبل ارسال پستی/پیک با خروجی هوشمند PNG و PDF آماده چاپ." />
-  <meta name="keywords" content="فاکتور ساز آنلاین, ساخت فاکتور فروش رایگان, پیش فاکتور آنلاین, فاکتور آنلاین شاپ, ساخت فاکتور عکس و pdf, برچسب پستی آنلاین, لیبل روی کارتن پست, رسید ارسال پیک, فاکتور با شماره کارت, حساب تیک" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
+  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');}catch(x){}})();</script>
+  <title>فاکتورساز آنلاین رایگان با چاپ و برچسب پستی | حساب‌تیک</title>
+  <meta name="description" content="صدور فوری فاکتور فروش و پیش‌فاکتور رسمی با لوگو و مهر فروشگاه، محاسبه تخفیف و مالیات، خروجی عکس HD و ساخت برچسب پستی آماده چاپ؛ رایگان در حساب‌تیک." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/factor/" />
   <meta name="theme-color" content="#050811" />
@@ -15,6 +19,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -26,13 +31,16 @@
   <meta property="og:description" content="در ۱۵ ثانیه فاکتور فروش، پیش‌فاکتور و برچسب روی کارتن پستی بساز؛ با ذخیره دائمی مشخصات فروشگاه، لوگو، امضا، ثبت چک و خروجی PNG و PDF استاندارد." />
   <meta property="og:url" content="https://hesabtick.ir/factor/" />
   <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="فاکتورساز آنلاین رایگان با چاپ و برچسب پستی | حساب‌تیک" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="فاکتورساز آنلاین رایگان با چاپ و برچسب پستی | حساب‌تیک" />
+  <meta name="twitter:description" content="صدور فوری فاکتور فروش و پیش‌فاکتور رسمی با لوگو و مهر فروشگاه، محاسبه تخفیف و مالیات، خروجی عکس HD و ساخت برچسب پستی آماده چاپ؛ رایگان در حساب‌تیک." />
+  <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS (No custom color named "base"!) -->
+<!-- Tailwind CSS (No custom color named "base"!) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -116,7 +124,7 @@
         radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.11), transparent 34%),
         radial-gradient(circle at 50% 94%, rgba(6, 182, 212, 0.08), transparent 42%);
       color: #F8FAFC;
-      min-height: 100vh;
+      min-height: 100vh; min-height: 100dvh;
       overflow-x: clip;
     }
 
@@ -499,6 +507,12 @@
           </div>
         </div>
         <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/factor</bdi>) — فاکتورساز و برچسب پستی هوشمند</div>
+      
+        <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+          <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">🤖 پشتیبانی و پیشنهاد ابزار در تلگرام (@HesabTickBot)</a>
+          <span class="text-slate-600">•</span>
+          <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi text-emerald-300 hover:underline">info@hesabtick.ir</a>
+        </div>
       </footer>
     </div>
   </main>
@@ -820,7 +834,7 @@
       const list = document.getElementById('archiveList');
       list.innerHTML = archive.length === 0 ? `<div class="p-6 text-center text-xs text-slate-400">هنوز فاکتوری در آرشیو ذخیره نکرده‌اید.</div>` : archive.map((a, idx) => `
         <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-950/85 border border-white/10 text-xs">
-          <div class="min-w-0"><div class="font-black text-white truncate">${DOC_LABELS[a.docType] || 'فاکتور'} #${toFaDigits(a.docNum)} — ${esc(a.cName)}</div><div class="text-[11px] text-slate-400 mt-0.5">${a.savedAt} • <b class="text-emerald-300">${fmtTomanHtml(a.grandTotal)} تومان</b></div></div>
+          <div class="min-w-0"><div class="font-black text-white truncate">${esc(DOC_LABELS[a.docType] || 'فاکتور')} #${esc(toFaDigits(String(a.docNum || '')))} — ${esc(a.cName)}</div><div class="text-[11px] text-slate-400 mt-0.5">${esc(String(a.savedAt || ''))} • <b class="text-emerald-300">${fmtTomanHtml(Number.isFinite(Number(a.grandTotal)) ? Number(a.grandTotal) : 0)} تومان</b></div></div>
           <div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="loadFromArchive(${idx})" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-[11px]">باز کردن</button><button type="button" onclick="archive.splice(${idx},1);saveArchive();openHistoryModal();" class="px-2 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 font-bold text-[11px]">✕</button></div>
         </div>`).join('');
       openModal('historyModal');
@@ -829,8 +843,36 @@
     function exportFactorBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'HesabTick-Factor', version: 1, seller, archive }, null, 2)], { type: 'application/json' })); a.download = 'hesabtick-factor-backup.json'; a.click(); showToast('فایل بکاپ فروشگاه و آرشیو دانلود شد 💾'); }
     function importFactorBackup(input) {
       const file = input.files && input.files[0]; if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { showToast('حجم فایل بکاپ بیش از حد مجاز است'); input.value = ''; return; }
       const r = new FileReader();
-      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (!p || p.app !== 'HesabTick-Factor') throw 0; if (p.seller) { seller = { ...seller, ...p.seller }; saveSeller(); } if (Array.isArray(p.archive)) { archive = p.archive.slice(0, 40); saveArchive(); } loadBrandImages(() => { hydrateFormFromState(); openHistoryModal(); }); showToast('پروفایل و آرشیو بازیابی شد ✓'); } catch (e) { showToast('فایل بکاپ معتبر نیست!'); } };
+      r.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (!p || p.app !== 'HesabTick-Factor') throw 0;
+          if (p.seller && typeof p.seller === 'object') {
+            const cleanSeller = {};
+            ['name', 'phone', 'addr', 'post', 'card', 'cardHolder', 'sign', 'logo', 'stamp'].forEach(k => {
+              if (typeof p.seller[k] === 'string') cleanSeller[k] = p.seller[k].slice(0, k === 'logo' || k === 'stamp' ? 2000000 : 200);
+            });
+            seller = { ...seller, ...cleanSeller };
+            saveSeller();
+          }
+          if (Array.isArray(p.archive)) {
+            archive = p.archive.slice(0, 40).filter(a => a && typeof a === 'object').map(a => ({
+              id: 'arc_' + Math.random().toString(36).slice(2, 10),
+              savedAt: String(a.savedAt || '').slice(0, 40),
+              docNum: String(a.docNum || '').slice(0, 24),
+              docType: DOC_LABELS[a.docType] ? a.docType : 'invoice',
+              cName: String(a.cName || 'مشتری حضوری').slice(0, 80),
+              grandTotal: (Number.isFinite(Number(a.grandTotal)) && Number(a.grandTotal) >= 0) ? Math.round(Number(a.grandTotal)) : 0,
+              data: (a.data && typeof a.data === 'object') ? a.data : null
+            })).filter(a => a.data);
+            saveArchive();
+          }
+          loadBrandImages(() => { hydrateFormFromState(); openHistoryModal(); });
+          showToast('پروفایل و آرشیو بازیابی شد ✓');
+        } catch (e) { showToast('فایل بکاپ معتبر نیست!'); }
+      };
       r.readAsText(file); input.value = '';
     }
 
