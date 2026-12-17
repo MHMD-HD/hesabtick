@@ -1,5 +1,5 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v4.2)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v5.0)
  * Features:
  *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
  *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
@@ -15,6 +15,165 @@
   var TOOL_IDS = ['gold', 'rahn', 'ghesti', 'bank', 'time', 'date', 'dong', 'factor', 'kar', 'health', 'qr', 'media'];
   var RECENT_KEY = 'hesabtick_recent_tools_v1';
   var SESSION_THEME_KEY = 'hesabtick_session_theme_v4';
+
+  // ==================== 0. iOS DETECTION + GLOBAL BULLETPROOF COPY & IMAGE SAVE ====================
+  var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var IS_IOS_PWA = IS_IOS && (window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches));
+  window.HT_IS_IOS = IS_IOS;
+  if (IS_IOS) {
+    document.documentElement.classList.add('ht-ios');
+  }
+
+  // Global Bulletproof Clipboard Fallback (fixes copy buttons across ALL 13 pages on iOS/WebViews!)
+  function htFallbackCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = String(txt || '');
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+  window.htCopyText = function (txt, msg) {
+    var done = function () {
+      var t = document.getElementById('toast');
+      if (t && msg) {
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(window._htCopyToast);
+        window._htCopyToast = setTimeout(function () { t.classList.add('hidden'); }, 2400);
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+      navigator.clipboard.writeText(String(txt || '')).then(done).catch(function () {
+        if (htFallbackCopy(txt)) done();
+      });
+    } else if (htFallbackCopy(txt)) {
+      done();
+    }
+  };
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      var _origWriteText = navigator.clipboard.writeText.bind(navigator.clipboard);
+      navigator.clipboard.writeText = function (txt) {
+        return _origWriteText(txt).catch(function (err) {
+          if (htFallbackCopy(txt)) return Promise.resolve();
+          return Promise.reject(err);
+        });
+      };
+    } else {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          writeText: function (txt) {
+            return htFallbackCopy(txt) ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+          }
+        }
+      });
+    }
+  } catch (e) {}
+
+  // Convert data:image/... URI to binary Blob reliably
+  function dataUrlToBlob(dataUrl) {
+    var parts = dataUrl.split(',');
+    var mimeMatch = parts[0].match(/:(.*?);/);
+    var mime = mimeMatch ? mimeMatch[1] : 'image/png';
+    var bin = atob(parts[1]);
+    var len = bin.length;
+    var u8 = new Uint8Array(len);
+    for (var i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+    return new Blob([u8], { type: mime });
+  }
+
+  function showSaveImageLightbox(imgSrc, filename, blobObj) {
+    var modal = document.getElementById('htSaveImgModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'htSaveImgModal';
+      modal.innerHTML =
+        '<div class="ht-save-box" onclick="event.stopPropagation()">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<span style="font-size:13px;font-weight:900;">📸 تصویر آماده ذخیره است</span>' +
+            '<button id="htSaveCloseBtn" type="button" style="width:32px;height:32px;border-radius:10px;border:none;background:rgba(148,163,184,0.22);color:inherit;font-weight:900;cursor:pointer;">✕</button>' +
+          '</div>' +
+          '<div class="ht-save-img-wrap"><img id="htSavePreviewImg" alt="تصویر خروجی حساب‌تیک" /></div>' +
+          '<p style="font-size:11.5px;opacity:0.85;line-height:1.7;margin:0;">در آیفون، دکمه پایین را بزنید و <b>Save Image</b> را انتخاب کنید؛ یا انگشتتان را روی عکس نگه دارید و <b>Save to Photos</b> بزنید.</p>' +
+          '<button id="htSaveShareBtn" type="button" class="ht-save-btn">📥 ذخیره در گالری / اشتراک‌گذاری</button>' +
+        '</div>';
+      modal.addEventListener('click', function () { modal.classList.remove('open'); });
+      document.body.appendChild(modal);
+      document.getElementById('htSaveCloseBtn').addEventListener('click', function () { modal.classList.remove('open'); });
+    }
+    var imgEl = document.getElementById('htSavePreviewImg');
+    imgEl.src = imgSrc;
+    var shareBtn = document.getElementById('htSaveShareBtn');
+    shareBtn.onclick = function () {
+      if (blobObj && navigator.share && navigator.canShare) {
+        try {
+          var file = new File([blobObj], filename || 'hesabtick.png', { type: blobObj.type || 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], title: 'حساب‌تیک' }).catch(function () {});
+            return;
+          }
+        } catch (e) {}
+      }
+      window.open(imgSrc, '_blank');
+    };
+    modal.classList.add('open');
+  }
+
+  // Global Interceptor for <a download="...png/jpg" href="data:image/..."> across ALL 13 pages!
+  // Makes every download button work smoothly on iOS PWA, Safari, Android & Desktop!
+  var _nativeAnchorClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    try {
+      var dlName = this.getAttribute('download');
+      var href = this.getAttribute('href') || '';
+      if (!this._htBypass && dlName && /^data:image\/(png|jpeg|jpg|webp)/i.test(href)) {
+        var blob = dataUrlToBlob(href);
+        if (IS_IOS) {
+          // On iOS / iOS Standalone PWA: try native iOS Save-to-Photos Share Sheet first, else clean Lightbox!
+          var file = new File([blob], dlName, { type: blob.type });
+          if (IS_IOS_PWA || (navigator.canShare && navigator.canShare({ files: [file] }))) {
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: dlName }).catch(function (err) {
+                if (err && err.name !== 'AbortError') showSaveImageLightbox(href, dlName, blob);
+              });
+              return;
+            }
+            showSaveImageLightbox(href, dlName, blob);
+            return;
+          }
+        }
+        // On Desktop & Android: upgrade large data: URI to fast binary Blob ObjectURL download!
+        var objUrl = URL.createObjectURL(blob);
+        var tmpA = document.createElement('a');
+        tmpA._htBypass = true;
+        tmpA.href = objUrl;
+        tmpA.download = dlName;
+        tmpA.style.display = 'none';
+        document.body.appendChild(tmpA);
+        _nativeAnchorClick.call(tmpA);
+        setTimeout(function () {
+          try { document.body.removeChild(tmpA); } catch (e) {}
+          try { URL.revokeObjectURL(objUrl); } catch (e) {}
+        }, 4000);
+        return;
+      }
+    } catch (e) {}
+    return _nativeAnchorClick.apply(this, arguments);
+  };
+
 
   // Clean up old permanent localStorage key from v3 so closing the site resets cleanly to OS theme!
   try { localStorage.removeItem('hesabtick_theme_v1'); } catch (e) {}
