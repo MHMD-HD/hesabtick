@@ -318,9 +318,14 @@
         <div class="lg:col-span-7 date-card rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="shiftCalMonth(-1)" class="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/15 font-black text-sm transition" aria-label="ماه قبل">›</button>
-              <h2 id="calMonthTitle" class="text-[15px] font-black text-white min-w-[130px] text-center">---</h2>
-              <button type="button" onclick="shiftCalMonth(1)" class="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/15 font-black text-sm transition" aria-label="ماه بعد">‹</button>
+              <button type="button" onclick="shiftCalMonth(-1)" title="ماه قبل" aria-label="ماه قبل" class="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 inline-flex items-center justify-center transition">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <select id="calMonthSelect" onchange="onCalPickerChange()" aria-label="انتخاب ماه" class="field-input field-select h-8 pr-2.5 pl-6 rounded-xl text-xs font-black text-white"></select>
+              <select id="calYearSelect" onchange="onCalPickerChange()" aria-label="انتخاب سال" class="field-input field-select h-8 pr-2.5 pl-6 rounded-xl text-xs font-black text-amber-300"></select>
+              <button type="button" onclick="shiftCalMonth(1)" title="ماه بعد" aria-label="ماه بعد" class="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 inline-flex items-center justify-center transition">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
             </div>
             <div class="flex items-center gap-2">
               <span id="calGregSpan" dir="ltr" class="num-bidi text-[11px] font-bold text-slate-400">---</span>
@@ -470,8 +475,8 @@
                 <button id="stTheme-emerald" type="button" onclick="setStoryTheme('emerald')" class="chip-btn py-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-[10.5px] font-bold">💎 زمردی</button>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="downloadBirthdayCard('story')" class="py-2.5 px-2 rounded-xl bg-gradient-to-l from-purple-400 to-sky-400 text-slate-950 font-black text-xs transition">📱 دانلود استوری (۹:۱۶)</button>
-                <button type="button" onclick="downloadBirthdayCard('square')" class="py-2.5 px-2 rounded-xl bg-white/[0.08] hover:bg-white/15 border border-white/15 text-white font-bold text-xs transition">🖼️ دانلود پست (۴:۵)</button>
+                <button type="button" onclick="downloadBirthdayCard('story')" class="py-2.5 px-2 rounded-xl bg-gradient-to-l from-purple-400 to-sky-400 hover:opacity-95 text-slate-950 font-black text-xs shadow-lg shadow-purple-500/20 transition">📱 دانلود استوری (۹:۱۶)</button>
+                <button type="button" onclick="downloadBirthdayCard('square')" class="py-2.5 px-2 rounded-xl bg-gradient-to-l from-sky-400 to-emerald-400 hover:opacity-95 text-slate-950 font-black text-xs shadow-lg shadow-sky-500/20 transition">🖼️ دانلود پست (۴:۵)</button>
               </div>
               <button type="button" onclick="copyAgeSummary()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 font-extrabold text-xs transition">📋 کپی متن کامل شناسنامه تولد</button>
             </div>
@@ -660,7 +665,7 @@
             <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-950/85 border border-white/12 space-y-2.5">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button type="button" onclick="downloadHafezCard('story')" class="py-2.5 px-3 rounded-xl bg-gradient-to-l from-rose-500 to-amber-400 hover:opacity-95 text-slate-950 font-black text-xs shadow-lg shadow-rose-500/20 transition">📱 دانلود استوری (۹:۱۶)</button>
-                <button type="button" onclick="downloadHafezCard('square')" class="py-2.5 px-3 rounded-xl bg-white/[0.09] hover:bg-white/15 border border-amber-400/35 text-amber-100 font-black text-xs transition">🖼️ دانلود پست (۴:۵)</button>
+                <button type="button" onclick="downloadHafezCard('square')" class="py-2.5 px-3 rounded-xl bg-gradient-to-l from-amber-400 to-emerald-400 hover:opacity-95 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition">🖼️ دانلود پست (۴:۵)</button>
                 <button type="button" onclick="shareHafezText()" class="py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 font-extrabold text-xs transition">📋 کپی متن فال</button>
               </div>
               <button type="button" onclick="exitHafezForNextPerson()" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.05] hover:bg-rose-500/20 border border-white/12 hover:border-rose-400/40 text-slate-200 hover:text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5">
@@ -1481,20 +1486,52 @@
       document.getElementById(dayId).innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${isEn ? (i + 1) : toFaDigits(i + 1)}</option>`).join('');
       document.getElementById(monthId).innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${isEn ? EN_MONTHS[i + 1] : FA_MONTHS[i + 1]}</option>`).join('');
     }
+    function initCalPickers() {
+      const mSel = document.getElementById('calMonthSelect');
+      const ySel = document.getElementById('calYearSelect');
+      if (mSel) mSel.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${FA_MONTHS[i + 1]}</option>`).join('');
+      if (ySel) {
+        let opts = '';
+        for (let y = 1300; y <= 1450; y++) opts += `<option value="${y}">${toFaDigits(y)}</option>`;
+        ySel.innerHTML = opts;
+      }
+    }
+    function syncCalPickers() {
+      const mSel = document.getElementById('calMonthSelect');
+      const ySel = document.getElementById('calYearSelect');
+      if (mSel) mSel.value = String(calMonth);
+      if (ySel) {
+        if (!ySel.querySelector(`option[value="${calYear}"]`)) {
+          const opt = document.createElement('option');
+          opt.value = String(calYear); opt.textContent = toFaDigits(calYear);
+          ySel.appendChild(opt);
+        }
+        ySel.value = String(calYear);
+      }
+    }
+    function onCalPickerChange() {
+      calMonth = parseInt(document.getElementById('calMonthSelect').value, 10) || TODAY.jm;
+      calYear = parseInt(document.getElementById('calYearSelect').value, 10) || TODAY.jy;
+      renderCalendar();
+    }
     function shiftCalMonth(delta) { calMonth += delta; if (calMonth > 12) { calMonth = 1; calYear++; } if (calMonth < 1) { calMonth = 12; calYear--; } renderCalendar(); }
     function jumpCalToday() { calYear = TODAY.jy; calMonth = TODAY.jm; selDate = { jy: TODAY.jy, jm: TODAY.jm, jd: TODAY.jd }; renderCalendar(); renderSelectedDay(); }
     function selectCalDay(d) { selDate = { jy: calYear, jm: calMonth, jd: d }; renderCalendar(); renderSelectedDay(); }
 
     function renderCalendar() {
-      document.getElementById('calMonthTitle').textContent = `${FA_MONTHS[calMonth]} ${toFaDigits(calYear)}`;
+      syncCalPickers();
       const mLen = jalMonthLen(calYear, calMonth), firstD = jalToUtcDate(calYear, calMonth, 1), lastD = jalToUtcDate(calYear, calMonth, mLen);
       document.getElementById('calGregSpan').textContent = `${EN_MONTHS[firstD.getUTCMonth() + 1].slice(0, 3)} – ${EN_MONTHS[lastD.getUTCMonth() + 1].slice(0, 3)} ${lastD.getUTCFullYear()}`;
       const startCol = (firstD.getUTCDay() + 1) % 7;
       let html = ''; for (let i = 0; i < startCol; i++) html += `<div></div>`;
       for (let d = 1; d <= mLen; d++) {
         const dt = jalToUtcDate(calYear, calMonth, d), wd = dt.getUTCDay(), key = `${calYear}-${pad2(calMonth)}-${pad2(d)}`;
-        const isHol = Boolean(IRAN_HOLIDAYS_1405[key]) || wd === 5, isToday = (calYear === TODAY.jy && calMonth === TODAY.jm && d === TODAY.jd), isSel = (calYear === selDate.jy && calMonth === selDate.jm && d === selDate.jd);
-        html += `<button type="button" onclick="selectCalDay(${d})" class="cal-day h-12 rounded-xl border border-white/5 flex flex-col items-center justify-center ${isToday ? 'today' : ''} ${isSel ? 'selected' : (isHol ? 'text-rose-400 bg-rose-500/[0.07]' : 'text-slate-100 bg-slate-950/60')}"><span class="text-xs font-black leading-none">${toFaDigits(d)}</span><span dir="ltr" class="num-bidi text-[9px] opacity-65 mt-0.5">${dt.getUTCDate()}</span></button>`;
+        const holName = IRAN_HOLIDAYS_1405[key] || (wd === 5 ? 'جمعه (تعطیل)' : '');
+        const isHol = Boolean(IRAN_HOLIDAYS_1405[key]) || wd === 5;
+        const isToday = (calYear === TODAY.jy && calMonth === TODAY.jm && d === TODAY.jd);
+        const isSel = (calYear === selDate.jy && calMonth === selDate.jm && d === selDate.jd);
+        const dotHtml = IRAN_HOLIDAYS_1405[key] ? '<span class="cal-hol-dot" aria-hidden="true"></span>' : '';
+        html += `<button type="button" onclick="selectCalDay(${d})" title="${esc(holName)}" class="cal-day relative h-12 rounded-xl border border-white/5 flex flex-col items-center justify-center ${isToday ? 'today' : ''} ${isHol ? 'is-holiday' : ''} ${isSel ? 'selected' : (isHol ? 'text-rose-400 bg-rose-500/15' : 'text-slate-100 bg-slate-950/60')}">${dotHtml}<span class="text-xs font-black leading-none">${toFaDigits(d)}</span><span dir="ltr" class="num-bidi text-[9px] opacity-70 mt-0.5">${dt.getUTCDate()}</span></button>`;
       }
       document.getElementById('calGrid').innerHTML = html;
     }
@@ -1520,6 +1557,13 @@
       document.getElementById('outConvGreg').textContent = `${gd} ${EN_MONTHS[gm]} ${gy}`;
       document.getElementById('outConvIso').textContent = iso; document.getElementById('outConvHijri').textContent = fmtHijriFromDate(dt);
       lastConvObj = { jy, jm, jd, gy, gm, gd, iso };
+      if (jy >= 1200 && jy <= 1550) {
+        calYear = jy;
+        calMonth = jm;
+        selDate = { jy, jm, jd };
+        renderCalendar();
+        renderSelectedDay();
+      }
     }
     function copyConvIso() { if (lastConvObj) safeCopyText(lastConvObj.iso, `کپی شد: ${lastConvObj.iso} 📋`); }
     function sendConvToAge() { if (!lastConvObj) return; document.getElementById('ageYear').value = String(lastConvObj.jy); document.getElementById('ageMonth').value = String(lastConvObj.jm); document.getElementById('ageDay').value = String(lastConvObj.jd); switchTab('age', true); }
@@ -1553,6 +1597,8 @@
     }
 
 // ==================== 2. EXACT AGE + MOON + ASTROLOGY + MILESTONES ====================
+    let lastAgeState = null, storyTheme = 'neon', confettiFiredForKey = '';
+
     function exactJalaliDiff(y1, m1, d1, y2, m2, d2) {
       let years = y2 - y1, months = m2 - m1, days = d2 - d1;
       if (days < 0) { months--; const pm = m2 - 1 === 0 ? 12 : m2 - 1, py = m2 - 1 === 0 ? y2 - 1 : y2; days += jalMonthLen(py, pm); }
@@ -1796,7 +1842,7 @@
     }
 
     function copyAgeSummary() {
-      if (!lastAgeState) { showToast('ابتدا سال تولد را وارد کنید'); return; }
+      if (!lastAgeState) { const yInp = document.getElementById('ageYear'); if (yInp) yInp.focus(); showToast('ابتدا سال تولد را وارد کنید (مثلاً ۱۳۷۸)'); return; }
       const s = lastAgeState;
       const msLine = s.closestMilestone
         ? `\n🏆 ایستگاه رند بعدی: ${s.closestMilestone.title} (${toFaDigits(s.closestMilestone.mj.jd)} ${FA_MONTHS[s.closestMilestone.mj.jm]} ${toFaDigits(s.closestMilestone.mj.jy)} — ${toFaDigits(s.closestMilestone.diffD.toLocaleString('en-US'))} روز مانده)`
@@ -1829,6 +1875,8 @@
     }
 
     // ==================== 3. AUTHENTIC FULL-DIVAN HAFEZ ENGINE (ALL 495 GHAZALS • 100% PURE RANDOM!) ====================
+    const IS_IOS_DEVICE = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let activeHafezFal = null, hfFontMode = IS_IOS_DEVICE ? 'modern' : 'nastaliq', hfThemeMode = 'yalda';
     let hfFullDivanCache = null;
     let hfShowAllVerses = false;
     let hfIsLoading = false;
@@ -2035,6 +2083,10 @@
 
     function renderActiveHafezPoem() {
       if (!activeHafezFal) return;
+      ['nastaliq', 'modern'].forEach(k => {
+        const b = document.getElementById('hfFont-' + k);
+        if (b) b.classList.toggle('active', k === hfFontMode);
+      });
       const g = activeHafezFal.ghazal;
       const isLight = hfThemeMode === 'divan';
       const isAzure = hfThemeMode === 'azure';
@@ -2280,8 +2332,9 @@
       const cardVerses = ghazal.verses.slice(0, isStory ? 5 : 4);
       const hasMoreVerses = ghazal.verses.length > cardVerses.length;
 
-      // 100% Self-Hosted Local Fonts ONLY (IranNastaliq or Vazirmatn)
-      const fontSpec = hfFontMode === 'nastaliq'
+      // 100% Self-Hosted Local Fonts ONLY (Auto-uses connected Vazirmatn on iOS so letters never disconnect!)
+      const useNastaliqOnCanvas = (hfFontMode === 'nastaliq' && !IS_IOS_DEVICE);
+      const fontSpec = useNastaliqOnCanvas
         ? { family: "'IranNastaliq', 'Vazirmatn', serif", loadStr: "400 54px 'IranNastaliq'", weight: '400', storySz: 52, sqSz: 44, hGapStory: 88, hGapSq: 76, cStepStory: 196, cStepSq: 168, divRatio: 0.44 }
         : { family: "'Vazirmatn', Tahoma, sans-serif", loadStr: "700 32px 'Vazirmatn'", weight: '700', storySz: 31, sqSz: 27, hGapStory: 52, hGapSq: 46, cStepStory: 134, cStepSq: 116, divRatio: 0.50 };
 
@@ -2480,7 +2533,7 @@
     function drawRoundedRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
     function downloadBirthdayCard(format) {
-      if (!lastAgeState) { showToast('ابتدا سال تولد را وارد کنید'); return; }
+      if (!lastAgeState) { const yInp = document.getElementById('ageYear'); if (yInp) yInp.focus(); showToast('ابتدا سال تولد را وارد کنید (مثلاً ۱۳۷۸)'); return; }
       const s = lastAgeState, isStory = format === 'story';
       const W = 1080, H = isStory ? 1920 : 1350;
       const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -2729,7 +2782,7 @@
       document.getElementById('d2Year').value = String(TODAY.jy + 1); document.getElementById('d2Month').value = '1'; document.getElementById('d2Day').value = '1';
       document.getElementById('cdYear').value = String(TODAY.jy + 1); document.getElementById('cdMonth').value = '1'; document.getElementById('cdDay').value = '1';
 
-      renderCalendar(); renderSelectedDay(); runConverter();
+      initCalPickers(); renderCalendar(); renderSelectedDay(); runConverter();
       calcAge(); calcPeopleDiff(); calcAnniversary(); calcCheque(); calcBetweenDates(); renderCountdowns();
 
       const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase();
