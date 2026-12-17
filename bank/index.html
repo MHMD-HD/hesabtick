@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>بانک‌تیک | تشخیص بانک از روی کارت و شبا، کارت‌ساز واریز، عدد به حروف چک صیادی و کد ملی | حساب‌تیک</title>
-  <meta name="description" content="بانک‌تیک حساب‌تیک: تشخیص فوری نام بانک از روی شماره کارت و شبا، بررسی ریاضی صحت شماره کارت (Luhn) و شبا (ISO 7064)، ساخت کارت عکس شیک شماره کارت و شبا برای ارسال در واتساپ، تبدیل عدد به حروف رسمی چک صیادی (ریال و تومان) و بررسی صحت کد ملی و شناسه ملی شرکت‌ها همراه تشخیص شهر صدور." />
-  <meta name="keywords" content="تشخیص بانک از روی شماره کارت, اعتبارسنجی شماره شبا, کارت ساز شماره کارت و شبا, تبدیل عدد به حروف ریال و تومان, نوشتن مبلغ چک صیادی به حروف, بررسی صحت کد ملی و شهر صدور, اعتبارسنجی شناسه ملی شرکت, پیش شماره کارت بانک ها, بانک تیک, حساب تیک" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
+  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');}catch(x){}})();</script>
+  <title>بانک‌تیک | شبا، کارت بانکی، چک به حروف و کدملی | حساب‌تیک</title>
+  <meta name="description" content="بررسی صحت شماره شبا و کارت بانکی با تشخیص نام بانک، تبدیل مبلغ چک صیادی به حروف رسمی و بررسی صحت کد ملی ایران؛ ۱۰۰٪ محلی در مرورگر شما." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/bank/" />
   <meta name="theme-color" content="#050811" />
@@ -15,6 +19,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -26,13 +31,16 @@
   <meta property="og:description" content="تشخیص بانک از شماره کارت و شبا، ساخت کارت عکس شیک برای ارسال شماره کارت، تبدیل عدد به حروف چک صیادی و بررسی صحت کد ملی با شهر صدور." />
   <meta property="og:url" content="https://hesabtick.ir/bank/" />
   <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="بانک‌تیک | شبا، کارت بانکی، چک به حروف و کدملی | حساب‌تیک" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="بانک‌تیک | شبا، کارت بانکی، چک به حروف و کدملی | حساب‌تیک" />
+  <meta name="twitter:description" content="بررسی صحت شماره شبا و کارت بانکی با تشخیص نام بانک، تبدیل مبلغ چک صیادی به حروف رسمی و بررسی صحت کد ملی ایران؛ ۱۰۰٪ محلی در مرورگر شما." />
+  <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS (No custom color named "base"!) -->
+<!-- Tailwind CSS (No custom color named "base"!) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -115,7 +123,7 @@
         radial-gradient(circle at 88% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
         radial-gradient(circle at 50% 94%, rgba(245, 158, 11, 0.08), transparent 44%);
       color: #F8FAFC;
-      min-height: 100vh;
+      min-height: 100vh; min-height: 100dvh;
       overflow-x: clip;
     }
 
@@ -554,6 +562,12 @@
           </div>
         </div>
         <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/bank</bdi>) — بانک‌تیک</div>
+      
+        <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+          <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">🤖 پشتیبانی و پیشنهاد ابزار در تلگرام (@HesabTickBot)</a>
+          <span class="text-slate-600">•</span>
+          <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi text-emerald-300 hover:underline">info@hesabtick.ir</a>
+        </div>
       </footer>
     </div>
   </main>
