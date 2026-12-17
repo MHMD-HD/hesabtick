@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ابزار عکس ۳×۴، سنجش، لاتاری، پاسپورت، واترمارک کارت ملی و تبدیل عکس به PDF | حساب‌تیک</title>
-  <meta name="description" content="ساخت آنلاین عکس پرسنلی ۳×۴، کنکور سنجش (۳۰۰×۴۰۰)، لاتاری آمریکا (۶۰۰×۶۰۰)، ویزای شنگن و پاسپورت با زوم‌اوت پس‌زمینه سفید، برگه چاپ ۶ تایی ۱۰×۱۵ و کاهش حجم دقیق زیر ۵۰ و ۱۰۰ کیلوبایت، واترمارک امنیتی روی کارت ملی، تبدیل عکس به PDF و تغییر فرمت — ۱۰۰٪ آفلاین روی مرورگر شما." />
-  <meta name="keywords" content="عکس ۳ در ۴ آنلاین, تغییر سایز عکس کنکور و سنجش, عکس لاتاری 600 در 600, عکس ویزای شنگن, کاهش حجم عکس زیر ۵۰ کیلوبایت, کاهش حجم عکس زیر ۱۰۰ کیلوبایت, زوم اوت عکس پرسنلی پس زمینه سفید, واترمارک روی کارت ملی, تبدیل عکس به pdf آنلاین بدون آپلود, تبدیل webp به jpg, حساب تیک" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
+  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');}catch(x){}})();</script>
+  <title>رسانه‌تیک | عکس ۳×۴، واترمارک مدرک و PDF | حساب‌تیک</title>
+  <meta name="description" content="ساخت عکس پرسنلی ۳×۴ و چیدمان چاپی، افزودن واترمارک امنیتی روی تصویر کارت ملی، تبدیل عکس به PDF و فشرده‌سازی تصویر؛ ۱۰۰٪ آفلاین روی گوشی شما." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/media/" />
   <meta name="theme-color" content="#050811" />
@@ -15,6 +19,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -26,13 +31,16 @@
   <meta property="og:description" content="پردازش ۱۰۰٪ محلی داخل مرورگر (صفر آپلود به سرور)؛ ساخت عکس ۳×۴ و لاتاری با زوم‌اوت پس‌زمینه سفید و چیدمان چاپ ۶ تایی، واترمارک امنیتی کارت ملی، ساخت PDF و تبدیل فرمت." />
   <meta property="og:url" content="https://hesabtick.ir/media/" />
   <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="رسانه‌تیک | عکس ۳×۴، واترمارک مدرک و PDF | حساب‌تیک" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="رسانه‌تیک | عکس ۳×۴، واترمارک مدرک و PDF | حساب‌تیک" />
+  <meta name="twitter:description" content="ساخت عکس پرسنلی ۳×۴ و چیدمان چاپی، افزودن واترمارک امنیتی روی تصویر کارت ملی، تبدیل عکس به PDF و فشرده‌سازی تصویر؛ ۱۰۰٪ آفلاین روی گوشی شما." />
+  <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS (No custom color named "base"!) -->
+<!-- Tailwind CSS (No custom color named "base"!) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -107,7 +115,7 @@
         radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.11), transparent 34%),
         radial-gradient(circle at 50% 94%, rgba(139, 92, 246, 0.08), transparent 42%);
       color: #F8FAFC;
-      min-height: 100vh;
+      min-height: 100vh; min-height: 100dvh;
       overflow-x: clip;
     }
 
@@ -576,6 +584,12 @@
           </div>
         </div>
         <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/media</bdi>) — ابزارهای امن و ۱۰۰٪ آفلاین عکس و PDF</div>
+      
+        <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+          <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">🤖 پشتیبانی و پیشنهاد ابزار در تلگرام (@HesabTickBot)</a>
+          <span class="text-slate-600">•</span>
+          <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi text-emerald-300 hover:underline">info@hesabtick.ir</a>
+        </div>
       </footer>
     </div>
   </main>
@@ -634,29 +648,55 @@
     let p34Img = null, p34OrigBytes = 0, p34Zoom = 1, p34Rot = 0, p34OffX = 0, p34OffY = 0;
     let p34BgColor = '#FFFFFF', p34Dragging = false, p34StartX = 0, p34StartY = 0, p34ExportDataUrl = '';
 
+    // Safe iOS/Android Image Loader: caps max dimension to 4096px (prevents 48MP iOS Safari canvas crashes!)
+    function loadSafeImageFile(file, onReady, maxSide = 4096) {
+      const objUrl = URL.createObjectURL(file);
+      const rawImg = new Image();
+      rawImg.onload = () => {
+        try {
+          const w = rawImg.naturalWidth || rawImg.width;
+          const h = rawImg.naturalHeight || rawImg.height;
+          if (Math.max(w, h) <= maxSide) {
+            onReady(rawImg);
+            setTimeout(() => { try { URL.revokeObjectURL(objUrl); } catch (e) {} }, 15000);
+            return;
+          }
+          const scale = maxSide / Math.max(w, h);
+          const tw = Math.max(1, Math.round(w * scale)), th = Math.max(1, Math.round(h * scale));
+          const tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
+          tc.getContext('2d').drawImage(rawImg, 0, 0, tw, th);
+          try { URL.revokeObjectURL(objUrl); } catch (e) {}
+          const scaledImg = new Image();
+          scaledImg.onload = () => onReady(scaledImg);
+          scaledImg.src = tc.toDataURL('image/jpeg', 0.94);
+        } catch (e) {
+          onReady(rawImg);
+        }
+      };
+      rawImg.onerror = () => {
+        try { URL.revokeObjectURL(objUrl); } catch (e) {}
+        showToast('خواندن تصویر ناموفق بود؛ فرمت دیگری امتحان کنید');
+      };
+      rawImg.src = objUrl;
+    }
+
     function loadP34File(file) {
       if (!file || !file.type.startsWith('image/')) { showToast('لطفاً یک فایل تصویری معتبر انتخاب کنید'); return; }
       p34OrigBytes = file.size;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          p34Img = img; p34Rot = 0; p34Zoom = 1; p34OffX = 0; p34OffY = 0;
-          document.getElementById('p34Zoom').value = '100'; document.getElementById('p34ZoomLbl').textContent = '۱۰۰٪';
-          document.getElementById('p34Bright').value = '100'; document.getElementById('p34Contrast').value = '100';
-          document.getElementById('p34AdjustBox').classList.remove('hidden');
-          document.getElementById('p34Placeholder').classList.add('hidden');
-          document.getElementById('p34Canvas').classList.remove('hidden');
-          document.getElementById('p34Stats').classList.remove('hidden');
-          const ob = document.getElementById('p34OrigBadge'); ob.innerHTML = `اصلی: ${numSpan(fmtBytes(p34OrigBytes))}`; ob.classList.remove('hidden');
-          document.getElementById('p34DownloadBtn').disabled = false;
-          document.getElementById('p34SheetBtn').disabled = false;
-          updateP34All();
-          showToast('عکس بارگذاری شد — می‌توانید زوم‌اوت کنید یا چهره را جابه‌جا کنید ✓');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+      loadSafeImageFile(file, img => {
+        p34Img = img; p34Rot = 0; p34Zoom = 1; p34OffX = 0; p34OffY = 0;
+        document.getElementById('p34Zoom').value = '100'; document.getElementById('p34ZoomLbl').textContent = '۱۰۰٪';
+        document.getElementById('p34Bright').value = '100'; document.getElementById('p34Contrast').value = '100';
+        document.getElementById('p34AdjustBox').classList.remove('hidden');
+        document.getElementById('p34Placeholder').classList.add('hidden');
+        document.getElementById('p34Canvas').classList.remove('hidden');
+        document.getElementById('p34Stats').classList.remove('hidden');
+        const ob = document.getElementById('p34OrigBadge'); ob.innerHTML = `اصلی: ${numSpan(fmtBytes(p34OrigBytes))}`; ob.classList.remove('hidden');
+        document.getElementById('p34DownloadBtn').disabled = false;
+        document.getElementById('p34SheetBtn').disabled = false;
+        updateP34All();
+        showToast('عکس بارگذاری شد — می‌توانید زوم‌اوت کنید یا چهره را جابه‌جا کنید ✓');
+      });
     }
 
     function onP34PresetChange() {
@@ -825,9 +865,14 @@
     let wmImg = null, wmColor = '#DC2626', wmRot = 0;
     function loadWmFile(file) {
       if (!file || !file.type.startsWith('image/')) { showToast('لطفاً یک فایل تصویری معتبر انتخاب کنید'); return; }
-      const r = new FileReader();
-      r.onload = ev => { const img = new Image(); img.onload = () => { wmImg = img; wmRot = 0; document.getElementById('wmPlaceholder').classList.add('hidden'); document.getElementById('wmCanvas').classList.remove('hidden'); document.getElementById('wmDownloadBtn').disabled = false; renderWatermark(); showToast('مدرک بارگذاری شد 🛡️'); }; img.src = ev.target.result; };
-      r.readAsDataURL(file);
+      loadSafeImageFile(file, img => {
+        wmImg = img; wmRot = 0;
+        document.getElementById('wmPlaceholder').classList.add('hidden');
+        document.getElementById('wmCanvas').classList.remove('hidden');
+        document.getElementById('wmDownloadBtn').disabled = false;
+        renderWatermark();
+        showToast('مدرک بارگذاری شد 🛡️');
+      });
     }
     function rotateWm() { if (!wmImg) return; wmRot = (wmRot + 90) % 360; renderWatermark(); }
     function setWmPreset(txt) { document.getElementById('wmText').value = txt; renderWatermark(); }
@@ -862,7 +907,10 @@
     let pdfPages = [];
     function addPdfFiles(fileList) {
       Array.from(fileList || []).filter(f => f.type.startsWith('image/')).forEach(file => {
-        const r = new FileReader(); r.onload = ev => { const img = new Image(); img.onload = () => { pdfPages.push({ id: 'p_' + Math.random().toString(36).slice(2, 8), img, name: file.name, rot: 0 }); renderPdfGrid(); }; img.src = ev.target.result; }; r.readAsDataURL(file);
+        loadSafeImageFile(file, img => {
+          pdfPages.push({ id: 'p_' + Math.random().toString(36).slice(2, 8), img, name: file.name, rot: 0 });
+          renderPdfGrid();
+        }, 3200);
       });
       document.getElementById('pdfInput').value = '';
     }
@@ -922,9 +970,16 @@
     function loadConvFile(file) {
       if (!file || !file.type.startsWith('image/')) { showToast('لطفاً یک فایل تصویری معتبر انتخاب کنید'); return; }
       convOrigBytes = file.size;
-      const r = new FileReader();
-      r.onload = ev => { const img = new Image(); img.onload = () => { convImg = img; convRot = 0; convFlipX = false; document.getElementById('convPlaceholder').classList.add('hidden'); document.getElementById('convPreview').classList.remove('hidden'); document.getElementById('convStats').classList.remove('hidden'); document.getElementById('convDisabledBtn').classList.add('hidden'); document.getElementById('convDownloadBtn').classList.remove('hidden'); processConv(); showToast('تصویر با موفقیت تبدیل شد ✓'); }; img.src = ev.target.result; };
-      r.readAsDataURL(file);
+      loadSafeImageFile(file, img => {
+        convImg = img; convRot = 0; convFlipX = false;
+        document.getElementById('convPlaceholder').classList.add('hidden');
+        document.getElementById('convPreview').classList.remove('hidden');
+        document.getElementById('convStats').classList.remove('hidden');
+        document.getElementById('convDisabledBtn').classList.add('hidden');
+        document.getElementById('convDownloadBtn').classList.remove('hidden');
+        processConv();
+        showToast('تصویر با موفقیت تبدیل شد ✓');
+      });
     }
     function rotateConv() { if (!convImg) return; convRot = (convRot + 90) % 360; processConv(); }
     function flipConv() { if (!convImg) return; convFlipX = !convFlipX; processConv(); }
