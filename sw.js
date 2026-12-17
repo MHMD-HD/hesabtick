@@ -1,12 +1,12 @@
-/* HesabTick Instant-Update Service Worker — v7.0
+/* HesabTick Instant-Update Service Worker — v8.0
  * Features:
- * 1) ZERO-STALE-CACHE on refresh: HTML, CSS & JS use Network-First (with 2.5s timeout fallback
- *    to cache), so every update appears on the VERY FIRST refresh on Android, iOS & Desktop!
- * 2) ZERO-FLASH Theme Injection before browser paints frame 1
- * 3) Dedicated Persian Offline Screen with Refresh Button (replaces 404 when disconnected!)
- * 4) Instant 0ms Cache-First for immutable fonts & icons
+ * 1) Network-First (2.5s timeout -> cache fallback) for HTML, CSS & JS -> updates appear on 1st refresh!
+ * 2) Clean pathname cache keys (`origin + pathname`, ignores ?q=...) so cache never grows unbounded
+ * 3) Zero-flash theme is now handled synchronously by the inline <head> script on every page
+ * 4) Instant 0ms Cache-First for immutable self-hosted fonts & icons
+ * 5) Dedicated Persian Offline Screen with Refresh Button (never shows 404 when offline)
  */
-const CACHE_NAME = 'hesabtick-static-v7';
+const CACHE_NAME = 'hesabtick-static-v8';
 const OFFLINE_ASSETS = [
   '/',
   '/favicon.svg',
@@ -16,7 +16,9 @@ const OFFLINE_ASSETS = [
   '/favicon-512.png',
   '/site.webmanifest',
   '/assets/hesabtick-core.css',
-  '/assets/hesabtick-core.js'
+  '/assets/hesabtick-core.js',
+  '/assets/fonts/Vazirmatn-Variable.woff2',
+  '/assets/fonts/IranNastaliq.woff2'
 ];
 
 const OFFLINE_HTML = `<!DOCTYPE html>
@@ -71,17 +73,6 @@ const OFFLINE_HTML = `<!DOCTYPE html>
 </body>
 </html>`;
 
-let activeSessionTheme = null;
-
-self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'HT_SET_THEME') {
-    const t = event.data.theme;
-    if (t === 'dark' || t === 'light' || t === 'glass') {
-      activeSessionTheme = t;
-    }
-  }
-});
-
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -97,27 +88,6 @@ self.addEventListener('activate', event => {
       .then(() => self.clients.claim())
   );
 });
-
-async function applyThemeToHtmlResponse(res) {
-  if (!activeSessionTheme || !res || res.status !== 200) return res;
-  const ct = (res.headers.get('content-type') || '').toLowerCase();
-  if (!ct.includes('text/html')) return res;
-  try {
-    let html = await res.clone().text();
-    if (activeSessionTheme === 'light') {
-      html = html.replace(/<html([^>]*)class="dark"([^>]*)>/i, '<html$1data-theme="light"$2>');
-    } else {
-      html = html.replace(/<html([^>]*)>/i, (m, attrs) =>
-        attrs.includes('data-theme=') ? m : `<html${attrs} data-theme="${activeSessionTheme}">`
-      );
-    }
-    const headers = new Headers(res.headers);
-    headers.delete('content-length');
-    return new Response(html, { status: res.status, statusText: res.statusText, headers });
-  } catch (e) {
-    return res;
-  }
-}
 
 function fetchWithTimeout(req, timeoutMs) {
   return new Promise((resolve, reject) => {
@@ -147,12 +117,12 @@ self.addEventListener('fetch', event => {
   const isImmutable = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico|webmanifest)$/i.test(url.pathname);
   if (isImmutable) {
     event.respondWith(
-      caches.match(req).then(cached => {
+      caches.match(req, { ignoreSearch: true }).then(cached => {
         if (cached) return cached;
         return fetch(req).then(res => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put(req, copy));
+            caches.open(CACHE_NAME).then(c => c.put(url.origin + url.pathname, copy));
           }
           return res;
         });
@@ -161,7 +131,10 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // HTML Navigation: Network-First (2.5s timeout -> instant cache fallback, offline page if uncached)
+  // Clean canonical cache key without ?q=... query strings
+  const cleanKey = url.origin + url.pathname;
+
+  // HTML Navigation: Network-First (2.5s timeout -> cache fallback -> Persian Offline page)
   const isHtmlNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   if (isHtmlNav) {
     event.respondWith(
@@ -169,12 +142,12 @@ self.addEventListener('fetch', event => {
         try {
           const netRes = await fetchWithTimeout(req, 2500);
           if (netRes && netRes.status === 200 && netRes.type === 'basic') {
-            cache.put(req, netRes.clone());
+            cache.put(cleanKey, netRes.clone());
           }
-          if (netRes && netRes.ok) return applyThemeToHtmlResponse(netRes);
+          if (netRes && netRes.ok) return netRes;
         } catch (e) {}
-        const cached = await cache.match(req);
-        if (cached) return applyThemeToHtmlResponse(cached);
+        const cached = await cache.match(cleanKey, { ignoreSearch: true });
+        if (cached) return cached;
         return new Response(OFFLINE_HTML, {
           status: 503,
           headers: { 'Content-Type': 'text/html; charset=utf-8' }
@@ -184,17 +157,17 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Core CSS & JS: Network-First (2.5s timeout -> cache fallback) so fixes show on FIRST refresh!
+  // Core CSS & JS: Network-First (2.5s timeout -> cache fallback)
   event.respondWith(
     caches.open(CACHE_NAME).then(async cache => {
       try {
         const netRes = await fetchWithTimeout(req, 2500);
         if (netRes && netRes.status === 200 && netRes.type === 'basic') {
-          cache.put(req, netRes.clone());
+          cache.put(cleanKey, netRes.clone());
         }
         if (netRes && netRes.ok) return netRes;
       } catch (e) {}
-      const cached = await cache.match(req);
+      const cached = await cache.match(cleanKey, { ignoreSearch: true });
       return cached || new Response('', { status: 504 });
     })
   );
