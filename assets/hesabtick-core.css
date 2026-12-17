@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v5.1)
+   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v6.0)
    Themes:
      1) dark  — شب کهکشانی (Vivid Obsidian — Crisp Contrast on Android & Desktop)
      2) light — سفید ابریشمی (Porcelain Silk — Smart High-Contrast Jewel Palette)
@@ -153,24 +153,26 @@ body {
   max-width: calc(100vw - 24px);
   padding: 8px;
   border-radius: 22px;
-  background: rgba(11, 18, 36, 0.94);
-  backdrop-filter: blur(26px) saturate(185%);
-  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  background: rgba(11, 18, 36, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   z-index: 9998;
   direction: rtl;
   text-align: right;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(-8px) scale(0.94);
   pointer-events: none;
-  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.18s ease;
 }
 
 #htThemeMenu.open {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0) scale(1);
   pointer-events: auto;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
 }
 
 .ht-tm-head {
@@ -279,7 +281,7 @@ html[data-theme="dark"] .time-card {
   box-shadow: 0 16px 38px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-html[data-theme="dark"] [class*="text-slate-400"] {
+html[data-theme="dark"] [class~="text-slate-400"]:not(:hover) {
   color: #B0C0D8 !important;
 }
 
@@ -293,14 +295,19 @@ html[data-theme="light"] {
 
 html[data-theme="light"] body {
   background-color: #F4F7FC !important;
-  background-image:
+  background-image: none !important;
+  color: #0B1221 !important;
+}
+html[data-theme="light"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
     radial-gradient(ellipse 70% 42% at 15% 0%, rgba(16, 185, 129, 0.12), transparent 65%),
     radial-gradient(ellipse 70% 44% at 85% 4%, rgba(14, 165, 233, 0.13), transparent 65%),
-    radial-gradient(ellipse 65% 42% at 50% 100%, rgba(139, 92, 246, 0.09), transparent 68%) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-  color: #0B1221 !important;
+    radial-gradient(ellipse 65% 42% at 50% 100%, rgba(139, 92, 246, 0.09), transparent 68%);
 }
 
 html[data-theme="light"] .aurora-orb { opacity: 0.13 !important; }
@@ -555,7 +562,7 @@ html[data-theme="light"] [class*="text-slate-200"]:not(.yalda-stage *):not(.saya
 html[data-theme="light"] [class*="text-slate-300"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
   color: #334155 !important;
 }
-html[data-theme="light"] [class*="text-slate-400"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
+html[data-theme="light"] [class~="text-slate-400"]:not(:hover):not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
   color: #475569 !important;
 }
 html[data-theme="light"] [class*="text-slate-500"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
@@ -724,16 +731,20 @@ html[data-theme="glass"] {
 
 html[data-theme="glass"] body {
   background-color: #070B18 !important;
-  /* Kill any 46px .subtle-grid or .blueprint-bg tiling completely! */
-  background-image:
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="glass"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
     radial-gradient(ellipse 64% 48% at 14% 6%, rgba(16, 185, 129, 0.24), transparent 64%),
     radial-gradient(ellipse 62% 48% at 86% 12%, rgba(56, 189, 248, 0.26), transparent 62%),
     radial-gradient(ellipse 58% 46% at 50% 62%, rgba(139, 92, 246, 0.20), transparent 66%),
-    linear-gradient(160deg, #060A16 0%, #0B142C 52%, #071324 100%) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-  color: #FFFFFF !important;
+    linear-gradient(160deg, #060A16 0%, #0B142C 52%, #071324 100%);
 }
 
 html[data-theme="glass"] .aurora-orb { opacity: 0.34 !important; filter: blur(125px) !important; }
@@ -853,8 +864,8 @@ html[data-theme="glass"] .mini-link:hover {
   background: rgba(255, 255, 255, 0.22) !important;
   border-color: rgba(255, 255, 255, 0.46) !important;
 }
-html[data-theme="glass"] [class*="text-slate-300"] { color: #E2EEFF !important; }
-html[data-theme="glass"] [class*="text-slate-400"] { color: #C2D4EE !important; }
+html[data-theme="glass"] [class~="text-slate-300"]:not(:hover) { color: #E2EEFF !important; }
+html[data-theme="glass"] [class~="text-slate-400"]:not(:hover) { color: #C2D4EE !important; }
 
 html[data-theme="glass"] [id$="Modal"] > div {
   background: rgba(12, 20, 44, 0.82) !important;
@@ -879,17 +890,22 @@ html[data-theme="glass"] .flip-tile:not([id="fsOverlay"] *) {
   z-index: 9999;
   pointer-events: none;
   background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.16), rgba(5, 8, 17, 0.98) 65%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   opacity: 0;
-  transition: opacity 0.20s cubic-bezier(0.22, 1, 0.36, 1);
+  visibility: hidden;
+  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
 }
-#htGlobalCurtain.active { opacity: 1; pointer-events: auto; }
+#htGlobalCurtain.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
 #htGlobalCurtain .ht-c-badge {
   width: 54px; height: 54px; border-radius: 16px; padding: 2px;
   background: linear-gradient(135deg, #34D399, #38BDF8);
@@ -1005,11 +1021,11 @@ header nav a {
   min-height: 40px !important;
 }
 [id$="Words"] {
-  min-height: 18px;
+  min-height: 2.2em;
 }
 .grid:has(> div > .stepper-box),
 .grid:has(> div > label + input.field-input) {
-  align-items: end;
+  align-items: start;
 }
 
 /* Persian Poetry Ligature Shaping + iOS WebKit Safe Connected Fallback (Fixes "ش ر ا ب" on iPhone!) */
@@ -1156,4 +1172,61 @@ html[data-theme="light"] .ht-mc-box {
 html[data-theme="light"] .ht-mc-ta {
   background: #F4F7FC;
   color: #0F172A;
+}
+
+
+/* ==========================================================================
+   V6.0 HARDENING: CALENDAR TODAY+HOLIDAY, WCAG FOCUS, iOS 16px NO-ZOOM,
+   SAFE-AREA TOAST, COARSE TOUCH TARGETS & PERSIAN TEXT BALANCING
+   ========================================================================== */
+
+/* Keep "Today" clearly marked even when Today is a Friday or Official Holiday! */
+.cal-day.today.is-holiday:not(.selected) {
+  border-color: #10B981 !important;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.55) !important;
+}
+html[data-theme="light"] .cal-day.today.is-holiday:not(.selected) {
+  border-color: #059669 !important;
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.40) !important;
+}
+
+/* WCAG 1.4.11 High-Contrast Focus Ring in Light Mode */
+html[data-theme="light"] :focus-visible {
+  outline-color: #0369A1 !important;
+}
+
+/* Prevent iOS Safari Auto-Zoom when tapping inputs/selects/textareas */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Comfortable Mobile Touch Targets (Apple HIG / Material 44px) */
+@media (pointer: coarse) {
+  #htThemeTrigger {
+    min-height: 40px !important;
+    min-width: 40px !important;
+  }
+}
+
+/* Safe-Area Bottom Clearance for #toast on iPhone Home Indicator / PWA */
+#toast {
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Clean Persian Heading Balance & Pretty Paragraph Wrapping */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Remove redundant blur on Glass theme Menu when closed */
+html[data-theme="glass"] #htThemeMenu:not(.open) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }

@@ -1,5 +1,5 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v5.1)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v6.0)
  * Features:
  *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
  *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
@@ -185,13 +185,18 @@
           }
         } catch (e) {}
       }
+      if (blobObj) {
+        var openUrl = URL.createObjectURL(blobObj);
+        window.open(openUrl, '_blank');
+        setTimeout(function () { try { URL.revokeObjectURL(openUrl); } catch (e) {} }, 15000);
+        return;
+      }
       window.open(imgSrc, '_blank');
     };
     modal.classList.add('open');
   }
 
-  // Global Interceptor for <a download="...png/jpg" href="data:image/..."> across ALL 13 pages!
-  // Makes every download button work smoothly on iOS PWA, Safari, Android & Desktop!
+  // Global Download Interceptor for BOTH `data:image/*` AND `blob:` (PDF/JSON/SVG/PNG) across ALL 13 pages!
   var _nativeAnchorClick = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
     try {
@@ -200,7 +205,6 @@
       if (!this._htBypass && dlName && /^data:image\/(png|jpeg|jpg|webp)/i.test(href)) {
         var blob = dataUrlToBlob(href);
         if (IS_IOS) {
-          // On iOS / iOS Standalone PWA: try native iOS Save-to-Photos Share Sheet first, else clean Lightbox!
           var file = new File([blob], dlName, { type: blob.type });
           if (IS_IOS_PWA || (navigator.canShare && navigator.canShare({ files: [file] }))) {
             if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -213,7 +217,6 @@
             return;
           }
         }
-        // On Desktop & Android: upgrade large data: URI to fast binary Blob ObjectURL download!
         var objUrl = URL.createObjectURL(blob);
         var tmpA = document.createElement('a');
         tmpA._htBypass = true;
@@ -226,6 +229,37 @@
           try { document.body.removeChild(tmpA); } catch (e) {}
           try { URL.revokeObjectURL(objUrl); } catch (e) {}
         }, 4000);
+        return;
+      }
+      // Handle `blob:` downloads (PDF, JSON backups, SVG, Canvas blobs) cleanly on iOS PWA + prevent memory leaks!
+      if (!this._htBypass && dlName && /^blob:/i.test(href)) {
+        var blobHref = href;
+        if (IS_IOS_PWA && navigator.share && navigator.canShare) {
+          fetch(blobHref).then(function (r) { return r.blob(); }).then(function (b) {
+            var f = new File([b], dlName, { type: b.type || 'application/octet-stream' });
+            if (navigator.canShare({ files: [f] })) {
+              return navigator.share({ files: [f], title: dlName });
+            }
+            window.open(blobHref, '_blank');
+          }).catch(function () {
+            window.open(blobHref, '_blank');
+          }).finally(function () {
+            setTimeout(function () { try { URL.revokeObjectURL(blobHref); } catch (e) {} }, 10000);
+          });
+          return;
+        }
+        var wasDetached = !this.isConnected;
+        this._htBypass = true;
+        if (wasDetached) {
+          this.style.display = 'none';
+          document.body.appendChild(this);
+        }
+        _nativeAnchorClick.call(this);
+        var selfEl = this;
+        setTimeout(function () {
+          if (wasDetached) { try { document.body.removeChild(selfEl); } catch (e) {} }
+          try { URL.revokeObjectURL(blobHref); } catch (e) {}
+        }, 4500);
         return;
       }
     } catch (e) {}
@@ -540,18 +574,27 @@
         if (tEl) tEl.textContent = (lbl && lbl.length < 36) ? ('ورود به ' + lbl + '...') : 'در حال انتقال...';
         syncThemeToSW(resolveEffectiveTheme(getSessionPref()));
         curtain.classList.add('active');
+        clearTimeout(window._htCurtainFailSafe);
+        window._htCurtainFailSafe = setTimeout(function () { curtain.classList.remove('active'); }, 3500);
         setTimeout(function () { location.href = dest.href; }, 75);
       } catch (err) {}
     });
 
-    window.addEventListener('pageshow', function () {
+    var hideCurtain = function () {
+      clearTimeout(window._htCurtainFailSafe);
       curtain.classList.remove('active');
+    };
+    window.addEventListener('pageshow', hideCurtain);
+    window.addEventListener('pagehide', hideCurtain);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') hideCurtain();
     });
   }
 
   function onDomReady() {
     injectThemeSwitcher();
     initGlobalTransitions();
+    applyClarityPrivacyMasks();
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (a) syncThemeToSW(resolveEffectiveTheme(getSessionPref()));
@@ -566,13 +609,23 @@
 
   // ==================== 6. GLOBAL KEYBOARD SHORTCUT (Alt + H -> Home) ====================
   document.addEventListener('keydown', function (e) {
-    if (e.altKey && (e.key === 'h' || e.key === 'H')) {
+    if (e.altKey && !e.ctrlKey && !e.metaKey && (e.code === 'KeyH' || e.key === 'h' || e.key === 'H')) {
+      if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
       if (location.pathname !== '/' && location.pathname !== '/index.html') {
         e.preventDefault();
         location.href = '/';
       }
     }
   });
+
+  // ==================== 6B. PRIVACY MASKING FOR MICROSOFT CLARITY ON SENSITIVE TOOLS ====================
+  function applyClarityPrivacyMasks() {
+    var seg = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
+    if (['health', 'bank', 'factor', 'kar', 'dong'].indexOf(seg) !== -1) {
+      var mainEl = document.querySelector('main');
+      if (mainEl) mainEl.setAttribute('data-clarity-mask', 'true');
+    }
+  }
 
   // ==================== 7. MICROSOFT CLARITY ANALYTICS (ALL 13 PAGES) ====================
   if (location.protocol === 'https:') {
