@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v7.3)
+   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v8.0)
    Themes:
      1) dark  — شب کهکشانی (Vivid Obsidian — Crisp Contrast on Android & Desktop)
      2) light — سفید ابریشمی (Porcelain Silk — Smart High-Contrast Jewel Palette)
@@ -385,9 +385,9 @@ html[data-theme="light"] .hero-deck {
 }
 
 /* Light Inner Panels, Sub-cards, Tab Navbars & Details (Excludes Yalda, Sayadi, Fullscreen, Logo Mark) */
-html[data-theme="light"] [class*="bg-slate-950"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet):not(.sayadi-sheet *):not([id="fsOverlay"]):not([id="fsOverlay"] *):not([id^="fsMode-"] *):not([id="birthMoonCanvas"]):not([class*="rounded-[10"]),
-html[data-theme="light"] [class*="bg-slate-900"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *):not([id^="fsMode-"] *),
-html[data-theme="light"] [class*="bg-slate-800"]:not(.yalda-stage *):not([id="fsOverlay"] *),
+html[data-theme="light"] [class*="bg-slate-950"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet):not(.sayadi-sheet *):not([id="birthMoonCanvas"]):not([class*="rounded-[10"]),
+html[data-theme="light"] [class*="bg-slate-900"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class*="bg-slate-800"]:not(.yalda-stage *),
 html[data-theme="light"] [class*="bg-[#0B1222]"],
 html[data-theme="light"] [class*="bg-[#0B1120]"],
 html[data-theme="light"] [class*="bg-[#091020]"],
@@ -432,7 +432,7 @@ html[data-theme="light"] kbd {
   border-color: #CBD5E1 !important;
   color: #1E293B !important;
 }
-html[data-theme="light"] .flip-tile:not([id="fsOverlay"] *) {
+html[data-theme="light"] .flip-tile {
   background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 49.4%, #CBD5E1 50%, #F1F5F9 50.6%, #E2E8F0 100%) !important;
   border-color: rgba(15, 23, 42, 0.14) !important;
   color: #0B1221 !important;
@@ -452,18 +452,18 @@ html[data-theme="light"] #htGlobalCurtain .ht-c-text {
 }
 
 /* Light Subtle Pill / Button Surfaces (Zero ID-Specificity Inflation!) */
-html[data-theme="light"] [class*="bg-white/"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *):not([id^="fsMode-"] *),
+html[data-theme="light"] [class*="bg-white/"]:not(.yalda-stage *):not(.sayadi-sheet *),
 html[data-theme="light"] .mini-link {
   background-color: rgba(15, 23, 42, 0.055) !important;
   border-color: rgba(15, 23, 42, 0.12) !important;
 }
-html[data-theme="light"] [class*="bg-white/"]:hover:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *):not([class*="hover:bg-white"]),
+html[data-theme="light"] [class*="bg-white/"]:hover:not(.yalda-stage *):not(.sayadi-sheet *):not([class*="hover:bg-white"]),
 html[data-theme="light"] .mini-link:hover {
   background-color: rgba(15, 23, 42, 0.115) !important;
   border-color: rgba(15, 23, 42, 0.22) !important;
   color: #0B1221 !important;
 }
-html[data-theme="light"] [class*="border-white/"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
+html[data-theme="light"] [class*="border-white/"]:not(.yalda-stage *):not(.sayadi-sheet *) {
   border-color: rgba(15, 23, 42, 0.11) !important;
 }
 
@@ -552,20 +552,20 @@ html[data-theme="light"] .wm-color-btn.bg-white {
 
 
 /* SMART HIGH-CONTRAST TEXT MAPPING FOR LIGHT MODE (CATCHES PLAIN + /80 /90 /95 VARIANTS!) */
-html[data-theme="light"] .text-white:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *):not([id^="fsMode-"] *):not(.bg-rose-500):not(.cat-btn.active):not(.tab-btn.active):not([id="toast"]) {
+html[data-theme="light"] .text-white:not(.yalda-stage *):not(.sayadi-sheet *):not(.bg-rose-500):not(.cat-btn.active):not(.tab-btn.active):not([id="toast"]) {
   color: #0B1221 !important;
 }
-html[data-theme="light"] [class*="text-slate-100"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *),
-html[data-theme="light"] [class*="text-slate-200"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
+html[data-theme="light"] [class*="text-slate-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class*="text-slate-200"]:not(.yalda-stage *):not(.sayadi-sheet *) {
   color: #1E293B !important;
 }
-html[data-theme="light"] [class*="text-slate-300"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
+html[data-theme="light"] [class*="text-slate-300"]:not(.yalda-stage *):not(.sayadi-sheet *) {
   color: #334155 !important;
 }
-html[data-theme="light"] [class~="text-slate-400"]:not(:hover):not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
+html[data-theme="light"] [class~="text-slate-400"]:not(:hover):not(.yalda-stage *):not(.sayadi-sheet *) {
   color: #475569 !important;
 }
-html[data-theme="light"] [class*="text-slate-500"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
+html[data-theme="light"] [class*="text-slate-500"]:not(.yalda-stage *):not(.sayadi-sheet *) {
   color: #64748B !important;
 }
 
@@ -680,8 +680,8 @@ html[data-theme="light"] .ht-btn-solid-white * {
   color: #FFFFFF !important;
 }
 /* Fix Dark-Gradient Cards (e.g. Dong Guest Bank Card from-slate-900 to-slate-950) in Light Mode! */
-html[data-theme="light"] [class*="from-slate-900"]:not(.yalda-stage *):not([id="fsOverlay"] *),
-html[data-theme="light"] [class*="from-slate-950"]:not(.yalda-stage *):not([id="fsOverlay"] *) {
+html[data-theme="light"] [class*="from-slate-900"]:not(.yalda-stage *),
+html[data-theme="light"] [class*="from-slate-950"]:not(.yalda-stage *) {
   background: linear-gradient(135deg, #FFFFFF 0%, #EAF1FB 100%) !important;
   border-color: rgba(217, 119, 6, 0.42) !important;
   box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.14) !important;
@@ -817,8 +817,8 @@ html[data-theme="glass"] .time-card:hover {
 }
 
 /* Smoked Transparent Glass Inner Panels, Hero Tiles, Tab Bars & FAQ Accordions */
-html[data-theme="glass"] [class*="bg-slate-950"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *):not([class*="rounded-[10"]),
-html[data-theme="glass"] [class*="bg-slate-900"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *),
+html[data-theme="glass"] [class*="bg-slate-950"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet *):not([class*="rounded-[10"]),
+html[data-theme="glass"] [class*="bg-slate-900"]:not(.yalda-stage *):not(.sayadi-sheet *),
 html[data-theme="glass"] [class*="bg-[#0B1222]"],
 html[data-theme="glass"] [class*="bg-[#0B1120]"],
 html[data-theme="glass"] [class*="bg-[#091020]"],
@@ -875,7 +875,7 @@ html[data-theme="glass"] [id$="Modal"] > div {
   box-shadow: 0 30px 70px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
 }
 
-html[data-theme="glass"] .flip-tile:not([id="fsOverlay"] *) {
+html[data-theme="glass"] .flip-tile {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 49.4%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.08) 50.6%, rgba(255, 255, 255, 0.04) 100%) !important;
   border-color: rgba(255, 255, 255, 0.24) !important;
   backdrop-filter: blur(18px);
@@ -1326,4 +1326,54 @@ details[open] {
 html[data-theme="light"] details[open] {
   border-color: rgba(5, 150, 105, 0.38) !important;
   box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.14);
+}
+
+
+/* ==========================================================================
+   V8.0: 3-THEME INTELLIGENT FULLSCREEN STUDIO (#deskClockOverlay)
+   Matches Dark, Porcelain Light & Crystal Glass seamlessly with 100% contrast!
+   ========================================================================== */
+html[data-theme="light"] #deskClockOverlay {
+  background: linear-gradient(155deg, #F8FAFF 0%, #EEF4FC 55%, #E6F0FA 100%) !important;
+  color: #0B1221 !important;
+}
+html[data-theme="light"] #deskClockOverlay .fs-floating-dock {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.18) !important;
+}
+html[data-theme="light"] #deskClockOverlay .fs-floating-dock button:not([class*="from-sky-400"]):not([class*="bg-rose-500"]) {
+  color: #1E293B !important;
+}
+html[data-theme="light"] #deskClockOverlay .fs-floating-dock button[class*="bg-rose-500"] {
+  background: rgba(244, 63, 94, 0.14) !important;
+  color: #BE123C !important;
+}
+html[data-theme="light"] #deskClockOverlay .flip-tile {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 49.4%, #CBD5E1 50%, #F1F5F9 50.6%, #E8EFF8 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.16), inset 0 1px 0 #FFFFFF !important;
+  color: #0B1221 !important;
+}
+html[data-theme="light"] #deskClockOverlay .fs-city-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 8px 22px -10px rgba(15, 23, 42, 0.12) !important;
+}
+html[data-theme="light"] #deskClockOverlay .fs-city-card .text-white {
+  color: #0B1221 !important;
+}
+
+/* Glass Theme Fullscreen Studio */
+html[data-theme="glass"] #deskClockOverlay {
+  background:
+    radial-gradient(ellipse 64% 48% at 16% 12%, rgba(16, 185, 129, 0.24), transparent 60%),
+    radial-gradient(ellipse 64% 48% at 84% 84%, rgba(56, 189, 248, 0.26), transparent 60%),
+    linear-gradient(160deg, #060A16 0%, #0C1732 55%, #071324 100%) !important;
+}
+html[data-theme="glass"] #deskClockOverlay .fs-city-card {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
 }
