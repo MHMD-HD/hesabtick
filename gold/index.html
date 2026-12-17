@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>محاسبه‌گر دقیق قیمت طلا، اجرت، فروش ۷۴۰، حباب سکه و تبدیل مظنه | حساب‌تیک</title>
-  <meta name="description" content="محاسبه آنلاین و قانونی قیمت خرید طلا با مالیات ۱۰٪ (فقط روی اجرت و سود)، راستی‌آزمایی قیمت طلافروش و سایت، محاسبه فروش طلا با عیار ۷۴۰، حباب‌سنج سکه بانکی و پارسیان و تبدیل دوطرفه مظنه به گرم ۱۸ عیار با خروجی کارت عکس PNG." />
-  <meta name="keywords" content="محاسبه قیمت طلا, فرمول محاسبه طلا, مالیات طلا ۱۰ درصد, فروش طلا عیار ۷۴۰, محاسبه حباب سکه, حباب سکه پارسیان, تبدیل مظنه به گرم ۱۸ عیار, تبدیل سوت به گرم, راستی آزمایی فاکتور طلا, حساب تیک" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
+  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');}catch(x){}})();</script>
+  <title>محاسبه قیمت طلا، اجرت و حباب سکه آنلاین | حساب‌تیک</title>
+  <meta name="description" content="محاسبه دقیق قیمت خرید و فروش طلای ۱۸ عیار با اجرت، سود و مالیات، محاسبه حباب سکه امامی و تبدیل مثقال و مظنه به گرم؛ رایگان و آنی در حساب‌تیک." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/gold/" />
   <meta name="theme-color" content="#050811" />
@@ -15,6 +19,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -26,13 +31,16 @@
   <meta property="og:description" content="سریع، دقیق و بدون ثبت‌نام؛ محاسبه قانونی خرید طلا (مالیات ۱۰٪ روی اجرت و سود)، فروش با عیار ۷۴۰، حباب سکه و تبدیل مظنه به گرم با دانلود کارت عکس." />
   <meta property="og:url" content="https://hesabtick.ir/gold/" />
   <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="محاسبه قیمت طلا، اجرت و حباب سکه آنلاین | حساب‌تیک" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="محاسبه قیمت طلا، اجرت و حباب سکه آنلاین | حساب‌تیک" />
+  <meta name="twitter:description" content="محاسبه دقیق قیمت خرید و فروش طلای ۱۸ عیار با اجرت، سود و مالیات، محاسبه حباب سکه امامی و تبدیل مثقال و مظنه به گرم؛ رایگان و آنی در حساب‌تیک." />
+  <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS (No custom color named "base"!) -->
+<!-- Tailwind CSS (No custom color named "base"!) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -116,7 +124,7 @@
         radial-gradient(circle at 86% 12%, rgba(6, 182, 212, 0.10), transparent 34%),
         radial-gradient(circle at 50% 94%, rgba(245, 158, 11, 0.06), transparent 42%);
       color: #F8FAFC;
-      min-height: 100vh;
+      min-height: 100vh; min-height: 100dvh;
       overflow-x: clip;
     }
 
@@ -818,6 +826,12 @@
           </div>
         </div>
         <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/gold</bdi>) — محاسبه‌گر دقیق طلا، سکه و مظنه</div>
+      
+        <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+          <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">🤖 پشتیبانی و پیشنهاد ابزار در تلگرام (@HesabTickBot)</a>
+          <span class="text-slate-600">•</span>
+          <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi text-emerald-300 hover:underline">info@hesabtick.ir</a>
+        </div>
       </footer>
     </div>
   </main>
@@ -837,7 +851,7 @@
     function parseMoney(val) { const c = toEnDigits(val).replace(/[^\d]/g, ''); return c ? parseInt(c, 10) : 0; }
     function parseDecimal(val) { const c = toEnDigits(val).replace(/[^0-9.]/g, ''); const p = c.split('.'); const n = parseFloat(p.length > 1 ? p[0] + '.' + p.slice(1).join('') : c); return isNaN(n) ? 0 : n; }
     function syncInputDir(el) { el.dir = el.value.trim().length > 0 ? 'ltr' : 'rtl'; }
-    function handleMoneyInput(el, cb) { const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; syncInputDir(el); if (cb) cb(); }
+    function handleMoneyInput(el, cb) { if (String(el.value || '').includes('-')) showToast('مبلغ نمی‌تواند منفی باشد'); const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; syncInputDir(el); if (cb) cb(); }
     function handleDecimalInput(el, cb) { let s = toEnDigits(el.value).replace(/[^0-9.]/g, ''); const i = s.indexOf('.'); if (i !== -1) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, ''); el.value = s; syncInputDir(el); if (cb) cb(); }
     function numToPersianWords(n) {
       n = Math.round(Math.abs(n || 0)); if (n === 0 || n >= 1e15) return '';
