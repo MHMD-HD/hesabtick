@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>تایم‌تیک | ساعت دقیق ایران، کره زمین و نقشه شب و روز، سشن‌های فارکس و بورس ۱۴۰۵ | حساب‌تیک</title>
-  <meta name="description" content="ساعت دقیق ایران مستقل از VPN، کره زمین سه‌بعدی و نقشه مسطح زنده شب و روز با نور شهرها، نمایشگر تمام‌صفحه شرکتی و مانیتور تریدینگ (۴ مدل لوکس: شرکتی، کره/نقشه، فارکس Pro و بورس ایران)، تنظیم خودکار DST فارکس، ساعت رسمی بورس و صندوق طلا ۱۴۰۵، آلارم صوتی، پومودورو و کرنومتر." />
-  <meta name="keywords" content="ساعت دقیق ایران, ساعت به وقت تهران, کره زمین زنده شب و روز, نقشه شب و روز جهان, ساعت تمام صفحه شرکتی, ساعت سشن های فارکس به وقت ایران, همپوشانی لندن و نیویورک, ساعت معاملات بورس 1405, ساعت معاملات صندوق طلا, ساعت معاملات صندوق درآمد ثابت, ساعت جهانی آنلاین, آلارم آنلاین با نوتیفیکیشن, کرنومتر, پومودورو, حساب تیک" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
+  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');}catch(x){}})();</script>
+  <title>تایم‌تیک | ساعت ایران، جهان، سشن فارکس و بورس | حساب‌تیک</title>
+  <meta name="description" content="ساعت دقیق ایران و جهان، وضعیت زنده سشن‌های فارکس (لندن، نیویورک، توکیو) و بورس تهران همراه با آلارم، کرنومتر و استودیو ساعت تمام‌صفحه در حساب‌تیک." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/time/" />
   <meta name="theme-color" content="#050811" />
@@ -15,6 +19,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -26,13 +31,16 @@
   <meta property="og:description" content="ساعت دقیق ایران مستقل از VPN، نمایشگر تمام‌صفحه ۴ حالته مناسب مانیتور شرکت‌ها و تریدرها، کره زمین سه‌بعدی و نقشه شب و روز، فارکس DST و بورس ۱۴۰۵." />
   <meta property="og:url" content="https://hesabtick.ir/time/" />
   <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="تایم‌تیک | ساعت ایران، جهان، سشن فارکس و بورس | حساب‌تیک" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="تایم‌تیک | ساعت ایران، جهان، سشن فارکس و بورس | حساب‌تیک" />
+  <meta name="twitter:description" content="ساعت دقیق ایران و جهان، وضعیت زنده سشن‌های فارکس (لندن، نیویورک، توکیو) و بورس تهران همراه با آلارم، کرنومتر و استودیو ساعت تمام‌صفحه در حساب‌تیک." />
+  <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS (No custom color named "base"!) -->
+<!-- Tailwind CSS (No custom color named "base"!) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -107,7 +115,7 @@
         radial-gradient(circle at 86% 10%, rgba(16, 185, 129, 0.12), transparent 34%),
         radial-gradient(circle at 50% 94%, rgba(139, 92, 246, 0.08), transparent 42%);
       color: #F8FAFC;
-      min-height: 100vh;
+      min-height: 100vh; min-height: 100dvh;
       overflow-x: clip;
     }
 
@@ -610,7 +618,7 @@
 
           <div class="time-card rounded-3xl p-5 sm:p-6 space-y-4">
             <div class="flex items-center gap-2 pb-2.5 border-b border-white/10"><span class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sm">⏱️</span><h2 class="text-[15px] font-black text-white">کرنومتر دقیق (ثبت دور / Lap)</h2></div>
-            <div class="text-center p-4 rounded-2xl bg-slate-950/90 border border-white/10"><div id="swDisplay" dir="ltr" class="num-bidi text-4xl font-black text-sky-300 tracking-wider">00:00.<span class="text-2xl text-slate-400">00</span></div></div>
+            <div class="text-center p-4 rounded-2xl bg-slate-950/90 border border-white/10"><div id="swDisplay" dir="ltr" class="num-bidi text-4xl font-black text-sky-300 tracking-wider"><span id="swMain">00:00.</span><span id="swCs" class="text-2xl text-slate-400">00</span></div></div>
             <div class="grid grid-cols-3 gap-2"><button id="swStartBtn" type="button" onclick="toggleStopwatch()" class="py-2.5 rounded-xl bg-sky-400 text-slate-950 font-black text-xs transition">شروع ▶</button><button type="button" onclick="recordSwLap()" class="py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-white font-bold text-xs transition">ثبت دور 🚩</button><button type="button" onclick="resetStopwatch()" class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 font-bold text-xs transition">پاک ↺</button></div>
             <div id="swLapsList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
           </div>
@@ -675,6 +683,12 @@
           </div>
         </div>
         <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/time</bdi>) — تایم‌تیک</div>
+      
+        <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+          <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">🤖 پشتیبانی و پیشنهاد ابزار در تلگرام (@HesabTickBot)</a>
+          <span class="text-slate-600">•</span>
+          <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi text-emerald-300 hover:underline">info@hesabtick.ir</a>
+        </div>
       </footer>
     </div>
   </main>
@@ -923,7 +937,7 @@
         const bw = ctx.measureText(txt).width + 14, bh = 22, bx = Math.max(6, Math.min(W - bw - 6, x - bw / 2)), by = Math.max(6, y - bh - 8);
         ctx.save();
         ctx.fillStyle = c.highlight ? 'rgba(6, 78, 59, 0.94)' : 'rgba(9, 15, 30, 0.88)';
-        ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 6); ctx.fill();
+        ctx.beginPath(); safeRoundRect(ctx, bx, by, bw, bh, 6); ctx.fill();
         ctx.strokeStyle = c.highlight ? 'rgba(52,211,153,0.85)' : 'rgba(255,255,255,0.2)'; ctx.lineWidth = 1; ctx.stroke();
         ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#F8FAFC';
         ctx.fillText(txt, bx + bw / 2, by + bh / 2 + 1);
@@ -987,22 +1001,47 @@
         const txt = `${c.name} ${hhmm}`;
         ctx.font = c.highlight ? '900 13px Vazirmatn, Tahoma' : '700 11.5px Vazirmatn, Tahoma';
         const bw = ctx.measureText(txt).width + 16, bh = 23, bx = sx - bw / 2, by = sy - bh - 9;
-        ctx.save(); ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 7); ctx.fillStyle = c.highlight ? 'rgba(6, 78, 59, 0.94)' : 'rgba(11, 18, 34, 0.88)'; ctx.fill();
+        ctx.save(); ctx.beginPath(); safeRoundRect(ctx, bx, by, bw, bh, 7); ctx.fillStyle = c.highlight ? 'rgba(6, 78, 59, 0.94)' : 'rgba(11, 18, 34, 0.88)'; ctx.fill();
         ctx.strokeStyle = c.highlight ? 'rgba(52, 211, 153, 0.85)' : 'rgba(255, 255, 255, 0.18)'; ctx.lineWidth = 1; ctx.stroke();
         ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = c.highlight ? '#ECFDF5' : '#F1F5F9'; ctx.fillText(txt, bx + bw / 2, by + bh / 2 + 1);
         ctx.restore();
       });
     }
 
-    function animateVisuals() {
-      if (globeAutoSpin && !globeDragging) globeRotLon = (globeRotLon + 0.14) % 360;
-      const now = new Date();
-      const fsOpen = !document.getElementById('deskClockOverlay').classList.contains('hidden');
-      if (!fsOpen && currentTab === 'overview' && ovVisualMode === 'globe') draw3DEarthGlobe('mainGlobeCanvas', now);
-      if (fsOpen && currentFsMode === 'world' && fsWorldVisual === 'globe') draw3DEarthGlobe('fsGlobeCanvas', now);
-      if (fsOpen && currentFsMode === 'office') drawSwissAnalogClock(now);
-      requestAnimationFrame(animateVisuals);
+    function safeRoundRect(ctx, x, y, w, h, r) {
+      if (typeof ctx.roundRect === 'function') { ctx.roundRect(x, y, w, h, r); return; }
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
     }
+    let visualRafId = null;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function animateVisuals() {
+      visualRafId = null;
+      if (document.hidden) return;
+      try {
+        if (globeAutoSpin && !globeDragging && !prefersReducedMotion) globeRotLon = (globeRotLon + 0.14) % 360;
+        const now = new Date();
+        const fsOpen = !document.getElementById('deskClockOverlay').classList.contains('hidden');
+        if (!fsOpen && currentTab === 'overview' && ovVisualMode === 'globe') draw3DEarthGlobe('mainGlobeCanvas', now);
+        if (fsOpen && currentFsMode === 'world' && fsWorldVisual === 'globe') draw3DEarthGlobe('fsGlobeCanvas', now);
+        if (fsOpen && currentFsMode === 'office') drawSwissAnalogClock(now);
+      } catch (e) {}
+      if (!prefersReducedMotion) visualRafId = requestAnimationFrame(animateVisuals);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        if (!visualRafId) animateVisuals();
+        try { checkAlarms(getTzParts(new Date(), 'Asia/Tehran')); } catch (e) {}
+      } else if (visualRafId) {
+        cancelAnimationFrame(visualRafId);
+        visualRafId = null;
+      }
+    });
 
     // ==================== 2. IRAN CAPITAL MARKETS (1405 VERIFIED) ====================
     const IRAN_MARKETS_1405 = [
@@ -1201,7 +1240,24 @@
     function toggleAlarmEnable(idx) { if (alarms[idx]) { alarms[idx].enabled = !alarms[idx].enabled; saveAlarms(); renderAlarms(); } }
     function removeAlarm(idx) { alarms.splice(idx, 1); saveAlarms(); renderAlarms(); }
     function renderAlarms() { const w = document.getElementById('alarmsList'); w.innerHTML = !alarms.length ? `<div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 text-xs text-slate-400 text-center">هنوز آلارمی ثبت نشده است.</div>` : alarms.map((a, idx) => `<div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-950/85 border ${a.enabled ? 'border-amber-400/35' : 'border-white/10 opacity-60'} text-xs"><div class="flex items-center gap-3 min-w-0"><span dir="ltr" class="num-bidi text-[16px] font-black text-amber-300 shrink-0">${a.time}</span><span class="font-bold text-white truncate">${esc(a.label)}</span></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="toggleAlarmEnable(${idx})" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold ${a.enabled ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-slate-400'}">${a.enabled ? 'روشن' : 'خاموش'}</button><button type="button" onclick="removeAlarm(${idx})" class="px-2 py-1 rounded-lg text-rose-300 hover:bg-rose-500/20 font-bold">✕</button></div></div>`).join(''); }
-    function checkAlarms(t) { const hhmm = `${pad2(t.hour)}:${pad2(t.minute)}`, key = `${t.year}-${t.month}-${t.day}-${hhmm}`; if (key === lastTriggeredMinKey || t.second > 3) return; const hit = alarms.find(a => a.enabled && a.time === hhmm); if (hit) { lastTriggeredMinKey = key; startRingingAlarm(`${hit.label} (${toFaDigits(hit.time)})`); } }
+    function checkAlarms(t) {
+      const nowMins = t.hour * 60 + t.minute;
+      for (const a of alarms) {
+        if (!a.enabled || !a.time) continue;
+        const parts = String(a.time).split(':');
+        const ah = parseInt(parts[0], 10), am = parseInt(parts[1], 10);
+        if (isNaN(ah) || isNaN(am)) continue;
+        const alarmMins = ah * 60 + am;
+        const diffMins = nowMins - alarmMins;
+        if (diffMins >= 0 && diffMins <= 1) {
+          const key = `${t.year}-${t.month}-${t.day}-${a.time}`;
+          if (key === lastTriggeredMinKey) continue;
+          lastTriggeredMinKey = key;
+          startRingingAlarm(`${a.label} (${toFaDigits(a.time)})`);
+          break;
+        }
+      }
+    }
 
     let timerTotalSec = 1500, timerRemSec = 1500, timerRunning = false, timerInt = null;
     function setTimerPreset(mins, lbl) { clearInterval(timerInt); timerRunning = false; timerTotalSec = mins * 60; timerRemSec = timerTotalSec; document.getElementById('timerModeLbl').textContent = lbl; document.getElementById('timerStartBtn').textContent = 'شروع تایمر ▶'; renderTimerDisplay(); }
@@ -1212,10 +1268,23 @@
 
     let swElapsedMs = 0, swLastStart = 0, swRunning = false, swRaf = null, swLaps = [];
     function fmtSw(ms) { return `${pad2(Math.floor(ms / 60000))}:${pad2(Math.floor((ms % 60000) / 1000))}.<span class="text-2xl text-slate-400">${pad2(Math.floor((ms % 1000) / 10))}</span>`; }
-    function tickStopwatch() { if (!swRunning) return; document.getElementById('swDisplay').innerHTML = fmtSw(swElapsedMs + (performance.now() - swLastStart)); swRaf = requestAnimationFrame(tickStopwatch); }
+    let _swMainEl = null, _swCsEl = null;
+    function setSwDisplayMs(ms) {
+      if (!_swMainEl) _swMainEl = document.getElementById('swMain');
+      if (!_swCsEl) _swCsEl = document.getElementById('swCs');
+      if (_swMainEl && _swCsEl) {
+        _swMainEl.textContent = `${pad2(Math.floor(ms / 60000))}:${pad2(Math.floor((ms % 60000) / 1000))}.`;
+        _swCsEl.textContent = pad2(Math.floor((ms % 1000) / 10));
+      }
+    }
+    function tickStopwatch() {
+      if (!swRunning) return;
+      setSwDisplayMs(swElapsedMs + (performance.now() - swLastStart));
+      swRaf = requestAnimationFrame(tickStopwatch);
+    }
     function toggleStopwatch() { if (swRunning) { swElapsedMs += performance.now() - swLastStart; swRunning = false; cancelAnimationFrame(swRaf); document.getElementById('swStartBtn').textContent = 'ادامه ▶'; } else { swLastStart = performance.now(); swRunning = true; document.getElementById('swStartBtn').textContent = 'توقف ⏸'; tickStopwatch(); } }
     function recordSwLap() { const cur = swRunning ? (swElapsedMs + performance.now() - swLastStart) : swElapsedMs; if (cur <= 0) return; swLaps.unshift(`${pad2(Math.floor(cur / 60000))}:${pad2(Math.floor((cur % 60000) / 1000))}.${pad2(Math.floor((cur % 1000) / 10))}`); document.getElementById('swLapsList').innerHTML = swLaps.map((l, idx) => `<div class="flex justify-between px-3 py-1.5 rounded-lg bg-slate-950/80 border border-white/5 text-xs"><span class="text-slate-400 font-bold">دور ${toFaDigits(swLaps.length - idx)}</span><b dir="ltr" class="num-bidi text-sky-300">${l}</b></div>`).join(''); }
-    function resetStopwatch() { swRunning = false; cancelAnimationFrame(swRaf); swElapsedMs = 0; swLaps = []; document.getElementById('swStartBtn').textContent = 'شروع ▶'; document.getElementById('swDisplay').innerHTML = fmtSw(0); document.getElementById('swLapsList').innerHTML = ''; }
+    function resetStopwatch() { swRunning = false; cancelAnimationFrame(swRaf); swElapsedMs = 0; swLaps = []; document.getElementById('swStartBtn').textContent = 'شروع ▶'; setSwDisplayMs(0); document.getElementById('swLapsList').innerHTML = ''; }
 
     // ==================== 6. LUXURY FULLSCREEN STUDIO CONTROLLER (AUTO-DIMMING) ====================
     let currentFsMode = 'office', showDeskSec = true, fsIdleTimer = null;
