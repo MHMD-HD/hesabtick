@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css" />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -40,23 +41,7 @@
   <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-<!-- Tailwind CSS (No custom color named "base"!) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
-          colors: {
-            obsidian: '#050811',
-            surface: '#0C1324',
-            panel: '#111A30'
-          }
-        }
-      }
-    };
-  </script>
+
 
   <!-- Structured Data: WebApplication + Breadcrumb + HowTo + FAQPage -->
   <script type="application/ld+json">
@@ -266,17 +251,17 @@
       </section>
 
       <!-- 4 EQUAL TOP-LEVEL TABS -->
-      <nav aria-label="ابزارهای محاسبه وام و خرید قسطی" class="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
-        <button id="tab-bank" type="button" onclick="switchTab('bank', true)" class="tab-btn active py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+      <nav aria-label="ابزارهای محاسبه وام و خرید قسطی" role="tablist" class="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
+        <button id="tab-bank" type="button" role="tab" aria-selected="true" aria-controls="panel-bank" onclick="switchTab('bank', true)" class="tab-btn active py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🏦</span><span>۱. وام بانکی</span>
         </button>
-        <button id="tab-subscription" type="button" onclick="switchTab('subscription', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-subscription" type="button" role="tab" aria-selected="false" aria-controls="panel-subscription" onclick="switchTab('subscription', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>💳</span><span>۲. وام اشتراک‌دار</span>
         </button>
-        <button id="tab-bnpl" type="button" onclick="switchTab('bnpl', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-bnpl" type="button" role="tab" aria-selected="false" aria-controls="panel-bnpl" onclick="switchTab('bnpl', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>⚡</span><span>۳. خرید اعتباری (BNPL)</span>
         </button>
-        <button id="tab-cash-vs-installment" type="button" onclick="switchTab('cash-vs-installment', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-cash-vs-installment" type="button" role="tab" aria-selected="false" aria-controls="panel-cash-vs-installment" onclick="switchTab('cash-vs-installment', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>⚖️</span><span>۴. مقایسه نقدی و چکی</span>
         </button>
       </nav>
@@ -416,7 +401,7 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" onclick="downloadReportPng('bank')" class="py-2.5 px-3 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 text-slate-950 font-black text-xs transition">دانلود کارت عکس 📸</button>
+              <button id="bPngBtn" type="button" onclick="downloadReportPng('bank')" disabled class="disabled:opacity-40 disabled:cursor-not-allowed py-2.5 px-3 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 text-slate-950 font-black text-xs transition">دانلود کارت عکس 📸</button>
               <button type="button" onclick="exportScheduleCsv('bank')" class="py-2.5 px-3 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-white font-bold text-xs transition">خروجی اکسل (CSV) 📊</button>
             </div>
           </div>
@@ -606,7 +591,7 @@
               <div class="flex justify-between p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">نسبت کل هزینه به خالص دریافتی:</span><b id="pCostRatio" class="text-amber-300">۰٪</b></div>
             </div>
 
-            <button type="button" onclick="downloadReportPng('subscription')" class="w-full py-3 rounded-xl bg-gradient-to-l from-amber-400 to-emerald-400 text-slate-950 font-black text-xs transition">
+            <button id="pPngBtn" type="button" onclick="downloadReportPng('subscription')" disabled class="disabled:opacity-40 disabled:cursor-not-allowed w-full py-3 rounded-xl bg-gradient-to-l from-amber-400 to-emerald-400 text-slate-950 font-black text-xs transition">
               دانلود کارت عکس آنالیز وام 📸
             </button>
           </div>
@@ -838,7 +823,7 @@
             <div class="flex justify-between p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">ارزش واقعی اقساط به پول امروز (NPV):</span><b id="cNpvOut" class="text-emerald-300">۰ تومان</b></div>
           </div>
 
-          <button type="button" onclick="downloadReportPng('cash-vs-installment')" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 text-slate-950 font-black text-xs transition">
+          <button id="cPngBtn" type="button" onclick="downloadReportPng('cash-vs-installment')" disabled class="disabled:opacity-40 disabled:cursor-not-allowed w-full py-2.5 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 text-slate-950 font-black text-xs transition">
             دانلود کارت مقایسه نقدی و چکی 📸
           </button>
         </div>
@@ -993,7 +978,7 @@
       // sumCF < 0 => positive IRR (cost of borrowing); sumCF > 0 => negative IRR (subsidized / discount below cash price!)
       if (sumCF > 0) {
         // Adaptive negative bracket search: require a genuine finite sign change; never return bogus -0.99!
-        const probes = [-0.02, -0.05, -0.1, -0.2, -0.35, -0.5, -0.7, -0.85, -0.95, -0.985];
+        const probes = [-0.01, -0.03, -0.07, -0.15, -0.3, -0.5, -0.7, -0.85, -0.95, -0.985, -0.992, -0.997, -0.999, -0.9998];
         let lo = null, hi = 0.0;
         for (const p of probes) {
           const val = npv(p);
@@ -1002,13 +987,15 @@
           hi = p;
         }
         if (lo === null) return null;
-        for (let i = 0; i < 90; i++) {
+        for (let i = 0; i < 100; i++) {
           const mid = (lo + hi) / 2;
           const v = npv(mid);
           if (!Number.isFinite(v)) return null;
+          if (Math.abs(v) < 1e-6 || (hi - lo) < 1e-9) return mid;
           if (v < 0) lo = mid; else hi = mid;
         }
-        return (lo + hi) / 2;
+        const root = (lo + hi) / 2;
+        return Number.isFinite(npv(root)) ? root : null;
       }
       let lo = 0.0, hi = 2.0;
       while (npv(hi) < 0 && hi < 20) hi *= 2;
@@ -1073,7 +1060,7 @@
         document.getElementById('bEffRate').textContent = '۰٪';
         document.getElementById('bPctPrincipal').textContent = '۰٪'; document.getElementById('bPctCost').textContent = '۰٪';
         document.getElementById('bBarPrincipal').style.width = '0%'; document.getElementById('bBarCost').style.width = '0%';
-        lastBankState = null; renderBankTable(); return;
+        lastBankState = null; const _bp=document.getElementById('bPngBtn'); if(_bp)_bp.disabled=true; renderBankTable(); return;
       }
 
       const schedule = [];
@@ -1134,6 +1121,7 @@
       const denom = Math.max(1, P + totalInterest + upfront), pctP = Math.round((P / denom) * 100);
       document.getElementById('bPctPrincipal').textContent = toFaDigits(pctP) + '٪'; document.getElementById('bPctCost').textContent = toFaDigits(100 - pctP) + '٪';
       document.getElementById('bBarPrincipal').style.width = pctP + '%'; document.getElementById('bBarCost').style.width = (100 - pctP) + '%';
+      const _bp2=document.getElementById('bPngBtn'); if(_bp2)_bp2.disabled=false;
       lastBankState = { P, R, n, method, upfront, blocked, netReceived, firstMonthly, totalInterest, totalWithUpfront, effApr, schedule };
       renderBankTable();
     }
@@ -1173,7 +1161,7 @@
         ['pNetBuyingPower', 'pTotalInst', 'pTotalRealCost'].forEach(id => document.getElementById(id).textContent = '۰ تومان');
         document.getElementById('pCostRatio').textContent = '۰٪'; ['pBarNet', 'pBarBankInt', 'pBarSub'].forEach(id => document.getElementById(id).style.width = '0%');
         const vBox = document.getElementById('pVerdictBox'); vBox.className = 'p-3.5 rounded-2xl border bg-slate-950/80 border-white/10 text-slate-300 text-xs leading-relaxed font-bold text-center';
-        vBox.textContent = 'مبلغ اعتبار و هزینه اشتراک را وارد کنید تا نرخ سود واقعی محاسبه شود.'; lastPlatformState = null; return;
+        vBox.textContent = 'مبلغ اعتبار و هزینه اشتراک را وارد کنید تا نرخ سود واقعی محاسبه شود.'; lastPlatformState = null; const _pp=document.getElementById('pPngBtn'); if(_pp)_pp.disabled=true; return;
       }
 
       document.getElementById('pSubPctHint').textContent = subFee > 0 ? `معادل ${fmtPctRaw((subFee / P) * 100, 1)} از مبلغ کل وام` : '';
@@ -1200,6 +1188,7 @@
       else if (realApr <= bench - 3) { vBox.className = 'p-3.5 rounded-2xl border bg-emerald-500/15 border-emerald-400/40 text-emerald-200 text-xs leading-relaxed font-bold'; vBox.innerHTML = `✅ <b>به‌صرفه است!</b> نرخ سود واقعی (${fmtPctRaw(realApr, 1)}) از نرخ جایگزین شما (${toFaDigits(bench)}٪) کمتر است.`; }
       else if (realApr <= bench + 8) { vBox.className = 'p-3.5 rounded-2xl border bg-amber-500/15 border-amber-400/40 text-amber-100 text-xs leading-relaxed font-bold'; vBox.innerHTML = `⚖️ <b>لبِ مرز!</b> نرخ سود واقعی (${fmtPctRaw(realApr, 1)}) نزدیک نرخ جایگزین (${toFaDigits(bench)}٪) است.`; }
       else { vBox.className = 'p-3.5 rounded-2xl border bg-rose-500/15 border-rose-400/40 text-rose-200 text-xs leading-relaxed font-bold'; vBox.innerHTML = `⚠️ <b>هزینه واقعی بالاست!</b> با احتساب اشتراک، سود مؤثر شما ${fmtPctRaw(realApr, 1)} شده که از نرخ جایگزین (${toFaDigits(bench)}٪) بالاتر است.`; }
+      const _pp2=document.getElementById('pPngBtn'); if(_pp2)_pp2.disabled=false;
       lastPlatformState = { platformName: platName, P, subFee, extraFee, markup, R, n, monthly, totalInst, bankInterest, netPower, totalRealCost, realApr, realEar };
     }
 
@@ -1302,7 +1291,7 @@
         document.getElementById('cVerdictTitle').className = 'text-[16px] font-black text-slate-200'; document.getElementById('cVerdictTitle').textContent = 'آماده محاسبه';
         document.getElementById('cVerdictSub').className = 'text-xs text-slate-400 leading-relaxed'; document.getElementById('cVerdictSub').textContent = 'قیمت نقدی و مبلغ قسط/چک (یا درصد ماهانه) را وارد کنید.';
         document.getElementById('cRealMonthlyOut').textContent = '۰٪'; document.getElementById('cRealAnnualOut').textContent = '۰٪';
-        ['cTotalInstPrice', 'cDiffPrice', 'cNpvOut'].forEach(id => document.getElementById(id).textContent = '۰ تومان'); lastStoreState = null; return;
+        ['cTotalInstPrice', 'cDiffPrice', 'cNpvOut'].forEach(id => document.getElementById(id).textContent = '۰ تومان'); lastStoreState = null; const _cp=document.getElementById('cPngBtn'); if(_cp)_cp.disabled=true; return;
       }
 
       const totalInstPrice = downPay + monthlyAmt * n, diff = totalInstPrice - cashPrice;
@@ -1319,6 +1308,7 @@
       if (savingsByInst > cashPrice * 0.015) { vc.className = 'p-4 rounded-2xl border bg-emerald-500/15 border-emerald-400/40 text-center space-y-1'; vt.className = 'text-[16px] font-black text-emerald-300'; vt.textContent = '✅ خرید قسطی / چکی به‌صرفه‌تر است!'; vs.className = 'text-xs text-emerald-100 leading-relaxed'; vs.innerHTML = `با بازده ${toFaDigits(altReturn)}٪ پول شما، خرید قسطی حدود <b>${fmtTomanHtml(savingsByInst)} تومان</b> به نفع شما تمام می‌شود.`; }
       else if (savingsByInst < -cashPrice * 0.015) { vc.className = 'p-4 rounded-2xl border bg-rose-500/15 border-rose-400/40 text-center space-y-1'; vt.className = 'text-[16px] font-black text-rose-300'; vt.textContent = '💰 خرید نقدی به‌صرفه‌تر است!'; vs.className = 'text-xs text-rose-100 leading-relaxed'; vs.innerHTML = `حتی با بازده ${toFaDigits(altReturn)}٪، این شرایط قسطی حدود <b>${fmtTomanHtml(Math.abs(savingsByInst))} تومان</b> گران‌تر از خرید نقدی درمی‌آید.`; }
       else { vc.className = 'p-4 rounded-2xl border bg-amber-500/15 border-amber-400/40 text-center space-y-1'; vt.className = 'text-[16px] font-black text-amber-300'; vt.textContent = '⚖️ نقدی و قسطی تقریباً برابرند'; vs.className = 'text-xs text-amber-100 leading-relaxed'; vs.textContent = 'تفاوت اقتصادی خاصی ندارند؛ بر اساس راحتی جریان نقدینگی تصمیم بگیر.'; }
+      const _cp2=document.getElementById('cPngBtn'); if(_cp2)_cp2.disabled=false;
       lastStoreState = { cashPrice, downPay, n, monthlyAmt, totalInstPrice, diff, mIrr, aIrr, pvOfInst, altReturn, savingsByInst };
     }
 

@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css" />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -40,23 +41,7 @@
   <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-<!-- Tailwind CSS (No custom color named "base"!) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
-          colors: {
-            obsidian: '#050811',
-            surface: '#0C1324',
-            panel: '#111A30'
-          }
-        }
-      }
-    };
-  </script>
+
 
   <!-- Structured Data: WebApplication + Breadcrumb + HowTo + FAQPage -->
   <script type="application/ld+json">
@@ -412,10 +397,10 @@
       </div>
 
       <!-- 3 Main Tabs -->
-      <nav aria-label="بخش‌های دُنگ‌تیک" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
-        <button id="tab-expenses" type="button" onclick="switchTab('expenses', true)" class="tab-btn active py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5"><span>🧾</span><span>هزینه‌ها</span></button>
-        <button id="tab-members" type="button" onclick="switchTab('members', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5"><span>👥</span><span>همسفرها</span></button>
-        <button id="tab-settle" type="button" onclick="switchTab('settle', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5"><span>📸</span><span>تسویه و کارت عکس</span></button>
+      <nav aria-label="بخش‌های دُنگ‌تیک" role="tablist" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
+        <button id="tab-expenses" type="button" role="tab" aria-selected="true" aria-controls="panel-expenses" onclick="switchTab('expenses', true)" class="tab-btn active py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5"><span>🧾</span><span>هزینه‌ها</span></button>
+        <button id="tab-members" type="button" role="tab" aria-selected="false" aria-controls="panel-members" onclick="switchTab('members', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5"><span>👥</span><span>همسفرها</span></button>
+        <button id="tab-settle" type="button" role="tab" aria-selected="false" aria-controls="panel-settle" onclick="switchTab('settle', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5"><span>📸</span><span>تسویه و کارت عکس</span></button>
       </nav>
 
       <!-- TAB 1: EXPENSES -->
@@ -623,11 +608,11 @@
   </main>
 
   <!-- MODAL 1: NEW TRIP -->
-  <div id="newTripModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="newTripModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('newTripModal')" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full sm:max-w-md max-h-[92vh] overflow-y-auto glass-bar bg-[#0B1120] rounded-t-3xl sm:rounded-3xl border border-white/15 p-5 space-y-4 safe-bottom text-right">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <h3 class="text-[15px] font-black text-white">ساخت سفر جدید در دُنگ‌تیک 🎒</h3>
-        <button type="button" onclick="closeModal('newTripModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button>
+        <button type="button" aria-label="بستن پنجره" onclick="closeModal('newTripModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button>
       </div>
       <form onsubmit="submitNewTrip(event)" class="space-y-3.5">
         <div><label for="ntName" class="block text-xs font-bold text-slate-100 mb-1.5">نام سفر یا دورهمی <span class="text-rose-400">*</span></label><input id="ntName" type="text" required dir="rtl" placeholder="مثلاً: سفر کیش، ویلای شمال..." class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm text-white placeholder:text-slate-500" /></div>
@@ -655,9 +640,9 @@
   </div>
 
   <!-- MODAL 2: EDIT MEMBER -->
-  <div id="editMemberModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="editMemberModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('editMemberModal')" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full sm:max-w-sm glass-bar bg-[#0B1120] rounded-t-3xl sm:rounded-3xl border border-white/15 p-5 space-y-4 safe-bottom text-right">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3"><h3 class="text-[15px] font-black text-white">ویرایش همسفر و شماره کارت ✏️</h3><button type="button" onclick="closeModal('editMemberModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button></div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-3"><h3 class="text-[15px] font-black text-white">ویرایش همسفر و شماره کارت ✏️</h3><button type="button" aria-label="بستن پنجره" onclick="closeModal('editMemberModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button></div>
       <form onsubmit="submitEditMember(event)" class="space-y-3.5">
         <div><label for="emName" class="block text-xs font-bold text-slate-100 mb-1.5">نام همسفر <span class="text-rose-400">*</span></label><input id="emName" type="text" required dir="rtl" class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm text-white" /></div>
         <div><div class="flex justify-between mb-1.5"><label for="emCard" class="text-xs font-bold text-slate-200">شماره کارت ۱۶ رقمی (اختیاری)</label><span id="emBankLbl" class="text-[10px] font-extrabold text-amber-300"></span></div><input id="emCard" type="text" inputmode="numeric" maxlength="19" dir="ltr" placeholder="6104 33XX XXXX XXXX" oninput="onStrictCardInput(this, 'emBankLbl')" class="field-input w-full px-3 py-2.5 rounded-xl text-sm font-black text-amber-300 text-center tracking-widest placeholder:text-slate-500" /></div>
@@ -668,9 +653,9 @@
   </div>
 
   <!-- MODAL 3: ADD / EDIT EXPENSE -->
-  <div id="expenseModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="expenseModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('expenseModal')" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto glass-bar bg-[#0B1120] rounded-t-3xl sm:rounded-3xl border border-white/15 p-5 space-y-4 safe-bottom text-right">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3"><h3 id="expModalTitle" class="text-[15px] font-black text-white">ثبت هزینه جدید</h3><button type="button" onclick="closeModal('expenseModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button></div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-3"><h3 id="expModalTitle" class="text-[15px] font-black text-white">ثبت هزینه جدید</h3><button type="button" aria-label="بستن پنجره" onclick="closeModal('expenseModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button></div>
       <form onsubmit="submitExpense(event)" class="space-y-4">
         <div><label class="block text-xs font-bold text-slate-200 mb-1.5">دسته‌بندی هزینه</label><div id="expCatPicker" class="grid grid-cols-5 gap-1.5"></div></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -701,9 +686,9 @@
   </div>
 
   <!-- MODAL 4: SAFE BACKUP & RESTORE -->
-  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="backupModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('backupModal')" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full sm:max-w-md max-h-[92vh] overflow-y-auto glass-bar bg-[#0B1120] rounded-t-3xl sm:rounded-3xl border border-white/15 p-5 space-y-4 safe-bottom text-right">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3"><h3 class="text-[15px] font-black text-white">بکاپ امن و بازیابی سفر 🛡️</h3><button type="button" onclick="closeModal('backupModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button></div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-3"><h3 class="text-[15px] font-black text-white">بکاپ امن و بازیابی سفر 🛡️</h3><button type="button" aria-label="بستن پنجره" onclick="closeModal('backupModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button></div>
       <div class="space-y-3 text-xs text-slate-200">
         <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 space-y-2.5">
           <div class="font-extrabold text-emerald-300">روش ۱: لینک بکاپ شخصی (برای پیام‌های ذخیره‌شده)</div>
@@ -722,7 +707,7 @@
   </div>
 
   <!-- MODAL 5: CONFIRM DIALOG -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="confirmModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('confirmModal')" class="hidden fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm glass-bar bg-[#0B1120] rounded-3xl border border-rose-500/35 p-5 space-y-4 shadow-2xl text-right">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center text-lg shrink-0">⚠️</div>
@@ -750,8 +735,16 @@
     function handleMoneyInput(el, cb) { const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; syncInputDir(el); if (cb) cb(); }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
     function uid(p='id') { return p + '_' + Math.random().toString(36).slice(2, 9); }
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openModal(id) {
+      const el = document.getElementById(id); if (!el) return;
+      if (window.htOpenDialog) window.htOpenDialog(el, () => closeModal(id));
+      else { el.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id); if (!el) return;
+      if (window.htCloseDialog) window.htCloseDialog(el);
+      else { el.classList.add('hidden'); document.body.style.overflow = ''; }
+    }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2800); }
 
     let pendingConfirmAction = null;
@@ -1412,45 +1405,69 @@
 
     function downloadItemizedPng(trip) {
       if (!trip) return;
-      const acc = computeAccounting(trip), exps = trip.expenses, n = exps.length, hasAnyDesc = exps.some(e => e.desc);
+      const acc = computeAccounting(trip), allExps = trip.expenses, totalN = allExps.length, hasAnyDesc = allExps.some(e => e.desc);
       let cols = 1, W = 1080, rowH = hasAnyDesc ? 68 : 58, fontSize = 19.5;
-      if (n >= 25) { cols = 3; W = 1920; rowH = hasAnyDesc ? 62 : 52; fontSize = 16.5; }
-      else if (n >= 11) { cols = 2; W = 1480; rowH = hasAnyDesc ? 64 : 54; fontSize = 18; }
-      const pad = 56, innerW = W - pad * 2, gap = 16, colW = (innerW - gap * (cols - 1)) / cols, rowsPerCol = Math.max(4, Math.ceil(n / cols));
+      if (totalN >= 25) { cols = 3; W = 1920; rowH = hasAnyDesc ? 62 : 52; fontSize = 16.5; }
+      else if (totalN >= 11) { cols = 2; W = 1480; rowH = hasAnyDesc ? 64 : 54; fontSize = 18; }
+      const pad = 56, innerW = W - pad * 2, gap = 16, colW = (innerW - gap * (cols - 1)) / cols;
       const usedCats = CATS.filter(c => (acc.catTotals[c.id] || 0) > 0), stripH = usedCats.length > 0 ? 58 : 0;
-      const H = 155 + stripH + (rowsPerCol * (rowH + 10)) + 125;
-      const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d'); drawBgGradient(ctx, W, H);
-      let y = 44; ctx.direction = 'rtl'; ctx.textAlign = 'right';
-      ctx.fillStyle = '#38BDF8'; ctx.font = '800 24px Vazirmatn, Tahoma'; ctx.fillText('لیست ریز هزینه‌های سفر', W - pad, y + 28);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 40px Vazirmatn, Tahoma'; ctx.fillText(fitText(ctx, trip.name, innerW - 260), W - pad, y + 82);
-      drawTopHeaderBrand(ctx, pad, y + 16); y += 120;
 
-      if (usedCats.length > 0) {
-        drawRoundedRect(ctx, pad, y, innerW, 14, 7); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill();
-        let bx = W - pad; usedCats.forEach(cat => { const wSeg = innerW * (acc.catTotals[cat.id] / acc.grandTotal); bx -= wSeg; ctx.fillStyle = cat.color; ctx.fillRect(bx, y, Math.max(2, wSeg - 2), 14); });
-        let lx = W - pad; ctx.font = '700 15px Vazirmatn, Tahoma'; ctx.textAlign = 'right';
-        usedCats.forEach(cat => { const txt = `${cat.emoji} ${cat.label} (${toFaDigits(Math.round((acc.catTotals[cat.id] / acc.grandTotal) * 100))}٪)`; ctx.fillStyle = '#CBD5E1'; ctx.fillText(txt, lx, y + 36); lx -= (ctx.measureText(txt).width + 24); });
-        y += stripH;
-      }
+      // Enforce safe iOS Safari canvas pixel-area ceiling (< 14.5MP, well below 16.77MP hardware cap!)
+      const MAX_CANVAS_PX = 14500000;
+      const maxSafeH = Math.floor(MAX_CANVAS_PX / W);
+      const maxRowsPerCol = Math.max(8, Math.floor((maxSafeH - 280 - stripH) / (rowH + 10)));
+      const maxItemsPerPage = Math.max(cols * 8, maxRowsPerCol * cols);
+      const totalPages = Math.max(1, Math.ceil(Math.max(1, totalN) / maxItemsPerPage));
 
-      if (!n) { ctx.textAlign = 'center'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 22px Vazirmatn, Tahoma'; ctx.fillText('هنوز هزینه‌ای ثبت نشده است.', W / 2, y + 60); }
-      else {
-        const effRowsPerCol = Math.max(1, Math.ceil(n / cols));
-        exps.forEach((e, idx) => {
-          const cat = CATS.find(k => k.id === e.cat) || CATS[4], payer = trip.members.find(m => m.id === e.payerId);
-          const colIdx = Math.floor(idx / effRowsPerCol), rowIdx = idx % effRowsPerCol, rx = W - pad - colW - colIdx * (colW + gap), ry = y + rowIdx * (rowH + 10);
-          drawRoundedRect(ctx, rx, ry, colW, rowH, 14); ctx.fillStyle = rowIdx % 2 === 0 ? '#0F172A' : '#111827'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1; ctx.stroke();
-          ctx.textAlign = 'right'; ctx.fillStyle = '#F8FAFC'; ctx.font = `700 ${fontSize}px Vazirmatn, Tahoma`;
-          ctx.fillText(fitText(ctx, `${toFaDigits(idx + 1)}. ${cat.emoji} ${e.title} (${payer ? payer.name : ''})`, colW - 190), rx + colW - 18, e.desc ? ry + rowH * 0.42 : ry + rowH / 2 + 7);
-          if (e.desc) { ctx.fillStyle = '#FDE68A'; ctx.font = `500 ${Math.max(12, fontSize - 5)}px Vazirmatn, Tahoma`; ctx.fillText(fitText(ctx, `📝 ${e.desc}`, colW - 190), rx + colW - 20, ry + rowH * 0.80); }
-          ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = `800 ${fontSize}px Vazirmatn, Tahoma`; ctx.fillText(fmtTomanRaw(e.amount) + (cols === 3 ? ' ت' : ' تومان'), rx + 18, ry + rowH / 2 + 7);
-        });
+      for (let pageIdx = 0; pageIdx < totalPages; pageIdx++) {
+        const startIdx = pageIdx * maxItemsPerPage;
+        const exps = allExps.slice(startIdx, startIdx + maxItemsPerPage);
+        const n = exps.length;
+        const rowsPerCol = Math.max(4, Math.ceil(n / cols));
+        const showStrip = pageIdx === 0 && usedCats.length > 0;
+        const pageStripH = showStrip ? stripH : 0;
+        const H = 155 + pageStripH + (rowsPerCol * (rowH + 10)) + 125;
+
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const ctx = c.getContext('2d'); drawBgGradient(ctx, W, H);
+        let y = 44; ctx.direction = 'rtl'; ctx.textAlign = 'right';
+        ctx.fillStyle = '#38BDF8'; ctx.font = '800 24px Vazirmatn, Tahoma';
+        const subTitle = totalPages > 1
+          ? `لیست ریز هزینه‌های سفر (صفحه ${toFaDigits(pageIdx + 1)} از ${toFaDigits(totalPages)})`
+          : 'لیست ریز هزینه‌های سفر';
+        ctx.fillText(subTitle, W - pad, y + 28);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '900 40px Vazirmatn, Tahoma'; ctx.fillText(fitText(ctx, trip.name, innerW - 260), W - pad, y + 82);
+        drawTopHeaderBrand(ctx, pad, y + 16); y += 120;
+
+        if (showStrip) {
+          drawRoundedRect(ctx, pad, y, innerW, 14, 7); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill();
+          let bx = W - pad; usedCats.forEach(cat => { const wSeg = innerW * (acc.catTotals[cat.id] / acc.grandTotal); bx -= wSeg; ctx.fillStyle = cat.color; ctx.fillRect(bx, y, Math.max(2, wSeg - 2), 14); });
+          let lx = W - pad; ctx.font = '700 15px Vazirmatn, Tahoma'; ctx.textAlign = 'right';
+          usedCats.forEach(cat => { const txt = `${cat.emoji} ${cat.label} (${toFaDigits(Math.round((acc.catTotals[cat.id] / acc.grandTotal) * 100))}٪)`; ctx.fillStyle = '#CBD5E1'; ctx.fillText(txt, lx, y + 36); lx -= (ctx.measureText(txt).width + 24); });
+          y += pageStripH;
+        }
+
+        if (!n) { ctx.textAlign = 'center'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 22px Vazirmatn, Tahoma'; ctx.fillText('هنوز هزینه‌ای ثبت نشده است.', W / 2, y + 60); }
+        else {
+          const effRowsPerCol = Math.max(1, Math.ceil(n / cols));
+          exps.forEach((e, idx) => {
+            const globalNum = startIdx + idx + 1;
+            const cat = CATS.find(k => k.id === e.cat) || CATS[4], payer = trip.members.find(m => m.id === e.payerId);
+            const colIdx = Math.floor(idx / effRowsPerCol), rowIdx = idx % effRowsPerCol, rx = W - pad - colW - colIdx * (colW + gap), ry = y + rowIdx * (rowH + 10);
+            drawRoundedRect(ctx, rx, ry, colW, rowH, 14); ctx.fillStyle = rowIdx % 2 === 0 ? '#0F172A' : '#111827'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1; ctx.stroke();
+            ctx.textAlign = 'right'; ctx.fillStyle = '#F8FAFC'; ctx.font = `700 ${fontSize}px Vazirmatn, Tahoma`;
+            ctx.fillText(fitText(ctx, `${toFaDigits(globalNum)}. ${cat.emoji} ${e.title} (${payer ? payer.name : ''})`, colW - 190), rx + colW - 18, e.desc ? ry + rowH * 0.42 : ry + rowH / 2 + 7);
+            if (e.desc) { ctx.fillStyle = '#FDE68A'; ctx.font = `500 ${Math.max(12, fontSize - 5)}px Vazirmatn, Tahoma`; ctx.fillText(fitText(ctx, `📝 ${e.desc}`, colW - 190), rx + colW - 20, ry + rowH * 0.80); }
+            ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = `800 ${fontSize}px Vazirmatn, Tahoma`; ctx.fillText(fmtTomanRaw(e.amount) + (cols === 3 ? ' ت' : ' تومان'), rx + 18, ry + rowH / 2 + 7);
+          });
+        }
+        y += rowsPerCol * (rowH + 10) + 18;
+        drawRoundedRect(ctx, pad, y, innerW, 74, 20); ctx.fillStyle = 'rgba(16, 185, 129, 0.14)'; ctx.fill(); ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.textAlign = 'right'; ctx.fillStyle = '#FCD34D'; ctx.font = '900 25px Vazirmatn, Tahoma'; ctx.fillText(`جمع کل سفر (${toFaDigits(totalN)} فاکتور):`, W - pad - 28, y + 46);
+        ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '900 28px Vazirmatn, Tahoma'; ctx.fillText(fmtTomanRaw(acc.grandTotal) + ' تومان', pad + 28, y + 46);
+        const suffix = totalPages > 1 ? `-p${pageIdx + 1}` : '';
+        downloadCanvasPng(c, `dongtick-items-${trip.name}${suffix}.png`);
       }
-      y += rowsPerCol * (rowH + 10) + 18;
-      drawRoundedRect(ctx, pad, y, innerW, 74, 20); ctx.fillStyle = 'rgba(16, 185, 129, 0.14)'; ctx.fill(); ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.textAlign = 'right'; ctx.fillStyle = '#FCD34D'; ctx.font = '900 25px Vazirmatn, Tahoma'; ctx.fillText(`جمع کل سفر (${toFaDigits(n)} فاکتور):`, W - pad - 28, y + 46);
-      ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '900 28px Vazirmatn, Tahoma'; ctx.fillText(fmtTomanRaw(acc.grandTotal) + ' تومان', pad + 28, y + 46);
-      downloadCanvasPng(c, `dongtick-items-${trip.name}.png`);
     }
 
     function downloadPersonPng(memberId, detailed) {

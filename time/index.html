@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css" />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -40,23 +41,7 @@
   <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-<!-- Tailwind CSS (No custom color named "base"!) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
-          colors: {
-            obsidian: '#050811',
-            surface: '#0C1324',
-            panel: '#111A30'
-          }
-        }
-      }
-    };
-  </script>
+
 
   <!-- Structured Data: WebApplication + Breadcrumb + HowTo + FAQPage -->
   <script type="application/ld+json">
@@ -426,12 +411,12 @@
       </section>
 
       <!-- 5 CLEAN NAVIGATION TABS -->
-      <nav aria-label="بخش‌های تایم‌تیک" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
-        <button id="tab-overview" type="button" onclick="switchTab('overview', true)" class="tab-btn active py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5"><span>🌍</span><span>کره و نقشه زنده</span></button>
-        <button id="tab-forex" type="button" onclick="switchTab('forex', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5"><span>💱</span><span>ساعت فارکس</span></button>
-        <button id="tab-bourse" type="button" onclick="switchTab('bourse', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5"><span>🇮🇷</span><span>بورس و طلای ایران</span></button>
-        <button id="tab-world" type="button" onclick="switchTab('world', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5"><span>🕒</span><span>ساعت جهانی</span></button>
-        <button id="tab-tools" type="button" onclick="switchTab('tools', true)" class="tab-btn col-span-2 sm:col-span-1 py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5"><span>🔔</span><span>آلارم و کرنومتر</span></button>
+      <nav aria-label="بخش‌های تایم‌تیک" role="tablist" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
+        <button id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" onclick="switchTab('overview', true)" class="tab-btn active py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5"><span>🌍</span><span>کره و نقشه زنده</span></button>
+        <button id="tab-forex" type="button" role="tab" aria-selected="false" aria-controls="panel-forex" onclick="switchTab('forex', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5"><span>💱</span><span>ساعت فارکس</span></button>
+        <button id="tab-bourse" type="button" role="tab" aria-selected="false" aria-controls="panel-bourse" onclick="switchTab('bourse', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5"><span>🇮🇷</span><span>بورس و طلای ایران</span></button>
+        <button id="tab-world" type="button" role="tab" aria-selected="false" aria-controls="panel-world" onclick="switchTab('world', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5"><span>🕒</span><span>ساعت جهانی</span></button>
+        <button id="tab-tools" type="button" role="tab" aria-selected="false" aria-controls="panel-tools" onclick="switchTab('tools', true)" class="tab-btn col-span-2 sm:col-span-1 py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5"><span>🔔</span><span>آلارم و کرنومتر</span></button>
       </nav>
 
       <!-- TAB 1: 3D EARTH GLOBE + FLAT DAY/NIGHT WORLD MAP SWITCHER -->

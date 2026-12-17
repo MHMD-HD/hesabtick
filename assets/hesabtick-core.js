@@ -1,5 +1,5 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v7.0)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v7.2)
  * Features:
  *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
  *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
@@ -63,11 +63,14 @@
     if (!modal) {
       modal = document.createElement('div');
       modal.id = 'htManualCopyModal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', 'کپی متن آماده');
       modal.innerHTML =
         '<div class="ht-mc-box" onclick="event.stopPropagation()">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
             '<span style="font-size:13px;font-weight:900;">📋 کپی متن آماده</span>' +
-            '<button id="htMcCloseBtn" type="button" style="width:32px;height:32px;border-radius:10px;border:none;background:rgba(148,163,184,0.22);color:inherit;font-weight:900;cursor:pointer;">✕</button>' +
+            '<button id="htMcCloseBtn" type="button" aria-label="بستن پنجره" style="width:32px;height:32px;border-radius:10px;border:none;background:rgba(148,163,184,0.22);color:inherit;font-weight:900;cursor:pointer;">✕</button>' +
           '</div>' +
           '<textarea id="htMcTextarea" class="ht-mc-ta" readonly></textarea>' +
           '<button id="htMcCopyBtn" type="button" class="ht-save-btn">📋 انتخاب و کپی متن</button>' +
@@ -97,7 +100,7 @@
     }
     var ta = document.getElementById('htMcTextarea');
     ta.value = String(txt || '');
-    modal.classList.add('open');
+    modal.classList.add('open'); if (window.htOpenDialog) window.htOpenDialog(modal, function(){ modal.classList.remove('open'); window.htCloseDialog(modal); });
     setTimeout(function () {
       try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
     }, 60);
@@ -171,11 +174,14 @@
     if (!modal) {
       modal = document.createElement('div');
       modal.id = 'htSaveImgModal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', 'ذخیره تصویر خروجی');
       modal.innerHTML =
         '<div class="ht-save-box" onclick="event.stopPropagation()">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
             '<span style="font-size:13px;font-weight:900;">📸 تصویر آماده ذخیره است</span>' +
-            '<button id="htSaveCloseBtn" type="button" style="width:32px;height:32px;border-radius:10px;border:none;background:rgba(148,163,184,0.22);color:inherit;font-weight:900;cursor:pointer;">✕</button>' +
+            '<button id="htSaveCloseBtn" type="button" aria-label="بستن پنجره" style="width:32px;height:32px;border-radius:10px;border:none;background:rgba(148,163,184,0.22);color:inherit;font-weight:900;cursor:pointer;">✕</button>' +
           '</div>' +
           '<div class="ht-save-img-wrap"><img id="htSavePreviewImg" alt="تصویر خروجی حساب‌تیک" /></div>' +
           '<p style="font-size:11.5px;opacity:0.85;line-height:1.7;margin:0;">در آیفون، دکمه پایین را بزنید و <b>Save Image</b> را انتخاب کنید؛ یا انگشتتان را روی عکس نگه دارید و <b>Save to Photos</b> بزنید.</p>' +
@@ -206,7 +212,7 @@
       }
       window.open(imgSrc, '_blank');
     };
-    modal.classList.add('open');
+    modal.classList.add('open'); if (window.htOpenDialog) window.htOpenDialog(modal, function(){ modal.classList.remove('open'); window.htCloseDialog(modal); });
   }
 
   // Global Download Interceptor for BOTH `data:image/*` AND `blob:` (PDF/JSON/SVG/PNG) across ALL 13 pages!
@@ -250,12 +256,15 @@
         if (!modal) {
           modal = document.createElement('div');
           modal.id = 'htSaveFileModal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-label', 'ذخیره فایل خروجی');
           modal.style.cssText = 'position:fixed;inset:0;z-index:10055;background:rgba(5,8,17,0.88);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:16px;direction:rtl;';
           modal.innerHTML =
             '<div class="ht-save-box" onclick="event.stopPropagation()">' +
               '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
                 '<span style="font-size:13px;font-weight:900;">📄 فایل آماده ذخیره است</span>' +
-                '<button id="htSfCloseBtn" type="button" style="width:36px;height:36px;border-radius:10px;border:none;background:rgba(148,163,184,0.22);color:inherit;font-weight:900;cursor:pointer;">✕</button>' +
+                '<button id="htSfCloseBtn" type="button" aria-label="بستن پنجره" style="width:36px;height:36px;border-radius:10px;border:none;background:rgba(148,163,184,0.22);color:inherit;font-weight:900;cursor:pointer;">✕</button>' +
               '</div>' +
               '<p id="htSfName" style="font-size:12px;opacity:0.85;margin:0;direction:ltr;word-break:break-all;"></p>' +
               '<a id="htSfDirectLink" target="_blank" rel="noopener noreferrer" class="ht-save-btn" style="display:block;text-decoration:none;text-align:center;">📥 باز کردن / ذخیره فایل</a>' +
@@ -283,7 +292,7 @@
           }
           linkEl.click();
         };
-        modal.style.display = 'flex';
+        modal.style.display = 'flex'; if (window.htOpenDialog) window.htOpenDialog(modal, function(){ modal.style.display = 'none'; window.htCloseDialog(modal); });
       }
 
       // Handle `blob:` downloads (PDF, JSON backups, SVG, Canvas blobs) cleanly on iOS PWA + prevent memory leaks!
@@ -395,6 +404,10 @@
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme && THEME_META[eff]) {
       metaTheme.setAttribute('content', THEME_META[eff].chromeColor);
+    }
+    var metaCs = document.querySelector('meta[name="color-scheme"]');
+    if (metaCs) {
+      metaCs.setAttribute('content', eff === 'light' ? 'light' : 'dark');
     }
 
     // Tell Service Worker the active theme so the NEXT page arrives pre-themed from byte 0 (ZERO flash!)
@@ -653,6 +666,7 @@
     injectThemeSwitcher();
     initGlobalTransitions();
     applyClarityPrivacyMasks();
+    initA11yObservers();
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (a) syncThemeToSW(resolveEffectiveTheme(getSessionPref()));
@@ -683,6 +697,121 @@
       var mainEl = document.querySelector('main');
       if (mainEl) mainEl.setAttribute('data-clarity-mask', 'true');
     }
+  }
+
+
+  // ==================== 6C. ACCESSIBLE DIALOG LIFECYCLE + ARIA TAB SYNC ====================
+  var _htOpenDialogs = [];
+  function getFocusable(root) {
+    if (!root || !root.querySelectorAll) return [];
+    return Array.prototype.slice.call(
+      root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) { return el.offsetParent !== null; });
+  }
+
+  window.htOpenDialog = function (modalEl, closeFn) {
+    if (!modalEl) return;
+    var opener = document.activeElement;
+    modalEl.setAttribute('role', 'dialog');
+    modalEl.setAttribute('aria-modal', 'true');
+    if (modalEl.classList.contains('hidden')) modalEl.classList.remove('hidden');
+    if (modalEl.style.display === 'none') modalEl.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    _htOpenDialogs.push({ el: modalEl, opener: opener, closeFn: closeFn || null });
+    setTimeout(function () {
+      var list = getFocusable(modalEl);
+      if (list.length) {
+        var preferred = modalEl.querySelector('input:not([type="hidden"]), textarea, select') || list[0];
+        try { preferred.focus(); } catch (e) {}
+      }
+    }, 30);
+  };
+
+  window.htCloseDialog = function (modalEl) {
+    if (!modalEl) return;
+    if (modalEl.classList.contains('open')) modalEl.classList.remove('open');
+    else if (modalEl.id === 'htSaveFileModal') modalEl.style.display = 'none';
+    else modalEl.classList.add('hidden');
+    var entry = null;
+    for (var i = _htOpenDialogs.length - 1; i >= 0; i--) {
+      if (_htOpenDialogs[i].el === modalEl) {
+        entry = _htOpenDialogs.splice(i, 1)[0];
+        break;
+      }
+    }
+    if (_htOpenDialogs.length === 0) {
+      document.body.style.overflow = '';
+    }
+    if (entry && entry.opener && typeof entry.opener.focus === 'function') {
+      try { entry.opener.focus(); } catch (e) {}
+    }
+  };
+
+  // Global Escape + Tab Focus Trap for all open dialogs (both static & dynamic overlays)
+  document.addEventListener('keydown', function (e) {
+    var topEntry = _htOpenDialogs.length ? _htOpenDialogs[_htOpenDialogs.length - 1] : null;
+    // Also detect dynamically opened .open overlays (htSaveImgModal / htManualCopyModal / htSaveFileModal)
+    var activeModal = topEntry ? topEntry.el : (
+      document.querySelector('#htManualCopyModal.open, #htSaveImgModal.open') ||
+      (document.getElementById('htSaveFileModal') && document.getElementById('htSaveFileModal').style.display === 'flex' ? document.getElementById('htSaveFileModal') : null)
+    );
+    if (!activeModal) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (topEntry && typeof topEntry.closeFn === 'function') {
+        topEntry.closeFn();
+      } else {
+        window.htCloseDialog(activeModal);
+      }
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      var focusables = getFocusable(activeModal);
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  function syncAriaSelectionStates() {
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < tabBtns.length; i++) {
+      var b = tabBtns[i];
+      var isAct = b.classList.contains('active');
+      if (b.parentElement && !b.parentElement.getAttribute('role')) {
+        b.parentElement.setAttribute('role', 'tablist');
+      }
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    }
+    var toggleBtns = document.querySelectorAll('.cat-btn, .chip-btn, .sub-pill, .type-pill, .legal-tab');
+    for (var j = 0; j < toggleBtns.length; j++) {
+      var tb = toggleBtns[j];
+      tb.setAttribute('aria-pressed', tb.classList.contains('active') ? 'true' : 'false');
+    }
+    // Ensure icon-only close buttons (✕) always have an accessible name
+    var allBtns = document.querySelectorAll('button:not([aria-label])');
+    for (var k = 0; k < allBtns.length; k++) {
+      var txt = (allBtns[k].textContent || '').trim();
+      if (txt === '✕' || txt === '×') {
+        allBtns[k].setAttribute('aria-label', 'بستن');
+      }
+    }
+  }
+
+  function initA11yObservers() {
+    syncAriaSelectionStates();
+    document.addEventListener('click', function () {
+      setTimeout(syncAriaSelectionStates, 20);
+    }, true);
   }
 
   // ==================== 7. MICROSOFT CLARITY ANALYTICS (ALL 13 PAGES) ====================

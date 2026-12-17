@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v7.0)
+   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v7.1)
    Themes:
      1) dark  — شب کهکشانی (Vivid Obsidian — Crisp Contrast on Android & Desktop)
      2) light — سفید ابریشمی (Porcelain Silk — Smart High-Contrast Jewel Palette)
@@ -1301,4 +1301,14 @@ header.sticky {
     -webkit-backdrop-filter: none !important;
     background: #0D162C !important;
   }
+}
+
+/* Accessible >= 44x44px invisible tap area for 18px .tip-btn tooltip triggers */
+.tip-btn {
+  position: relative !important;
+}
+.tip-btn::after {
+  content: "";
+  position: absolute;
+  inset: -13px;
 }

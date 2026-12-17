@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css" />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -40,23 +41,7 @@
   <meta name="twitter:description" content="۱۲ ابزار دقیق، رایگان و بدون ثبت‌نام با پردازش ۱۰۰٪ محلی روی دستگاه شما." />
 
   <!-- Fallback Web Font -->
-<!-- Tailwind CSS (No custom color named "base"!) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
-          colors: {
-            obsidian: '#050811',
-            surface: '#0C1324',
-            panel: '#111A30'
-          }
-        }
-      }
-    };
-  </script>
+
 
   <!-- Comprehensive Structured Data: Organization + WebSite + 12-Tool ItemList + FAQPage -->
   <script type="application/ld+json">
@@ -110,34 +95,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "آیا تمام ابزارهای حساب‌تیک رایگان و بدون محدودیت هستند؟",
+            "name": "حساب‌تیک چیست و چه ابزارهایی دارد؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "بله؛ هر ۱۲ ابزار حساب‌تیک به همراه تمامی خروجی‌های باکیفیت (عکس PNG، فایل PDF، اکسل CSV و کد QR) کاملاً رایگان، بدون محدودیت تعداد استفاده و بدون نیاز به ثبت‌نام یا ورود شماره موبایل هستند."
+              "text": "حساب‌تیک (hesabtick.ir) یک پلتفرم رایگان و یکپارچه شامل ۱۲ ابزار آنلاین فارسی برای محاسبات روزمره و مالی است؛ از جمله محاسبه قیمت طلا و سکه، تبدیل رهن و اجاره، اقساط وام بانکی و قسطی، شبا و چک صیادی، تقویم شمسی و فال حافظ، ساعت جهانی و فارکس، تقسیم دُنگ سفر، فاکتورساز، قانون کار، سلامت، QR کد و ویرایش عکس ۳×۴. این سرویس یک جعبه ابزار محاسباتی است و هیچ ارتباطی با شبکه اجتماعی تیک‌تاک ندارد."
             }
           },
           {
             "@type": "Question",
-            "name": "آیا اطلاعات مالی، عکس مدارک یا فاکتورهای ما روی سرور حساب‌تیک ذخیره می‌شود؟",
+            "name": "آیا استفاده از ابزارها واقعاً رایگان و بدون محدودیت تعداد است؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "خیر، به هیچ عنوان؛ تمام محاسبات و پردازش‌های تصویری ۱۰۰ درصد به‌صورت محلی داخل مرورگر دستگاه خود شما انجام می‌شود و هیچ داده‌ای به سرور ارسال نمی‌گردد. به همین دلیل، برای نگهداری بلندمدت یا انتقال اطلاعات (مانند سفرهای دُنگ‌تیک یا فاکتورها) باید خودتان خروجی بگیرید یا از دکمه بکاپ استفاده کنید."
+              "text": "بله؛ تمام ۱۲ ابزار، قابلیت‌های پیشرفته (مثل استودیوی تمام‌صفحه تایم‌تیک، کارت‌های عکس دُنگ‌تیک، ساخت PDF و QR کد و چیدمان چاپ ۶ تایی عکس ۳×۴) بدون نیاز به اشتراک، ثبت‌نام یا محدودیت روزانه در اختیار همه کاربران است."
             }
           },
           {
             "@type": "Question",
-            "name": "آیا می‌توانم حساب‌تیک را مثل یک اپلیکیشن روی گوشی نصب کنم؟",
+            "name": "اگر داده‌ها در سرور شما ذخیره نمی‌شود، چطور به محاسبات قبلی خودم دسترسی داشته باشم؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "بله؛ حساب‌تیک به‌صورت وب‌اپلیکیشن پیشرونده (PWA) طراحی شده است و در کروم اندروید و سافاری آیفون با گزینه Add to Home Screen مانند یک اپلیکیشن سبک و تمام‌صفحه روی صفحه گوشی شما قرار می‌گیرد."
+              "text": "برخی ابزارها (مثل دُنگ‌تیک، فاکتور ساز و آلارم‌های تایم‌تیک) اطلاعات را موقتاً در حافظه محلی مرورگر خودِ گوشی شما (LocalStorage) نگه می‌دارند تا با بستن صفحه نپرند؛ اما اگر کش مرورگر پاک شود یا گوشی عوض کنید، چون هیچ نسخه‌ای روی سرور ما نیست، امکان بازیابی از سمت ما وجود ندارد. بنابراین حتماً از دکمه‌های بکاپ (فایل JSON یا لینک بکاپ) و دانلود عکس/PDF برای نگهداری دائمی نزد خودتان استفاده کنید."
             }
           },
           {
             "@type": "Question",
-            "name": "چرا باید بعد از دریافت نتایج، اعداد نهایی را در معاملات رسمی مجدداً بررسی کنیم؟",
+            "name": "آیا آپلود کردن عکس کارت ملی یا عکس پرسنلی در مدیا‌تیک امن است؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ابزارهای حساب‌تیک با فرمول‌های استاندارد و دقیق ریاضی پیاده‌سازی شده‌اند، اما چون قوانین مالیاتی، بخشنامه‌های سالانه، نرخ‌های بانکی و شرایط قراردادها ممکن است متغیر باشند، خروجی ابزارها صرفاً کمکی و تخمینی است و جایگزین مشاوره رسمی حقوقی، مالی یا پزشکی نیست."
+              "text": "بله ۱۰۰٪؛ هیچ فایلی به هیچ سروری ارسال نمی‌شود. حتی می‌توانید پس از باز شدن صفحه ابزار رسانه، اینترنت دستگاه خود را به‌طور کامل قطع کنید و ببینید که ابزار واترمارک، عکس ۳×۴ و ساخت PDF کاملاً آفلاین کار می‌کنند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "آیا می‌توان به خروجی ابزارهای مالی، ملکی، کارگری و سلامت به عنوان سند رسمی یا تجویز استناد کرد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "خیر؛ تمام ابزارهای حساب‌تیک صرفاً ابزارهای کمکی، محاسباتی و اطلاع‌رسانی بر اساس فرمول‌های استاندارد و ارقام ورودی کاربر هستند و جایگزین مشاوره رسمی حقوقی، مالیاتی، بانکی، سرمایه‌گذاری یا پزشکی محسوب نمی‌شوند."
             }
           }
         ]
@@ -494,11 +487,11 @@
           </div>
 
           <div class="inline-flex items-center p-1 rounded-2xl bg-white/[0.04] border border-white/10 text-[11px] font-extrabold overflow-x-auto">
-            <button id="cat-all" type="button" onclick="setCategory('all')" class="cat-btn active px-3 py-2 rounded-xl whitespace-nowrap">همه (۱۲)</button>
-            <button id="cat-finance" type="button" onclick="setCategory('finance')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">مالی و بانکی</button>
-            <button id="cat-business" type="button" onclick="setCategory('business')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">کسب‌وکار</button>
-            <button id="cat-time" type="button" onclick="setCategory('time')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">زمان و تاریخ</button>
-            <button id="cat-life" type="button" onclick="setCategory('life')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">سلامت و رسانه</button>
+            <button id="cat-all" type="button" aria-pressed="true" onclick="setCategory('all')" class="cat-btn active px-3 py-2 rounded-xl whitespace-nowrap">همه (۱۲)</button>
+            <button id="cat-finance" type="button" aria-pressed="false" onclick="setCategory('finance')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">مالی و بانکی</button>
+            <button id="cat-business" type="button" aria-pressed="false" onclick="setCategory('business')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">کسب‌وکار</button>
+            <button id="cat-time" type="button" aria-pressed="false" onclick="setCategory('time')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">زمان و تاریخ</button>
+            <button id="cat-life" type="button" aria-pressed="false" onclick="setCategory('life')" class="cat-btn px-3 py-2 rounded-xl whitespace-nowrap">سلامت و رسانه</button>
           </div>
         </div>
       </div>
@@ -887,9 +880,9 @@
               <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-3 rounded-xl bg-gradient-to-l from-sky-400 to-cyan-400 text-[#050811] font-black text-xs text-center block transition hover:opacity-95 shadow-lg shadow-sky-500/20">
                 🤖 ربات تلگرام @HesabTickBot
               </a>
-              <a href="mailto:info@hesabtick.ir?subject=پیشنهاد%20یا%20ارتباط%20با%20حساب‌تیک" class="w-full py-3 px-3 rounded-xl bg-gradient-to-l from-emerald-400 to-teal-400 text-[#050811] font-black text-xs text-center block transition hover:opacity-95">
+              <button type="button" onclick="openEmailModal()" class="w-full py-3 px-3 rounded-xl bg-gradient-to-l from-emerald-400 to-teal-400 text-[#050811] font-black text-xs text-center block transition hover:opacity-95">
                 ✉️ ارسال پیام به ایمیل رسمی
-              </a>
+              </button>
             </div>
             <div class="text-[11px] text-slate-400 text-center">پاسخ‌گویی سریع از طریق ربات رسمی تلگرام و ایمیل پشتیبانی انجام می‌شود.</div>
           </div>
@@ -1026,10 +1019,10 @@
         <div class="md:col-span-2 space-y-2.5">
           <div class="font-black text-white">ضوابط و قوانین</div>
           <div class="flex flex-col gap-2 text-slate-400 items-start">
-            <button type="button" onclick="openLegalModal('terms')" class="hover:text-white transition">شرایط و ضوابط استفاده</button>
-            <button type="button" onclick="openLegalModal('privacy')" class="hover:text-white transition">سیاست حریم خصوصی</button>
-            <button type="button" onclick="openLegalModal('disclaimer')" class="hover:text-white transition">سلب مسئولیت کامل</button>
-            <button type="button" onclick="openLegalModal('copyright')" class="hover:text-white transition">کپی‌رایت و محدودیت‌ها</button>
+            <a href="#terms" onclick="openLegalModal('terms'); return false;" class="hover:text-white transition">شرایط و ضوابط استفاده</a>
+            <a href="#privacy" onclick="openLegalModal('privacy'); return false;" class="hover:text-white transition">سیاست حریم خصوصی</a>
+            <a href="#disclaimer" onclick="openLegalModal('disclaimer'); return false;" class="hover:text-white transition">سلب مسئولیت کامل</a>
+            <a href="#copyright" onclick="openLegalModal('copyright'); return false;" class="hover:text-white transition">کپی‌رایت و محدودیت‌ها</a>
           </div>
         </div>
       </div>
@@ -1042,12 +1035,12 @@
   </footer>
 
   <!-- ==================== SPOTLIGHT COMMAND PALETTE MODAL (Ctrl+K / /) ==================== -->
-  <div id="cmdModal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4" onclick="if(event.target===this) closeCmdModal()">
+  <div id="cmdModal" role="dialog" aria-modal="true" aria-label="جست‌وجوی سریع ابزارهای حساب‌تیک" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4" onclick="if(event.target===this) closeCmdModal()">
     <div class="w-full max-w-xl rounded-3xl bg-[#0B1222] border border-emerald-400/35 shadow-[0_30px_90px_rgba(0,0,0,0.9)] overflow-hidden text-right">
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
         <svg class="text-emerald-400 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="cmdInput" type="text" dir="rtl" autocomplete="off" value="" placeholder="نام ابزار یا کار مورد نظر را بنویسید (مثلاً: لاتاری، شبا، چک، دنگ، فارکس)..." oninput="renderCmdList()" onkeydown="handleCmdKey(event)" class="w-full bg-transparent text-sm font-bold text-white placeholder:text-slate-500 outline-none" />
-        <button type="button" onclick="closeCmdModal()" class="px-2 py-1 rounded-lg bg-white/10 text-[10px] font-black text-slate-300">Esc</button>
+        <input id="cmdInput" type="text" aria-label="جست‌وجوی سریع ابزارهای حساب‌تیک" dir="rtl" autocomplete="off" value="" placeholder="نام ابزار یا کار مورد نظر را بنویسید (مثلاً: لاتاری، شبا، چک، دنگ، فارکس)..." oninput="renderCmdList()" onkeydown="handleCmdKey(event)" class="w-full bg-transparent text-sm font-bold text-white placeholder:text-slate-500 outline-none" />
+        <button type="button" onclick="closeCmdModal()" aria-label="بستن جست‌وجوی سریع" class="px-2 py-1 rounded-lg bg-white/10 text-[10px] font-black text-slate-300">Esc</button>
       </div>
       <div id="cmdList" class="max-h-[55vh] overflow-y-auto p-2 space-y-1"></div>
       <div class="px-4 py-2.5 border-t border-white/10 bg-slate-950/80 flex items-center justify-between text-[10.5px] text-slate-400">
@@ -1058,11 +1051,11 @@
   </div>
 
   <!-- ==================== CORPORATE LEGAL CENTER MODAL (4 TABS) ==================== -->
-  <div id="legalModal" class="hidden fixed inset-0 z-[95] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeLegalModal()">
+  <div id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" class="hidden fixed inset-0 z-[95] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeLegalModal()">
     <div class="w-full max-w-2xl rounded-3xl bg-[#0B1222] border border-white/15 p-5 sm:p-6 space-y-4 shadow-2xl max-h-[86vh] overflow-y-auto text-right">
       <div class="flex items-center justify-between pb-3 border-b border-white/10 gap-2">
         <h3 id="legalModalTitle" class="text-[16px] font-black text-white">مرکز قوانین و ضوابط حساب‌تیک</h3>
-        <button type="button" onclick="closeLegalModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-black text-white transition">✕</button>
+        <button type="button" onclick="closeLegalModal()" aria-label="بستن پنجره قوانین" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-black text-white transition">✕</button>
       </div>
 
       <div class="flex flex-wrap gap-1.5">
@@ -1081,12 +1074,40 @@
     </div>
   </div>
 
+    <!-- ==================== SMART EMAIL COMPOSE MODAL ==================== -->
+  <div id="emailModal" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle" class="hidden fixed inset-0 z-[98] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeEmailModal()">
+    <div class="w-full max-w-md rounded-3xl bg-[#0B1222] border border-emerald-400/35 p-5 sm:p-6 space-y-4 shadow-2xl text-right">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 id="emailModalTitle" class="text-[15px] font-black text-white">✉️ ارسال ایمیل به پشتیبانی حساب‌تیک</h3>
+        <button type="button" onclick="closeEmailModal()" aria-label="بستن پنجره ایمیل" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-black text-white">✕</button>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10.5px] text-slate-400">نشانی رسمی پشتیبانی:</div>
+          <div dir="ltr" class="num-bidi text-sm font-black text-emerald-300 truncate">info@hesabtick.ir</div>
+        </div>
+        <button type="button" onclick="copyEmail()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold text-white shrink-0 transition">کپی 📋</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@hesabtick.ir&su=HesabTick%20Support" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-gradient-to-l from-emerald-400 to-sky-400 text-[#050811] font-black text-center block transition hover:opacity-95">
+          🌐 ارسال مستقیم از طریق جیمیل وب (پیشنهادی برای مرورگر)
+        </a>
+        <a href="mailto:info@hesabtick.ir?subject=HesabTick%20Support" class="w-full py-3 px-4 rounded-xl bg-white/[0.08] hover:bg-white/15 border border-white/15 text-white font-bold text-center block transition">
+          📱 باز کردن اپلیکیشن ایمیل گوشی یا سیستم
+        </a>
+        <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 font-extrabold text-center block transition">
+          🤖 پاسخ سریع‌تر در ربات تلگرام @HesabTickBot
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== OPTIONAL PWA INSTALL GUIDE MODAL ==================== -->
-  <div id="pwaModal" class="hidden fixed inset-0 z-[98] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closePwaModal()">
+  <div id="pwaModal" role="dialog" aria-modal="true" aria-label="راهنمای نصب وب‌اپ حساب‌تیک" class="hidden fixed inset-0 z-[98] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closePwaModal()">
     <div class="w-full max-w-md rounded-3xl bg-[#0B1222] border border-emerald-400/35 p-5 sm:p-6 space-y-4 shadow-2xl text-right">
       <div class="flex items-center justify-between pb-3 border-b border-white/10">
         <h3 class="text-[15px] font-black text-white">📲 افزودن حساب‌تیک به صفحه اصلی گوشی</h3>
-        <button type="button" onclick="closePwaModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-black text-white">✕</button>
+        <button type="button" onclick="closePwaModal()" aria-label="بستن راهنمای نصب" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-black text-white">✕</button>
       </div>
       <div class="space-y-3 text-xs text-slate-300 leading-7">
         <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 space-y-1">
@@ -1367,13 +1388,22 @@
 
     // ==================== COMMAND PALETTE (Ctrl+K / /) ====================
     let cmdItems = [], cmdSelected = 0;
+    let _cmdOpener = null;
     function openCmdModal() {
-      document.getElementById('cmdModal').classList.remove('hidden');
+      _cmdOpener = document.activeElement;
+      const m = document.getElementById('cmdModal');
+      if (window.htOpenDialog) window.htOpenDialog(m, closeCmdModal);
+      else m.classList.remove('hidden');
       const inp = document.getElementById('cmdInput'); inp.value = ''; cmdSelected = 0;
       renderCmdList();
       setTimeout(() => inp.focus(), 40);
     }
-    function closeCmdModal() { document.getElementById('cmdModal').classList.add('hidden'); }
+    function closeCmdModal() {
+      const m = document.getElementById('cmdModal');
+      if (window.htCloseDialog) window.htCloseDialog(m);
+      else m.classList.add('hidden');
+      if (_cmdOpener && typeof _cmdOpener.focus === 'function') { try { _cmdOpener.focus(); } catch (e) {} _cmdOpener = null; }
+    }
     function renderCmdList() {
       const q = normFa(document.getElementById('cmdInput').value);
       cmdItems = TOOLS.filter(t => !q || q.split(/\s+/).every(tok => normFa(`${t.title} ${t.desc} ${t.tag} ${t.keywords}`).includes(tok)));
@@ -1405,7 +1435,7 @@
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdModal(); }
       else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); openCmdModal(); }
-      else if (e.key === 'Escape') { closeCmdModal(); closeLegalModal(); closePwaModal(); }
+      else if (e.key === 'Escape') { closeCmdModal(); closeLegalModal(); closePwaModal(); closeEmailModal(); }
     });
 
     // ==================== CORPORATE LEGAL CENTER MODAL ====================
@@ -1442,15 +1472,17 @@
           <p><b>۳. محدودیت‌های فنی:</b> حساب‌تیک حق به‌روزرسانی، تغییر یا بهبود امکانات ابزارها را بدون اطلاع قبلی برای ارتقای کیفیت و امنیت پلتفرم محفوظ می‌دارد.</p>`
       }
     };
-    function openLegalModal(key) { switchLegalTab(key); document.getElementById('legalModal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    function openLegalModal(key) { switchLegalTab(key); const m = document.getElementById('legalModal'); if (window.htOpenDialog) window.htOpenDialog(m, closeLegalModal); else { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; } }
     function switchLegalTab(key) {
       const doc = LEGAL_DOCS[key] || LEGAL_DOCS.terms;
       document.getElementById('legalModalTitle').textContent = doc.title;
       document.getElementById('legalModalBody').innerHTML = doc.html;
       ['terms', 'privacy', 'disclaimer', 'copyright'].forEach(k => document.getElementById('ltab-' + k).classList.toggle('active', k === key));
     }
-    function closeLegalModal() { document.getElementById('legalModal').classList.add('hidden'); document.body.style.overflow = ''; }
+    function closeLegalModal() { const m = document.getElementById('legalModal'); if (window.htCloseDialog) window.htCloseDialog(m); else { m.classList.add('hidden'); document.body.style.overflow = ''; } }
     function copyEmail() { navigator.clipboard.writeText('info@hesabtick.ir').then(() => showToast('ایمیل info@hesabtick.ir کپی شد 📋')).catch(() => {}); }
+    function openEmailModal() { const m = document.getElementById('emailModal'); if (window.htOpenDialog) window.htOpenDialog(m, closeEmailModal); else { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; } }
+    function closeEmailModal() { const m = document.getElementById('emailModal'); if (window.htCloseDialog) window.htCloseDialog(m); else { m.classList.add('hidden'); document.body.style.overflow = ''; } }
 
     // ==================== PWA INSTALL PROMPT SUPPORT ====================
     let deferredPwaPrompt = null;
@@ -1466,12 +1498,10 @@
 
     function openPwaGuide() {
       if (deferredPwaPrompt) { triggerPwaInstall(); return; }
-      document.getElementById('pwaModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      const _pm = document.getElementById('pwaModal'); if (window.htOpenDialog) window.htOpenDialog(_pm, closePwaModal); else { _pm.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
     }
     function closePwaModal() {
-      document.getElementById('pwaModal').classList.add('hidden');
-      document.body.style.overflow = '';
+      const _pm = document.getElementById('pwaModal'); if (window.htCloseDialog) window.htCloseDialog(_pm); else { _pm.classList.add('hidden'); document.body.style.overflow = ''; }
     }
 
     // ==================== LIVE TEHRAN CLOCK + HIJRI + FOREX TELEMETRY ====================
@@ -1583,6 +1613,8 @@
       renderRecentStrip();
       tickLive();
       setInterval(tickLive, 1000);
+      const _lh = (location.hash || '').replace('#', '').toLowerCase();
+      if (LEGAL_DOCS[_lh]) openLegalModal(_lh);
       initScrollReveal();
       initConstellation();
     })();

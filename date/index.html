@@ -19,6 +19,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css" />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -41,26 +42,6 @@
   <!-- 100% Self-Hosted Local Fonts (Zero External Font Requests!) -->
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
-  <!-- Tailwind CSS (No custom color named "base"!) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
-            poetry: ['IranNastaliq', 'Vazirmatn', 'serif']
-          },
-          colors: {
-            obsidian: '#050811',
-            surface: '#0C1324',
-            panel: '#111A30'
-          }
-        }
-      }
-    };
-  </script>
 
   <!-- Structured Data: WebApplication + Breadcrumb + HowTo + FAQPage -->
   <script type="application/ld+json">
@@ -302,23 +283,23 @@
       </section>
 
       <!-- 6 CLEAN NAVIGATION TABS -->
-      <nav aria-label="بخش‌های تاریخ‌تیک" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
-        <button id="tab-calendar" type="button" onclick="switchTab('calendar', true)" class="tab-btn active py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+      <nav aria-label="بخش‌های تاریخ‌تیک" role="tablist" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
+        <button id="tab-calendar" type="button" role="tab" aria-selected="true" aria-controls="panel-calendar" onclick="switchTab('calendar', true)" class="tab-btn active py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>📅</span><span>تقویم و تبدیل</span>
         </button>
-        <button id="tab-age" type="button" onclick="switchTab('age', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-age" type="button" role="tab" aria-selected="false" aria-controls="panel-age" onclick="switchTab('age', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🎂</span><span>سن و طالع</span>
         </button>
-        <button id="tab-hafez" type="button" onclick="switchTab('hafez', true)" class="tab-btn yalda-tab py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-hafez" type="button" role="tab" aria-selected="false" aria-controls="panel-hafez" onclick="switchTab('hafez', true)" class="tab-btn yalda-tab py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🍉</span><span>فال حافظ یلدا</span>
         </button>
-        <button id="tab-diff" type="button" onclick="switchTab('diff', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-diff" type="button" role="tab" aria-selected="false" aria-controls="panel-diff" onclick="switchTab('diff', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>💞</span><span>اختلاف و سالگرد</span>
         </button>
-        <button id="tab-cheque" type="button" onclick="switchTab('cheque', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-cheque" type="button" role="tab" aria-selected="false" aria-controls="panel-cheque" onclick="switchTab('cheque', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🧾</span><span>سررسید چک</span>
         </button>
-        <button id="tab-countdown" type="button" onclick="switchTab('countdown', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-countdown" type="button" role="tab" aria-selected="false" aria-controls="panel-countdown" onclick="switchTab('countdown', true)" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>⏳</span><span>روزشمارها</span>
         </button>
       </nav>
@@ -438,7 +419,7 @@
 
               <div>
                 <label for="ageName" class="block text-xs font-bold text-slate-200 mb-1.5">نام شما (اختیاری — برای چاپ روی کارت شناسنامه تولد)</label>
-                <input id="ageName" type="text" dir="rtl" value="" placeholder="مثلاً: آرش یا سارا" oninput="calcAge()" class="field-input w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-white placeholder:text-slate-500 placeholder:font-normal" />
+                <input id="ageName" type="text" maxlength="40" dir="rtl" value="" placeholder="مثلاً: آرش یا سارا" oninput="calcAge()" class="field-input w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-white placeholder:text-slate-500 placeholder:font-normal" />
               </div>
 
               <div class="grid grid-cols-3 gap-2.5">
@@ -582,7 +563,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-right">
                 <div>
                   <label for="hfUserName" class="block text-[11px] font-bold text-slate-300 mb-1">نام صاحب فال (اختیاری):</label>
-                  <input id="hfUserName" type="text" dir="rtl" value="" placeholder="مثلاً: سارا یا آرش" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-white placeholder:text-slate-500 placeholder:font-normal" />
+                  <input id="hfUserName" type="text" maxlength="40" dir="rtl" value="" placeholder="مثلاً: سارا یا آرش" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-white placeholder:text-slate-500 placeholder:font-normal" />
                 </div>
                 <div>
                   <label for="hfOccasion" class="block text-[11px] font-bold text-slate-300 mb-1">مناسبت روی کارت:</label>
@@ -2308,12 +2289,19 @@
 
     function drawFittedCalligraphy(ctx, text, cx, y, maxW, fontWeight, baseSize, fontFamily) {
       let sz = baseSize;
+      let str = String(text || '');
       ctx.font = `${fontWeight} ${sz}px ${fontFamily}`;
-      while (sz > 22 && ctx.measureText(text).width > maxW) {
+      while (sz > 22 && ctx.measureText(str).width > maxW) {
         sz -= 2;
         ctx.font = `${fontWeight} ${sz}px ${fontFamily}`;
       }
-      ctx.fillText(text, cx, y);
+      if (ctx.measureText(str).width > maxW) {
+        while (str.length > 2 && ctx.measureText(str + '…').width > maxW) {
+          str = str.slice(0, -1);
+        }
+        str = str + '…';
+      }
+      ctx.fillText(str, cx, y);
     }
 
     async function downloadHafezCard(format) {

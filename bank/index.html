@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css" />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -40,23 +41,7 @@
   <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-<!-- Tailwind CSS (No custom color named "base"!) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
-          colors: {
-            obsidian: '#050811',
-            surface: '#0C1324',
-            panel: '#111A30'
-          }
-        }
-      }
-    };
-  </script>
+
 
   <!-- Structured Data: WebApplication + HowTo + Breadcrumb + FAQPage -->
   <script type="application/ld+json">
@@ -240,17 +225,17 @@
       </section>
 
       <!-- 4 MAIN TABS -->
-      <nav aria-label="ابزارهای بانک‌تیک" class="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
-        <button id="tab-inspect" type="button" onclick="switchTab('inspect', true)" class="tab-btn active py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+      <nav aria-label="ابزارهای بانک‌تیک" role="tablist" class="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
+        <button id="tab-inspect" type="button" role="tab" aria-selected="true" aria-controls="panel-inspect" onclick="switchTab('inspect', true)" class="tab-btn active py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>💳</span><span>۱. تشخیص بانک و صحت کارت/شبا</span>
         </button>
-        <button id="tab-cardmaker" type="button" onclick="switchTab('cardmaker', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-cardmaker" type="button" role="tab" aria-selected="false" aria-controls="panel-cardmaker" onclick="switchTab('cardmaker', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🎨</span><span>۲. ساخت کارت عکس واریز</span>
         </button>
-        <button id="tab-cheque" type="button" onclick="switchTab('cheque', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-cheque" type="button" role="tab" aria-selected="false" aria-controls="panel-cheque" onclick="switchTab('cheque', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🧾</span><span>۳. عدد به حروف چک صیادی</span>
         </button>
-        <button id="tab-nid" type="button" onclick="switchTab('nid', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-nid" type="button" role="tab" aria-selected="false" aria-controls="panel-nid" onclick="switchTab('nid', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🪪</span><span>۴. کد ملی و شناسه ملی</span>
         </button>
       </nav>
@@ -616,6 +601,12 @@
       { name: 'بانک صادرات ایران', bins: ['603769'], ibanCode: '019', c1: '#1D4ED8', c2: '#0F172A' },
       { name: 'بانک تجارت', bins: ['627353', '585983'], ibanCode: '018', c1: '#1E40AF', c2: '#0284C7' },
       { name: 'بانک سپه', bins: ['589210'], ibanCode: '015', c1: '#92400E', c2: '#1E293B' },
+      { name: 'بانک رفاه کارگران', bins: ['589463'], ibanCode: '013', c1: '#1E3A8A', c2: '#059669' },
+      { name: 'بانک سپه (ادغامی انصار)', bins: ['627381'], ibanCode: '063', c1: '#92400E', c2: '#1E293B', legacy: true },
+      { name: 'بانک سپه (ادغامی قوامین)', bins: ['639599'], ibanCode: '052', c1: '#92400E', c2: '#1E293B', legacy: true },
+      { name: 'بانک سپه (ادغامی حکمت ایرانیان)', bins: ['636949'], ibanCode: '065', c1: '#92400E', c2: '#1E293B', legacy: true },
+      { name: 'بانک سپه (ادغامی مهر اقتصاد)', bins: ['639370'], ibanCode: '079', c1: '#92400E', c2: '#1E293B', legacy: true },
+      { name: 'بانک سپه (ادغامی کوثر)', bins: ['505801'], ibanCode: '073', c1: '#92400E', c2: '#1E293B', legacy: true },
       { name: 'بانک کشاورزی', bins: ['603770', '639217'], ibanCode: '016', c1: '#065F46', c2: '#15803D' },
       { name: 'بانک مسکن', bins: ['628023'], ibanCode: '014', c1: '#C2410C', c2: '#7C2D12' },
       { name: 'بانک پارسیان', bins: ['622106', '639194', '627884'], ibanCode: '054', c1: '#9A3412', c2: '#B45309' },
@@ -626,7 +617,7 @@
       { name: 'بانک سینا', bins: ['639346'], ibanCode: '059', c1: '#1D4ED8', c2: '#F59E0B' },
       { name: 'بانک شهر', bins: ['502806', '504706'], ibanCode: '061', c1: '#B91C1C', c2: '#1E293B' },
       { name: 'بانک دی', bins: ['502938'], ibanCode: '066', c1: '#0F766E', c2: '#0284C7' },
-      { name: 'بانک آینده', bins: ['636214'], ibanCode: '062', c1: '#78350F', c2: '#451A03' },
+      { name: 'بانک آینده (منتقل‌شده به بانک ملی)', bins: ['636214'], ibanCode: '062', c1: '#1E3A8A', c2: '#B45309' },
       { name: 'بانک گردشگری', bins: ['505416'], ibanCode: '064', c1: '#991B1B', c2: '#374151' },
       { name: 'بانک ایران زمین', bins: ['505785'], ibanCode: '069', c1: '#4338CA', c2: '#312E81' },
       { name: 'بانک خاورمیانه', bins: ['585947'], ibanCode: '078', c1: '#92400E', c2: '#1F2937' },

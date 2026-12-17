@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css" />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -40,23 +41,7 @@
   <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-<!-- Tailwind CSS (No custom color named "base"!) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
-          colors: {
-            obsidian: '#050811',
-            surface: '#0C1324',
-            panel: '#111A30'
-          }
-        }
-      }
-    };
-  </script>
+
 
   <!-- Structured Data: WebApplication + HowTo + Breadcrumb + FAQPage -->
   <script type="application/ld+json">
@@ -253,14 +238,14 @@
       </section>
 
       <!-- 3 MAIN TABS -->
-      <nav aria-label="بخش‌های کد‌تیک" class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
-        <button id="tab-qr" type="button" onclick="switchTab('qr', true)" class="tab-btn active py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+      <nav aria-label="بخش‌های کد‌تیک" role="tablist" class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
+        <button id="tab-qr" type="button" role="tab" aria-selected="true" aria-controls="panel-qr" onclick="switchTab('qr', true)" class="tab-btn active py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>📱</span><span>۱. ساخت QR Code دائمی (با لوگو و قاب)</span>
         </button>
-        <button id="tab-barcode" type="button" onclick="switchTab('barcode', true)" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-barcode" type="button" role="tab" aria-selected="false" aria-controls="panel-barcode" onclick="switchTab('barcode', true)" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🏷️</span><span>۲. سازنده بارکد (۴ استاندارد جهانی)</span>
         </button>
-        <button id="tab-reader" type="button" onclick="switchTab('reader', true)" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-reader" type="button" role="tab" aria-selected="false" aria-controls="panel-reader" onclick="switchTab('reader', true)" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🔍</span><span>۳. خواندن و تست عکس QR / بارکد</span>
         </button>
       </nav>
@@ -785,7 +770,7 @@
           if (bytes.length + overhead <= cap) break;
           ver++;
         }
-        if (ver > 16) { ver = 16; bytes.length = table[16][0] - 3; }
+        if (ver > 16) { return { error: 'capacity_exceeded', byteLen: bytes.length, maxBytes: table[16][0] - 3, eccLevel }; }
 
         const [totalData, ecLen, b1, d1, b2, d2] = table[ver];
         const bits = [];
@@ -1076,6 +1061,20 @@
       const frameTxt = document.getElementById('qrFrameText').value.trim();
 
       const qr = QR_CORE.generateMatrix(payload, ecc, qrLogoImg ? 2 : 1);
+      if (qr.error) {
+        lastQrResult = null;
+        canvas.width = pxSize; canvas.height = pxSize;
+        const ectx = canvas.getContext('2d');
+        ectx.fillStyle = '#0F172A'; ectx.fillRect(0, 0, pxSize, pxSize);
+        ectx.strokeStyle = '#F43F5E'; ectx.lineWidth = 6; ectx.strokeRect(18, 18, pxSize - 36, pxSize - 36);
+        ectx.direction = 'rtl'; ectx.textAlign = 'center'; ectx.textBaseline = 'middle';
+        ectx.fillStyle = '#FDA4AF'; ectx.font = `900 ${Math.round(pxSize * 0.044)}px Vazirmatn, Tahoma`;
+        ectx.fillText('متن واردشده بیش از ظرفیت مجاز QR است', pxSize / 2, pxSize * 0.44);
+        ectx.fillStyle = '#CBD5E1'; ectx.font = `700 ${Math.round(pxSize * 0.032)}px Vazirmatn, Tahoma`;
+        ectx.fillText(`(${toFaDigits(qr.byteLen)} بایت از حداکثر ${toFaDigits(qr.maxBytes)} بایت در سطح ${qr.eccLevel})`, pxSize / 2, pxSize * 0.54);
+        ectx.fillText('متن را کوتاه‌تر کنید یا سطح تصحیح خطا را M بگذارید', pxSize / 2, pxSize * 0.63);
+        return false;
+      }
       lastQrResult = { qr, payload, fg, bg, dotStyle, frameTxt };
 
       const extraH = frameTxt ? Math.round(pxSize * 0.14) : 0;
@@ -1154,13 +1153,19 @@
       document.getElementById('qrContrastWarn').classList.toggle('hidden', ratio >= 3.0 && l2 > l1);
 
       const canvas = document.getElementById('qrPreviewCanvas');
-      paintQrOnCanvas(canvas, 760);
-      if (lastQrResult) {
-        document.getElementById('qrMetaBadge').textContent = `دائمی • نسخه ${toFaDigits(lastQrResult.qr.version)} • ECC ${lastQrResult.qr.eccLevel}`;
+      const ok = paintQrOnCanvas(canvas, 760);
+      const badge = document.getElementById('qrMetaBadge');
+      if (ok !== false && lastQrResult) {
+        badge.className = 'text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-300';
+        badge.textContent = `دائمی • نسخه ${toFaDigits(lastQrResult.qr.version)} • ECC ${lastQrResult.qr.eccLevel}`;
+      } else {
+        badge.className = 'text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/45 text-rose-200';
+        badge.textContent = '⚠️ متن طولانی‌تر از ظرفیت QR است';
       }
     }
 
     function downloadQrPng() {
+      if (!lastQrResult) { showToast('ابتدا متن QR را در محدوده مجاز اصلاح کنید'); return; }
       const px = parseInt(document.getElementById('qrExportPx').value, 10) || 1024;
       const tmp = document.createElement('canvas');
       paintQrOnCanvas(tmp, px);
@@ -1172,7 +1177,7 @@
     }
 
     function downloadQrSvg() {
-      if (!lastQrResult) renderQrStudio();
+      if (!lastQrResult) { showToast('ابتدا متن QR را در محدوده مجاز اصلاح کنید'); return; }
       const { qr, fg, bg, dotStyle, frameTxt } = lastQrResult;
       const quiet = 4, total = qr.size + quiet * 2, cell = 10;
       const W = total * cell, extraH = frameTxt ? 62 : 0, H = W + extraH;
@@ -1280,26 +1285,38 @@
       renderBarcodeStudio();
     }
 
+    let lastBarcodeValid = false, lastBarcodeQuiet = { left: 10, right: 10 };
+
+    function getQuietModules(fmt) {
+      if (fmt === 'ean13') return { left: 11, right: 7 };
+      if (fmt === 'ean8')  return { left: 7, right: 7 };
+      return { left: 10, right: 10 }; // Code 128 & Code 39 standard minimum 10X
+    }
+
     function buildCode128Bits(str) {
+      if (!str || !str.length) return { error: 'مقدار بارکد نمی‌تواند خالی باشد' };
+      if (/[^\x20-\x7E]/.test(str)) return { error: 'بارکد Code 128 فقط حروف انگلیسی، اعداد و علائم استاندارد ASCII را می‌پذیرد (فارسی مجاز نیست)' };
       const codes = [104];
       let sum = 104;
       for (let i = 0; i < str.length; i++) {
-        const ch = str.charCodeAt(i);
-        const val = (ch >= 32 && ch <= 126) ? (ch - 32) : 0;
+        const val = str.charCodeAt(i) - 32;
         codes.push(val); sum += val * (i + 1);
       }
       codes.push(sum % 103); codes.push(106);
       let bits = '';
       codes.forEach(c => { const pat = C128_PATTERNS[c]; for (let i = 0; i < pat.length; i++) bits += (i % 2 === 0 ? '1' : '0').repeat(Number(pat[i])); });
-      return { bits, guards: [] };
+      return { bits, disp: str, guards: [] };
     }
 
     function buildEan13Bits(rawDigits) {
-      let d = rawDigits.replace(/\D/g, '').slice(0, 12);
-      while (d.length < 12) d += '0';
+      if (!/^\d{12,13}$/.test(rawDigits)) return { error: 'بارکد EAN-13 باید دقیقاً ۱۲ رقم (یا ۱۳ رقم با رقم کنترل معتبر) و فقط شامل عدد باشد' };
+      const d = rawDigits.slice(0, 12);
       let sum = 0;
       for (let i = 0; i < 12; i++) sum += Number(d[i]) * (i % 2 === 0 ? 1 : 3);
       const chk = (10 - (sum % 10)) % 10;
+      if (rawDigits.length === 13 && Number(rawDigits[12]) !== chk) {
+        return { error: `رقم کنترل سیزدهم اشتباه است؛ برای این ۱۲ رقم، رقم کنترل صحیح ${toFaDigits(chk)} می‌باشد` };
+      }
       const full13 = d + String(chk);
       const par = EAN_PARITY[Number(full13[0])];
       let bits = '101';
@@ -1311,11 +1328,14 @@
     }
 
     function buildEan8Bits(rawDigits) {
-      let d = rawDigits.replace(/\D/g, '').slice(0, 7);
-      while (d.length < 7) d += '0';
+      if (!/^\d{7,8}$/.test(rawDigits)) return { error: 'بارکد EAN-8 باید دقیقاً ۷ رقم (یا ۸ رقم با رقم کنترل معتبر) و فقط شامل عدد باشد' };
+      const d = rawDigits.slice(0, 7);
       let sum = 0;
       for (let i = 0; i < 7; i++) sum += Number(d[i]) * (i % 2 === 0 ? 3 : 1);
       const chk = (10 - (sum % 10)) % 10;
+      if (rawDigits.length === 8 && Number(rawDigits[7]) !== chk) {
+        return { error: `رقم کنترل هشتم اشتباه است؛ رقم کنترل صحیح ${toFaDigits(chk)} می‌باشد` };
+      }
       const full8 = d + String(chk);
       let bits = '101';
       for (let i = 0; i < 4; i++) bits += EAN_L[Number(full8[i])];
@@ -1326,18 +1346,20 @@
     }
 
     function buildCode39Bits(raw) {
-      const clean = (raw || 'HT-2026').toUpperCase().replace(/[^0-9A-Z\-\.\ \$\/\+\%]/g, '');
-      const full = '*' + (clean || 'HT-2026') + '*';
+      if (!raw || !raw.length) return { error: 'مقدار بارکد Code 39 نمی‌تواند خالی باشد' };
+      const upper = raw.toUpperCase();
+      if (/[^0-9A-Z\-\.\ \$\/\+\%]/.test(upper)) return { error: 'بارکد Code 39 فقط حروف انگلیسی (A-Z)، اعداد و علائم - . $ / + % را می‌پذیرد' };
+      const full = '*' + upper + '*';
       let bits = '';
       for (let ci = 0; ci < full.length; ci++) {
-        const pat = C39_MAP[full[ci]] || C39_MAP['0'];
+        const pat = C39_MAP[full[ci]];
         for (let i = 0; i < 9; i++) {
           const isBar = (i % 2 === 0);
           bits += (isBar ? '1' : '0').repeat(pat[i] === 'w' ? 3 : 1);
         }
         if (ci < full.length - 1) bits += '0';
       }
-      return { bits, disp: clean || 'HT-2026', guards: [] };
+      return { bits, disp: upper, guards: [] };
     }
 
     function isGuardIndex(idx, guards) { return guards.some(([a, b]) => idx >= a && idx < b); }
@@ -1348,37 +1370,55 @@
       const showTxt = document.getElementById('bcShowText').value === 'yes';
       const badge = document.getElementById('bcBadge'), hint = document.getElementById('bcHintLine');
 
-      let bits = '', disp = '', guards = [];
+      let res;
+      if (barcodeFmt === 'ean13') res = buildEan13Bits(raw);
+      else if (barcodeFmt === 'ean8') res = buildEan8Bits(raw);
+      else if (barcodeFmt === 'code39') res = buildCode39Bits(raw);
+      else res = buildCode128Bits(raw);
+
+      const c = document.getElementById('barcodeCanvas');
+      const W = 760, H = 330, ctx = c.getContext('2d');
+
+      if (!res || res.error) {
+        lastBarcodeValid = false; lastBarcodeBits = ''; lastBarcodeDisplay = ''; lastBarcodeGuards = [];
+        badge.className = 'text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/45 text-rose-200';
+        badge.textContent = '⚠️ ورودی نامعتبر';
+        hint.className = 'text-[11px] text-rose-300 font-bold mt-1.5';
+        hint.textContent = (res && res.error) || 'فرمت بارکد معتبر نیست';
+        ctx.fillStyle = '#0F172A'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#F43F5E'; ctx.lineWidth = 4; ctx.strokeRect(12, 12, W - 24, H - 24);
+        ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#FDA4AF'; ctx.font = '900 22px Vazirmatn, Tahoma';
+        ctx.fillText('کد واردشده با استاندارد انتخابی سازگار نیست', W / 2, H / 2 - 16);
+        ctx.fillStyle = '#CBD5E1'; ctx.font = '700 15px Vazirmatn, Tahoma';
+        ctx.fillText((res && res.error ? res.error : '').slice(0, 72), W / 2, H / 2 + 22);
+        return;
+      }
+
+      lastBarcodeValid = true;
+      const bits = res.bits, disp = res.full || res.disp, guards = res.guards || [];
+      const qm = getQuietModules(barcodeFmt);
+      lastBarcodeBits = bits; lastBarcodeDisplay = disp; lastBarcodeGuards = guards; lastBarcodeQuiet = qm;
+
+      badge.className = 'text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-300';
+      hint.className = 'text-[11px] text-slate-400 mt-1.5';
       if (barcodeFmt === 'ean13') {
-        const res = buildEan13Bits(raw);
-        bits = res.bits; disp = res.full; guards = res.guards;
         badge.textContent = `EAN-13 • رقم کنترل: ${disp[12]}`;
         hint.textContent = disp.startsWith('626')
           ? `کد ۱۳ رقمی نهایی: ${disp} (پیش‌شماره ۶۲۶ مخصوص ایران ✓)`
           : `کد ۱۳ رقمی نهایی استاندارد GS1: ${disp}`;
       } else if (barcodeFmt === 'ean8') {
-        const res = buildEan8Bits(raw);
-        bits = res.bits; disp = res.full; guards = res.guards;
         badge.textContent = `EAN-8 • رقم کنترل: ${disp[7]}`;
-        hint.textContent = `کد ۸ رقمی فشرده برای بسته‌بندی‌های کوچک (دارو، آرایشی و خوراکی): ${disp}`;
+        hint.textContent = `کد ۸ رقمی فشرده برای بسته‌بندی‌های کوچک: ${disp}`;
       } else if (barcodeFmt === 'code39') {
-        const res = buildCode39Bits(raw);
-        bits = res.bits; disp = res.disp; guards = [];
-        badge.textContent = 'Code 39 معتبر';
-        hint.textContent = 'استاندارد صنعتی، کارخانه‌ای، کتابخانه‌ای و کارت پرسنلی (پشتیبانی از حروف بزرگ A-Z و اعداد).';
+        badge.textContent = 'Code 39 معتبر ✓';
+        hint.textContent = 'استاندارد صنعتی، کارخانه‌ای، کتابخانه‌ای و کارت پرسنلی (A-Z و اعداد).';
       } else {
-        const safe = (raw || 'HT-2026').replace(/[^\x20-\x7E]/g, '');
-        const res = buildCode128Bits(safe);
-        bits = res.bits; disp = safe; guards = [];
-        badge.textContent = 'Code 128 معتبر';
-        hint.textContent = 'پرکاربردترین استاندارد انبارداری، لیبل قیمت، فاکتور فروشگاهی و کد رهگیری مرسولات پستی.';
+        badge.textContent = 'Code 128 معتبر ✓';
+        hint.textContent = 'پرکاربردترین استاندارد انبارداری، لیبل قیمت، فاکتور فروشگاهی و کد رهگیری.';
       }
-      lastBarcodeBits = bits; lastBarcodeDisplay = disp; lastBarcodeGuards = guards;
 
-      const c = document.getElementById('barcodeCanvas');
-      const W = 760, H = 330, ctx = c.getContext('2d');
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
-
       let topY = 28;
       if (topTitle) {
         ctx.fillStyle = '#0F172A'; ctx.font = '800 22px Vazirmatn, Tahoma'; ctx.textAlign = 'center'; ctx.direction = 'rtl';
@@ -1386,12 +1426,17 @@
         topY = 66;
       }
       const baseBarH = showTxt ? (H - topY - 70) : (H - topY - 28);
-      const quietW = 54, drawW = W - quietW * 2, modW = drawW / bits.length;
+      // Compliant module-based Quiet Zones (left >= qm.left * X, right >= qm.right * X)!
+      const totalMods = qm.left + bits.length + qm.right;
+      const modW = Math.min(8, (W - 24) / totalMods);
+      const totalDrawW = totalMods * modW;
+      const startX = (W - totalDrawW) / 2 + qm.left * modW;
+
       ctx.fillStyle = '#000000';
       for (let i = 0; i < bits.length; i++) {
         if (bits[i] === '1') {
           const extra = (showTxt && isGuardIndex(i, guards)) ? 14 : 0;
-          ctx.fillRect(quietW + i * modW, topY, Math.ceil(modW), baseBarH + extra);
+          ctx.fillRect(startX + i * modW, topY, Math.max(1, Math.ceil(modW)), baseBarH + extra);
         }
       }
       if (showTxt) {
@@ -1404,21 +1449,24 @@
     }
 
     function downloadBarcodePng() {
+      if (!lastBarcodeValid) { showToast('ابتدا مقدار بارکد را مطابق استاندارد اصلاح کنید'); return; }
       const c = document.getElementById('barcodeCanvas');
       const a = document.createElement('a'); a.download = `hesabtick-barcode-${barcodeFmt}-${lastBarcodeDisplay}.png`; a.href = c.toDataURL('image/png', 1.0); a.click();
       showToast('تصویر بارکد باکیفیت دانلود شد 📸');
     }
 
     function downloadBarcodeSvg() {
-      const bits = lastBarcodeBits, disp = lastBarcodeDisplay, guards = lastBarcodeGuards;
+      if (!lastBarcodeValid) { showToast('ابتدا مقدار بارکد را مطابق استاندارد اصلاح کنید'); return; }
+      const bits = lastBarcodeBits, disp = lastBarcodeDisplay, guards = lastBarcodeGuards, qm = lastBarcodeQuiet;
       const topTitle = document.getElementById('bcTopTitle').value.trim(), showTxt = document.getElementById('bcShowText').value === 'yes';
-      const modW = 3, quiet = 30, W = bits.length * modW + quiet * 2, topY = topTitle ? 44 : 20, barH = 122, H = topY + barH + (showTxt ? 44 : 20);
+      const modW = 3, qLeft = qm.left * modW, qRight = qm.right * modW;
+      const W = qLeft + bits.length * modW + qRight, topY = topTitle ? 44 : 20, barH = 122, H = topY + barH + (showTxt ? 44 : 20);
       let s = `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
       if (topTitle) s += `<text x="${W/2}" y="28" fill="#0F172A" font-family="Vazirmatn, Tahoma" font-size="16" font-weight="800" text-anchor="middle">${topTitle.replace(/[<>&"']/g,'')}</text>`;
       for (let i = 0; i < bits.length; i++) {
         if (bits[i] === '1') {
           const extra = (showTxt && isGuardIndex(i, guards)) ? 10 : 0;
-          s += `<rect x="${quiet + i * modW}" y="${topY}" width="${modW}" height="${barH + extra}" fill="#000000"/>`;
+          s += `<rect x="${qLeft + i * modW}" y="${topY}" width="${modW}" height="${barH + extra}" fill="#000000"/>`;
         }
       }
       if (showTxt) {

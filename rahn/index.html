@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css" />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -40,23 +41,7 @@
   <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-<!-- Tailwind CSS (No custom color named "base"!) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
-          colors: {
-            obsidian: '#050811',
-            surface: '#0C1324',
-            panel: '#111A30'
-          }
-        }
-      }
-    };
-  </script>
+
 
   <!-- Structured Data: WebApplication + Breadcrumb + HowTo + FAQPage -->
   <script type="application/ld+json">
@@ -265,17 +250,17 @@
       </section>
 
       <!-- 4 EQUAL TOP-LEVEL TABS -->
-      <nav aria-label="ابزارهای رهن و اجاره و املاک" class="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
-        <button id="tab-convert" type="button" onclick="switchTab('convert', true)" class="tab-btn active py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+      <nav aria-label="ابزارهای رهن و اجاره و املاک" role="tablist" class="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
+        <button id="tab-convert" type="button" role="tab" aria-selected="true" aria-controls="panel-convert" onclick="switchTab('convert', true)" class="tab-btn active py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🏠</span><span>۱. تبدیل رهن و اجاره</span>
         </button>
-        <button id="tab-decision" type="button" onclick="switchTab('decision', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-decision" type="button" role="tab" aria-selected="false" aria-controls="panel-decision" onclick="switchTab('decision', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>⚖️</span><span>۲. رهن بیشتر یا اجاره؟</span>
         </button>
-        <button id="tab-commission" type="button" onclick="switchTab('commission', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-commission" type="button" role="tab" aria-selected="false" aria-controls="panel-commission" onclick="switchTab('commission', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🤝</span><span>۳. کمیسیون املاک</span>
         </button>
-        <button id="tab-renewal" type="button" onclick="switchTab('renewal', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-renewal" type="button" role="tab" aria-selected="false" aria-controls="panel-renewal" onclick="switchTab('renewal', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>📦</span><span>۴. تمدید یا اسباب‌کشی؟</span>
         </button>
       </nav>

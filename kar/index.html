@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css" />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -40,23 +41,7 @@
   <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-<!-- Tailwind CSS (No custom color named "base"!) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
-          colors: {
-            obsidian: '#050811',
-            surface: '#0C1324',
-            panel: '#111A30'
-          }
-        }
-      }
-    };
-  </script>
+
 
   <!-- Structured Data: WebApplication + Breadcrumb + HowTo + FAQPage -->
   <script type="application/ld+json">
@@ -299,17 +284,17 @@
       </section>
 
       <!-- 4 EQUAL TOP-LEVEL TABS -->
-      <nav aria-label="بخش‌های محاسبه قانون کار" class="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
-        <button id="tab-salary" type="button" onclick="switchTab('salary', true)" class="tab-btn active py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+      <nav aria-label="بخش‌های محاسبه قانون کار" role="tablist" class="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 shadow-xl shadow-black/40">
+        <button id="tab-salary" type="button" role="tab" aria-selected="true" aria-controls="panel-salary" onclick="switchTab('salary', true)" class="tab-btn active py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🧾</span><span>۱. فیش حقوقی و اضافه‌کاری</span>
         </button>
-        <button id="tab-eydi" type="button" onclick="switchTab('eydi', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-eydi" type="button" role="tab" aria-selected="false" aria-controls="panel-eydi" onclick="switchTab('eydi', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🎁</span><span>۲. عیدی و پاداش سالانه</span>
         </button>
-        <button id="tab-sanavat" type="button" onclick="switchTab('sanavat', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-sanavat" type="button" role="tab" aria-selected="false" aria-controls="panel-sanavat" onclick="switchTab('sanavat', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🏛️</span><span>۳. سنوات و تسویه‌حساب</span>
         </button>
-        <button id="tab-leave" type="button" onclick="switchTab('leave', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
+        <button id="tab-leave" type="button" role="tab" aria-selected="false" aria-controls="panel-leave" onclick="switchTab('leave', true)" class="tab-btn py-2.5 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5">
           <span>🌴</span><span>۴. مرخصی و بازخرید</span>
         </button>
       </nav>
@@ -776,9 +761,8 @@
       };
     }
 
-    // Marginal bracket-by-bracket progressive income tax (Iranian Budget Law structure:
-    // 0% up to E | 10% on next 0.25*E | 15% on next 0.35*E | 20% on next 0.65*E | 25% on next 0.75*E | 30% above 3*E)
-    // Example when E = 24,000,000/mo -> 0..24M (0%), 24..30M (10%), 30..38.4M (15%), 38.4..54M (20%), 54..72M (25%), >72M (30%)
+    // Marginal bracket-by-bracket progressive income tax (1405 Iranian Budget Law structure:
+    // 0% up to E | 10% on E..2E (width 1E) | 15% on 2E..2.5E (0.5E) | 20% on 2.5E..3E (0.5E) | 25% on 3E..3.5E (0.5E) | 30% above 3.5E)
     function calcProgressiveTax(taxableMonthly, freeMonthly, mode) {
       if (!freeMonthly || freeMonthly <= 0 || !taxableMonthly || taxableMonthly <= freeMonthly) {
         return { tax: 0, maxRate: 0 };
@@ -788,10 +772,10 @@
       }
       const E = freeMonthly;
       const tiers = [
-        { width: E * 0.25, rate: 0.10 },
-        { width: E * 0.35, rate: 0.15 },
-        { width: E * 0.65, rate: 0.20 },
-        { width: E * 0.75, rate: 0.25 },
+        { width: E * 1.0, rate: 0.10 },
+        { width: E * 0.5, rate: 0.15 },
+        { width: E * 0.5, rate: 0.20 },
+        { width: E * 0.5, rate: 0.25 },
         { width: Infinity, rate: 0.30 }
       ];
       let rem = taxableMonthly - E, totalTax = 0, topRate = 10;
