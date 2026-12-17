@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v7.1)
+   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v7.3)
    Themes:
      1) dark  — شب کهکشانی (Vivid Obsidian — Crisp Contrast on Android & Desktop)
      2) light — سفید ابریشمی (Porcelain Silk — Smart High-Contrast Jewel Palette)
@@ -1311,4 +1311,19 @@ header.sticky {
   content: "";
   position: absolute;
   inset: -13px;
+}
+
+/* ==========================================================================
+   V7.3 VISUAL POLISH: ANCHOR SCROLL MARGIN + OPEN ACCORDION GLOW
+   ========================================================================== */
+section[id], article[id], div[id="faq"], div[id="contact"], div[id="seo-guide"], div[id="health-guide"], div[id="bank-guide"], div[id="qr-guide"], div[id="estate-guides"], div[id="credit-guide"], div[id="law-reference"] {
+  scroll-margin-top: 84px;
+}
+
+details[open] {
+  border-color: rgba(52, 211, 153, 0.36) !important;
+}
+html[data-theme="light"] details[open] {
+  border-color: rgba(5, 150, 105, 0.38) !important;
+  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.14);
 }

@@ -318,8 +318,8 @@
       <nav aria-label="منوی اصلی حساب‌تیک" class="hidden lg:flex items-center gap-6 text-xs font-bold text-slate-300">
         <a href="#tools" class="hover:text-white transition">۱۲ ابزار</a>
         <a href="#why-us" class="hover:text-white transition">امنیت و ویژگی‌ها</a>
-        <a href="#about" class="hover:text-white transition">درباره حساب‌تیک</a>
         <a href="#faq" class="hover:text-white transition">سوالات متداول</a>
+        <a href="#about" class="hover:text-white transition">درباره حساب‌تیک</a>
         <a href="#contact" class="hover:text-white transition">ارتباط با ما</a>
       </nav>
 
@@ -835,9 +835,61 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- ACT 4: BRAND STORY + EMAIL CONTACT + RICH FAQ + CORPORATE LEGAL CENTER    -->
+    <!-- ACT 4: RICH FAQ + BRAND STORY & CONTACT + CORPORATE LEGAL CENTER          -->
     <!-- ========================================================================= -->
-    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 space-y-10 border-t border-white/[0.06]">
+    <section id="faq" class="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-8 border-t border-white/[0.06]">
+      <div class="reveal bento-card rounded-[2rem] p-6 sm:p-8 space-y-3.5 text-right" style="--glow:rgba(168,85,247,0.10);--ring:rgba(192,132,252,0.28);">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2">
+          <div>
+            <div class="text-xs font-extrabold text-purple-300">شفافیت کامل پیش از استفاده</div>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-1">سوالات متداول حساب‌تیک</h2>
+          </div>
+          <span class="text-[11px] font-bold text-slate-400">پاسخ سریع به پرتکرارترین پرسش‌ها</span>
+        </div>
+
+        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] hover:border-purple-400/35 p-4 sm:p-5 transition">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>حساب‌تیک چیست و چه ابزارهایی دارد؟</span>
+            <span class="faq-arrow text-emerald-400 text-lg leading-none shrink-0">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-white/[0.07] leading-7"><b>حساب‌تیک (hesabtick.ir)</b> یک پلتفرم رایگان و یکپارچه شامل ۱۲ ابزار آنلاین فارسی برای محاسبات روزمره و مالی است؛ از جمله محاسبه قیمت طلا و سکه، تبدیل رهن و اجاره، اقساط وام بانکی و قسطی، شبا و چک صیادی، تقویم شمسی و فال حافظ، ساعت جهانی و فارکس، تقسیم دُنگ سفر، فاکتورساز، قانون کار، سلامت، QR کد و ویرایش عکس ۳×۴. این سرویس یک جعبه ابزار محاسباتی است و هیچ ارتباطی با شبکه اجتماعی تیک‌تاک ندارد.</p>
+        </details>
+
+        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] hover:border-purple-400/35 p-4 sm:p-5 transition">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>آیا استفاده از ابزارها واقعاً رایگان و بدون محدودیت تعداد است؟</span>
+            <span class="faq-arrow text-emerald-400 text-lg leading-none shrink-0">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-white/[0.07] leading-7">بله؛ تمام ۱۲ ابزار، قابلیت‌های پیشرفته (مثل استودیوی تمام‌صفحه تایم‌تیک، کارت‌های عکس دُنگ‌تیک، ساخت PDF و QR کد و چیدمان چاپ ۶ تایی عکس ۳×۴) بدون نیاز به اشتراک، ثبت‌نام یا محدودیت روزانه در اختیار همه کاربران است.</p>
+        </details>
+
+        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] hover:border-purple-400/35 p-4 sm:p-5 transition">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>اگر داده‌ها در سرور شما ذخیره نمی‌شود، چطور به محاسبات قبلی خودم دسترسی داشته باشم؟</span>
+            <span class="faq-arrow text-emerald-400 text-lg leading-none shrink-0">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-white/[0.07] leading-7">برخی ابزارها (مثل دُنگ‌تیک، فاکتور ساز و آلارم‌های تایم‌تیک) اطلاعات را موقتاً در حافظه محلی مرورگر خودِ گوشی شما (LocalStorage) نگه می‌دارند تا با بستن صفحه نپرند؛ اما اگر کش مرورگر پاک شود یا گوشی عوض کنید، چون هیچ نسخه‌ای روی سرور ما نیست، امکان بازیابی از سمت ما وجود ندارد. بنابراین حتماً از دکمه‌های <b>بکاپ (فایل JSON یا لینک بکاپ)</b> و <b>دانلود عکس/PDF</b> برای نگهداری دائمی نزد خودتان استفاده کنید.</p>
+        </details>
+
+        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] hover:border-purple-400/35 p-4 sm:p-5 transition">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>آیا آپلود کردن عکس کارت ملی یا عکس پرسنلی در مدیا‌تیک امن است؟</span>
+            <span class="faq-arrow text-emerald-400 text-lg leading-none shrink-0">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-white/[0.07] leading-7">بله ۱۰۰٪؛ هیچ فایلی به هیچ سروری ارسال نمی‌شود. حتی می‌توانید پس از باز شدن صفحه ابزار رسانه، اینترنت دستگاه خود را به‌طور کامل قطع کنید و ببینید که ابزار واترمارک، عکس ۳×۴ و ساخت PDF کاملاً آفلاین کار می‌کنند.</p>
+        </details>
+
+        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] hover:border-purple-400/35 p-4 sm:p-5 transition">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>آیا می‌توان به خروجی ابزارهای مالی، ملکی، کارگری و سلامت به عنوان سند رسمی یا تجویز استناد کرد؟</span>
+            <span class="faq-arrow text-emerald-400 text-lg leading-none shrink-0">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-white/[0.07] leading-7">خیر؛ تمام ابزارهای حساب‌تیک صرفاً ابزارهای کمکی، محاسباتی و اطلاع‌رسانی بر اساس فرمول‌های استاندارد و ارقام ورودی کاربر هستند و جایگزین مشاوره رسمی حقوقی، مالیاتی، بانکی، سرمایه‌گذاری یا پزشکی محسوب نمی‌شوند.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch text-right">
         <!-- Brand Story -->
         <div class="reveal lg:col-span-7 bento-card rounded-[2rem] p-6 sm:p-8 space-y-4 flex flex-col justify-between" style="--glow:rgba(56,189,248,0.12);--ring:rgba(255,255,255,0.20);">
@@ -852,19 +904,19 @@
             </p>
           </div>
           <div class="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 text-xs">
-            <div><div class="text-2xl font-black text-white">۱۲</div><div class="text-slate-400 mt-0.5">ابزار تخصصی کامل</div></div>
-            <div><div class="text-2xl font-black text-emerald-300">۱۰۰٪</div><div class="text-slate-400 mt-0.5">رایگان و نامحدود</div></div>
-            <div><div class="text-2xl font-black text-sky-300">۰ بایت</div><div class="text-slate-400 mt-0.5">ذخیره روی سرور</div></div>
+            <div class="p-3 rounded-2xl bg-slate-950/60 border border-white/[0.06] text-center"><div class="text-2xl font-black text-white">۱۲</div><div class="text-slate-400 mt-0.5 text-[11px]">ابزار تخصصی</div></div>
+            <div class="p-3 rounded-2xl bg-slate-950/60 border border-white/[0.06] text-center"><div class="text-2xl font-black text-emerald-300">۱۰۰٪</div><div class="text-slate-400 mt-0.5 text-[11px]">رایگان و نامحدود</div></div>
+            <div class="p-3 rounded-2xl bg-slate-950/60 border border-white/[0.06] text-center"><div class="text-2xl font-black text-sky-300">۰ بایت</div><div class="text-slate-400 mt-0.5 text-[11px]">ذخیره روی سرور</div></div>
           </div>
         </div>
 
-        <!-- Email-Only Contact Card (NO personal names, NO phone numbers!) -->
+        <!-- Executive Contact Card -->
         <div id="contact" class="reveal lg:col-span-5 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6" style="--glow:rgba(16,185,129,0.14);--ring:rgba(52,211,153,0.40);">
           <div class="space-y-3">
             <div class="text-xs font-extrabold text-sky-300">ارتباط با تیم حساب‌تیک</div>
-            <h2 class="text-xl font-black text-white">پیشنهاد ابزار جدید یا گزارش خطا</h2>
+            <h2 class="text-xl sm:text-2xl font-black text-white">پیشنهاد ابزار جدید یا گزارش خطا</h2>
             <p class="text-xs sm:text-sm text-slate-300 leading-7">
-              نظرات شما نقشه راه توسعه حساب‌تیک است. اگر ایده‌ای برای ابزار بعدی دارید، باگی مشاهده کرده‌اید یا درباره همکاری و بهبود امکانات پیشنهادی دارید، از طریق ایمیل رسمی با ما در تماس باشید:
+              نظرات شما نقشه راه توسعه حساب‌تیک است. اگر ایده‌ای برای ابزار بعدی دارید، باگی مشاهده کرده‌اید یا درباره همکاری پیشنهادی دارید، از طریق ربات رسمی تلگرام یا ایمیل با ما در تماس باشید:
             </p>
           </div>
 
@@ -877,11 +929,13 @@
               <button type="button" onclick="copyEmail()" class="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/15 text-xs font-extrabold text-white shrink-0 transition">کپی 📋</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-3 rounded-xl bg-gradient-to-l from-sky-400 to-cyan-400 text-[#050811] font-black text-xs text-center block transition hover:opacity-95 shadow-lg shadow-sky-500/20">
-                🤖 ربات تلگرام @HesabTickBot
+              <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-3 rounded-xl bg-gradient-to-l from-sky-400 to-cyan-400 text-[#050811] font-black text-xs flex items-center justify-center gap-1.5 transition hover:opacity-95 shadow-lg shadow-sky-500/20">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3c.3-1.2-.5-1.7-1.4-1.3L2.6 9.9c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 10.6-6.7c.5-.3 1-.1.6.2l-8.6 7.8-.3 4.7c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L21.9 4.3z"/></svg>
+                <span>ربات @HesabTickBot</span>
               </a>
-              <button type="button" onclick="openEmailModal()" class="w-full py-3 px-3 rounded-xl bg-gradient-to-l from-emerald-400 to-teal-400 text-[#050811] font-black text-xs text-center block transition hover:opacity-95">
-                ✉️ ارسال پیام به ایمیل رسمی
+              <button type="button" onclick="openEmailModal()" class="w-full py-3 px-3 rounded-xl bg-gradient-to-l from-emerald-400 to-teal-400 text-[#050811] font-black text-xs flex items-center justify-center gap-1.5 transition hover:opacity-95 shadow-lg shadow-emerald-500/20">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>ارسال پیام به ایمیل</span>
               </button>
             </div>
             <div class="text-[11px] text-slate-400 text-center">پاسخ‌گویی سریع از طریق ربات رسمی تلگرام و ایمیل پشتیبانی انجام می‌شود.</div>
@@ -889,56 +943,8 @@
         </div>
       </div>
 
-      <!-- Rich FAQ Section -->
-      <div id="faq" class="reveal bento-card rounded-[2rem] p-6 sm:p-8 space-y-3.5 text-right" style="--glow:rgba(168,85,247,0.08);--ring:rgba(255,255,255,0.16);">
-        <div class="pb-1">
-          <div class="text-xs font-extrabold text-purple-300">شفافیت کامل پیش از استفاده</div>
-          <h2 class="text-lg sm:text-xl font-black text-white mt-0.5">سوالات متداول حساب‌تیک</h2>
-        </div>
-
-        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] p-4">
-          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>حساب‌تیک چیست و چه ابزارهایی دارد؟</span>
-            <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
-          </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-7"><b>حساب‌تیک (hesabtick.ir)</b> یک پلتفرم رایگان و یکپارچه شامل ۱۲ ابزار آنلاین فارسی برای محاسبات روزمره و مالی است؛ از جمله محاسبه قیمت طلا و سکه، تبدیل رهن و اجاره، اقساط وام بانکی و قسطی، شبا و چک صیادی، تقویم شمسی و فال حافظ، ساعت جهانی و فارکس، تقسیم دُنگ سفر، فاکتورساز، قانون کار، سلامت، QR کد و ویرایش عکس ۳×۴. این سرویس یک جعبه ابزار محاسباتی است و هیچ ارتباطی با شبکه اجتماعی تیک‌تاک ندارد.</p>
-        </details>
-
-        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] p-4">
-          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>آیا استفاده از ابزارها واقعاً رایگان و بدون محدودیت تعداد است؟</span>
-            <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
-          </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-7">بله؛ تمام ۱۲ ابزار، قابلیت‌های پیشرفته (مثل استودیوی تمام‌صفحه تایم‌تیک، کارت‌های عکس دُنگ‌تیک، ساخت PDF و QR کد و چیدمان چاپ ۶ تایی عکس ۳×۴) بدون نیاز به اشتراک، ثبت‌نام یا محدودیت روزانه در اختیار همه کاربران است.</p>
-        </details>
-
-        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] p-4">
-          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>اگر داده‌ها در سرور شما ذخیره نمی‌شود، چطور به محاسبات قبلی خودم دسترسی داشته باشم؟</span>
-            <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
-          </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-7">برخی ابزارها (مثل دُنگ‌تیک، فاکتور ساز و آلارم‌های تایم‌تیک) اطلاعات را موقتاً در حافظه محلی مرورگر خودِ گوشی شما (LocalStorage) نگه می‌دارند تا با بستن صفحه نپرند؛ اما اگر کش مرورگر پاک شود یا گوشی عوض کنید، چون هیچ نسخه‌ای روی سرور ما نیست، امکان بازیابی از سمت ما وجود ندارد. بنابراین حتماً از دکمه‌های <b>بکاپ (فایل JSON یا لینک بکاپ)</b> و <b>دانلود عکس/PDF</b> برای نگهداری دائمی نزد خودتان استفاده کنید.</p>
-        </details>
-
-        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] p-4">
-          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>آیا آپلود کردن عکس کارت ملی یا عکس پرسنلی در مدیا‌تیک امن است؟</span>
-            <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
-          </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-7">بله ۱۰۰٪؛ هیچ فایلی به هیچ سروری ارسال نمی‌شود. حتی می‌توانید پس از باز شدن صفحه ابزار رسانه، اینترنت دستگاه خود را به‌طور کامل قطع کنید و ببینید که ابزار واترمارک، عکس ۳×۴ و ساخت PDF کاملاً آفلاین کار می‌کنند.</p>
-        </details>
-
-        <details class="rounded-2xl bg-slate-950/75 border border-white/[0.08] p-4">
-          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
-            <span>آیا می‌توان به خروجی ابزارهای مالی، ملکی، کارگری و سلامت به عنوان سند رسمی یا تجویز استناد کرد؟</span>
-            <span class="faq-arrow text-emerald-400 text-lg leading-none">⌄</span>
-          </summary>
-          <p class="text-xs text-slate-300 mt-3 leading-7">خیر؛ تمام ابزارهای حساب‌تیک صرفاً ابزارهای کمکی، محاسباتی و اطلاع‌رسانی بر اساس فرمول‌های استاندارد و ارقام ورودی کاربر هستند و جایگزین مشاوره رسمی حقوقی، مالیاتی، بانکی، سرمایه‌گذاری یا پزشکی محسوب نمی‌شوند.</p>
-        </details>
-      </div>
-
-      <!-- Corporate Legal, Copyright & Disclaimer Strip -->
-      <div class="reveal p-5 sm:p-6 rounded-3xl bg-slate-950/85 border border-amber-400/20 text-xs text-slate-300 leading-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-right">
+      <!-- Corporate Legal, Copyright & Disclaimer Strip (ALL REAL LINKS!) -->
+      <div class="reveal p-5 sm:p-6 rounded-3xl bg-slate-950/85 border border-amber-400/25 text-xs text-slate-300 leading-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-right">
         <div class="space-y-1 max-w-3xl">
           <div class="font-black text-amber-300 flex items-center gap-1.5"><span>⚖️</span><span>ضوابط، سلب مسئولیت و مالکیت معنوی حساب‌تیک</span></div>
           <p class="text-slate-400">
@@ -946,10 +952,10 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" onclick="openLegalModal('terms')" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">شرایط استفاده</button>
-          <button type="button" onclick="openLegalModal('privacy')" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">حریم خصوصی</button>
-          <button type="button" onclick="openLegalModal('disclaimer')" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">سلب مسئولیت</button>
-          <button type="button" onclick="openLegalModal('copyright')" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">کپی‌رایت</button>
+          <a href="#terms" onclick="openLegalModal('terms'); return false;" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 hover:text-white transition">شرایط استفاده</a>
+          <a href="#privacy" onclick="openLegalModal('privacy'); return false;" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 hover:text-white transition">حریم خصوصی</a>
+          <a href="#disclaimer" onclick="openLegalModal('disclaimer'); return false;" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 hover:text-white transition">سلب مسئولیت</a>
+          <a href="#copyright" onclick="openLegalModal('copyright'); return false;" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 hover:text-white transition">کپی‌رایت</a>
         </div>
       </div>
     </section>
@@ -1472,14 +1478,14 @@
           <p><b>۳. محدودیت‌های فنی:</b> حساب‌تیک حق به‌روزرسانی، تغییر یا بهبود امکانات ابزارها را بدون اطلاع قبلی برای ارتقای کیفیت و امنیت پلتفرم محفوظ می‌دارد.</p>`
       }
     };
-    function openLegalModal(key) { switchLegalTab(key); const m = document.getElementById('legalModal'); if (window.htOpenDialog) window.htOpenDialog(m, closeLegalModal); else { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; } }
+    function openLegalModal(key) { switchLegalTab(key); if (history.replaceState) history.replaceState(null, '', '#' + key); const m = document.getElementById('legalModal'); if (window.htOpenDialog) window.htOpenDialog(m, closeLegalModal); else { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; } }
     function switchLegalTab(key) {
       const doc = LEGAL_DOCS[key] || LEGAL_DOCS.terms;
       document.getElementById('legalModalTitle').textContent = doc.title;
       document.getElementById('legalModalBody').innerHTML = doc.html;
       ['terms', 'privacy', 'disclaimer', 'copyright'].forEach(k => document.getElementById('ltab-' + k).classList.toggle('active', k === key));
     }
-    function closeLegalModal() { const m = document.getElementById('legalModal'); if (window.htCloseDialog) window.htCloseDialog(m); else { m.classList.add('hidden'); document.body.style.overflow = ''; } }
+    function closeLegalModal() { const m = document.getElementById('legalModal'); if (window.htCloseDialog) window.htCloseDialog(m); else { m.classList.add('hidden'); document.body.style.overflow = ''; } if (LEGAL_DOCS[(location.hash || '').replace('#','').toLowerCase()] && history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
     function copyEmail() { navigator.clipboard.writeText('info@hesabtick.ir').then(() => showToast('ایمیل info@hesabtick.ir کپی شد 📋')).catch(() => {}); }
     function openEmailModal() { const m = document.getElementById('emailModal'); if (window.htOpenDialog) window.htOpenDialog(m, closeEmailModal); else { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; } }
     function closeEmailModal() { const m = document.getElementById('emailModal'); if (window.htCloseDialog) window.htCloseDialog(m); else { m.classList.add('hidden'); document.body.style.overflow = ''; } }
@@ -1615,6 +1621,7 @@
       setInterval(tickLive, 1000);
       const _lh = (location.hash || '').replace('#', '').toLowerCase();
       if (LEGAL_DOCS[_lh]) openLegalModal(_lh);
+      window.addEventListener('hashchange', () => { const k = (location.hash || '').replace('#', '').toLowerCase(); if (LEGAL_DOCS[k]) openLegalModal(k); });
       initScrollReveal();
       initConstellation();
     })();
