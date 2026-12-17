@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>سلامت‌تیک | راهنمای علمی آزمایش خون، نمودار رشد نوزاد و کودک (WHO)، BMI، کالری و خواب | حساب‌تیک</title>
-  <meta name="description" content="سلامت‌تیک حساب‌تیک: بررسی هوشمند، ساده و علمی جواب آزمایش خون (قند، کبد چرب، چربی خون، کلیه، تیروئید، کم‌خونی، ویتامین D، کلسیم و تیتر بارداری Beta-hCG)، نمودار رشد قد و وزن نوزاد و کودک (WHO و وزارت بهداشت) + جدول واکسیناسیون، محاسبه BMI و کالری با راهنمای غذایی، چرخه خواب و نمودار کافئین." />
-  <meta name="keywords" content="تفسیر آزمایش خون آنلاین, خواندن جواب آزمایش خون, آزمایش ریزش مو, آزمایش کبد چرب ALT AST, تیتر بتا HCG هفته بارداری, آزمایش تیروئید TSH, کمبود ویتامین D, نمودار رشد نوزاد WHO, کارت واکسن نوزاد وزارت بهداشت, محاسبه BMI آنلاین, کالری روزانه و رژیم غذایی, چرخه خواب 90 دقیقه ای, نیمه عمر کافئین, تمرین تنفس 4-7-8, سلامت تیک, حساب تیک" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
+  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');}catch(x){}})();</script>
+  <title>سلامت‌تیک | راهنمای آزمایش خون، BMI و خواب | حساب‌تیک</title>
+  <meta name="description" content="تحلیل ساده اعداد آزمایش خون (CBC، چربی، قند، تیروئید)، محاسبه شاخص BMI و کالری روزانه، نمودار رشد کودک و محاسبه چرخه خواب؛ ۱۰۰٪ محلی و محرمانه." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/health/" />
   <meta name="theme-color" content="#050811" />
@@ -15,6 +19,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -26,13 +31,16 @@
   <meta property="og:description" content="بررسی علمی و بدون استرس آزمایش خون، نمودار رشد نوزاد و کودک همراه جدول واکسن ایران، محاسبه‌گر BMI و کالری با راهنمای غذایی ساده، خواب و کافئین." />
   <meta property="og:url" content="https://hesabtick.ir/health/" />
   <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="سلامت‌تیک | راهنمای آزمایش خون، BMI و خواب | حساب‌تیک" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="سلامت‌تیک | راهنمای آزمایش خون، BMI و خواب | حساب‌تیک" />
+  <meta name="twitter:description" content="تحلیل ساده اعداد آزمایش خون (CBC، چربی، قند، تیروئید)، محاسبه شاخص BMI و کالری روزانه، نمودار رشد کودک و محاسبه چرخه خواب؛ ۱۰۰٪ محلی و محرمانه." />
+  <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS (No custom color named "base"!) -->
+<!-- Tailwind CSS (No custom color named "base"!) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -105,7 +113,7 @@
         radial-gradient(circle at 88% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
         radial-gradient(circle at 50% 94%, rgba(168, 85, 247, 0.08), transparent 44%);
       color: #F8FAFC;
-      min-height: 100vh;
+      min-height: 100vh; min-height: 100dvh;
       overflow-x: clip;
     }
 
@@ -849,6 +857,12 @@
           </div>
         </div>
         <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/health</bdi>) — سلامت‌تیک</div>
+      
+        <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+          <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">🤖 پشتیبانی و پیشنهاد ابزار در تلگرام (@HesabTickBot)</a>
+          <span class="text-slate-600">•</span>
+          <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi text-emerald-300 hover:underline">info@hesabtick.ir</a>
+        </div>
       </footer>
     </div>
   </main>
