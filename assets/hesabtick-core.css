@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v5.0)
+   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v5.1)
    Themes:
      1) dark  — شب کهکشانی (Vivid Obsidian — Crisp Contrast on Android & Desktop)
      2) light — سفید ابریشمی (Porcelain Silk — Smart High-Contrast Jewel Palette)
@@ -23,9 +23,7 @@
 
 @font-face {
   font-family: 'IranNastaliq';
-  src: url('/assets/fonts/IranNastaliq.woff2') format('woff2'),
-       url('https://cdn.jsdelivr.net/gh/font-store/font-IranNastaliq@master/IranNastaliq.woff2') format('woff2'),
-       url('https://cdn.jsdelivr.net/gh/font-store/font-IranNastaliq@master/IranNastaliq.ttf') format('truetype');
+  src: url('/assets/fonts/IranNastaliq.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -380,9 +378,9 @@ html[data-theme="light"] .hero-deck {
 }
 
 /* Light Inner Panels, Sub-cards, Tab Navbars & Details (Excludes Yalda, Sayadi, Fullscreen, Logo Mark) */
-html[data-theme="light"] [class*="bg-slate-950"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet):not(.sayadi-sheet *):not(#fsOverlay):not(#fsOverlay *):not([id^="fsMode-"] *):not(#birthMoonCanvas):not([class*="rounded-[10"]),
-html[data-theme="light"] [class*="bg-slate-900"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *):not([id^="fsMode-"] *),
-html[data-theme="light"] [class*="bg-slate-800"]:not(.yalda-stage *):not(#fsOverlay *),
+html[data-theme="light"] [class*="bg-slate-950"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet):not(.sayadi-sheet *):not([id="fsOverlay"]):not([id="fsOverlay"] *):not([id^="fsMode-"] *):not([id="birthMoonCanvas"]):not([class*="rounded-[10"]),
+html[data-theme="light"] [class*="bg-slate-900"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *):not([id^="fsMode-"] *),
+html[data-theme="light"] [class*="bg-slate-800"]:not(.yalda-stage *):not([id="fsOverlay"] *),
 html[data-theme="light"] [class*="bg-[#0B1222]"],
 html[data-theme="light"] [class*="bg-[#0B1120]"],
 html[data-theme="light"] [class*="bg-[#091020]"],
@@ -427,7 +425,7 @@ html[data-theme="light"] kbd {
   border-color: #CBD5E1 !important;
   color: #1E293B !important;
 }
-html[data-theme="light"] .flip-tile:not(#fsOverlay *) {
+html[data-theme="light"] .flip-tile:not([id="fsOverlay"] *) {
   background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 49.4%, #CBD5E1 50%, #F1F5F9 50.6%, #E2E8F0 100%) !important;
   border-color: rgba(15, 23, 42, 0.14) !important;
   color: #0B1221 !important;
@@ -446,18 +444,19 @@ html[data-theme="light"] #htGlobalCurtain .ht-c-text {
   color: #047857 !important;
 }
 
-/* Light Subtle Pill / Button Surfaces */
-html[data-theme="light"] [class*="bg-white/"]:not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *):not([id^="fsMode-"] *),
+/* Light Subtle Pill / Button Surfaces (Zero ID-Specificity Inflation!) */
+html[data-theme="light"] [class*="bg-white/"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *):not([id^="fsMode-"] *),
 html[data-theme="light"] .mini-link {
-  background-color: rgba(15, 23, 42, 0.052) !important;
-  border-color: rgba(15, 23, 42, 0.11) !important;
+  background-color: rgba(15, 23, 42, 0.055) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
 }
-html[data-theme="light"] [class*="bg-white/"]:hover:not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *):not([class*="hover:bg-white"]),
+html[data-theme="light"] [class*="bg-white/"]:hover:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *):not([class*="hover:bg-white"]),
 html[data-theme="light"] .mini-link:hover {
-  background-color: rgba(15, 23, 42, 0.105) !important;
+  background-color: rgba(15, 23, 42, 0.115) !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
   color: #0B1221 !important;
 }
-html[data-theme="light"] [class*="border-white/"]:not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *) {
+html[data-theme="light"] [class*="border-white/"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
   border-color: rgba(15, 23, 42, 0.11) !important;
 }
 
@@ -543,27 +542,23 @@ html[data-theme="light"] .wm-color-btn.bg-white {
   background-color: #FFFFFF !important;
   border: 1.5px solid rgba(15, 23, 42, 0.30) !important;
 }
-html[data-theme="light"] a[class*="hover:bg-white "]:hover,
-html[data-theme="light"] button[class*="hover:bg-white "]:hover {
-  background-color: #0F172A !important;
-  color: #FFFFFF !important;
-}
+
 
 /* SMART HIGH-CONTRAST TEXT MAPPING FOR LIGHT MODE (CATCHES PLAIN + /80 /90 /95 VARIANTS!) */
-html[data-theme="light"] .text-white:not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *):not([id^="fsMode-"] *):not(.bg-rose-500):not(.cat-btn.active):not(.tab-btn.active):not(#toast) {
+html[data-theme="light"] .text-white:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *):not([id^="fsMode-"] *):not(.bg-rose-500):not(.cat-btn.active):not(.tab-btn.active):not([id="toast"]) {
   color: #0B1221 !important;
 }
-html[data-theme="light"] [class*="text-slate-100"]:not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *),
-html[data-theme="light"] [class*="text-slate-200"]:not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *) {
+html[data-theme="light"] [class*="text-slate-100"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *),
+html[data-theme="light"] [class*="text-slate-200"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
   color: #1E293B !important;
 }
-html[data-theme="light"] [class*="text-slate-300"]:not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *) {
+html[data-theme="light"] [class*="text-slate-300"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
   color: #334155 !important;
 }
-html[data-theme="light"] [class*="text-slate-400"]:not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *) {
+html[data-theme="light"] [class*="text-slate-400"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
   color: #475569 !important;
 }
-html[data-theme="light"] [class*="text-slate-500"]:not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *) {
+html[data-theme="light"] [class*="text-slate-500"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *) {
   color: #64748B !important;
 }
 
@@ -619,19 +614,56 @@ html[data-theme="light"] [class*="text-violet-100"]:not(.yalda-stage *),
 html[data-theme="light"] [class*="text-violet-200"]:not(.yalda-stage *),
 html[data-theme="light"] [class*="text-violet-300"]:not(.yalda-stage *) { color: #6D28D9 !important; }
 
-/* Smart High-Contrast Hover on Solid CTA Buttons ("ورود به ابزار", etc.) */
+/* Smart High-Contrast Card & CTA Button Hover System in Light Mode */
+html[data-theme="light"] .bento-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+html[data-theme="light"] .bento-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(5, 150, 105, 0.42) !important;
+  box-shadow: 0 22px 46px -16px rgba(15, 23, 42, 0.16), 0 4px 12px -4px rgba(5, 150, 105, 0.12), inset 0 1px 0 #FFFFFF !important;
+}
+/* Resting state of "ورود به ابزار" button inside Light cards: crisp slate-tinted pill */
+html[data-theme="light"] .bento-card a[class*="hover:bg-white"],
+html[data-theme="light"] a[class*="hover:bg-white "] {
+  background: #EDF2FA !important;
+  border: 1px solid rgba(15, 23, 42, 0.13) !important;
+  color: #0F172A !important;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
+}
+html[data-theme="light"] .bento-card a[class*="hover:bg-white"] *,
+html[data-theme="light"] a[class*="hover:bg-white "] * {
+  color: #0F172A !important;
+}
+/* Gentle elevation when hovering the card itself */
+html[data-theme="light"] .bento-card:hover a[class*="hover:bg-white"] {
+  background: #E2EBF8 !important;
+  border-color: rgba(5, 150, 105, 0.38) !important;
+}
+/* Direct Hover / Tap on "ورود به ابزار" or solid CTA: rich deep midnight-emerald fill + pure white text! */
+html[data-theme="light"] .bento-card a[class*="hover:bg-white"]:hover,
+html[data-theme="light"] .bento-card a[class*="hover:bg-white"]:active,
 html[data-theme="light"] a[class*="hover:bg-white "]:hover,
 html[data-theme="light"] button[class*="hover:bg-white "]:hover,
 html[data-theme="light"] a[class*="hover:bg-white "]:active {
-  background-color: #0F172A !important;
+  background: linear-gradient(135deg, #0F172A 0%, #0C3B45 100%) !important;
   border-color: #0F172A !important;
   color: #FFFFFF !important;
+  box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.38) !important;
 }
+html[data-theme="light"] .bento-card a[class*="hover:bg-white"]:hover *,
+html[data-theme="light"] .bento-card a[class*="hover:bg-white"]:active *,
 html[data-theme="light"] a[class*="hover:bg-white "]:hover *,
 html[data-theme="light"] button[class*="hover:bg-white "]:hover *,
 html[data-theme="light"] a[class*="hover:bg-white "]:active * {
   color: #FFFFFF !important;
 }
+/* Boost subtle colored badges/buttons in Light Mode so colors stay vibrant and distinct (never washed-out!) */
+html[data-theme="light"] [class*="bg-emerald-500/1"]:not(.yalda-stage *) { background-color: rgba(16, 185, 129, 0.13) !important; border-color: rgba(5, 150, 105, 0.30) !important; }
+html[data-theme="light"] [class*="bg-sky-500/1"]:not(.yalda-stage *)     { background-color: rgba(14, 165, 233, 0.13) !important; border-color: rgba(2, 132, 199, 0.30) !important; }
+html[data-theme="light"] [class*="bg-amber-500/1"]:not(.yalda-stage *)   { background-color: rgba(245, 158, 11, 0.14) !important; border-color: rgba(217, 119, 6, 0.32) !important; }
+html[data-theme="light"] [class*="bg-purple-500/1"]:not(.yalda-stage *)  { background-color: rgba(168, 85, 247, 0.13) !important; border-color: rgba(124, 58, 237, 0.30) !important; }
+html[data-theme="light"] [class*="bg-rose-500/1"]:not(.yalda-stage *)    { background-color: rgba(244, 63, 94, 0.13) !important;  border-color: rgba(225, 29, 72, 0.30) !important; }
 /* Protect White Text inside Bold Gradient Download/Action Buttons in Light Mode */
 html[data-theme="light"] button[class*="from-purple-500"],
 html[data-theme="light"] button[class*="from-indigo-500"],
@@ -641,8 +673,8 @@ html[data-theme="light"] .ht-btn-solid-white * {
   color: #FFFFFF !important;
 }
 /* Fix Dark-Gradient Cards (e.g. Dong Guest Bank Card from-slate-900 to-slate-950) in Light Mode! */
-html[data-theme="light"] [class*="from-slate-900"]:not(.yalda-stage *):not(#fsOverlay *),
-html[data-theme="light"] [class*="from-slate-950"]:not(.yalda-stage *):not(#fsOverlay *) {
+html[data-theme="light"] [class*="from-slate-900"]:not(.yalda-stage *):not([id="fsOverlay"] *),
+html[data-theme="light"] [class*="from-slate-950"]:not(.yalda-stage *):not([id="fsOverlay"] *) {
   background: linear-gradient(135deg, #FFFFFF 0%, #EAF1FB 100%) !important;
   border-color: rgba(217, 119, 6, 0.42) !important;
   box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.14) !important;
@@ -712,16 +744,16 @@ html[data-theme="glass"] header,
 html[data-theme="glass"] .glass-nav,
 html[data-theme="glass"] .glass-bar {
   background: rgba(255, 255, 255, 0.065) !important;
-  backdrop-filter: blur(26px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: blur(16px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.20) !important;
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
 }
 
 html[data-theme="glass"] footer {
   background: rgba(8, 13, 30, 0.50) !important;
-  backdrop-filter: blur(24px) saturate(170%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+  backdrop-filter: blur(14px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(155%) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
 }
 
@@ -734,8 +766,8 @@ html[data-theme="glass"] #htThemeTrigger {
 }
 html[data-theme="glass"] #htThemeMenu {
   background: rgba(12, 20, 44, 0.72);
-  backdrop-filter: blur(30px) saturate(200%);
-  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
   border: 1px solid rgba(255, 255, 255, 0.26);
   box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.70), inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
@@ -756,8 +788,8 @@ html[data-theme="glass"] .estate-card,
 html[data-theme="glass"] .time-card,
 html[data-theme="glass"] .hero-deck {
   background: linear-gradient(148deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.036) 54%, rgba(255, 255, 255, 0.068) 100%) !important;
-  backdrop-filter: blur(14px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  backdrop-filter: blur(10px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(145%) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow: 0 20px 48px -18px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
 }
@@ -774,8 +806,8 @@ html[data-theme="glass"] .time-card:hover {
 }
 
 /* Smoked Transparent Glass Inner Panels, Hero Tiles, Tab Bars & FAQ Accordions */
-html[data-theme="glass"] [class*="bg-slate-950"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *):not([class*="rounded-[10"]),
-html[data-theme="glass"] [class*="bg-slate-900"]:not(.yalda-stage *):not(.sayadi-sheet *):not(#fsOverlay *),
+html[data-theme="glass"] [class*="bg-slate-950"]:not(.yalda-stage):not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *):not([class*="rounded-[10"]),
+html[data-theme="glass"] [class*="bg-slate-900"]:not(.yalda-stage *):not(.sayadi-sheet *):not([id="fsOverlay"] *),
 html[data-theme="glass"] [class*="bg-[#0B1222]"],
 html[data-theme="glass"] [class*="bg-[#0B1120]"],
 html[data-theme="glass"] [class*="bg-[#091020]"],
@@ -826,13 +858,13 @@ html[data-theme="glass"] [class*="text-slate-400"] { color: #C2D4EE !important; 
 
 html[data-theme="glass"] [id$="Modal"] > div {
   background: rgba(12, 20, 44, 0.82) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  backdrop-filter: blur(16px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
   border-color: rgba(255, 255, 255, 0.26) !important;
   box-shadow: 0 30px 70px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
 }
 
-html[data-theme="glass"] .flip-tile:not(#fsOverlay *) {
+html[data-theme="glass"] .flip-tile:not([id="fsOverlay"] *) {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 49.4%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.08) 50.6%, rgba(255, 255, 255, 0.04) 100%) !important;
   border-color: rgba(255, 255, 255, 0.24) !important;
   backdrop-filter: blur(18px);
@@ -889,6 +921,12 @@ img, svg, canvas, video { max-width: 100%; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  html[data-theme="glass"] .bento-card,
+  html[data-theme="glass"] [class*="-card"],
+  #htGlobalCurtain {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }
 
@@ -1064,4 +1102,58 @@ html[data-theme="light"] .ht-save-box {
   font-size: 13px;
   font-weight: 900;
   cursor: pointer;
+}
+
+
+/* Bulletproof Manual Copy Fallback Modal (Triggers ONLY if browser blocks auto-clipboard!) */
+#htManualCopyModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  background: rgba(5, 8, 17, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  direction: rtl;
+}
+#htManualCopyModal.open { display: flex; }
+.ht-mc-box {
+  width: 100%;
+  max-width: 440px;
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  text-align: right;
+}
+html[data-theme="light"] .ht-mc-box {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+.ht-mc-ta {
+  width: 100%;
+  min-height: 130px;
+  max-height: 45dvh;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(15, 23, 42, 0.65);
+  color: #F8FAFC;
+  font-size: 12.5px;
+  line-height: 1.75;
+  resize: vertical;
+  outline: none;
+}
+html[data-theme="light"] .ht-mc-ta {
+  background: #F4F7FC;
+  color: #0F172A;
 }

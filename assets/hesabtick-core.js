@@ -1,5 +1,5 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v5.0)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v5.1)
  * Features:
  *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
  *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
@@ -26,15 +26,15 @@
     document.documentElement.classList.add('ht-ios');
   }
 
-  // Global Bulletproof Clipboard Fallback (fixes copy buttons across ALL 13 pages on iOS/WebViews!)
+  // Global Bulletproof Clipboard Engine (Sync iOS user-activation safe + Manual Copy Sheet fallback!)
   function htFallbackCopy(txt) {
     try {
       var ta = document.createElement('textarea');
       ta.value = String(txt || '');
       ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:0.01;font-size:16px;';
       document.body.appendChild(ta);
-      ta.focus();
+      ta.focus({ preventScroll: true });
       ta.select();
       ta.setSelectionRange(0, ta.value.length);
       var ok = document.execCommand('copy');
@@ -44,7 +44,54 @@
       return false;
     }
   }
+
+  function showManualCopyModal(txt) {
+    var modal = document.getElementById('htManualCopyModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'htManualCopyModal';
+      modal.innerHTML =
+        '<div class="ht-mc-box" onclick="event.stopPropagation()">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<span style="font-size:13px;font-weight:900;">📋 کپی متن آماده</span>' +
+            '<button id="htMcCloseBtn" type="button" style="width:32px;height:32px;border-radius:10px;border:none;background:rgba(148,163,184,0.22);color:inherit;font-weight:900;cursor:pointer;">✕</button>' +
+          '</div>' +
+          '<textarea id="htMcTextarea" class="ht-mc-ta" readonly></textarea>' +
+          '<button id="htMcCopyBtn" type="button" class="ht-save-btn">📋 انتخاب و کپی متن</button>' +
+        '</div>';
+      modal.addEventListener('click', function () { modal.classList.remove('open'); });
+      document.body.appendChild(modal);
+      document.getElementById('htMcCloseBtn').addEventListener('click', function () { modal.classList.remove('open'); });
+      document.getElementById('htMcCopyBtn').addEventListener('click', function () {
+        var ta = document.getElementById('htMcTextarea');
+        if (!ta) return;
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        if (ok) {
+          modal.classList.remove('open');
+          var t = document.getElementById('toast');
+          if (t) {
+            t.textContent = 'متن کپی شد 📋';
+            t.classList.remove('hidden');
+            clearTimeout(window._htCopyToast);
+            window._htCopyToast = setTimeout(function () { t.classList.add('hidden'); }, 2200);
+          }
+        }
+      });
+    }
+    var ta = document.getElementById('htMcTextarea');
+    ta.value = String(txt || '');
+    modal.classList.add('open');
+    setTimeout(function () {
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    }, 60);
+  }
+
   window.htCopyText = function (txt, msg) {
+    var str = String(txt || '');
     var done = function () {
       var t = document.getElementById('toast');
       if (t && msg) {
@@ -55,19 +102,27 @@
       }
     };
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
-      navigator.clipboard.writeText(String(txt || '')).then(done).catch(function () {
-        if (htFallbackCopy(txt)) done();
+      navigator.clipboard.writeText(str).then(done).catch(function () {
+        if (htFallbackCopy(str)) done();
+        else showManualCopyModal(str);
       });
-    } else if (htFallbackCopy(txt)) {
+    } else if (htFallbackCopy(str)) {
       done();
+    } else {
+      showManualCopyModal(str);
     }
   };
   try {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       var _origWriteText = navigator.clipboard.writeText.bind(navigator.clipboard);
       navigator.clipboard.writeText = function (txt) {
-        return _origWriteText(txt).catch(function (err) {
-          if (htFallbackCopy(txt)) return Promise.resolve();
+        var str = String(txt || '');
+        if (IS_IOS_PWA && htFallbackCopy(str)) {
+          return Promise.resolve();
+        }
+        return _origWriteText(str).catch(function (err) {
+          if (htFallbackCopy(str)) return Promise.resolve();
+          showManualCopyModal(str);
           return Promise.reject(err);
         });
       };
@@ -76,7 +131,10 @@
         configurable: true,
         value: {
           writeText: function (txt) {
-            return htFallbackCopy(txt) ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+            var str = String(txt || '');
+            if (htFallbackCopy(str)) return Promise.resolve();
+            showManualCopyModal(str);
+            return Promise.reject(new Error('manual copy opened'));
           }
         }
       });
