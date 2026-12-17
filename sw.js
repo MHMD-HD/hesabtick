@@ -1,14 +1,12 @@
-/* HesabTick Turbo Service Worker — v5.0
+/* HesabTick Turbo Service Worker — v6.0
  * Features:
- * 1) ZERO-FLASH Theme Injection: Injects the active session theme directly into <html>
- *    before the browser paints frame 1 — zero black/white flicker between pages!
- * 2) Stale-While-Revalidate (SWR): Instant ~5ms repeat page & asset loads while
- *    silently refreshing the newest version from GitHub/Arvan in the background!
+ * 1) ZERO-FLASH Theme Injection before browser paints frame 1
+ * 2) Stale-While-Revalidate (instant repeat loads + silent background refresh)
+ * 3) Dedicated Persian Offline Screen with Refresh Button (replaces 404 on disconnect!)
  */
-const CACHE_NAME = 'hesabtick-static-v5';
+const CACHE_NAME = 'hesabtick-static-v6';
 const OFFLINE_ASSETS = [
   '/',
-  '/404.html',
   '/favicon.svg',
   '/favicon.ico',
   '/apple-touch-icon.png',
@@ -18,6 +16,58 @@ const OFFLINE_ASSETS = [
   '/assets/hesabtick-core.css',
   '/assets/hesabtick-core.js'
 ];
+
+const OFFLINE_HTML = `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اتصال اینترنت برقرار نیست | حساب‌تیک</title>
+  <style>
+    :root { color-scheme: dark light; }
+    * { box-sizing: border-box; font-family: 'Vazirmatn', system-ui, Tahoma, sans-serif; }
+    body {
+      margin: 0; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: radial-gradient(circle at 20% 15%, rgba(16,185,129,0.16), transparent 45%), #050811;
+      color: #F8FAFC; text-align: center;
+    }
+    @media (prefers-color-scheme: light) {
+      body { background: #F4F7FC; color: #0F172A; }
+      .card { background: #FFFFFF !important; border-color: rgba(15,23,42,0.12) !important; box-shadow: 0 20px 50px -15px rgba(15,23,42,0.16) !important; }
+      .sub { color: #475569 !important; }
+      .btn-sec { background: #EEF2F8 !important; color: #0F172A !important; border-color: rgba(15,23,42,0.14) !important; }
+    }
+    .card {
+      width: 100%; max-width: 420px; padding: 32px 24px; border-radius: 28px;
+      background: rgba(12, 19, 36, 0.92); border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 28px 60px -16px rgba(0,0,0,0.7);
+    }
+    .ico { font-size: 46px; margin-bottom: 10px; }
+    h1 { margin: 0 0 10px; font-size: 20px; font-weight: 900; }
+    .sub { margin: 0 0 24px; font-size: 13px; line-height: 1.8; color: #94A3B8; }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    button, a {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 16px; border-radius: 16px; font-size: 13px; font-weight: 800;
+      text-decoration: none; cursor: pointer; border: none; transition: transform 0.15s ease;
+    }
+    button:active, a:active { transform: scale(0.97); }
+    .btn-pri { background: linear-gradient(135deg, #10B981, #38BDF8); color: #050811; }
+    .btn-sec { background: rgba(255,255,255,0.07); color: #E2E8F0; border: 1px solid rgba(255,255,255,0.14); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="ico">📡</div>
+    <h1>اتصال اینترنت برقرار نیست</h1>
+    <p class="sub">به نظر می‌رسد اینترنت دستگاه شما قطع شده است. پس از وصل شدن اینترنت، دکمه زیر را بزنید تا صفحه فوراً بارگذاری شود.</p>
+    <div class="actions">
+      <button type="button" class="btn-pri" onclick="location.reload()">🔄 تلاش مجدد و رفرش صفحه</button>
+      <a href="/" class="btn-sec">🏠 بازگشت به صفحه اصلی حساب‌تیک</a>
+    </div>
+  </div>
+</body>
+</html>`;
 
 let activeSessionTheme = null;
 
@@ -73,13 +123,11 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never cache sw.js itself
   if (url.pathname === '/sw.js') {
     event.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }
 
-  // Immutable media (icons, images, fonts): Cache-First for instant 0ms speed
   const isImmutable = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico|webmanifest)$/i.test(url.pathname);
   if (isImmutable) {
     event.respondWith(
@@ -97,7 +145,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // HTML Navigation: Stale-While-Revalidate + Zero-Flash Theme Injection!
   const isHtmlNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   if (isHtmlNav) {
     event.respondWith(
@@ -118,14 +165,15 @@ self.addEventListener('fetch', event => {
         }
         const netRes = await networkPromise;
         if (netRes) return applyThemeToHtmlResponse(netRes);
-        const fallback = await cache.match('/404.html');
-        return fallback || new Response('Offline', { status: 503 });
+        return new Response(OFFLINE_HTML, {
+          status: 503,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' }
+        });
       })
     );
     return;
   }
 
-  // CSS & JS (hesabtick-core.css / .js): Stale-While-Revalidate (instant load + silent background update!)
   event.respondWith(
     caches.open(CACHE_NAME).then(async cache => {
       const cached = await cache.match(req);
