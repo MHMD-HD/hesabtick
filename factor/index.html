@@ -71,6 +71,7 @@
         "operatingSystem": "All",
         "inLanguage": "fa",
         "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" },
         "description": "ابزار آنلاین رایگان ساخت فاکتور فروش، پیش‌فاکتور و برچسب ارسال پستی/پیک برای فروشگاه‌های اینترنتی، بازاری‌ها و کسب‌وکارها با ذخیره دائمی پروفایل فروشگاه، لوگو، امضای دیجیتال، ثبت چک، وضعیت ارسال و خروجی PNG و PDF آماده چاپ."
       },
       {
@@ -180,10 +181,11 @@
 
     #printStage { display: none; }
     @media print {
-      body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; }
+      body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       header, main, #sigModal, #historyModal, #toast { display: none !important; }
-      #printStage { display: flex !important; align-items: flex-start; justify-content: center; width: 100%; padding: 0; margin: 0; }
-      #printStageImg { max-width: 100%; max-height: 98vh; object-fit: contain; }
+      #printStage { display: block !important; width: 100%; padding: 0; margin: 0; }
+      #printStage img { display: block; width: 100%; max-width: 100%; height: auto; page-break-after: always; break-after: page; }
+      #printStage img:last-child { page-break-after: auto; break-after: auto; }
     }
   </style>
 </head>
@@ -556,7 +558,7 @@
   <script>
     // ==================== UTILITIES ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،]/g, '.'); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(text) { return `<bdi dir="ltr" class="num-bidi">${text}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
@@ -641,10 +643,30 @@
     let archive = (() => { try { const r = localStorage.getItem(ARCHIVE_KEY); if (r) { const a = JSON.parse(r); if (Array.isArray(a)) return a; } } catch (e) {} return []; })();
     let currentMode = 'invoice', currentTheme = 'light', logoImgObj = null, sigImgObj = null;
 
-    function saveSeller() { try { localStorage.setItem(SELLER_KEY, JSON.stringify(seller)); } catch (e) {} }
-    function saveArchive() { try { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archive.slice(0, 40))); } catch (e) {} }
-    function nextSeqNum() { const c = parseInt(localStorage.getItem(SEQ_KEY) || '1001', 10); return (isNaN(c) || c < 1) ? 1001 : c; }
-    function bumpSeqNum(val) { const n = parseInt(toEnDigits(val).replace(/\D/g, ''), 10); if (!isNaN(n) && n >= 1) localStorage.setItem(SEQ_KEY, String(n + 1)); }
+    let _memSeqFallback = 1001;
+    function saveSeller() {
+      try { localStorage.setItem(SELLER_KEY, JSON.stringify(seller)); return true; }
+      catch (e) { showToast('⚠️ حافظه مرورگر پر یا محدود است؛ ذخیره پروفایل ناموفق بود'); return false; }
+    }
+    function saveArchive() {
+      try { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archive.slice(0, 40))); return true; }
+      catch (e) { showToast('⚠️ حافظه مرورگر پر یا محدود است؛ آرشیو ذخیره نشد'); return false; }
+    }
+    function nextSeqNum() {
+      try {
+        const c = parseInt(localStorage.getItem(SEQ_KEY) || String(_memSeqFallback), 10);
+        if (!isNaN(c) && c >= 1) { _memSeqFallback = c; return c; }
+      } catch (e) {}
+      return _memSeqFallback;
+    }
+    function bumpSeqNum(val) {
+      const n = parseInt(toEnDigits(val).replace(/\D/g, ''), 10);
+      if (!isNaN(n) && n >= 1) {
+        _memSeqFallback = n + 1;
+        try { localStorage.setItem(SEQ_KEY, String(_memSeqFallback)); }
+        catch (e) { showToast('⚠️ ذخیره شماره فاکتور در حافظه مرورگر ممکن نشد'); }
+      }
+    }
 
     function createFreshInvoice() {
       return {
@@ -849,28 +871,49 @@
         try {
           const p = JSON.parse(ev.target.result);
           if (!p || p.app !== 'HesabTick-Factor') throw 0;
-          if (p.seller && typeof p.seller === 'object') {
-            const cleanSeller = {};
-            ['name', 'phone', 'addr', 'post', 'card', 'cardHolder', 'sign', 'logo', 'stamp'].forEach(k => {
-              if (typeof p.seller[k] === 'string') cleanSeller[k] = p.seller[k].slice(0, k === 'logo' || k === 'stamp' ? 2000000 : 200);
-            });
-            seller = { ...seller, ...cleanSeller };
-            saveSeller();
-          }
-          if (Array.isArray(p.archive)) {
-            archive = p.archive.slice(0, 40).filter(a => a && typeof a === 'object').map(a => ({
-              id: 'arc_' + Math.random().toString(36).slice(2, 10),
-              savedAt: String(a.savedAt || '').slice(0, 40),
-              docNum: String(a.docNum || '').slice(0, 24),
-              docType: DOC_LABELS[a.docType] ? a.docType : 'invoice',
-              cName: String(a.cName || 'مشتری حضوری').slice(0, 80),
-              grandTotal: (Number.isFinite(Number(a.grandTotal)) && Number(a.grandTotal) >= 0) ? Math.round(Number(a.grandTotal)) : 0,
-              data: (a.data && typeof a.data === 'object') ? a.data : null
-            })).filter(a => a.data);
-            saveArchive();
-          }
-          loadBrandImages(() => { hydrateFormFromState(); openHistoryModal(); });
-          showToast('پروفایل و آرشیو بازیابی شد ✓');
+          const shrinkDataImg = (src, maxPx) => new Promise(resolve => {
+            if (typeof src !== 'string' || !/^data:image\//i.test(src) || src.length > 600000) return resolve('');
+            const im = new Image();
+            im.onload = () => {
+              try {
+                const sc = Math.min(1, maxPx / Math.max(im.width || 1, im.height || 1));
+                const c = document.createElement('canvas');
+                c.width = Math.max(1, Math.round(im.width * sc)); c.height = Math.max(1, Math.round(im.height * sc));
+                c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+                resolve(c.toDataURL('image/png'));
+              } catch (e) { resolve(''); }
+            };
+            im.onerror = () => resolve('');
+            im.src = src;
+          });
+          (async () => {
+            let okS = true, okA = true;
+            if (p.seller && typeof p.seller === 'object') {
+              const cleanSeller = {};
+              ['name', 'phone', 'social', 'addr', 'card', 'cardHolder'].forEach(k => {
+                if (typeof p.seller[k] === 'string') cleanSeller[k] = p.seller[k].slice(0, 200);
+              });
+              if (typeof p.seller.logo === 'string') cleanSeller.logo = await shrinkDataImg(p.seller.logo, 240);
+              if (typeof p.seller.sig === 'string') cleanSeller.sig = await shrinkDataImg(p.seller.sig, 380);
+              seller = { ...seller, ...cleanSeller };
+              okS = saveSeller();
+            }
+            if (Array.isArray(p.archive)) {
+              archive = p.archive.slice(0, 40).filter(a => a && typeof a === 'object').map(a => ({
+                id: 'arc_' + Math.random().toString(36).slice(2, 10),
+                savedAt: String(a.savedAt || '').slice(0, 40),
+                docNum: String(a.docNum || '').slice(0, 24),
+                docType: DOC_LABELS[a.docType] ? a.docType : 'invoice',
+                cName: String(a.cName || 'مشتری حضوری').slice(0, 80),
+                grandTotal: (Number.isFinite(Number(a.grandTotal)) && Number(a.grandTotal) >= 0) ? Math.round(Number(a.grandTotal)) : 0,
+                data: (a.data && typeof a.data === 'object') ? a.data : null
+              })).filter(a => a.data);
+              okA = saveArchive();
+            }
+            loadBrandImages(() => { hydrateFormFromState(); openHistoryModal(); });
+            if (okS && okA) showToast('پروفایل و آرشیو بازیابی شد ✓');
+            else showToast('⚠️ بکاپ خوانده شد اما به‌دلیل کمبود حافظه مرورگر به‌طور کامل ذخیره نشد');
+          })();
         } catch (e) { showToast('فایل بکاپ معتبر نیست!'); }
       };
       r.readAsText(file); input.value = '';
@@ -900,10 +943,14 @@
       ctx.restore();
     }
 
-    function drawInvoiceCanvas(canvas) {
-      const calc = calcTotals(inv), thm = THEMES[currentTheme] || THEMES.light;
+    function drawInvoiceCanvas(canvas, opts = {}) {
+      const effTheme = opts.themeOverride || currentTheme;
+      const calc = calcTotals(inv), thm = THEMES[effTheme] || THEMES.light;
       const W = 1080, pad = 54, innerW = W - pad * 2;
-      const rows = calc.computedItems;
+      const rows = opts.rowsSubset || calc.computedItems;
+      const rowOffset = opts.rowOffset || 0;
+      const isFinalPage = opts.isFinalPage !== false;
+      const pageBadge = opts.pageBadge || '';
 
       // Measure ALL wrapped blocks upfront using a temp 2D context so NOTHING EVER overlaps or clips!
       const mC = document.createElement('canvas'); mC.width = W; mC.height = 100;
@@ -938,7 +985,7 @@
       });
       const actualItemsBodyH = measuredRows.reduce((s, r) => s + r.rowH, 0);
       // SMART BALANCE: Even a 1-item invoice keeps stately visual proportion (~4 rows minimum table height), while 20-item invoices grow smoothly!
-      const minTableBodyH = 232;
+      const minTableBodyH = opts.rowsSubset ? 0 : 232;
       const tableBodyH = Math.max(minTableBodyH, actualItemsBodyH);
       const tableH = 54 + tableBodyH;
 
@@ -946,16 +993,16 @@
       const hasShip = Boolean(calc.shipLabelText);
       const sumRowsCount = 1 + (calc.discountAmt > 0 ? 1 : 0) + (calc.taxAmt > 0 ? 1 : 0) + (hasShip ? 1 : 0) + (calc.prepay > 0 ? 1 : 0);
       const stampExtraH = inv.payStatus !== 'none' ? 58 : 0;
-      const summaryBoxH = Math.max(204, 52 + sumRowsCount * 36 + stampExtraH + 20);
+      const summaryBoxH = isFinalPage ? Math.max(204, 52 + sumRowsCount * 36 + stampExtraH + 20) : 0;
 
       // 5. Cheques, Bank Card/Signature, Notes
-      const hasCheques = calc.validCheques.length > 0;
+      const hasCheques = isFinalPage && calc.validCheques.length > 0;
       const chequesH = hasCheques ? (56 + calc.validCheques.length * 48 + 18) : 0;
-      const hasCard = Boolean(seller.card), hasSig = Boolean(sigImgObj);
+      const hasCard = isFinalPage && Boolean(seller.card), hasSig = isFinalPage && Boolean(sigImgObj);
       const bottomRowH = (hasCard || hasSig) ? 152 : 0;
 
       mCtx.font = '600 16px Vazirmatn, Tahoma';
-      const noteLines = inv.note ? wrapLinesStrict(mCtx, 'توضیحات: ' + inv.note, innerW - 44).slice(0, 4) : [];
+      const noteLines = (isFinalPage && inv.note) ? wrapLinesStrict(mCtx, 'توضیحات: ' + inv.note, innerW - 44).slice(0, 4) : [];
       const noteH = noteLines.length ? (38 + noteLines.length * 28 + 16) : 0;
 
       const H =
@@ -971,7 +1018,7 @@
       canvas.width = W; canvas.height = H;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = thm.bg; ctx.fillRect(0, 0, W, H);
-      if (currentTheme === 'dark') {
+      if (effTheme === 'dark') {
         const g = ctx.createRadialGradient(W * 0.85, 80, 20, W * 0.85, 80, 620);
         g.addColorStop(0, 'rgba(245, 158, 11, 0.14)'); g.addColorStop(1, 'transparent');
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -1009,7 +1056,7 @@
       ctx.direction = 'rtl'; ctx.textAlign = 'center';
       ctx.fillStyle = thm.totalAccent; ctx.font = '900 22px Vazirmatn, Tahoma'; ctx.fillText(DOC_LABELS[inv.docType] || 'فاکتور فروش', metaBoxX + metaBoxW / 2, metaY + 34);
       ctx.fillStyle = thm.headText; ctx.font = '700 17px Vazirmatn, Tahoma'; ctx.fillText(`شماره: ${toFaDigits(inv.docNum || '---')}`, metaBoxX + metaBoxW / 2, metaY + 68);
-      ctx.fillStyle = thm.headSub; ctx.font = '600 16px Vazirmatn, Tahoma'; ctx.fillText(`تاریخ: ${toFaDigits(inv.docDate || '')}`, metaBoxX + metaBoxW / 2, metaY + 98);
+      ctx.fillStyle = thm.headSub; ctx.font = '600 16px Vazirmatn, Tahoma'; ctx.fillText(pageBadge ? `${toFaDigits(inv.docDate || '')} (${pageBadge})` : `تاریخ: ${toFaDigits(inv.docDate || '')}`, metaBoxX + metaBoxW / 2, metaY + 98);
       y += headerH + 22;
 
       // ---------- 2. CUSTOMER BOX ----------
@@ -1045,7 +1092,7 @@
 
         const midY = ry + mr.rowH / 2 + 6;
         ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.fillStyle = thm.muted; ctx.font = '800 16.5px Vazirmatn, Tahoma';
-        ctx.fillText(toFaDigits(idx + 1), colX.numCenter, midY);
+        ctx.fillText(toFaDigits(rowOffset + idx + 1), colX.numCenter, midY);
 
         // Multi-line wrapped item title (BiDi-aware for English product names!)
         ctx.direction = mr.latin ? 'ltr' : 'rtl';
@@ -1081,6 +1128,7 @@
       y += tableH + 22;
 
       // ---------- 4. TOTALS SUMMARY & GUARANTEED NON-OVERLAPPING STAMP ----------
+      if (isFinalPage) {
       drawRoundedRect(ctx, pad, y, innerW, summaryBoxH, 22); ctx.fillStyle = thm.card; ctx.fill(); ctx.strokeStyle = thm.cardBorder; ctx.lineWidth = 1.5; ctx.stroke();
 
       const heroW = 426, heroX = pad + 18, heroY = y + 18, heroH = summaryBoxH - 36;
@@ -1098,7 +1146,18 @@
       let sy = y + 40;
       const drawSumRow = (lbl, val, color) => {
         ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = thm.muted; ctx.font = '700 16.5px Vazirmatn, Tahoma'; ctx.fillText(lbl, rightStart, sy);
-        ctx.textAlign = 'left'; ctx.fillStyle = color || thm.text; ctx.font = '800 16.5px Vazirmatn, Tahoma'; ctx.fillText(val, leftEnd, sy);
+        ctx.fillStyle = color || thm.text; ctx.font = '800 16.5px Vazirmatn, Tahoma';
+        if (val.endsWith(' ت')) {
+          const numPart = val.slice(0, -2);
+          ctx.direction = 'rtl'; ctx.textAlign = 'left';
+          ctx.fillText('ت', leftEnd, sy);
+          const unitW = ctx.measureText('ت ').width;
+          ctx.direction = 'ltr'; ctx.textAlign = 'left';
+          ctx.fillText(numPart, leftEnd + unitW, sy);
+        } else {
+          ctx.direction = 'rtl'; ctx.textAlign = 'left';
+          ctx.fillText(val, leftEnd, sy);
+        }
         sy += 36;
       };
       drawSumRow('جمع کل اقلام:', fmtTomanRaw(calc.subTotal) + ' ت', thm.text);
@@ -1126,6 +1185,7 @@
         }
       }
       y += summaryBoxH + 22;
+      }
 
       // ---------- 5. CHEQUES TABLE ----------
       if (hasCheques) {
@@ -1134,7 +1194,7 @@
         ctx.fillText(`مشخصات چک‌های دریافتی (جمع چک‌ها: ${fmtTomanRaw(calc.chequeSum)} تومان):`, W - pad - 24, y + 34);
         let chy = y + 68;
         calc.validCheques.forEach((ch, idx) => {
-          drawRoundedRect(ctx, pad + 20, chy - 24, innerW - 40, 40, 10); ctx.fillStyle = currentTheme === 'dark' ? '#0F172A' : '#FFFFFF'; ctx.fill();
+          drawRoundedRect(ctx, pad + 20, chy - 24, innerW - 40, 40, 10); ctx.fillStyle = effTheme === 'dark' ? '#0F172A' : '#FFFFFF'; ctx.fill();
           ctx.textAlign = 'right'; ctx.fillStyle = thm.text; ctx.font = '700 15.5px Vazirmatn, Tahoma';
           ctx.fillText(`${toFaDigits(idx + 1)}. چک ${toFaDigits(ch.num || '---')}   |   بانک: ${ch.bank || '---'}   |   سررسید: ${toFaDigits(ch.date || '---')}`, W - pad - 34, chy);
           ctx.textAlign = 'left'; ctx.fillStyle = thm.accent; ctx.font = '800 16px Vazirmatn, Tahoma'; ctx.fillText(fmtTomanRaw(ch.amount) + ' تومان', pad + 34, chy);
@@ -1183,11 +1243,11 @@
       const mC = document.createElement('canvas'); mC.width = W; mC.height = 100;
       const mCtx = mC.getContext('2d');
       mCtx.font = '600 17px Vazirmatn, Tahoma';
-      const sAddrLns = wrapLinesStrict(mCtx, [seller.addr || '', seller.social || ''].filter(Boolean).join(' • '), innerW - 48).slice(0, 2);
+      const sAddrLns = wrapLinesStrict(mCtx, [seller.addr || '', seller.social || ''].filter(Boolean).join(' • '), innerW - 48);
       const senderH = 88 + (sAddrLns[0] ? sAddrLns.length * 26 + 12 : 0);
 
       mCtx.font = '700 19px Vazirmatn, Tahoma';
-      const rAddrLns = wrapLinesStrict(mCtx, 'آدرس: ' + (inv.cAddr || '---'), innerW - 48).slice(0, 3);
+      const rAddrLns = wrapLinesStrict(mCtx, 'آدرس: ' + (inv.cAddr || '---'), innerW - 48);
       const receiverH = 152 + rAddrLns.length * 30 + 18;
 
       const shownItems = showItems ? validItems.slice(0, 10) : [];
@@ -1270,30 +1330,86 @@
       const a = document.createElement('a'); a.download = `${prefix}-${inv.docNum || 'doc'}.png`; a.href = c.toDataURL('image/png', 1.0); a.click();
       showToast(currentMode === 'label' ? 'برچسب ارسال (PNG) دانلود شد 📦' : 'تصویر فاکتور (PNG) دانلود شد 📸');
     }
+    function buildPrintCanvases(forceWhitePaper) {
+      if (currentMode === 'label') {
+        const lc = document.createElement('canvas');
+        drawShippingLabelCanvas(lc);
+        return [lc];
+      }
+      const themeUse = (forceWhitePaper && currentTheme === 'dark') ? 'light' : currentTheme;
+      const calc = calcTotals(inv), allRows = calc.computedItems;
+      const ROWS_PER_PAGE = 11;
+      if (allRows.length <= ROWS_PER_PAGE) {
+        const sc = document.createElement('canvas');
+        drawInvoiceCanvas(sc, { themeOverride: themeUse });
+        return [sc];
+      }
+      const pages = [];
+      const totalPages = Math.ceil(allRows.length / ROWS_PER_PAGE);
+      for (let p = 0; p < totalPages; p++) {
+        const subset = allRows.slice(p * ROWS_PER_PAGE, (p + 1) * ROWS_PER_PAGE);
+        const pc = document.createElement('canvas');
+        drawInvoiceCanvas(pc, {
+          themeOverride: themeUse,
+          rowsSubset: subset,
+          rowOffset: p * ROWS_PER_PAGE,
+          isFinalPage: p === totalPages - 1,
+          pageBadge: `صفحه ${toFaDigits(p + 1)} از ${toFaDigits(totalPages)}`
+        });
+        pages.push(pc);
+      }
+      return pages;
+    }
+
     function downloadCurrentPdf() {
-      const c = document.getElementById('previewCanvas'), b64 = c.toDataURL('image/jpeg', 0.94).split(',')[1], binStr = atob(b64), imgBytes = new Uint8Array(binStr.length);
-      for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
-      const cw = c.width, ch = c.height, pageW = currentMode === 'label' ? 419.53 : 595.28, pageH = currentMode === 'label' ? 595.28 : 841.89, margin = 18;
-      const r = Math.min((pageW - margin * 2) / cw, (pageH - margin * 2) / ch), dw = (cw * r).toFixed(2), dh = (ch * r).toFixed(2), dx = ((pageW - dw) / 2).toFixed(2), dy = (pageH - margin - dh).toFixed(2);
+      const wasDark = (currentMode === 'invoice' && currentTheme === 'dark');
+      const canvases = buildPrintCanvases(true);
+      const pageW = currentMode === 'label' ? 419.53 : 595.28, pageH = currentMode === 'label' ? 595.28 : 841.89, margin = 18;
       const enc = new TextEncoder(), chunks = [], offsets = [0]; let offset = 0;
       const pushStr = s => { const b = enc.encode(s); chunks.push(b); offset += b.length; };
       const pushBin = b => { chunks.push(b); offset += b.length; };
       pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+      const firstPageObj = 4, pageIds = canvases.map((_, i) => firstPageObj + i * 3);
       offsets[1] = offset; pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-      offsets[2] = offset; pushStr('2 0 obj\n<< /Type /Pages /Kids [4 0 R] /Count 1 >>\nendobj\n');
+      offsets[2] = offset; pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${canvases.length} >>\nendobj\n`);
       offsets[3] = offset; pushStr('3 0 obj\n<< /Producer (HesabTick.ir) /Creator (https://hesabtick.ir/factor/) >>\nendobj\n');
-      offsets[4] = offset; pushStr(`4 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 6 0 R >>\nendobj\n`);
-      offsets[5] = offset; pushStr(`5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cw} /Height ${ch} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
-      pushBin(imgBytes); pushStr('\nendstream\nendobj\n');
-      const stream = `q\n${dw} 0 0 ${dh} ${dx} ${dy} cm\n/Im0 Do\nQ\n`;
-      offsets[6] = offset; pushStr(`6 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`);
-      const xrefPos = offset; pushStr('xref\n0 7\n0000000000 65535 f \n');
-      for (let id = 1; id <= 6; id++) pushStr(String(offsets[id]).padStart(10, '0') + ' 00000 n \n');
-      pushStr(`trailer\n<< /Size 7 /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+      canvases.forEach((c, idx) => {
+        const b64 = c.toDataURL('image/jpeg', 0.94).split(',')[1], binStr = atob(b64), imgBytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+        const cw = c.width, ch = c.height;
+        const r = Math.min((pageW - margin * 2) / cw, (pageH - margin * 2) / ch);
+        const dw = (cw * r).toFixed(2), dh = (ch * r).toFixed(2);
+        const dx = ((pageW - dw) / 2).toFixed(2), dy = (pageH - margin - dh).toFixed(2);
+        const pId = firstPageObj + idx * 3, imId = pId + 1, ctId = pId + 2;
+        offsets[pId] = offset; pushStr(`${pId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 ${imId} 0 R >> >> /Contents ${ctId} 0 R >>\nendobj\n`);
+        offsets[imId] = offset; pushStr(`${imId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cw} /Height ${ch} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+        pushBin(imgBytes); pushStr('\nendstream\nendobj\n');
+        const stream = `q\n${dw} 0 0 ${dh} ${dx} ${dy} cm\n/Im0 Do\nQ\n`;
+        offsets[ctId] = offset; pushStr(`${ctId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`);
+      });
+
+      const xrefPos = offset, objCount = firstPageObj + canvases.length * 3;
+      pushStr(`xref\n0 ${objCount}\n0000000000 65535 f \n`);
+      for (let id = 1; id < objCount; id++) pushStr(String(offsets[id]).padStart(10, '0') + ' 00000 n \n');
+      pushStr(`trailer\n<< /Size ${objCount} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type: 'application/pdf' })); a.download = `${currentMode === 'label' ? 'hesabtick-label' : 'hesabtick-factor'}-${inv.docNum || 'doc'}.pdf`; a.click();
-      showToast('فایل PDF آماده چاپ دانلود شد 📄');
+      showToast(wasDark ? 'PDF چاپی با پس‌زمینه سفید (صرفه‌جویی در جوهر) دانلود شد 📄' : (canvases.length > 1 ? `فایل PDF (${toFaDigits(canvases.length)} صفحه) دانلود شد 📄` : 'فایل PDF آماده چاپ دانلود شد 📄'));
     }
-    function printCurrent() { const c = document.getElementById('previewCanvas'), img = document.getElementById('printStageImg'); img.onload = () => window.print(); img.src = c.toDataURL('image/png', 1.0); }
+
+    function printCurrent() {
+      const stage = document.getElementById('printStage');
+      const canvases = buildPrintCanvases(true);
+      stage.innerHTML = '';
+      let loaded = 0;
+      canvases.forEach((c, idx) => {
+        const img = document.createElement('img');
+        img.alt = `صفحه چاپی ${idx + 1}`;
+        img.onload = () => { loaded++; if (loaded === canvases.length) window.print(); };
+        img.src = c.toDataURL('image/png', 1.0);
+        stage.appendChild(img);
+      });
+    }
     function copyTextInvoice() {
       const calc = calcTotals(inv);
       let txt = `🧾 ${DOC_LABELS[inv.docType] || 'فاکتور'} شماره ${toFaDigits(inv.docNum)} — ${seller.name || 'فروشگاه'}\n📅 تاریخ: ${toFaDigits(inv.docDate)}\n`;

@@ -71,6 +71,7 @@
         "operatingSystem": "All",
         "inLanguage": "fa",
         "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" },
         "description": "ابزار آنلاین و رایگان محاسبه قیمت خرید طلا با مالیات ۱۰ درصد قانونی، راستی‌آزمایی فاکتور، فروش طلا با عیار ۷۴۰، حباب سکه و پارسیان و تبدیل مظنه به گرم ۱۸ عیار همراه با دانلود کارت عکس PNG."
       },
       {
@@ -758,6 +759,7 @@
       <article id="guide-buy" class="gold-card rounded-3xl p-5 sm:p-7 space-y-3.5 text-xs sm:text-[13px] text-slate-300 leading-7 text-right">
         <h2 class="text-lg font-black text-white">فرمول رسمی محاسبه قیمت خرید طلا و قانون مالیات ۱۰ درصد</h2>
         <p>بر اساس قانون مالیات بر ارزش افزوده، <b>اصل طلای خام از مالیات معاف است</b> و مالیات ۱۰ درصد فقط روی مجموع «اجرت ساخت + سود فروشنده» محاسبه می‌شود. سود فروشنده (حداکثر ۷٪ برای طلای نو طبق عرف اتحادیه) روی «ارزش طلای خام + اجرت ساخت» اعمال می‌گردد.</p>
+        <p><b>مثال عددی (آخرین بازبینی آذر ۱۴۰۵):</b> فرض کنید نرخ تابلو هر گرم طلای ۱۸ عیار ۵٬۰۰۰٬۰۰۰ تومان، وزن ۵ گرم، اجرت ۱۲٪ و سود ۷٪ باشد؛ طلای خام ۲۵٬۰۰۰٬۰۰۰ تومان، اجرت ۳٬۰۰۰٬۰۰۰ تومان، سود (۷٪ روی ۲۸ میلیون) ۱٬۹۶۰٬۰۰۰ تومان و مالیات قانونی ۱۰٪ فقط روی مجموع اجرت و سود (۴٬۹۶۰٬۰۰۰ ت) برابر ۴۹۶٬۰۰۰ تومان خواهد بود (جمع قانونی: ۳۰٬۴۵۶٬۰۰۰ تومان). اگر قصد خرید قسطی طلا دارید، حتماً سود واقعی فروشنده را با <a href="../ghesti/#cash-vs-installment" class="text-amber-300 underline font-bold">مقایسه خرید نقدی و قسطی حساب‌تیک</a> بسنجید.</p>
         <p>در خرید طلای نگین‌دار حتماً مطمئن شوید وزن نگین اتمی از وزن کل کسر شده و وزن خالص طلا در فاکتور رسمی ثبت شده باشد؛ زیرا هنگام فروش وزن نگین معمولاً کسر می‌شود.</p>
       </article>
 
@@ -841,7 +843,7 @@
   <script>
     // ==================== UTILITIES & BIDI-SAFE FORMATTING ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،]/g, '.'); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(text) { return `<bdi dir="ltr" class="num-bidi">${text}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }

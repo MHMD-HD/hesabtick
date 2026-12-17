@@ -71,6 +71,7 @@
         "operatingSystem": "All",
         "inLanguage": "fa",
         "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" },
         "description": "ابزار آنلاین رایگان شامل ساعت دقیق ایران مستقل از VPN، کره زمین سه‌بعدی و نقشه مسطح شب و روز، استودیو تمام‌صفحه ۴ حالته مناسب مانیتور شرکت‌ها و تریدرها، سشن‌های فارکس با DST خودکار، ساعات رسمی بورس و صندوق طلا ۱۴۰۵، ساعت جهانی و آلارم صوتی."
       },
       {
@@ -654,6 +655,25 @@
         <p>آلارم‌های ثبت‌شده به وقت دقیق تهران در مرورگر شما ذخیره می‌شوند و تا زمانی که تب باز باشد (حتی در پس‌زمینه)، سر ساعت دقیق زنگ تکرارشونده پخش شده و نوتیفیکیشن سیستم‌عامل نمایش داده می‌شود.</p>
       </article>
 
+      <!-- VISIBLE FAQ (MATCHES STRUCTURED DATA 100%) -->
+      <div class="time-card rounded-3xl p-5 sm:p-7 space-y-3 text-right">
+        <h2 class="text-[16px] sm:text-lg font-black text-white pb-1">سوالات متداول تایم‌تیک</h2>
+        <details class="rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>آیا با روشن بودن VPN ساعت نمایش‌داده‌شده در تایم‌تیک اشتباه می‌شود؟</span>
+            <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-7">خیر؛ ساعت ایران مستقیماً بر اساس منطقه زمانی استاندارد Asia/Tehran (UTC+3:30) محاسبه می‌شود و تغییر IP یا روشن بودن VPN هیچ تأثیری روی دقت ساعت ندارد.</p>
+        </details>
+        <details class="rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>نمایشگر تمام‌صفحه تایم‌تیک چه مدل‌هایی برای مانیتور شرکت‌ها و تریدرها دارد؟</span>
+            <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-7">۴ حالت حرفه‌ای تمام‌صفحه شامل نمای شرکتی (ساعت آنالوگ سوییسی + دیجیتال لوکس و شهرهای جهان)، کره زمین سه‌بعدی و نقشه مسطح شب و روز، میز ترید فارکس (Forex Desk) و تابلوی زنده بورس ایران در یک نوار شناور مینیمال در دسترس است.</p>
+        </details>
+      </div>
+
       <!-- DISCLAIMER -->
       <section aria-label="سلب مسئولیت" class="rounded-3xl bg-amber-500/[0.06] border border-amber-400/25 p-5 flex gap-3 items-start text-right">
         <div class="text-amber-400 text-lg shrink-0 mt-0.5">⚖️</div>
@@ -1205,7 +1225,7 @@
 
     // ==================== 5. ALARM, POMODORO & STOPWATCH ====================
     const ALARMS_KEY = 'hesabtick_time_alarms_v3', ORIG_TITLE = document.title;
-    let sharedAudioCtx = null, alarms = [], ringingInterval = null, titleFlashInterval = null, ringingAutoStop = null, lastTriggeredMinKey = '';
+    let sharedAudioCtx = null, alarms = [], ringingInterval = null, titleFlashInterval = null, ringingAutoStop = null, triggeredAlarmKeys = new Set();
     function loadAlarms() { try { const r = JSON.parse(localStorage.getItem(ALARMS_KEY)); if (r && Array.isArray(r.list)) { alarms = r.list; if (r.tone) document.getElementById('alarmToneSelect').value = r.tone; } } catch (e) {} }
     function saveAlarms() { try { localStorage.setItem(ALARMS_KEY, JSON.stringify({ list: alarms, tone: document.getElementById('alarmToneSelect').value })); } catch (e) {} }
     function unlockAudio() { const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return null; if (!sharedAudioCtx) sharedAudioCtx = new Ctx(); if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {}); return sharedAudioCtx; }
@@ -1242,6 +1262,7 @@
     function renderAlarms() { const w = document.getElementById('alarmsList'); w.innerHTML = !alarms.length ? `<div class="p-4 rounded-2xl bg-slate-950/75 border border-white/10 text-xs text-slate-400 text-center">هنوز آلارمی ثبت نشده است.</div>` : alarms.map((a, idx) => `<div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-950/85 border ${a.enabled ? 'border-amber-400/35' : 'border-white/10 opacity-60'} text-xs"><div class="flex items-center gap-3 min-w-0"><span dir="ltr" class="num-bidi text-[16px] font-black text-amber-300 shrink-0">${a.time}</span><span class="font-bold text-white truncate">${esc(a.label)}</span></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="toggleAlarmEnable(${idx})" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold ${a.enabled ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-slate-400'}">${a.enabled ? 'روشن' : 'خاموش'}</button><button type="button" onclick="removeAlarm(${idx})" class="px-2 py-1 rounded-lg text-rose-300 hover:bg-rose-500/20 font-bold">✕</button></div></div>`).join(''); }
     function checkAlarms(t) {
       const nowMins = t.hour * 60 + t.minute;
+      const firedNow = [];
       for (const a of alarms) {
         if (!a.enabled || !a.time) continue;
         const parts = String(a.time).split(':');
@@ -1250,13 +1271,17 @@
         const alarmMins = ah * 60 + am;
         const diffMins = nowMins - alarmMins;
         if (diffMins >= 0 && diffMins <= 1) {
-          const key = `${t.year}-${t.month}-${t.day}-${a.time}`;
-          if (key === lastTriggeredMinKey) continue;
-          lastTriggeredMinKey = key;
-          startRingingAlarm(`${a.label} (${toFaDigits(a.time)})`);
-          break;
+          const key = `${a.id || a.label}__${t.year}-${t.month}-${t.day}-${a.time}`;
+          if (triggeredAlarmKeys.has(key)) continue;
+          triggeredAlarmKeys.add(key);
+          if (triggeredAlarmKeys.size > 200) {
+            const first = triggeredAlarmKeys.values().next().value;
+            triggeredAlarmKeys.delete(first);
+          }
+          firedNow.push(`${a.label} (${toFaDigits(a.time)})`);
         }
       }
+      if (firedNow.length) startRingingAlarm(firedNow.join('  •  '));
     }
 
     let timerTotalSec = 1500, timerRemSec = 1500, timerRunning = false, timerInt = null;

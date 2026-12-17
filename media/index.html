@@ -71,6 +71,7 @@
         "operatingSystem": "All",
         "inLanguage": "fa",
         "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" },
         "description": "ابزار آنلاین رایگان و ۱۰۰ درصد آفلاین برای ساخت عکس پرسنلی ۳×۴، سنجش، لاتاری آمریکا ۶۰۰×۶۰۰، شنگن و پاسپورت با زوم‌اوت و پس‌زمینه سفید، چیدمان چاپ ۶ تایی ۱۰×۱۵، واترمارک امنیتی روی کارت ملی، تبدیل چند عکس به PDF و تغییر فرمت JPG/PNG/WebP."
       },
       {
@@ -519,7 +520,7 @@
             <div class="flex items-center justify-between pb-3 border-b border-white/10"><h2 class="text-[15px] font-black text-white">خروجی و مقایسه حجم</h2><span id="convSavingBadge" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35"></span></div>
             <div class="flex flex-col items-center justify-center min-h-[240px] p-4 rounded-2xl bg-slate-950/85 border border-white/10">
               <div id="convPlaceholder" class="text-center space-y-2 text-xs text-slate-300"><div class="text-3xl opacity-75">✨</div><div>تصویر را انتخاب کنید تا بلافاصله تبدیل و مقایسه حجم انجام شود.</div></div>
-              <img id="convPreview" class="hidden max-h-[260px] max-w-full rounded-xl border border-white/15 shadow-xl" alt="پیش‌نمایش فایل تبدیل‌شده" />
+              <img id="convPreview" width="360" height="260" class="hidden max-h-[260px] max-w-full w-auto h-auto object-contain rounded-xl border border-white/15 shadow-xl" alt="پیش‌نمایش فایل تبدیل‌شده" />
             </div>
             <div id="convStats" class="hidden grid grid-cols-2 gap-2.5 text-xs">
               <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10 text-center"><div class="text-[11px] text-slate-400">حجم اولیه فایل</div><div id="convBeforeOut" class="text-sm font-black text-slate-200 mt-0.5">---</div></div>
@@ -554,6 +555,25 @@
         <h2 class="text-lg font-black text-white">تبدیل فرمت WebP به JPG/PNG و بهینه‌سازی حجم عکس برای وب و سامانه‌ها</h2>
         <p>تصاویر دانلودشده با فرمت WebP را به‌راحتی به JPG استاندارد (با پس‌زمینه سفید خودکار برای PNGهای شفاف) تبدیل کنید، یا تصاویر حجیم را به WebP کم‌حجم برای سرعت بیشتر وب‌سایت و فروشگاه اینترنتی بهینه‌سازی نمایید.</p>
       </article>
+
+      <!-- VISIBLE FAQ (MATCHES STRUCTURED DATA 100%) -->
+      <div class="media-card rounded-3xl p-5 sm:p-7 space-y-3 text-right">
+        <h2 class="text-[16px] sm:text-lg font-black text-white pb-1">سوالات متداول ابزار عکس ۳×۴، واترمارک و PDF</h2>
+        <details class="rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>آیا عکس کارت ملی و پرسنلی ما روی سرور سایت آپلود یا ذخیره می‌شود؟</span>
+            <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-7">خیر، به هیچ عنوان؛ تمام عملیات برش، زوم‌اوت، کاهش حجم، واترمارک امنیتی و ساخت PDF صددرصد داخل حافظه مرورگر خودتان اجرا می‌شود و حتی با قطع کردن اینترنت هم کامل کار می‌کند.</p>
+        </details>
+        <details class="rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+            <span>اگر عکس سلفی من از فاصله نزدیک گرفته شده چطور آن را ۳×۴ یا عکس لاتاری کنم؟</span>
+            <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
+          </summary>
+          <p class="text-xs text-slate-300 mt-3 leading-7">اسلایدر بزرگ‌نمایی در حساب‌تیک تا ۴۵٪ زوم‌اوت (کوچک‌نمایی) دارد و حاشیه‌های اطراف را به‌صورت خودکار با پس‌زمینه سفید یکدست (با قابلیت محو کردن لبه‌ها) پر می‌کند.</p>
+        </details>
+      </div>
 
       <!-- PRIVACY & LEGAL DISCLAIMER -->
       <section aria-label="تضمین امنیت و سلب مسئولیت" class="rounded-3xl bg-emerald-500/[0.06] border border-emerald-400/30 p-5 flex gap-3.5 items-start text-right">
@@ -648,34 +668,63 @@
     let p34Img = null, p34OrigBytes = 0, p34Zoom = 1, p34Rot = 0, p34OffX = 0, p34OffY = 0;
     let p34BgColor = '#FFFFFF', p34Dragging = false, p34StartX = 0, p34StartY = 0, p34ExportDataUrl = '';
 
-    // Safe iOS/Android Image Loader: caps max dimension to 4096px (prevents 48MP iOS Safari canvas crashes!)
-    function loadSafeImageFile(file, onReady, maxSide = 4096) {
+    // Fail-Safe iOS/Android Image Loader: caps max dimension to 4096px & 16M px — NEVER passes oversized rawImg!
+    async function loadSafeImageFile(file, onReady, maxSide = 4096, onDone) {
+      const finish = () => { if (typeof onDone === 'function') onDone(); };
+      const MAX_PIXELS = 16000000;
+      const failMsg = () => {
+        showToast('⚠️ ابعاد این عکس برای حافظه مرورگر بیش از حد بزرگ است؛ لطفاً تصویر سبک‌تری انتخاب کنید');
+        finish();
+      };
+      // Prefer createImageBitmap (decodes off main thread without inflating full base64!)
+      if (typeof createImageBitmap === 'function') {
+        try {
+          const bmp = await createImageBitmap(file);
+          const w = bmp.width, h = bmp.height;
+          let scale = Math.min(1, maxSide / Math.max(w, h));
+          if (w * h * scale * scale > MAX_PIXELS) scale = Math.sqrt(MAX_PIXELS / (w * h));
+          const tw = Math.max(1, Math.round(w * scale)), th = Math.max(1, Math.round(h * scale));
+          const tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
+          tc.getContext('2d').drawImage(bmp, 0, 0, tw, th);
+          try { bmp.close(); } catch (e) {}
+          const outImg = new Image();
+          outImg.onload = () => { onReady(outImg); finish(); };
+          outImg.onerror = failMsg;
+          outImg.src = tc.toDataURL('image/jpeg', 0.94);
+          return;
+        } catch (e) {}
+      }
       const objUrl = URL.createObjectURL(file);
       const rawImg = new Image();
       rawImg.onload = () => {
         try {
           const w = rawImg.naturalWidth || rawImg.width;
           const h = rawImg.naturalHeight || rawImg.height;
-          if (Math.max(w, h) <= maxSide) {
+          if (Math.max(w, h) <= maxSide && (w * h) <= MAX_PIXELS) {
             onReady(rawImg);
             setTimeout(() => { try { URL.revokeObjectURL(objUrl); } catch (e) {} }, 15000);
+            finish();
             return;
           }
-          const scale = maxSide / Math.max(w, h);
+          let scale = Math.min(1, maxSide / Math.max(w, h));
+          if (w * h * scale * scale > MAX_PIXELS) scale = Math.sqrt(MAX_PIXELS / (w * h));
           const tw = Math.max(1, Math.round(w * scale)), th = Math.max(1, Math.round(h * scale));
           const tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
           tc.getContext('2d').drawImage(rawImg, 0, 0, tw, th);
           try { URL.revokeObjectURL(objUrl); } catch (e) {}
           const scaledImg = new Image();
-          scaledImg.onload = () => onReady(scaledImg);
+          scaledImg.onload = () => { onReady(scaledImg); finish(); };
+          scaledImg.onerror = failMsg;
           scaledImg.src = tc.toDataURL('image/jpeg', 0.94);
         } catch (e) {
-          onReady(rawImg);
+          try { URL.revokeObjectURL(objUrl); } catch (err) {}
+          failMsg();
         }
       };
       rawImg.onerror = () => {
         try { URL.revokeObjectURL(objUrl); } catch (e) {}
         showToast('خواندن تصویر ناموفق بود؛ فرمت دیگری امتحان کنید');
+        finish();
       };
       rawImg.src = objUrl;
     }
@@ -905,14 +954,24 @@
 
     // ==================== 3. TAB 3: OFFLINE IMAGES TO PDF ====================
     let pdfPages = [];
-    function addPdfFiles(fileList) {
-      Array.from(fileList || []).filter(f => f.type.startsWith('image/')).forEach(file => {
-        loadSafeImageFile(file, img => {
-          pdfPages.push({ id: 'p_' + Math.random().toString(36).slice(2, 8), img, name: file.name, rot: 0 });
-          renderPdfGrid();
-        }, 3200);
-      });
+    const MAX_PDF_PAGES = 30;
+    async function addPdfFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
       document.getElementById('pdfInput').value = '';
+      if (!files.length) return;
+      const room = Math.max(0, MAX_PDF_PAGES - pdfPages.length);
+      if (room === 0) { showToast(`حداکثر ${toFaDigits(MAX_PDF_PAGES)} صفحه مجاز است تا حافظه گوشی پر نشود`); return; }
+      const batch = files.slice(0, room);
+      if (files.length > room) showToast(`فقط ${toFaDigits(room)} تصویر اول اضافه شد (سقف ${toFaDigits(MAX_PDF_PAGES)} صفحه)`);
+      // Sequential decode queue (1 image at a time -> prevents mobile RAM spike!)
+      for (const file of batch) {
+        await new Promise(resolve => {
+          loadSafeImageFile(file, img => {
+            pdfPages.push({ id: 'p_' + Math.random().toString(36).slice(2, 8), img, name: file.name, rot: 0 });
+            renderPdfGrid();
+          }, 2000, resolve);
+        });
+      }
     }
     function renderPdfGrid() {
       const grid = document.getElementById('pdfPagesGrid'), n = pdfPages.length;
@@ -998,7 +1057,7 @@
       const scaleX = (sw ? h : w) / convImg.width, scaleY = (sw ? w : h) / convImg.height;
       ctx.scale(scaleX, scaleY); ctx.drawImage(convImg, -convImg.width / 2, -convImg.height / 2); ctx.restore();
       const dataUrl = isPng ? c.toDataURL('image/png') : c.toDataURL(mime, qual / 100), newBytes = dataUrlByteSize(dataUrl), ext = isPng ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
-      document.getElementById('convPreview').src = dataUrl;
+      const _cp = document.getElementById('convPreview'); _cp.width = w; _cp.height = h; _cp.src = dataUrl;
       document.getElementById('convBeforeOut').innerHTML = numSpan(fmtBytes(convOrigBytes));
       document.getElementById('convAfterOut').innerHTML = `${numSpan(fmtBytes(newBytes))} (${numSpan(toFaDigits(w) + '×' + toFaDigits(h))})`;
       const badge = document.getElementById('convSavingBadge');

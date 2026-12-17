@@ -872,7 +872,7 @@
   <script>
     // ==================== UTILITIES & CANVAS MULTILINE WRAPPER ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،]/g, '.'); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function pad2(n) { return String(Math.floor(Math.abs(n))).padStart(2, '0'); }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
@@ -1545,6 +1545,21 @@
       else { const v = parseFloat(document.getElementById('fitWeight').value); if (v >= 35 && v <= 165) document.getElementById('slFitWeight').value = v; }
     }
 
+    function sendYouthToGrowthChart(ageYr, heightCm, gSex) {
+      switchTab('growth', true);
+      if (ageYr < 2) {
+        setGrowthStage('infant');
+        document.getElementById('grAge').value = String(Math.round(ageYr * 12));
+      } else {
+        setGrowthStage('child');
+        document.getElementById('grAge').value = String(Math.min(18, Math.max(2, Math.round(ageYr))));
+      }
+      setGrowthMetric('height');
+      document.getElementById('grSex').value = gSex || 'boy';
+      document.getElementById('grVal').value = String(heightCm);
+      calcGrowth();
+    }
+
     function calcBodyFitness() {
       const sex = document.getElementById('fitSex').value;
       const age = parseFloat(document.getElementById('fitAge').value);
@@ -1567,6 +1582,27 @@
       }
 
       const hm = h / 100, bmi = w / (hm * hm);
+      // Clinical Safety: Adult BMI thresholds (18.5 / 25 / 30) are ONLY valid for ages >= 18!
+      if (!isNaN(age) && age > 0 && age < 18) {
+        if (arc) { arc.style.strokeDashoffset = '220'; arc.style.stroke = '#38BDF8'; }
+        document.getElementById('gaugeBmiNum').textContent = toFaDigits(bmi.toFixed(1));
+        document.getElementById('gaugeBmiNum').className = 'text-2xl font-black leading-tight mt-0.5 text-sky-300';
+        document.getElementById('gaugeBmiLabel').textContent = 'زیر ۱۸ سال (صدک WHO)';
+        document.getElementById('outBmiVal').textContent = toFaDigits(bmi.toFixed(1));
+        document.getElementById('outBmiVal').className = 'text-xl font-black mt-0.5 text-sky-300';
+        document.getElementById('outBmiCat').textContent = 'نیازمند نمودار رشد سنی';
+        ['outIdealW', 'outCalCut', 'outCalMain', 'outCalBulk', 'outHrZone'].forEach(id => document.getElementById(id).textContent = 'ویژه ۱۸+');
+        document.getElementById('outBmrNote').textContent = 'محاسبه‌گر BMI بزرگسالان (۱۸ سال به بالا)';
+        document.getElementById('outHrMax').textContent = '---';
+        document.getElementById('outWater').textContent = 'بر اساس سن و نظر پزشک اطفال';
+        document.getElementById('outFoodGuide').innerHTML = `<div class="p-3.5 rounded-2xl bg-sky-500/15 border border-sky-400/40 text-sky-100 space-y-2.5 text-right leading-relaxed">
+          <div class="font-black text-sky-300">👶 توجه بالینی برای سنین زیر ۱۸ سال:</div>
+          <p>آستانه‌های استاندارد BMI بزرگسالان (۱۸.۵ تا ۲۵) برای کودکان و نوجوانان زیر ۱۸ سال دقیق نیست و باید بر اساس <b>منحنی صدک رشد سن و جنس (WHO)</b> بررسی شود.</p>
+          <button type="button" onclick="sendYouthToGrowthChart(${age}, ${h}, '${sex === 'female' ? 'girl' : 'boy'}')" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-l from-emerald-400 to-sky-400 text-slate-950 font-black text-xs transition">انتقال مستقیم به نمودار رشد کودک و نوجوان (۲ تا ۱۸ سال) ←</button>
+        </div>`;
+        lastFitState = null;
+        return;
+      }
       let bmiCat = 'وزن نرمال', bmiCol = 'text-emerald-300', strokeCol = '#34D399';
       if (bmi < 18.5) { bmiCat = 'کمبود وزن'; bmiCol = 'text-sky-300'; strokeCol = '#38BDF8'; }
       else if (bmi >= 25 && bmi < 30) { bmiCat = 'اضافه‌وزن'; bmiCol = 'text-amber-300'; strokeCol = '#FBBF24'; }
@@ -1604,7 +1640,7 @@
       const waterL = (w * 0.033).toFixed(1);
       document.getElementById('outWater').textContent = `${toFaDigits(waterL)} لیتر (حدود ${toFaDigits(Math.round(waterL * 4))} لیوان)`;
 
-      if (!sex || !age || age < 10) {
+      if (!sex || !age || age < 18) {
         document.getElementById('outBmrNote').textContent = 'جنسیت و سن را بزنید';
         ['outCalCut', 'outCalMain', 'outCalBulk', 'outHrZone'].forEach(id => document.getElementById(id).textContent = '---');
         document.getElementById('outFoodGuide').innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-center">لطفاً <b>جنسیت</b> و <b>سن</b> را در کادر بالا وارد کنید تا میزان کالری و راهنمای غذایی دقیق محاسبه شود.</div>`;

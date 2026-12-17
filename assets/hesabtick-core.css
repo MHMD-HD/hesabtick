@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v6.0)
+   HesabTick Unified Core Foundation & 3-Theme Design System — hesabtick.ir (v7.0)
    Themes:
      1) dark  — شب کهکشانی (Vivid Obsidian — Crisp Contrast on Android & Desktop)
      2) light — سفید ابریشمی (Porcelain Silk — Smart High-Contrast Jewel Palette)
@@ -1229,4 +1229,76 @@ p {
 html[data-theme="glass"] #htThemeMenu:not(.open) {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+
+
+/* ==========================================================================
+   V7.0 UX HARDENING: iOS NOTCH SAFE-AREA HEADER, 44PX TOUCH TARGETS,
+   AND GLASS THEME OPAQUE FALLBACK FOR LOW-POWER / REDUCED-TRANSPARENCY
+   ========================================================================== */
+
+/* iOS Standalone PWA Notch / Dynamic Island Top Safe-Area Clearance */
+header.sticky {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Accessible 44x44px Minimum Touch Targets on Touch Devices (Apple HIG / Material) */
+@media (pointer: coarse) {
+  #htThemeTrigger {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+  .tab-btn,
+  .cat-btn,
+  .chip-btn,
+  .sub-pill,
+  .type-pill,
+  .stepper-btn {
+    min-height: 44px;
+  }
+  .stepper-box {
+    min-height: 44px !important;
+    height: auto !important;
+  }
+}
+
+/* Glass Theme Solid/Readable Fallback when backdrop-filter is unsupported or reduced transparency is requested */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme="glass"] header,
+  html[data-theme="glass"] .glass-nav,
+  html[data-theme="glass"] .glass-bar,
+  html[data-theme="glass"] footer {
+    background: rgba(10, 17, 36, 0.96) !important;
+  }
+  html[data-theme="glass"] .bento-card,
+  html[data-theme="glass"] .bank-card-box,
+  html[data-theme="glass"] .date-card,
+  html[data-theme="glass"] .dong-card,
+  html[data-theme="glass"] .fac-card,
+  html[data-theme="glass"] .loan-card,
+  html[data-theme="glass"] .gold-card,
+  html[data-theme="glass"] .med-card,
+  html[data-theme="glass"] .kar-card,
+  html[data-theme="glass"] .media-card,
+  html[data-theme="glass"] .qr-card,
+  html[data-theme="glass"] .estate-card,
+  html[data-theme="glass"] .time-card,
+  html[data-theme="glass"] .hero-deck,
+  html[data-theme="glass"] #htThemeMenu,
+  html[data-theme="glass"] [id$="Modal"] > div {
+    background: linear-gradient(155deg, rgba(16, 26, 52, 0.96), rgba(9, 15, 32, 0.98)) !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="glass"] header,
+  html[data-theme="glass"] .glass-nav,
+  html[data-theme="glass"] .glass-bar,
+  html[data-theme="glass"] .bento-card,
+  html[data-theme="glass"] [class*="-card"],
+  html[data-theme="glass"] .hero-deck,
+  html[data-theme="glass"] #htThemeMenu {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #0D162C !important;
+  }
 }

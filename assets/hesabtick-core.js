@@ -1,5 +1,5 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v6.0)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v7.0)
  * Features:
  *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
  *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
@@ -15,6 +15,19 @@
   var TOOL_IDS = ['gold', 'rahn', 'ghesti', 'bank', 'time', 'date', 'dong', 'factor', 'kar', 'health', 'qr', 'media'];
   var RECENT_KEY = 'hesabtick_recent_tools_v1';
   var SESSION_THEME_KEY = 'hesabtick_session_theme_v4';
+
+  // Global Persian/Arabic text normalization for search & comparisons (preserves display text!)
+  window.htNormFa = function (str) {
+    var fa = '۰۱۲۳۴۵۶۷۸۹', ar = '٠١٢٣٤٥٦٧٨٩';
+    return String(str || '')
+      .replace(/[۰-۹]/g, function (d) { return String(fa.indexOf(d)); })
+      .replace(/[٠-٩]/g, function (d) { return String(ar.indexOf(d)); })
+      .replace(/[يیى]/g, 'ی')
+      .replace(/[كک]/g, 'ک')
+      .replace(/[\u200c\u064B-\u065F\u0670]/g, '')
+      .toLowerCase()
+      .trim();
+  };
 
   // ==================== 0. iOS DETECTION + GLOBAL BULLETPROOF COPY & IMAGE SAVE ====================
   var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -231,21 +244,66 @@
         }, 4000);
         return;
       }
+      // Direct-tap iOS PWA File Save Sheet (avoids async popup-blocker on window.open!)
+      function showSaveFileSheet(fileBlobUrl, fname, blobRef) {
+        var modal = document.getElementById('htSaveFileModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'htSaveFileModal';
+          modal.style.cssText = 'position:fixed;inset:0;z-index:10055;background:rgba(5,8,17,0.88);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:16px;direction:rtl;';
+          modal.innerHTML =
+            '<div class="ht-save-box" onclick="event.stopPropagation()">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                '<span style="font-size:13px;font-weight:900;">📄 فایل آماده ذخیره است</span>' +
+                '<button id="htSfCloseBtn" type="button" style="width:36px;height:36px;border-radius:10px;border:none;background:rgba(148,163,184,0.22);color:inherit;font-weight:900;cursor:pointer;">✕</button>' +
+              '</div>' +
+              '<p id="htSfName" style="font-size:12px;opacity:0.85;margin:0;direction:ltr;word-break:break-all;"></p>' +
+              '<a id="htSfDirectLink" target="_blank" rel="noopener noreferrer" class="ht-save-btn" style="display:block;text-decoration:none;text-align:center;">📥 باز کردن / ذخیره فایل</a>' +
+              '<button id="htSfShareBtn" type="button" style="width:100%;padding:10px 14px;border-radius:14px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;font-size:12px;font-weight:800;cursor:pointer;">📤 اشتراک‌گذاری (Share)</button>' +
+            '</div>';
+          modal.addEventListener('click', function () { modal.style.display = 'none'; });
+          document.body.appendChild(modal);
+          document.getElementById('htSfCloseBtn').addEventListener('click', function () { modal.style.display = 'none'; });
+        }
+        document.getElementById('htSfName').textContent = fname || 'hesabtick-file';
+        var linkEl = document.getElementById('htSfDirectLink');
+        linkEl._htBypass = true;
+        linkEl.href = fileBlobUrl;
+        linkEl.setAttribute('download', fname || 'hesabtick-file');
+        var shBtn = document.getElementById('htSfShareBtn');
+        shBtn.onclick = function () {
+          if (blobRef && navigator.share && navigator.canShare) {
+            try {
+              var f = new File([blobRef], fname || 'hesabtick-file', { type: blobRef.type || 'application/octet-stream' });
+              if (navigator.canShare({ files: [f] })) {
+                navigator.share({ files: [f], title: fname || 'حساب‌تیک' }).catch(function () {});
+                return;
+              }
+            } catch (e) {}
+          }
+          linkEl.click();
+        };
+        modal.style.display = 'flex';
+      }
+
       // Handle `blob:` downloads (PDF, JSON backups, SVG, Canvas blobs) cleanly on iOS PWA + prevent memory leaks!
       if (!this._htBypass && dlName && /^blob:/i.test(href)) {
         var blobHref = href;
-        if (IS_IOS_PWA && navigator.share && navigator.canShare) {
+        if (IS_IOS_PWA) {
           fetch(blobHref).then(function (r) { return r.blob(); }).then(function (b) {
-            var f = new File([b], dlName, { type: b.type || 'application/octet-stream' });
-            if (navigator.canShare({ files: [f] })) {
-              return navigator.share({ files: [f], title: dlName });
+            if (navigator.share && navigator.canShare) {
+              var f = new File([b], dlName, { type: b.type || 'application/octet-stream' });
+              if (navigator.canShare({ files: [f] })) {
+                return navigator.share({ files: [f], title: dlName }).catch(function (err) {
+                  if (err && err.name !== 'AbortError') showSaveFileSheet(blobHref, dlName, b);
+                });
+              }
             }
-            window.open(blobHref, '_blank');
+            showSaveFileSheet(blobHref, dlName, b);
           }).catch(function () {
-            window.open(blobHref, '_blank');
-          }).finally(function () {
-            setTimeout(function () { try { URL.revokeObjectURL(blobHref); } catch (e) {} }, 10000);
+            showSaveFileSheet(blobHref, dlName, null);
           });
+          setTimeout(function () { try { URL.revokeObjectURL(blobHref); } catch (e) {} }, 60000);
           return;
         }
         var wasDetached = !this.isConnected;

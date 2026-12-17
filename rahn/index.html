@@ -71,6 +71,7 @@
         "operatingSystem": "All",
         "inLanguage": "fa",
         "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" },
         "description": "ابزار آنلاین و رایگان تبدیل رهن و اجاره با جدول توافق ۵ حالته و کارت عکس، تحلیل اقتصادی رهن بیشتر یا اجاره بیشتر، محاسبه کمیسیون مشاور املاک (اجاره و خرید/فروش) به همراه مالیات ارزش افزوده، و مقایسه هزینه تمدید قرارداد با اسباب‌کشی."
       },
       {
@@ -673,7 +674,7 @@
   <script>
     // ==================== UTILITIES ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،]/g, '.'); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(t) { return `<bdi dir="ltr" class="num-bidi">${t}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
@@ -682,7 +683,7 @@
     function fmtCleanNum(num) { return toFaDigits(String(Number(num.toFixed(2)))); }
     function parseMoney(val) { const c = toEnDigits(val).replace(/[^\d]/g, ''); return c ? parseInt(c, 10) : 0; }
     function parseFloatSafe(val) { const n = parseFloat(toEnDigits(val).replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; }
-    function handleMoneyInput(el, cb) { const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; el.dir = el.value.length > 0 ? 'ltr' : 'rtl'; if (cb) cb(); }
+    function handleMoneyInput(el, cb) { if (String(el.value || '').includes('-')) showToast('مبلغ نمی‌تواند منفی باشد'); const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; el.dir = el.value.length > 0 ? 'ltr' : 'rtl'; if (cb) cb(); }
     function stepInput(id, delta, minV, maxV, allowDec, cb) { const el = document.getElementById(id); if (!el) return; const cur = allowDec ? parseFloatSafe(el.value) : (parseInt(toEnDigits(el.value) || '0', 10) || 0); let next = Math.max(minV, Math.min(maxV, cur + delta)); el.value = allowDec ? String(Math.round(next * 100) / 100) : String(Math.round(next)); if (cb) cb(); }
     function handleStepperKey(ev, id, step, minV, maxV, allowDec, cb) { if (ev.key === 'ArrowUp') { ev.preventDefault(); stepInput(id, step, minV, maxV, allowDec, cb); } else if (ev.key === 'ArrowDown') { ev.preventDefault(); stepInput(id, -step, minV, maxV, allowDec, cb); } }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2600); }

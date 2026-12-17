@@ -71,6 +71,7 @@
         "operatingSystem": "All",
         "inLanguage": "fa",
         "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" },
         "description": "ابزار آنلاین رایگان و ۱۰۰٪ محلی برای تشخیص بانک از روی شماره کارت و شبا، بررسی صحت ریاضی کارت و شبا، ساخت کارت عکس شماره حساب، تبدیل عدد به حروف چک صیادی و بررسی صحت کد ملی و شناسه ملی."
       },
       {
@@ -299,11 +300,14 @@
           </div>
 
           <div>
-            <label for="inIbanNum" class="block text-xs font-bold text-slate-200 mb-1.5">شماره شبا (با IR یا فقط ۲۴ رقم):</label>
-            <input id="inIbanNum" type="text" value="" dir="ltr" autocomplete="off"
-              placeholder="IR00 0170 0000 00XX XXXX XXXX XX"
-              oninput="handleIbanInspectInput(this)"
-              class="field-input w-full h-12 px-4 rounded-2xl text-sm sm:text-base font-black text-sky-300 text-center tracking-wider placeholder:text-slate-600 placeholder:font-normal placeholder:text-xs" />
+            <label for="inIbanNum" class="block text-xs font-bold text-slate-200 mb-1.5">شماره شبا (۲۴ رقم بعد از IR — پیست کامل با IR هم مجاز است):</label>
+            <div dir="ltr" class="field-input flex items-center h-12 rounded-2xl overflow-hidden">
+              <span class="px-3.5 h-full flex items-center bg-sky-500/15 border-r border-white/10 text-sm font-black text-sky-300 select-none shrink-0">IR</span>
+              <input id="inIbanNum" type="text" inputmode="numeric" value="" dir="ltr" autocomplete="off"
+                placeholder="00 0170 0000 00XX XXXX XXXX XX"
+                oninput="handleIbanInspectInput(this)"
+                class="w-full h-full px-3 bg-transparent text-sm sm:text-base font-black text-sky-300 text-center tracking-wider placeholder:text-slate-600 placeholder:font-normal placeholder:text-xs outline-none" />
+            </div>
           </div>
 
           <div id="ibanInspectResult" class="p-4 rounded-2xl bg-slate-950/85 border border-white/10 space-y-3 text-xs">
@@ -351,7 +355,10 @@
                 <label for="mkIban" class="font-bold text-slate-200">شماره شبا ۲۴ رقمی (اختیاری)</label>
                 <span id="mkIbanWarn" class="text-[10.5px] font-extrabold"></span>
               </div>
-              <input id="mkIban" type="text" value="" dir="ltr" placeholder="IR00 0170 0000 00XX XXXX XXXX XX" oninput="formatMkIban(this)" class="field-input w-full h-10 px-3.5 rounded-xl text-xs sm:text-sm font-black text-sky-300 text-center tracking-wider placeholder:text-slate-600 placeholder:font-normal" />
+              <div dir="ltr" class="field-input flex items-center h-10 rounded-xl overflow-hidden">
+                <span class="px-3 h-full flex items-center bg-sky-500/15 border-r border-white/10 text-xs font-black text-sky-300 select-none shrink-0">IR</span>
+                <input id="mkIban" type="text" inputmode="numeric" value="" dir="ltr" placeholder="00 0170 0000 00XX XXXX XXXX XX" oninput="formatMkIban(this)" class="w-full h-full px-2.5 bg-transparent text-xs sm:text-sm font-black text-sky-300 text-center tracking-wider placeholder:text-slate-600 placeholder:font-normal outline-none" />
+              </div>
             </div>
           </div>
 
@@ -521,7 +528,7 @@
       <article id="guide-banks" class="bank-card-box rounded-3xl p-5 sm:p-7 space-y-4 text-right">
         <div class="space-y-1">
           <h2 class="text-lg sm:text-xl font-black text-white">جدول پیش‌شماره کارت و کد شبای بانک‌های ایران</h2>
-          <p class="text-xs text-slate-400">مرجع سریع برای تشخیص بانک از روی ۶ رقم اول کارت بانکی یا ۳ رقم کد بانک در شماره شبا (بعد از دو رقم کنترلی IR):</p>
+          <p class="text-xs text-slate-400 leading-relaxed">مرجع سریع تشخیص بانک از روی ۶ رقم اول کارت یا ۳ رقم کد بانک در شبا. <b>شفافیت مهم:</b> تشخیص بانک و اعتبارسنجی ریاضی کارت (Luhn) و شبا (ISO 7064) کاملاً محلی در مرورگر انجام می‌شود و به معنای استعلام نام صاحب حساب یا موجودی از سیستم بانکی نیست. برای درج رسمی شماره کارت و چک روی فاکتور فروش می‌توانید از <a href="../factor/" class="text-emerald-300 underline font-bold">فاکتورساز آنلاین حساب‌تیک</a> استفاده کنید.</p>
         </div>
         <div id="banksDirectoryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 text-xs"></div>
       </article>
@@ -719,7 +726,7 @@
     function handleIbanInspectInput(el) {
       const cleaned = toEnDigits(el.value).toUpperCase().replace(/[^0-9IR]/g, '');
       const digits = cleaned.replace(/^IR/, '').replace(/\D/g, '').slice(0, 24);
-      el.value = digits.length ? ('IR' + digits).replace(/(.{4})/g, '$1 ').trim() : '';
+      el.value = digits.length ? digits.replace(/(.{4})/g, '$1 ').trim() : '';
       const box = document.getElementById('ibanInspectResult');
 
       if (digits.length < 5) {
@@ -854,7 +861,7 @@
     }
     function formatMkIban(el) {
       const d = toEnDigits(el.value).toUpperCase().replace(/[^0-9IR]/g, '').replace(/^IR/, '').replace(/\D/g, '').slice(0, 24);
-      el.value = d.length ? ('IR' + d).replace(/(.{4})/g, '$1 ').trim() : '';
+      el.value = d.length ? d.replace(/(.{4})/g, '$1 ').trim() : '';
       renderVisualBankCard();
     }
 

@@ -1,14 +1,27 @@
-/* HesabTick Instant-Update Service Worker — v8.0
+/* HesabTick Instant-Update Service Worker — v9.0
  * Features:
- * 1) Network-First (2.5s timeout -> cache fallback) for HTML, CSS & JS -> updates appear on 1st refresh!
- * 2) Clean pathname cache keys (`origin + pathname`, ignores ?q=...) so cache never grows unbounded
- * 3) Zero-flash theme is now handled synchronously by the inline <head> script on every page
- * 4) Instant 0ms Cache-First for immutable self-hosted fonts & icons
- * 5) Dedicated Persian Offline Screen with Refresh Button (never shows 404 when offline)
+ * 1) Preserves genuine HTTP 404/410 responses (never hides real 404s behind cache or 503 offline!)
+ * 2) Precaches homepage, ALL 12 tool routes, shared core assets & self-hosted fonts reliably
+ *    (fails install cleanly if precaching fails so prior caches are never deleted prematurely)
+ * 3) Preserves query strings on immutable assets (?v=2 cache-busting works!) and keeps
+ *    site.webmanifest revalidatable (Network-First, not immutable)
+ * 4) Network-First (2.5s timeout -> cache fallback -> Persian Offline Screen only on network/5xx error)
  */
-const CACHE_NAME = 'hesabtick-static-v8';
+const CACHE_NAME = 'hesabtick-static-v9';
 const OFFLINE_ASSETS = [
   '/',
+  '/gold/',
+  '/rahn/',
+  '/ghesti/',
+  '/bank/',
+  '/time/',
+  '/date/',
+  '/dong/',
+  '/factor/',
+  '/kar/',
+  '/health/',
+  '/qr/',
+  '/media/',
   '/favicon.svg',
   '/favicon.ico',
   '/apple-touch-icon.png',
@@ -76,7 +89,7 @@ const OFFLINE_HTML = `<!DOCTYPE html>
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(OFFLINE_ASSETS).catch(() => {}))
+      .then(cache => cache.addAll(OFFLINE_ASSETS))
       .then(() => self.skipWaiting())
   );
 });
@@ -84,7 +97,11 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(keys => Promise.all(
+        keys
+          .filter(k => k.startsWith('hesabtick-static-') && k !== CACHE_NAME)
+          .map(k => caches.delete(k))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -113,16 +130,16 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Immutable media (fonts & icons): instant 0ms Cache-First
-  const isImmutable = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico|webmanifest)$/i.test(url.pathname);
+  // Immutable media (fonts & icons — EXCLUDING .webmanifest): Cache-First WITH query-string support!
+  const isImmutable = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico)$/i.test(url.pathname);
   if (isImmutable) {
     event.respondWith(
-      caches.match(req, { ignoreSearch: true }).then(cached => {
+      caches.match(req).then(cached => {
         if (cached) return cached;
         return fetch(req).then(res => {
-          if (res && res.status === 200) {
+          if (res && res.status === 200 && res.type === 'basic') {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put(url.origin + url.pathname, copy));
+            caches.open(CACHE_NAME).then(c => c.put(req, copy));
           }
           return res;
         });
@@ -131,20 +148,22 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Clean canonical cache key without ?q=... query strings
   const cleanKey = url.origin + url.pathname;
 
-  // HTML Navigation: Network-First (2.5s timeout -> cache fallback -> Persian Offline page)
+  // HTML Navigation: Network-First — ALWAYS preserve real HTTP 404/410 client responses!
   const isHtmlNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   if (isHtmlNav) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async cache => {
         try {
           const netRes = await fetchWithTimeout(req, 2500);
-          if (netRes && netRes.status === 200 && netRes.type === 'basic') {
-            cache.put(cleanKey, netRes.clone());
+          if (netRes) {
+            if (netRes.status === 200 && netRes.type === 'basic') {
+              cache.put(cleanKey, netRes.clone());
+            }
+            // Return genuine HTTP responses (including 200, 3xx, 404, 410); fallback ONLY on 5xx/network error!
+            if (netRes.status < 500) return netRes;
           }
-          if (netRes && netRes.ok) return netRes;
         } catch (e) {}
         const cached = await cache.match(cleanKey, { ignoreSearch: true });
         if (cached) return cached;
@@ -157,17 +176,19 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Core CSS & JS: Network-First (2.5s timeout -> cache fallback)
+  // Core CSS, JS & site.webmanifest: Network-First (2.5s timeout -> cache fallback)
   event.respondWith(
     caches.open(CACHE_NAME).then(async cache => {
       try {
         const netRes = await fetchWithTimeout(req, 2500);
-        if (netRes && netRes.status === 200 && netRes.type === 'basic') {
-          cache.put(cleanKey, netRes.clone());
+        if (netRes) {
+          if (netRes.status === 200 && netRes.type === 'basic') {
+            cache.put(req, netRes.clone());
+          }
+          if (netRes.status < 500) return netRes;
         }
-        if (netRes && netRes.ok) return netRes;
       } catch (e) {}
-      const cached = await cache.match(cleanKey, { ignoreSearch: true });
+      const cached = await cache.match(req);
       return cached || new Response('', { status: 504 });
     })
   );

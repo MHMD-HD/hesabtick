@@ -71,6 +71,7 @@
         "operatingSystem": "All",
         "inLanguage": "fa",
         "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" },
         "description": "ابزار آنلاین و رایگان محاسبه حقوق و دستمزد طبق قانون کار ایران شامل فیش حقوقی ماهانه، اضافه‌کاری (ماده ۵۹)، شب‌کاری (ماده ۵۸)، جمعه‌کاری (ماده ۶۲)، نوبت‌کاری (ماده ۵۶)، حق اولاد (ماده ۸۶)، بیمه تأمین اجتماعی ۷٪ و ۲۳٪ با سقف قانونی ۷ برابر، عیدی، سنوات پایان خدمت (ماده ۲۴) و بازخرید مرخصی."
       },
       {
@@ -282,17 +283,15 @@
                 <div class="text-[10px] text-slate-400 mt-0.5">خالی بماند مالیات ۰ حساب می‌شود (مازاد طبق نرخ مالیاتی زیر)</div>
               </div>
               <div>
-                <label for="cfgTaxRateMode" class="block text-[11px] font-bold text-slate-100 mb-1">نرخ مالیات مازاد بر سقف معافیت</label>
+                <label for="cfgTaxRateMode" class="block text-[11px] font-bold text-slate-100 mb-1">مدل محاسبه مالیات حقوق (پلکانی)</label>
                 <div class="flex gap-1.5">
                   <select id="cfgTaxRateMode" onchange="onConfigChange()" class="field-input field-select flex-1 h-9 px-2.5 rounded-xl font-bold text-amber-200 text-[11px]">
-                    <option value="10" selected>پله اول بودجه (۱۰٪ روی مازاد)</option>
-                    <option value="15">پله دوم (۱۵٪ روی مازاد)</option>
-                    <option value="20">پله سوم (۲۰٪ روی مازاد)</option>
-                    <option value="30">پله چهارم (۳۰٪ روی مازاد)</option>
+                    <option value="progressive" selected>پلکانی رسمی بودجه (۱۰٪، ۱۵٪، ۲۰٪، ۲۵٪، ۳۰٪)</option>
+                    <option value="flat10">نرخ ساده تک‌پله‌ای (۱۰٪ روی مازاد)</option>
                   </select>
                   <button type="button" onclick="applyMinWageToSalary()" title="کپی ۳۰×مزد روزانه به حقوق پایه" class="px-2.5 h-9 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-black text-[10.5px] shrink-0 transition">کپی به پایه ↓</button>
                 </div>
-                <div class="text-[10px] text-slate-400 mt-0.5">پله دقیق خود را از قانون بودجه سال جاری انتخاب کنید</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">مازاد بر سقف معافیت به‌صورت پلکانی (حاشیه‌ای) محاسبه می‌شود</div>
               </div>
             </div>
           </div>
@@ -536,7 +535,7 @@
             <div class="flex justify-between p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">سقف قانونی عیدی (۹۰ روز حداقل مزد):</span><b id="eyMaxCapOut" class="text-amber-300">وارد نشده</b></div>
             <div class="flex justify-between p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">عیدی ناخالص به نسبت روزهای کارکرد:</span><b id="eyGrossProOut" class="text-emerald-300">۰ تومان</b></div>
             <div class="flex justify-between p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">حق بیمه تأمین اجتماعی عیدی:</span><b class="text-emerald-300">۰ تومان (معاف از بیمه)</b></div>
-            <div class="flex justify-between p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">مالیات عیدی (۱۰٪ مازاد بر معافیت ماهانه):</span><b id="eyTaxOut" class="text-rose-300">۰ تومان</b></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">مالیات پلکانی عیدی (مازاد بر معافیت سالانه عیدی):</span><b id="eyTaxOut" class="text-rose-300">۰ تومان</b></div>
           </div>
 
           <button id="eyPngBtn" type="button" onclick="downloadKarSummaryPng('eydi')" class="hidden w-full py-2.5 rounded-xl bg-gradient-to-l from-amber-400 to-emerald-400 text-slate-950 font-black text-xs transition">دانلود کارت محاسبه عیدی 📸</button>
@@ -642,6 +641,7 @@
         <h2 class="text-lg font-black text-white">فرمول‌های قانونی فیش حقوقی، اضافه‌کاری، بیمه و مالیات</h2>
         <p><b>۱. نرخ ساعت عادی (ماده ۵۱ و ۵۹):</b> جمع «حقوق پایه + پایه سنوات + فوق‌العاده شغل» تقسیم بر <b>۲۲۰ ساعت</b>. مزایای رفاهی (مسکن، بن، حق اولاد و تأهل) در پایه اضافه‌کاری لحاظ نمی‌شوند. نرخ اضافه‌کاری ۱.۴ برابر ساعت عادی است.</p>
         <p><b>۲. جمعه‌کاری (ماده ۶۲) و شب‌کاری (ماده ۵۸):</b> جمعه‌کاری بدون روز تعطیل جایگزین در سقف ۴۴ ساعت هفته ضریب ۱.۴ دارد و اگر مازاد بر ۴۴ ساعت هفتگی باشد شامل ۴۰٪ جمعه‌کاری + ۴۰٪ اضافه‌کاری (ضریب ۱.۸) است. فوق‌العاده ۳۵٪ شب‌کاری (۲۲ تا ۶ صبح) ویژه کارگران غیرنوبتی است.</p>
+        <p><b>مثال عددی سریع (آخرین بازبینی آذر ۱۴۰۵):</b> اگر حقوق پایه حکم ۱۵٬۰۰۰٬۰۰۰ تومان باشد، نرخ هر ساعت عادی حدود ۶۸٬۱۸۲ تومان و هر ساعت اضافه‌کاری (×۱.۴) حدود ۹۵٬۴۵۵ تومان می‌شود؛ با ۲۰ ساعت اضافه‌کاری حدود ۱٬۹۰۹٬۰۰۰ تومان به حقوق ناخالص اضافه شده و بیمه سهم کارگر (۷٪) و مالیات پلکانی روی مازاد سقف معافیت کسر می‌گردد. برای بررسی توان پرداخت قسط ماهانه با حقوق خالصتان، از <a href="../ghesti/" class="text-emerald-300 underline font-bold">ماشین‌حساب اقساط وام و خرید قسطی حساب‌تیک</a> استفاده کنید.</p>
         <p><b>۳. بیمه و مالیات:</b> حق بیمه (۷٪ کارگر و ۲۳٪ کارفرما) از مزایای مشمول تا سقف ۷ برابر حداقل مزد روزانه کسر می‌شود (حق اولاد و حق مأموریت از بیمه معافند). در مالیات حقوق نیز طبق مقررات، <b>۲/۷ حق بیمه سهم کارگر</b>، <b>حق اولاد</b> و <b>حق مأموریت</b> از درآمد مشمول مالیات کسر می‌شوند.</p>
       </article>
 
@@ -725,7 +725,7 @@
   <script>
     // ==================== UTILITIES ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،]/g, '.'); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(t) { return `<bdi dir="ltr" class="num-bidi">${t}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
@@ -772,8 +772,37 @@
         grocery30: parseMoney(document.getElementById('cfgGrocery').value),
         marriage30: parseMoney(document.getElementById('cfgMarriage').value),
         taxFreeMonth: parseMoney(document.getElementById('cfgTaxFreeMonth').value),
-        taxRatePct: parseFloatSafe(document.getElementById('cfgTaxRateMode').value) || 10
+        taxMode: document.getElementById('cfgTaxRateMode').value || 'progressive'
       };
+    }
+
+    // Marginal bracket-by-bracket progressive income tax (Iranian Budget Law structure:
+    // 0% up to E | 10% on next 0.25*E | 15% on next 0.35*E | 20% on next 0.65*E | 25% on next 0.75*E | 30% above 3*E)
+    // Example when E = 24,000,000/mo -> 0..24M (0%), 24..30M (10%), 30..38.4M (15%), 38.4..54M (20%), 54..72M (25%), >72M (30%)
+    function calcProgressiveTax(taxableMonthly, freeMonthly, mode) {
+      if (!freeMonthly || freeMonthly <= 0 || !taxableMonthly || taxableMonthly <= freeMonthly) {
+        return { tax: 0, maxRate: 0 };
+      }
+      if (mode === 'flat10') {
+        return { tax: Math.round((taxableMonthly - freeMonthly) * 0.10), maxRate: 10 };
+      }
+      const E = freeMonthly;
+      const tiers = [
+        { width: E * 0.25, rate: 0.10 },
+        { width: E * 0.35, rate: 0.15 },
+        { width: E * 0.65, rate: 0.20 },
+        { width: E * 0.75, rate: 0.25 },
+        { width: Infinity, rate: 0.30 }
+      ];
+      let rem = taxableMonthly - E, totalTax = 0, topRate = 10;
+      for (const t of tiers) {
+        if (rem <= 0) break;
+        const slice = Math.min(rem, t.width);
+        totalTax += slice * t.rate;
+        topRate = Math.round(t.rate * 100);
+        rem -= slice;
+      }
+      return { tax: Math.round(totalTax), maxRate: topRate };
     }
     function applyMinWageToSalary() {
       const cfg = getCfg();
@@ -878,9 +907,8 @@
 
       // Income Tax: Deduct Mission (Art. 91-6), Child Allowance, and 2/7 of worker's Social Security (Art. 137)!
       const taxableBase = Math.max(0, grossTotal - mission - earnedChild - (workerIns7 * (2 / 7)));
-      const incomeTax = (cfg.taxFreeMonth > 0 && taxableBase > cfg.taxFreeMonth)
-        ? (taxableBase - cfg.taxFreeMonth) * (cfg.taxRatePct / 100)
-        : 0;
+      const taxRes = calcProgressiveTax(taxableBase, cfg.taxFreeMonth, cfg.taxMode);
+      const incomeTax = taxRes.tax;
 
       const totalDeductions = workerIns7 + incomeTax + advance;
       const netPay = Math.max(0, grossTotal - totalDeductions);
@@ -904,7 +932,7 @@
         ...(mission > 0 ? [{ label: 'حق مأموریت (معاف بیمه و مالیات)', tag: 'ماده ۴۶', val: mission, type: '+' }] : []),
         ...(absenceDeduct > 0 ? [{ label: `کسری کار / غیبت (${toFaDigits(absHrs)} ساعت)`, tag: 'کسر کارکرد', val: absenceDeduct, type: '-' }] : []),
         { label: 'حق بیمه تأمین اجتماعی سهم کارگر (۷٪)', tag: 'ماده ۲۸ ق.ت.ا', val: workerIns7, type: '-' },
-        { label: cfg.taxFreeMonth > 0 ? `مالیات حقوق (${toFaDigits(cfg.taxRatePct)}٪ مازاد بر سقف)` : 'مالیات حقوق (سقف معافیت وارد نشده)', tag: 'قانون بودجه', val: incomeTax, type: '-' },
+        { label: cfg.taxFreeMonth > 0 ? (cfg.taxMode === 'flat10' ? 'مالیات حقوق (۱۰٪ مازاد بر سقف)' : `مالیات حقوق پلکانی (تا پله ${toFaDigits(taxRes.maxRate)}٪)`) : 'مالیات حقوق (سقف معافیت وارد نشده)', tag: 'قانون بودجه', val: incomeTax, type: '-' },
         ...(advance > 0 ? [{ label: 'مساعده / قسط وام پرسنلی', tag: 'ماده ۴۵', val: advance, type: '-' }] : [])
       ];
 
@@ -948,7 +976,8 @@
       const fullRaw60 = (base30 + san30) * 2, hasCap = cfg.minDaily > 0, maxCap90 = hasCap ? (cfg.minDaily * 90) : fullRaw60;
       const cappedFull = hasCap ? Math.min(fullRaw60, maxCap90) : fullRaw60;
       const grossPro = cappedFull * (daysWorked / yearDays);
-      const tax = cfg.taxFreeMonth > 0 ? Math.max(0, (grossPro - cfg.taxFreeMonth) * 0.10) : 0;
+      const eydiTaxRes = calcProgressiveTax(grossPro, cfg.taxFreeMonth, cfg.taxMode);
+      const tax = eydiTaxRes.tax;
       const netEydi = Math.max(0, grossPro - tax);
 
       document.getElementById('eyNetOut').innerHTML = `${fmtTomanHtml(netEydi)} تومان`;
@@ -967,7 +996,7 @@
         rows: [
           ['عیدی سال کامل (۶۰ روز آخرین مزد)', fmtTomanRaw(fullRaw60) + ' تومان', '#FFFFFF'],
           ['سقف قانونی عیدی (۹۰ روز حداقل مزد)', hasCap ? fmtTomanRaw(maxCap90) + ' تومان' : 'وارد نشده', '#FBBF24'],
-          ['مالیات عیدی (۱۰٪ مازاد بر معافیت)', fmtTomanRaw(tax) + ' تومان', '#FB7185']
+          ['مالیات پلکانی عیدی (مازاد بر معافیت)', fmtTomanRaw(tax) + ' تومان', '#FB7185']
         ]
       };
       pngBtn.classList.remove('hidden');

@@ -71,6 +71,7 @@
         "operatingSystem": "All",
         "inLanguage": "fa",
         "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" },
         "description": "ابزار آنلاین رایگان ساخت QR Code استاتیک و دائمی (بدون تاریخ انقضا) برای لینک سایت، اینستاگرام، وای‌فای، کارت‌ویزیت، متن و موقعیت مکانی با قابلیت افزودن لوگو، قاب و خروجی PNG و SVG، به همراه سازنده بارکد Code 128 و EAN-13."
       },
       {
@@ -1439,6 +1440,8 @@
         out.textContent = 'مرورگر فعلی شما از موتور اسکن بومی پشتیبانی نمی‌کند؛ می‌توانید عکس کد را با دوربین گوشی یا Google Lens تست کنید.';
         lnk.classList.add('hidden'); return;
       }
+      const objUrl = URL.createObjectURL(file);
+      const cleanup = () => { try { URL.revokeObjectURL(objUrl); } catch (e) {} input.value = ''; };
       const img = new Image();
       img.onload = async () => {
         try {
@@ -1455,8 +1458,10 @@
             else lnk.classList.add('hidden');
           }
         } catch (e) { showToast('خطا در خواندن تصویر'); }
+        finally { cleanup(); }
       };
-      img.src = URL.createObjectURL(file);
+      img.onerror = () => { showToast('خواندن فایل تصویر ناموفق بود'); cleanup(); };
+      img.src = objUrl;
     }
     function copyDecodedText() { if (lastDecodedStr) navigator.clipboard.writeText(lastDecodedStr).then(() => showToast('متن رمزگشایی‌شده کپی شد 📋')).catch(() => {}); }
 

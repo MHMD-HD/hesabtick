@@ -71,6 +71,7 @@
         "operatingSystem": "All",
         "inLanguage": "fa",
         "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" },
         "description": "ابزار آنلاین و رایگان محاسبه دُنگ سفر و دورهمی با تقسیم ۳ حالته دقیق، پشتیبانی از حالت مادرخرج و بدون مادرخرج، تیک تسویه، پین لوکیشن سفر، کارت عکس گرافیکی با نمودار و جدول هوشمند و لینک اختصاصی برای هر همسفر."
       },
       {
@@ -739,7 +740,7 @@
   <script>
     // ==================== UTILITIES & BIDI-SAFE FORMATTING ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،]/g, '.'); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(text) { return `<bdi dir="ltr" class="num-bidi">${text}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
@@ -887,7 +888,10 @@
       } catch (e) {}
       return { activeTripId: null, trips: [] };
     })();
-    function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} }
+    function saveStore() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); return true; }
+      catch (e) { showToast('⚠️ حافظه مرورگر پر یا محدود است! برای جلوگیری از پاک شدن اطلاعات، از «بکاپ امن» فایل بگیرید'); return false; }
+    }
     function activeTrip() { if (!store.trips.length) return null; let t = store.trips.find(x => x.id === store.activeTripId); if (!t) { t = store.trips[0]; store.activeTripId = t.id; } return t; }
 
     let currentTab = 'expenses', ntHasManager = true, ntCompanions = [], editingMemberId = null, editingExpId = null, modalCat = 'stay', modalSplitMode = 'all', modalSelSet = new Set(), currentGuestTrip = null;
