@@ -1,10 +1,12 @@
-/* HesabTick Turbo Service Worker — v6.0
+/* HesabTick Instant-Update Service Worker — v7.0
  * Features:
- * 1) ZERO-FLASH Theme Injection before browser paints frame 1
- * 2) Stale-While-Revalidate (instant repeat loads + silent background refresh)
- * 3) Dedicated Persian Offline Screen with Refresh Button (replaces 404 on disconnect!)
+ * 1) ZERO-STALE-CACHE on refresh: HTML, CSS & JS use Network-First (with 2.5s timeout fallback
+ *    to cache), so every update appears on the VERY FIRST refresh on Android, iOS & Desktop!
+ * 2) ZERO-FLASH Theme Injection before browser paints frame 1
+ * 3) Dedicated Persian Offline Screen with Refresh Button (replaces 404 when disconnected!)
+ * 4) Instant 0ms Cache-First for immutable fonts & icons
  */
-const CACHE_NAME = 'hesabtick-static-v6';
+const CACHE_NAME = 'hesabtick-static-v7';
 const OFFLINE_ASSETS = [
   '/',
   '/favicon.svg',
@@ -117,6 +119,19 @@ async function applyThemeToHtmlResponse(res) {
   }
 }
 
+function fetchWithTimeout(req, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = setTimeout(() => {
+      if (ctrl) ctrl.abort();
+      reject(new Error('timeout'));
+    }, timeoutMs);
+    fetch(req, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
+      .then(res => { clearTimeout(timer); resolve(res); })
+      .catch(err => { clearTimeout(timer); reject(err); });
+  });
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -128,6 +143,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Immutable media (fonts & icons): instant 0ms Cache-First
   const isImmutable = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico|webmanifest)$/i.test(url.pathname);
   if (isImmutable) {
     event.respondWith(
@@ -145,26 +161,20 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // HTML Navigation: Network-First (2.5s timeout -> instant cache fallback, offline page if uncached)
   const isHtmlNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   if (isHtmlNav) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async cache => {
+        try {
+          const netRes = await fetchWithTimeout(req, 2500);
+          if (netRes && netRes.status === 200 && netRes.type === 'basic') {
+            cache.put(req, netRes.clone());
+          }
+          if (netRes && netRes.ok) return applyThemeToHtmlResponse(netRes);
+        } catch (e) {}
         const cached = await cache.match(req);
-        const networkPromise = fetch(req, { cache: 'no-cache' })
-          .then(res => {
-            if (res && res.status === 200 && res.type === 'basic') {
-              cache.put(req, res.clone());
-            }
-            return res;
-          })
-          .catch(() => null);
-
-        if (cached) {
-          event.waitUntil(networkPromise);
-          return applyThemeToHtmlResponse(cached);
-        }
-        const netRes = await networkPromise;
-        if (netRes) return applyThemeToHtmlResponse(netRes);
+        if (cached) return applyThemeToHtmlResponse(cached);
         return new Response(OFFLINE_HTML, {
           status: 503,
           headers: { 'Content-Type': 'text/html; charset=utf-8' }
@@ -174,23 +184,18 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Core CSS & JS: Network-First (2.5s timeout -> cache fallback) so fixes show on FIRST refresh!
   event.respondWith(
     caches.open(CACHE_NAME).then(async cache => {
+      try {
+        const netRes = await fetchWithTimeout(req, 2500);
+        if (netRes && netRes.status === 200 && netRes.type === 'basic') {
+          cache.put(req, netRes.clone());
+        }
+        if (netRes && netRes.ok) return netRes;
+      } catch (e) {}
       const cached = await cache.match(req);
-      const networkPromise = fetch(req, { cache: 'no-cache' })
-        .then(res => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            cache.put(req, res.clone());
-          }
-          return res;
-        })
-        .catch(() => null);
-
-      if (cached) {
-        event.waitUntil(networkPromise);
-        return cached;
-      }
-      return (await networkPromise) || new Response('', { status: 504 });
+      return cached || new Response('', { status: 504 });
     })
   );
 });
