@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>محاسبه اقساط وام بانکی، سود واقعی خرید قسطی و مقایسه نقدی با چکی | حساب‌تیک</title>
-  <meta name="description" content="۴ ماشین‌حساب دقیق و رایگان در یک صفحه: ۱. محاسبه اقساط وام بانکی (فرمول رسمی بانک مرکزی، قرض‌الحسنه ۴٪ و ۲۴۰۰) ۲. کشف نرخ سود واقعی وام‌های آنلاین اشتراک‌دار ۳. شبیه‌ساز خرید اعتباری (BNPL) با امکان کشف درصد سود از روی مبلغ قسط‌ها ۴. مقایسه خرید نقدی و قسطی/چکی با ارزش پول امروز (NPV)." />
-  <meta name="keywords" content="محاسبه اقساط وام بانکی, مقایسه خرید نقدی و قسطی, مقایسه خرید نقدی و چکی, محاسبه سود خرید اقساطی, محاسبه سود واقعی وام اشتراک دار, شبیه ساز خرید اعتباری BNPL, فرمول قرض الحسنه 4 درصد, نرخ سود موثر IRR, حساب تیک" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
+  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');}catch(x){}})();</script>
+  <title>محاسبه قسط وام بانکی و خرید قسطی (IRR) | حساب‌تیک</title>
+  <meta name="description" content="محاسبه دقیق اقساط وام بانکی، کشف نرخ سود واقعی وام‌های اشتراک‌دار و BNPL و مقایسه خرید نقدی با قسطی و چکی با فرمول IRR و NPV در حساب‌تیک." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/ghesti/" />
   <meta name="theme-color" content="#050811" />
@@ -15,6 +19,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/hesabtick-core.css" />
   <script defer src="/assets/hesabtick-core.js"></script>
 
@@ -26,13 +31,16 @@
   <meta property="og:description" content="قبل از گرفتن وام یا خرید قسطی و چکی، قسط دقیق، سود پنهان پشت هزینه اشتراک و به‌صرفه بودن خرید نقدی یا قسطی را تا تک‌تومان حساب کن." />
   <meta property="og:url" content="https://hesabtick.ir/ghesti/" />
   <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="محاسبه قسط وام بانکی و خرید قسطی (IRR) | حساب‌تیک" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="محاسبه قسط وام بانکی و خرید قسطی (IRR) | حساب‌تیک" />
+  <meta name="twitter:description" content="محاسبه دقیق اقساط وام بانکی، کشف نرخ سود واقعی وام‌های اشتراک‌دار و BNPL و مقایسه خرید نقدی با قسطی و چکی با فرمول IRR و NPV در حساب‌تیک." />
+  <meta name="twitter:image" content="https://hesabtick.ir/og-image.png" />
 
   <!-- Fallback Web Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS (No custom color named "base"!) -->
+<!-- Tailwind CSS (No custom color named "base"!) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -116,7 +124,7 @@
         radial-gradient(circle at 86% 10%, rgba(56, 189, 248, 0.12), transparent 34%),
         radial-gradient(circle at 50% 94%, rgba(245, 158, 11, 0.08), transparent 42%);
       color: #F8FAFC;
-      min-height: 100vh;
+      min-height: 100vh; min-height: 100dvh;
       overflow-x: clip;
     }
 
@@ -925,6 +933,12 @@
           </div>
         </div>
         <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/ghesti</bdi>) — محاسبه‌گر شفاف وام، قسط و خرید چکی</div>
+      
+        <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+          <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">🤖 پشتیبانی و پیشنهاد ابزار در تلگرام (@HesabTickBot)</a>
+          <span class="text-slate-600">•</span>
+          <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi text-emerald-300 hover:underline">info@hesabtick.ir</a>
+        </div>
       </footer>
     </div>
   </main>
@@ -942,7 +956,7 @@
     function fmtPctRaw(num, dec = 1) { if (!isFinite(num) || isNaN(num)) return '۰٪'; return toFaDigits(num.toFixed(dec)) + '٪'; }
     function parseMoney(val) { const c = toEnDigits(val).replace(/[^\d]/g, ''); return c ? parseInt(c, 10) : 0; }
     function parseFloatSafe(val) { const n = parseFloat(toEnDigits(val).replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; }
-    function handleMoneyInput(el, cb) { const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; el.dir = el.value.length > 0 ? 'ltr' : 'rtl'; if (cb) cb(); }
+    function handleMoneyInput(el, cb) { if (String(el.value || '').includes('-')) showToast('مبلغ نمی‌تواند منفی باشد'); const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; el.dir = el.value.length > 0 ? 'ltr' : 'rtl'; if (cb) cb(); }
     function stepInput(id, delta, minV, maxV, allowDec, cb) { const el = document.getElementById(id); if (!el) return; const cur = allowDec ? parseFloatSafe(el.value) : (parseInt(toEnDigits(el.value) || '0', 10) || 0); let next = Math.max(minV, Math.min(maxV, cur + delta)); el.value = allowDec ? String(Math.round(next * 100) / 100) : String(Math.round(next)); if (cb) cb(); }
     function handleStepperKey(ev, id, step, minV, maxV, allowDec, cb) { if (ev.key === 'ArrowUp') { ev.preventDefault(); stepInput(id, step, minV, maxV, allowDec, cb); } else if (ev.key === 'ArrowDown') { ev.preventDefault(); stepInput(id, -step, minV, maxV, allowDec, cb); } }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2600); }
@@ -964,12 +978,35 @@
       return (principal * r * pow) / (pow - 1);
     }
     function solveMonthlyIRR(cashflows) {
-      const npv = rate => { let s = 0; for (let t = 0; t < cashflows.length; t++) s += cashflows[t] / Math.pow(1 + rate, t); return s; };
-      if (cashflows.reduce((a, b) => a + b, 0) >= 0) return 0;
+      if (!Array.isArray(cashflows) || cashflows.length < 2) return 0;
+      const npv = rate => {
+        let s = 0;
+        const base = 1 + rate;
+        if (base <= 0) return NaN;
+        for (let t = 0; t < cashflows.length; t++) s += cashflows[t] / Math.pow(base, t);
+        return s;
+      };
+      const sumCF = cashflows.reduce((a, b) => a + b, 0);
+      if (Math.abs(sumCF) < 1e-6) return 0;
+      // Borrower perspective: cashflows[0] > 0 (loan received), cashflows[1..n] < 0 (repayments)
+      // sumCF < 0 => positive IRR (cost of borrowing); sumCF > 0 => negative IRR (subsidized / discount below cash price!)
+      if (sumCF > 0) {
+        let lo = -0.99, hi = 0.0;
+        const fLo = npv(lo);
+        if (!Number.isFinite(fLo) || fLo >= 0) return lo;
+        for (let i = 0; i < 90; i++) {
+          const mid = (lo + hi) / 2;
+          if (npv(mid) < 0) lo = mid; else hi = mid;
+        }
+        return (lo + hi) / 2;
+      }
       let lo = 0.0, hi = 2.0;
       while (npv(hi) < 0 && hi < 20) hi *= 2;
       if (npv(hi) < 0) return hi;
-      for (let i = 0; i < 90; i++) { const mid = (lo + hi) / 2; if (npv(mid) < 0) lo = mid; else hi = mid; }
+      for (let i = 0; i < 90; i++) {
+        const mid = (lo + hi) / 2;
+        if (npv(mid) < 0) lo = mid; else hi = mid;
+      }
       return (lo + hi) / 2;
     }
 
