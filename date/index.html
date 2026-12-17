@@ -27,10 +27,8 @@
   <meta property="og:url" content="https://hesabtick.ir/date/" />
   <meta property="og:image" content="https://hesabtick.ir/og-image.png" />
 
-  <!-- Fonts: Vazirmatn (UI) + Amiri (Classic Literary Divan) + IranNastaliq (Authentic Persian Calligraphy) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- 100% Self-Hosted Local Fonts (Zero External Font Requests!) -->
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Tailwind CSS (No custom color named "base"!) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -41,8 +39,7 @@
         extend: {
           fontFamily: {
             sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
-            poetry: ['IranNastaliq', 'Amiri', 'Vazirmatn', 'serif'],
-            divan: ['Amiri', 'Vazirmatn', 'serif']
+            poetry: ['IranNastaliq', 'Vazirmatn', 'serif']
           },
           colors: {
             obsidian: '#050811',
@@ -126,17 +123,14 @@
 
     @font-face {
       font-family: 'IranNastaliq';
-      src: url('/assets/fonts/IranNastaliq.woff2') format('woff2'),
-           url('https://cdn.jsdelivr.net/gh/font-store/font-IranNastaliq@master/IranNastaliq.woff2') format('woff2'),
-           url('https://cdn.jsdelivr.net/gh/font-store/font-IranNastaliq@master/IranNastaliq.ttf') format('truetype');
+      src: url('/assets/fonts/IranNastaliq.woff2') format('woff2');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
-    .font-poetry-nastaliq { font-family: 'IranNastaliq', 'Amiri', 'Vazirmatn', serif !important; line-height: 2.65 !important; letter-spacing: 0 !important; font-weight: 400 !important; }
-    .font-poetry-divan { font-family: 'Amiri', 'Vazirmatn', serif !important; line-height: 2.1 !important; font-weight: 700 !important; }
-    .font-poetry-modern { font-family: 'Vazirmatn', Tahoma, sans-serif !important; line-height: 2.0 !important; font-weight: 700 !important; }
-    .font-poetry { font-family: 'IranNastaliq', 'Amiri', 'Vazirmatn', serif !important; line-height: 2.55 !important; }
+    .font-poetry-nastaliq { font-family: 'IranNastaliq', 'Vazirmatn', serif !important; line-height: 2.25 !important; letter-spacing: 0 !important; font-weight: 400 !important; }
+    .font-poetry-modern { font-family: 'Vazirmatn', Tahoma, sans-serif !important; line-height: 1.95 !important; font-weight: 700 !important; }
+    .font-poetry { font-family: 'IranNastaliq', 'Vazirmatn', serif !important; line-height: 2.25 !important; }
     .num-bidi { unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
     .glass-bar { background: rgba(5, 8, 17, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 
@@ -476,9 +470,10 @@
                 <button id="stTheme-emerald" type="button" onclick="setStoryTheme('emerald')" class="chip-btn py-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-[10.5px] font-bold">💎 زمردی</button>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="downloadBirthdayCard('story')" class="py-2.5 px-2 rounded-xl bg-gradient-to-l from-purple-400 to-sky-400 text-slate-950 font-black text-xs transition">دانلود استوری (۹:۱۶) 📱</button>
-                <button type="button" onclick="downloadBirthdayCard('square')" class="py-2.5 px-2 rounded-xl bg-white/[0.08] hover:bg-white/15 border border-white/15 text-white font-bold text-xs transition">دانلود مربعی (۱:۱) 🖼️</button>
+                <button type="button" onclick="downloadBirthdayCard('story')" class="py-2.5 px-2 rounded-xl bg-gradient-to-l from-purple-400 to-sky-400 text-slate-950 font-black text-xs transition">📱 دانلود استوری (۹:۱۶)</button>
+                <button type="button" onclick="downloadBirthdayCard('square')" class="py-2.5 px-2 rounded-xl bg-white/[0.08] hover:bg-white/15 border border-white/15 text-white font-bold text-xs transition">🖼️ دانلود پست (۴:۵)</button>
               </div>
+              <button type="button" onclick="copyAgeSummary()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 font-extrabold text-xs transition">📋 کپی متن کامل شناسنامه تولد</button>
             </div>
           </div>
 
@@ -518,7 +513,7 @@
             <!-- Life Milestones (10,000 Days, 1 Billion Seconds, 15,000 Days + Half Birthday!) -->
             <div class="date-card rounded-3xl p-4 sm:p-5 space-y-3 text-right">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-xs font-black text-amber-300">🏆 نقاط عطف رند و خاطره‌انگیز زندگی تو</h3>
+                <h3 class="text-xs font-black text-amber-300">🏆 نزدیک‌ترین ایستگاه‌های رند پیشِ روی تو</h3>
                 <span id="ageHalfBdayBadge" class="text-[10.5px] font-bold text-sky-300">---</span>
               </div>
               <div id="ageMilestonesGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs"></div>
@@ -543,38 +538,37 @@
       <!-- ========================================================================= -->
       <!-- TAB 3: ROYAL YALDA 1405 HAFEZ DIVINATION (OPEN BOOK + VIRAL STORY PNG!)   -->
       <!-- ========================================================================= -->
-      <section id="panel-hafez" class="hidden panel-anim space-y-5">
-        <div class="yalda-stage rounded-3xl p-5 sm:p-8 space-y-6">
-          <!-- Floating subtle Yalda decorative SVGs -->
-          <div class="pointer-events-none select-none absolute top-4 left-5 text-2xl sm:text-3xl yalda-float opacity-70" aria-hidden="true">🌙</div>
-          <div class="pointer-events-none select-none absolute top-6 right-6 text-2xl sm:text-3xl yalda-float-delay opacity-70" aria-hidden="true">🍉</div>
+      <section id="panel-hafez" class="hidden panel-anim space-y-4">
+        <div class="yalda-stage rounded-3xl p-4 sm:p-6 space-y-4">
+          <div class="pointer-events-none select-none absolute top-3.5 left-4 text-xl sm:text-2xl yalda-float opacity-65" aria-hidden="true">🌙</div>
+          <div class="pointer-events-none select-none absolute top-4 right-5 text-xl sm:text-2xl yalda-float-delay opacity-65" aria-hidden="true">🍉</div>
 
-          <!-- Header -->
-          <div class="text-center space-y-2 relative z-10 max-w-2xl mx-auto">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/20 border border-amber-400/40 text-[11px] font-black text-amber-200">
-              <span>✨</span><span>فال حافظ اصیل با خط نستعلیق و تفسیر خودمونی • ویژه شب یلدا ۱۴۰۵</span><span>🍉</span>
+          <!-- Compact Header -->
+          <div class="text-center space-y-1.5 relative z-10 max-w-xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-amber-400/40 text-[10.5px] sm:text-[11px] font-black text-amber-200">
+              <span>✨</span><span>دیوان کامل ۴۹۵ غزل حافظ • ۱۰۰٪ تصادفی و اصیل</span><span>🍉</span>
             </div>
-            <h2 class="text-xl sm:text-3xl font-black text-white">تفأل به دیوان خواجه شمس‌الدین حافظ شیرازی</h2>
+            <h2 class="text-lg sm:text-2xl font-black text-white">تفأل به دیوان خواجه شمس‌الدین حافظ شیرازی</h2>
           </div>
 
           <!-- STAGE A: NIYYAT INVOCATION CARD -->
-          <div id="hafezNiyyatBox" class="relative z-10 max-w-2xl mx-auto yalda-book-page rounded-3xl p-5 sm:p-7 text-center space-y-5">
-            <div class="space-y-2">
-              <div class="text-xs font-black text-amber-300">🕯️ پیش از گشودن دیوان، آرام نفس بکشید و نیت کنید:</div>
-              <blockquote class="font-poetry text-lg sm:text-2xl text-amber-100 leading-[2.2] px-2">
+          <div id="hafezNiyyatBox" class="relative z-10 max-w-xl mx-auto yalda-book-page rounded-3xl p-4 sm:p-6 text-center space-y-4">
+            <div class="space-y-1.5">
+              <div class="text-[11.5px] font-black text-amber-300">🕯️ آرام نفس بکشید، نیت کنید و دیوان را بگشایید:</div>
+              <blockquote class="font-poetry text-[22px] sm:text-[28px] text-amber-100 leading-[2.1] px-2">
                 «ای حافظِ شیرازی! تو محرمِ هر رازی؛<br/>
-                تو را به شاخِ نباتت قسم می‌دهم که هر چه صلاح و مصلحت می‌بینی برایم آشکار و آرزویم را برآورده سازی...»
+                تو را به شاخِ نباتت قسم می‌دهم که هر چه صلاح و مصلحت می‌بینی برایم آشکار سازی...»
               </blockquote>
             </div>
 
             <div class="max-w-md mx-auto space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-right">
                 <div>
-                  <label for="hfUserName" class="block text-[11px] font-bold text-slate-300 mb-1">نام صاحب فال (اختیاری برای چاپ روی کارت):</label>
+                  <label for="hfUserName" class="block text-[11px] font-bold text-slate-300 mb-1">نام صاحب فال (اختیاری):</label>
                   <input id="hfUserName" type="text" dir="rtl" value="" placeholder="مثلاً: سارا یا آرش" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-white placeholder:text-slate-500 placeholder:font-normal" />
                 </div>
                 <div>
-                  <label for="hfOccasion" class="block text-[11px] font-bold text-slate-300 mb-1">مناسبت روی کارت عکس:</label>
+                  <label for="hfOccasion" class="block text-[11px] font-bold text-slate-300 mb-1">مناسبت روی کارت:</label>
                   <select id="hfOccasion" class="field-input field-select w-full h-10 px-3 rounded-xl text-xs font-bold text-amber-200">
                     <option value="شب یلدا ۱۴۰۵" selected>🍉 شب یلدا ۱۴۰۵</option>
                     <option value="نیتِ دل و آرامش">🌙 نیتِ دل و آرامش</option>
@@ -583,93 +577,95 @@
                 </div>
               </div>
 
-              <button type="button" onclick="takeHafezFal()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-l from-rose-500 via-amber-400 to-emerald-400 text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-rose-500/25 hover:scale-[1.01] active:scale-[0.99] transition">
+              <button id="hfTakeBtn" type="button" onclick="takeHafezFal()" class="w-full py-3 px-5 rounded-2xl bg-gradient-to-l from-rose-500 via-amber-400 to-emerald-400 text-slate-950 font-black text-sm shadow-xl shadow-rose-500/25 hover:scale-[1.01] active:scale-[0.99] transition">
                 ✨ نیت کردم؛ گشودن دیوان حافظ 🍉
               </button>
+              <p class="text-[10.5px] text-slate-400">قرعه‌کشی ۱۰۰٪ تصادفی از میان کل ۴۹۵ غزل اصیل دیوان حافظ (بدون گلچین)</p>
             </div>
           </div>
 
-          <!-- STAGE B: ROYAL HAFEZ RESULT VIEW (ONE FAL PER NIYYAT + CLEAN EXIT FOR NEXT PERSON) -->
-          <div id="hafezResultWrap" class="hidden relative z-10 space-y-5 book-reveal max-w-4xl mx-auto">
+          <!-- STAGE B: UNIFIED COMPACT FAL CARD (POEM + MEANING TOGETHER) + SEPARATE ACTION DOCK -->
+          <div id="hafezResultWrap" class="hidden relative z-10 space-y-3.5 book-reveal max-w-3xl mx-auto">
 
-            <!-- Top Action & Style Bar (Includes Prominent Exit Button for Next Person!) -->
-            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-950/85 border border-amber-400/25">
-              <div class="flex flex-wrap items-center gap-3">
-                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                  <span class="font-bold text-slate-400">خط شعر:</span>
-                  <button id="hfFont-nastaliq" type="button" onclick="setHafezFont('nastaliq')" class="chip-btn active px-2.5 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">✨ نستعلیق</button>
-                  <button id="hfFont-divan" type="button" onclick="setHafezFont('divan')" class="chip-btn px-2.5 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">🖋️ دیوانی</button>
-                  <button id="hfFont-modern" type="button" onclick="setHafezFont('modern')" class="chip-btn px-2.5 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">💎 مدرن</button>
+            <!-- Slim Style & Quick Exit Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 rounded-2xl bg-slate-950/85 border border-amber-400/25">
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <div class="flex items-center gap-1">
+                  <span class="font-bold text-slate-400 hidden sm:inline">خط:</span>
+                  <button id="hfFont-nastaliq" type="button" onclick="setHafezFont('nastaliq')" class="chip-btn active px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">✨ نستعلیق</button>
+                  <button id="hfFont-modern" type="button" onclick="setHafezFont('modern')" class="chip-btn px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">💎 خوانا</button>
                 </div>
-                <span class="hidden sm:inline w-px h-5 bg-white/10"></span>
-                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                  <span class="font-bold text-slate-400">تم:</span>
-                  <button id="hfTheme-yalda" type="button" onclick="setHafezTheme('yalda')" class="chip-btn active px-2.5 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">🍉 شب یلدا</button>
-                  <button id="hfTheme-azure" type="button" onclick="setHafezTheme('azure')" class="chip-btn px-2.5 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">🕌 کاشی شیراز</button>
-                  <button id="hfTheme-divan" type="button" onclick="setHafezTheme('divan')" class="chip-btn px-2.5 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">📜 دیوان نفیس</button>
+                <span class="w-px h-4 bg-white/15"></span>
+                <div class="flex items-center gap-1">
+                  <span class="font-bold text-slate-400 hidden sm:inline">رنگ:</span>
+                  <button id="hfTheme-yalda" type="button" onclick="setHafezTheme('yalda')" class="chip-btn active px-2 py-1 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">🍉 یلدا</button>
+                  <button id="hfTheme-azure" type="button" onclick="setHafezTheme('azure')" class="chip-btn px-2 py-1 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">🕌 شیراز</button>
+                  <button id="hfTheme-divan" type="button" onclick="setHafezTheme('divan')" class="chip-btn px-2 py-1 rounded-lg bg-white/[0.06] border border-white/10 font-extrabold">📜 دیوان</button>
                 </div>
               </div>
 
-              <!-- Prominent Exit Button to Pass Phone to Next Person -->
-              <button type="button" onclick="exitHafezForNextPerson()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/45 text-rose-100 font-black text-xs transition flex items-center gap-1.5 shrink-0">
-                <span>🚪 خروج و نیت نفر بعدی</span>
+              <button type="button" onclick="exitHafezForNextPerson()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/45 text-rose-100 font-black text-[11px] transition shrink-0">
+                🚪 نوبت نفر بعدی
               </button>
             </div>
 
-            <!-- TOP MAJESTIC FULL-WIDTH POETRY MANUSCRIPT (ZERO AWKWARD WRAPPING!) -->
-            <div id="hfPoemCardBox" class="yalda-book-page rounded-3xl p-6 sm:p-9 space-y-5 transition-colors duration-300">
-              <div id="hfCardHeaderRow" class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-amber-400/20">
+            <!-- UNIFIED MANUSCRIPT CARD: POEM + INTERPRETATION FLOWING TOGETHER SEAMLESSLY -->
+            <div id="hfPoemCardBox" class="yalda-book-page rounded-3xl p-4 sm:p-7 space-y-4 transition-colors duration-300">
+              <div id="hfCardHeaderRow" class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-400/20">
                 <div class="flex items-center gap-2">
-                  <span class="text-lg">📜</span>
+                  <span class="text-base">📜</span>
                   <span id="hfGhazalNum" class="text-xs sm:text-sm font-black text-amber-300">غزل شماره ---</span>
                 </div>
-                <span id="hfOwnerChip" class="text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-xl border">🍉 شب یلدا ۱۴۰۵</span>
+                <span id="hfOwnerChip" class="text-[11px] font-extrabold px-2.5 py-1 rounded-xl border">🍉 شب یلدا ۱۴۰۵</span>
               </div>
 
-              <!-- Centered Couplets (Each hemistich stays clean & generous with diamond separator between couplets) -->
-              <div id="hfPoemLines" class="space-y-2 py-2 text-center"></div>
+              <div id="hfPoemLines" class="space-y-1.5 py-1 text-center"></div>
 
-              <div id="hfCardFooterRow" class="pt-4 border-t border-amber-400/15 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div id="hfExpandWrap" class="hidden text-center pt-1">
+                <button id="hfExpandBtn" type="button" onclick="toggleFullHafezGhazal()" class="px-3.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition">
+                  📖 نمایش تمام ابیات غزل
+                </button>
+              </div>
+
+              <div id="hfInnerDivider" class="flex items-center justify-center gap-3 py-1">
+                <span class="h-px flex-1 bg-amber-400/20"></span>
+                <span id="hfDividerBadge" class="text-[11px] font-black text-amber-300 flex items-center gap-1.5"><span>✦</span><span>تعبیر ساده و خودمونی</span><span>✦</span></span>
+                <span class="h-px flex-1 bg-amber-400/20"></span>
+              </div>
+
+              <div id="hfMeaningInner" class="space-y-3 text-right">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="hfMoodBadge" class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-black text-emerald-200">---</span>
+                  <span id="hfSourceTag" class="text-[10px] font-bold text-slate-400">دیوان کامل حافظ شیرازی</span>
+                </div>
+
+                <p id="hfMeaningText" class="text-[12.5px] sm:text-[14px] text-slate-100 leading-7 sm:leading-8 font-medium"></p>
+
+                <div id="hfTipBox" class="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-l from-amber-500/15 via-rose-500/10 to-transparent border border-amber-400/35 flex items-start gap-2.5">
+                  <span class="text-base shrink-0 mt-0.5">✨</span>
+                  <div class="space-y-0.5">
+                    <div id="hfTipLabel" class="text-[10.5px] font-black text-amber-300">حرفِ آخر برای نیتت:</div>
+                    <div id="hfShortTip" class="text-xs sm:text-[13px] font-extrabold text-amber-50 leading-relaxed">---</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="hfCardFooterRow" class="pt-3 border-t border-amber-400/15 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
                 <span id="hfDiwanSign" class="font-bold text-slate-400">دیوان خواجه شمس‌الدین حافظ شیرازی</span>
                 <span id="hfBagStatus" class="font-extrabold text-amber-300/90">✦ لسان‌الغیب شیراز ✦</span>
               </div>
             </div>
 
-            <!-- BOTTOM WARM & FRIENDLY INTERPRETATION + SHARE/SAVE STUDIO -->
-            <div class="yalda-book-page rounded-3xl p-5 sm:p-7 space-y-5 text-right">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-400/20">
-                <div class="flex items-center gap-2">
-                  <span class="text-lg">☕</span>
-                  <span class="text-sm sm:text-[15px] font-black text-emerald-300">تعبیر گرم و خودمونیِ فالِ تو</span>
-                </div>
-                <span id="hfMoodBadge" class="px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs font-black text-emerald-200">---</span>
+            <!-- SEPARATE CLEAN DOWNLOAD & COPY ACTION DOCK -->
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-950/85 border border-white/12 space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" onclick="downloadHafezCard('story')" class="py-2.5 px-3 rounded-xl bg-gradient-to-l from-rose-500 to-amber-400 hover:opacity-95 text-slate-950 font-black text-xs shadow-lg shadow-rose-500/20 transition">📱 دانلود استوری (۹:۱۶)</button>
+                <button type="button" onclick="downloadHafezCard('square')" class="py-2.5 px-3 rounded-xl bg-white/[0.09] hover:bg-white/15 border border-amber-400/35 text-amber-100 font-black text-xs transition">🖼️ دانلود پست (۴:۵)</button>
+                <button type="button" onclick="shareHafezText()" class="py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 font-extrabold text-xs transition">📋 کپی متن فال</button>
               </div>
-
-              <!-- Rich, warm, enjoyable reading -->
-              <p id="hfMeaningText" class="text-xs sm:text-[14.5px] text-slate-100 leading-8 font-medium"></p>
-
-              <!-- Punchy, friendly short takeaway with stickers -->
-              <div class="p-4 rounded-2xl bg-gradient-to-l from-amber-500/15 via-rose-500/10 to-transparent border border-amber-400/35 flex items-start gap-3">
-                <span class="text-xl shrink-0 mt-0.5">✨</span>
-                <div class="space-y-0.5">
-                  <div class="text-[11px] font-black text-amber-300">حرفِ آخر و خلاصه برای نیتت:</div>
-                  <div id="hfShortTip" class="text-xs sm:text-sm font-extrabold text-amber-50 leading-relaxed">---</div>
-                </div>
-              </div>
-
-              <!-- Download, Share & Prominent Exit for Next Person -->
-              <div class="pt-2 space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                  <button type="button" onclick="downloadHafezCard('story', false)" class="py-3 px-3 rounded-xl bg-gradient-to-l from-rose-500 to-amber-400 hover:opacity-95 text-slate-950 font-black text-xs shadow-lg shadow-rose-500/20 transition">📱 دانلود استوری (۹:۱۶)</button>
-                  <button type="button" onclick="downloadHafezCard('square', false)" class="py-3 px-3 rounded-xl bg-white/[0.09] hover:bg-white/15 border border-amber-400/35 text-amber-100 font-black text-xs transition">🖼️ دانلود پست (۴:۵)</button>
-                  <button type="button" onclick="downloadHafezCard('story', true)" class="py-3 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 font-extrabold text-xs transition">📤 ارسال مستقیم عکس</button>
-                  <button type="button" onclick="shareHafezText()" class="py-3 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 font-extrabold text-xs transition">📋 کپی متن فال</button>
-                </div>
-
-                <button type="button" onclick="exitHafezForNextPerson()" class="w-full py-3.5 px-4 rounded-2xl bg-white/[0.06] hover:bg-rose-500/20 border border-white/15 hover:border-rose-400/45 text-white font-black text-xs sm:text-sm transition flex items-center justify-center gap-2">
-                  <span>🚪 بستن این فال و برگشت به صفحه نیت (نوبت نفر بعدی)</span>
-                </button>
-              </div>
+              <button type="button" onclick="exitHafezForNextPerson()" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.05] hover:bg-rose-500/20 border border-white/12 hover:border-rose-400/40 text-slate-200 hover:text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5">
+                <span>🚪 بستن این فال و برگشت به صفحه نیت (نوبت نفر بعدی)</span>
+              </button>
             </div>
 
           </div>
@@ -1511,8 +1507,8 @@
       const dayOfYear = (jm <= 6 ? (jm - 1) * 31 : 186 + (jm - 7) * 30) + jd, yearLen = isJalaliLeap(jy) ? 366 : 365;
       document.getElementById('calSelMeta').textContent = `روز ${toFaDigits(dayOfYear)} از ${toFaDigits(yearLen)} (${toFaDigits(yearLen - dayOfYear)} روز مانده تا پایان سال${isJalaliLeap(jy) ? ' • سال کبیسه' : ''})`;
     }
-    function copySelectedIso() { const g = jalToGreg(selDate.jy, selDate.jm, selDate.jd), iso = `${g.gy}-${pad2(g.gm)}-${pad2(g.gd)}`; navigator.clipboard.writeText(iso).then(() => showToast(`کپی شد: ${iso} 📋`)).catch(() => {}); }
-    function copySelectedEn() { const g = jalToGreg(selDate.jy, selDate.jm, selDate.jd), en = `${g.gd} ${EN_MONTHS[g.gm]} ${g.gy}`; navigator.clipboard.writeText(en).then(() => showToast(`کپی شد: ${en} 📋`)).catch(() => {}); }
+    function copySelectedIso() { const g = jalToGreg(selDate.jy, selDate.jm, selDate.jd), iso = `${g.gy}-${pad2(g.gm)}-${pad2(g.gd)}`; safeCopyText(iso, `کپی شد: ${iso} 📋`); }
+    function copySelectedEn() { const g = jalToGreg(selDate.jy, selDate.jm, selDate.jd), en = `${g.gd} ${EN_MONTHS[g.gm]} ${g.gy}`; safeCopyText(en, `کپی شد: ${en} 📋`); }
     function setConvDir(dir) { convDir = dir; document.getElementById('convDir-j2g').className = 'py-2 rounded-lg text-xs font-extrabold transition ' + (dir === 'j2g' ? 'bg-purple-400 text-slate-950' : 'text-slate-300'); document.getElementById('convDir-g2j').className = 'py-2 rounded-lg text-xs font-extrabold transition ' + (dir === 'g2j' ? 'bg-purple-400 text-slate-950' : 'text-slate-300'); document.getElementById('convJ2GWrap').classList.toggle('hidden', dir !== 'j2g'); document.getElementById('convG2JWrap').classList.toggle('hidden', dir !== 'g2j'); runConverter(); }
     function runConverter() {
       let jy, jm, jd, gy, gm, gd;
@@ -1525,12 +1521,38 @@
       document.getElementById('outConvIso').textContent = iso; document.getElementById('outConvHijri').textContent = fmtHijriFromDate(dt);
       lastConvObj = { jy, jm, jd, gy, gm, gd, iso };
     }
-    function copyConvIso() { if (lastConvObj) navigator.clipboard.writeText(lastConvObj.iso).then(() => showToast(`کپی شد: ${lastConvObj.iso} 📋`)).catch(() => {}); }
+    function copyConvIso() { if (lastConvObj) safeCopyText(lastConvObj.iso, `کپی شد: ${lastConvObj.iso} 📋`); }
     function sendConvToAge() { if (!lastConvObj) return; document.getElementById('ageYear').value = String(lastConvObj.jy); document.getElementById('ageMonth').value = String(lastConvObj.jm); document.getElementById('ageDay').value = String(lastConvObj.jd); switchTab('age', true); }
 
-    // ==================== 2. EXACT AGE + MOON + ASTROLOGY + MILESTONES ====================
-    let lastAgeState = null, storyTheme = 'neon', confettiFiredForKey = '';
+        // Bulletproof Copy Helper (Works on Chrome, Safari, Android, iOS & Telegram/Instagram WebViews!)
+    function safeCopyText(txt, msg) {
+      const done = () => { if (msg) showToast(msg); };
+      const fallback = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, txt.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done();
+          else showToast('لطفاً متن را دستی کپی کنید');
+        } catch (e) {
+          showToast('لطفاً متن را دستی کپی کنید');
+        }
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
 
+// ==================== 2. EXACT AGE + MOON + ASTROLOGY + MILESTONES ====================
     function exactJalaliDiff(y1, m1, d1, y2, m2, d2) {
       let years = y2 - y1, months = m2 - m1, days = d2 - d1;
       if (days < 0) { months--; const pm = m2 - 1 === 0 ? 12 : m2 - 1, py = m2 - 1 === 0 ? y2 - 1 : y2; days += jalMonthLen(py, pm); }
@@ -1543,6 +1565,105 @@
       if (jy >= 1360) return 'نسل هزاره / میلنیال (دهه ۶۰ و ۷۰)';
       if (jy >= 1344) return 'نسل X (دهه ۴۰ و ۵۰)';
       return 'نسل طلایی پیشگام';
+    }
+
+    function getBirthSeason(m) {
+      if (m <= 3) return { name: 'بهار', icon: '🌸' };
+      if (m <= 6) return { name: 'تابستان', icon: '☀️' };
+      if (m <= 9) return { name: 'پاییز', icon: '🍂' };
+      return { name: 'زمستان', icon: '❄️' };
+    }
+
+    function countEventsWitnessed(by, bm, bd, ty, tm, td, evMonth, evDay) {
+      let cnt = 0;
+      for (let y = by; y <= ty; y++) {
+        const afterBirth = (y > by) || (bm < evMonth) || (bm === evMonth && bd <= evDay);
+        const beforeToday = (y < ty) || (tm > evMonth) || (tm === evMonth && td >= evDay);
+        if (afterBirth && beforeToday) cnt++;
+      }
+      return cnt;
+    }
+
+    function addJalaliMonths(by, bm, bd, addM) {
+      const totalM = (bm - 1) + addM;
+      const ny = by + Math.floor(totalM / 12);
+      const nm = (totalM % 12) + 1;
+      const nd = Math.min(jalMonthLen(ny, nm), bd);
+      return { jy: ny, jm: nm, jd: nd, date: jalToUtcDate(ny, nm, nd) };
+    }
+
+    // Dynamic Smart Milestone Picker: ALWAYS picks the closest upcoming round milestones for ANY age!
+    function computeSmartMilestones(by, bm, bd, birthDate, todayDate) {
+      const candidates = [];
+      const dayMarks = [500, 1000, 2000, 3000, 5000, 7500, 10000, 11111, 12000, 15000, 18000, 20000, 22222, 25000, 30000, 33333];
+      dayMarks.forEach(d => {
+        const dt = new Date(birthDate.getTime() + d * 86400000);
+        const mj = gregToJal(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+        candidates.push({
+          title: `${toFaDigits(d.toLocaleString('en-US'))} روزگی`,
+          icon: '🎉', kind: 'days', dt, mj,
+          diffD: Math.round((dt - todayDate) / 86400000)
+        });
+      });
+
+      const monthMarks = [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 1000];
+      monthMarks.forEach(m => {
+        const res = addJalaliMonths(by, bm, bd, m);
+        candidates.push({
+          title: `${toFaDigits(m.toLocaleString('en-US'))} ماهگی`,
+          icon: '🌙', kind: 'months', dt: res.date,
+          mj: { jy: res.jy, jm: res.jm, jd: res.jd },
+          diffD: Math.round((res.date - todayDate) / 86400000)
+        });
+      });
+
+      const weekMarks = [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000];
+      weekMarks.forEach(w => {
+        const dt = new Date(birthDate.getTime() + w * 7 * 86400000);
+        const mj = gregToJal(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+        candidates.push({
+          title: `${toFaDigits(w.toLocaleString('en-US'))} هفتگی`,
+          icon: '📆', kind: 'weeks', dt, mj,
+          diffD: Math.round((dt - todayDate) / 86400000)
+        });
+      });
+
+      const secMarks = [
+        { label: '۵۰۰ میلیون ثانیه‌گی', days: 5787 },
+        { label: 'یک میلیارد ثانیه‌گی', days: 11574 },
+        { label: '۱.۵ میلیارد ثانیه‌گی', days: 17361 },
+        { label: '۲ میلیارد ثانیه‌گی', days: 23148 },
+        { label: '۲.۵ میلیارد ثانیه‌گی', days: 28935 }
+      ];
+      secMarks.forEach(s => {
+        const dt = new Date(birthDate.getTime() + s.days * 86400000);
+        const mj = gregToJal(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+        candidates.push({
+          title: s.label, icon: '⚡', kind: 'seconds', dt, mj,
+          diffD: Math.round((dt - todayDate) / 86400000)
+        });
+      });
+
+      const upcoming = candidates.filter(c => c.diffD >= 0).sort((a, b) => a.diffD - b.diffD);
+      const picked = [];
+      if (upcoming.length) picked.push(upcoming[0]);
+      for (const c of upcoming.slice(1)) {
+        if (picked.length >= 3) break;
+        if (picked.every(p => Math.abs(p.diffD - c.diffD) > 25)) picked.push(c);
+      }
+      if (picked.length < 3) {
+        for (const c of upcoming) {
+          if (picked.length >= 3) break;
+          if (!picked.includes(c)) picked.push(c);
+        }
+      }
+      return picked;
+    }
+
+    function fmtBigCountFa(n) {
+      if (n >= 1e9) return `${toFaDigits((n / 1e9).toFixed(2))} میلیارد`;
+      if (n >= 1e6) return `${toFaDigits(Math.round(n / 1e6).toLocaleString('en-US'))} میلیون`;
+      return toFaDigits(Math.round(n).toLocaleString('en-US'));
     }
 
     function calcAge() {
@@ -1558,7 +1679,7 @@
         document.getElementById('ageYearProgBar').style.width = '0%';
         document.getElementById('moonPhaseName').textContent = 'در انتظار سال تولد';
         document.getElementById('moonPhaseDetail').textContent = 'با ورود سال تولد، تصویر نجومی ماه همان شب رسم می‌شود.';
-        document.getElementById('ageMilestonesGrid').innerHTML = `<div class="sm:col-span-3 p-3 rounded-xl bg-slate-950/75 text-center text-slate-400">سال تولد را وارد کنید تا تاریخ ۱۰٬۰۰۰ روزگی و ۱ میلیارد ثانیه‌گی شما محاسبه شود.</div>`;
+        document.getElementById('ageMilestonesGrid').innerHTML = `<div class="sm:col-span-3 p-3 rounded-xl bg-slate-950/75 text-center text-slate-400">سال تولد را وارد کنید تا نزدیک‌ترین ایستگاه‌های رند زندگی شما (روزگی، ماهگی و ثانیه‌گی) محاسبه شود.</div>`;
         document.getElementById('agePlanetsList').innerHTML = `<div class="col-span-2 p-3 rounded-xl bg-slate-950/75 text-center text-slate-400">در انتظار سال تولد...</div>`;
         document.getElementById('ageFunStats').innerHTML = `<div class="p-3 rounded-xl bg-slate-950/75 text-center text-slate-400">در انتظار سال تولد...</div>`;
         document.getElementById('ageAstroGrid').innerHTML = '';
@@ -1573,6 +1694,8 @@
 
       const diff = exactJalaliDiff(by, bm, bd, TODAY.jy, TODAY.jm, TODAY.jd);
       const totalDays = Math.floor((todayDate - birthDate) / 86400000);
+      const totalWeeks = Math.floor(totalDays / 7);
+      const totalMonths = diff.years * 12 + diff.months;
       const totalYearsFloat = totalDays / 365.2425;
 
       document.getElementById('ageYearsBig').textContent = toFaDigits(diff.years);
@@ -1596,21 +1719,23 @@
       document.getElementById('ageYearProgPct').textContent = toFaDigits(yearProg) + '٪';
       document.getElementById('ageYearProgBar').style.width = yearProg + '%';
 
-      // Next Half-Birthday (6 months after birthday)
       const halfM = ((bm + 5) % 12) + 1;
       let halfY = TODAY.jy;
       if (halfM < TODAY.jm || (halfM === TODAY.jm && bd < TODAY.jd)) halfY++;
       const halfD = Math.min(jalMonthLen(halfY, halfM), bd);
       document.getElementById('ageHalfBdayBadge').textContent = `🎂 نیم‌تولد بعدی: ${toFaDigits(halfD)} ${FA_MONTHS[halfM]} ${toFaDigits(halfY)}`;
 
-      // Birth Night Moon
       const moon = getMoonPhaseInfo(birthDate);
       const mc = document.getElementById('birthMoonCanvas'), mctx = mc.getContext('2d');
       mctx.clearRect(0, 0, mc.width, mc.height);
       drawMoonOnCtx(mctx, 56, 56, 38, moon.phase);
       document.getElementById('moonPhaseName').textContent = moon.name;
       document.getElementById('moonPhaseDetail').textContent = `روشنایی ماه در شب تولد شما: ${toFaDigits(moon.illum)}٪`;
-      document.getElementById('ageGenerationTag').textContent = getGenerationLabel(by);
+
+      const season = getBirthSeason(bm);
+      const isLeapBirth = isJalaliLeap(by);
+      const hijriBirth = fmtHijriFromDate(birthDate);
+      document.getElementById('ageGenerationTag').textContent = `${getGenerationLabel(by)} • ${season.icon} ${season.name}`;
 
       const meta = MONTH_META[bm], anim = getYearAnimal(by), gBirth = jalToGreg(by, bm, bd);
       document.getElementById('ageZodiacIcon').textContent = meta.icon; document.getElementById('ageZodiacName').textContent = meta.sign; document.getElementById('ageZodiacElem').textContent = meta.elem;
@@ -1620,52 +1745,75 @@
 
       document.getElementById('ageTraitText').textContent = meta.trait;
       document.getElementById('ageAstroGrid').innerHTML = `
-        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-white/10"><div class="text-[10px] text-slate-400">بهترین هم‌عنصرها</div><div class="font-black text-emerald-300 mt-0.5">${meta.match}</div></div>
-        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-white/10"><div class="text-[10px] text-slate-400">رنگ خوش‌یمن ماه</div><div class="font-black text-amber-300 mt-0.5">${meta.color}</div></div>
-        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-white/10"><div class="text-[10px] text-slate-400">روز پرانرژی هفته</div><div class="font-black text-sky-300 mt-0.5">${meta.day}</div></div>`;
-      document.getElementById('ageFamousBox').innerHTML = `🌟 <b>چهره‌ها و یادمان‌های هم‌ماه:</b> ${meta.famous}`;
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-white/10"><div class="text-[10px] text-slate-400">تاریخ قمری تولد</div><div class="font-black text-emerald-300 mt-0.5">${hijriBirth}</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-white/10"><div class="text-[10px] text-slate-400">بهترین هم‌عنصرها</div><div class="font-black text-amber-300 mt-0.5">${meta.match}</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-white/10"><div class="text-[10px] text-slate-400">رنگ و روز خوش‌یمن</div><div class="font-black text-sky-300 mt-0.5">${meta.color} • ${meta.day}</div></div>`;
+      document.getElementById('ageFamousBox').innerHTML = `🌟 <b>چهره‌ها و یادمان‌های هم‌ماه:</b> ${meta.famous}${isLeapBirth ? '  •  ✨ <b>متولد سال کبیسه شمسی</b>' : ''}`;
 
-      const milestoneDefs = [
-        { title: '🎉 ۱۰٬۰۰۰ روزگی', days: 10000 },
-        { title: '⚡ یک میلیارد ثانیه‌گی', days: 11574 },
-        { title: '🌟 ۱۵٬۰۰۰ روزگی', days: 15000 }
-      ];
-      document.getElementById('ageMilestonesGrid').innerHTML = milestoneDefs.map(m => {
-        const dt = new Date(birthDate.getTime() + m.days * 86400000);
-        const mj = gregToJal(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
-        const diffD = Math.round((dt - todayDate) / 86400000), passed = diffD < 0;
-        return `<div class="p-3 rounded-2xl bg-slate-950/80 border ${passed ? 'border-emerald-400/25' : 'border-amber-400/35'} text-center space-y-1"><div class="font-black ${passed ? 'text-emerald-300' : 'text-amber-300'}">${m.title}</div><div class="text-white font-bold">${toFaDigits(mj.jd)} ${FA_MONTHS[mj.jm]} ${toFaDigits(mj.jy)}</div><div class="text-[10px] text-slate-400">${diffD === 0 ? 'همین امروز!' : (passed ? `${toFaDigits(Math.abs(diffD).toLocaleString('en-US'))} روز گذشته` : `${toFaDigits(diffD.toLocaleString('en-US'))} روز مانده`)}</div></div>`;
-      }).join('');
+      const smartMilestones = computeSmartMilestones(by, bm, bd, birthDate, todayDate);
+      document.getElementById('ageMilestonesGrid').innerHTML = smartMilestones.map((m, idx) => `
+        <div class="p-3 rounded-2xl bg-slate-950/80 border ${idx === 0 ? 'border-amber-400/55' : 'border-white/12'} text-center space-y-1">
+          <div class="font-black ${idx === 0 ? 'text-amber-300' : 'text-sky-300'}">${m.icon} ${m.title}</div>
+          <div class="text-white font-bold">${toFaDigits(m.mj.jd)} ${FA_MONTHS[m.mj.jm]} ${toFaDigits(m.mj.jy)}</div>
+          <div class="text-[10px] text-slate-400">${m.diffD === 0 ? 'همین امروز! 🎉' : `${toFaDigits(m.diffD.toLocaleString('en-US'))} روز مانده`}</div>
+        </div>`).join('');
 
       const planets = [
-        { name: 'عطارد', icon: '☿️', age: (totalYearsFloat / 0.2408).toFixed(1) },
-        { name: 'زهره',  icon: '♀️', age: (totalYearsFloat / 0.6152).toFixed(1) },
-        { name: 'مریخ',  icon: '🔴', age: (totalYearsFloat / 1.8808).toFixed(1) },
-        { name: 'مشتری', icon: '🪐', age: (totalYearsFloat / 11.862).toFixed(1) }
+        { name: 'عطارد', icon: '☿️', age: (totalYearsFloat / 0.2408467).toFixed(1) },
+        { name: 'زهره',  icon: '♀️', age: (totalYearsFloat / 0.6151973).toFixed(1) },
+        { name: 'مریخ',  icon: '🔴', age: (totalYearsFloat / 1.8808158).toFixed(1) },
+        { name: 'مشتری', icon: '🪐', age: (totalYearsFloat / 11.862615).toFixed(1) }
       ];
       document.getElementById('agePlanetsList').innerHTML = planets.map(p => `<div class="p-2.5 rounded-xl bg-slate-950/80 border border-white/10 flex items-center justify-between"><span class="text-slate-300 font-bold">${p.icon} ${p.name}</span><b class="text-sky-300">${toFaDigits(p.age)} سال</b></div>`).join('');
 
       const heartbeats = Math.round(totalDays * 24 * 60 * 72);
-      const orbitBillionKm = ((totalDays * 2574000) / 1e9).toFixed(1);
+      const breaths = Math.round(totalDays * 24 * 60 * 16);
+      const sleepYears = (totalYearsFloat / 3).toFixed(1);
+      const orbitBillionKm = ((totalDays * 2573000) / 1e9).toFixed(1);
       const fullMoons = Math.floor(totalDays / 29.530588);
-      const yaldasSeen = (TODAY.jm > 9 || (TODAY.jm === 9 && TODAY.jd >= 30) ? TODAY.jy : TODAY.jy - 1) - (bm <= 9 ? by : by + 1) + 1;
+      const yaldasSeen = countEventsWitnessed(by, bm, bd, TODAY.jy, TODAY.jm, TODAY.jd, 9, 30);
+      const nowruzSeen = countEventsWitnessed(by, bm, bd, TODAY.jy, TODAY.jm, TODAY.jd, 1, 1);
+
       document.getElementById('ageFunStats').innerHTML = `
-        <div class="flex justify-between p-2 rounded-xl bg-slate-950/75"><span>روزهای زندگی شما:</span><b class="text-white">${toFaDigits(totalDays.toLocaleString('en-US'))} روز</b></div>
-        <div class="flex justify-between p-2 rounded-xl bg-slate-950/75"><span>تپش قلب تقریبی:</span><b class="text-rose-300">${toFaDigits(Math.round(heartbeats / 1e6).toLocaleString('en-US'))} میلیون بار</b></div>
-        <div class="flex justify-between p-2 rounded-xl bg-slate-950/75"><span>سفر با زمین دور خورشید:</span><b class="text-sky-300">${toFaDigits(orbitBillionKm)} میلیارد کیلومتر</b></div>
-        <div class="flex justify-between p-2 rounded-xl bg-slate-950/75"><span>ماه کامل و یلداهای دیده‌شده:</span><b class="text-amber-300">${toFaDigits(fullMoons)} بدر • ${toFaDigits(Math.max(0, yaldasSeen))} یلدا 🍉</b></div>`;
+        <div class="flex justify-between p-2 rounded-xl bg-slate-950/75"><span>عمر به روز و هفته:</span><b class="text-white">${toFaDigits(totalDays.toLocaleString('en-US'))} روز (${toFaDigits(totalWeeks.toLocaleString('en-US'))} هفته)</b></div>
+        <div class="flex justify-between p-2 rounded-xl bg-slate-950/75"><span>تپش قلب و نفس تقریبی:</span><b class="text-rose-300">${fmtBigCountFa(heartbeats)} تپش • ${fmtBigCountFa(breaths)} نفس</b></div>
+        <div class="flex justify-between p-2 rounded-xl bg-slate-950/75"><span>زمان خواب و سفر دور خورشید:</span><b class="text-sky-300">${toFaDigits(sleepYears)} سال خواب • ${toFaDigits(orbitBillionKm)} م.ک.م</b></div>
+        <div class="flex justify-between p-2 rounded-xl bg-slate-950/75"><span>بدر، نوروز و یلداهای عمر:</span><b class="text-amber-300">${toFaDigits(fullMoons)} بدر • ${toFaDigits(nowruzSeen)} نوروز • ${toFaDigits(yaldasSeen)} یلدا 🍉</b></div>`;
 
       const gNext = jalToGreg(nextY, bm, nextBd);
       lastAgeState = {
-        name, by, bm, bd, diff, totalDays, daysUntilBday, isBdayToday, nextWd, nextY, nextBd,
-        meta, anim, moon, birthWd: FA_WEEKDAYS[birthDate.getUTCDay()],
+        name, by, bm, bd, diff, totalDays, totalWeeks, totalMonths, daysUntilBday, isBdayToday, nextWd, nextY, nextBd,
+        meta, anim, moon, season, isLeapBirth, hijriBirth,
+        birthWd: FA_WEEKDAYS[birthDate.getUTCDay()],
         gregText: `${gBirth.gd} ${EN_MONTHS[gBirth.gm]} ${gBirth.gy}`,
-        marsAge: (totalYearsFloat / 1.8808).toFixed(1),
-        orbitBillionKm,
+        marsAge: (totalYearsFloat / 1.8808158).toFixed(1),
+        orbitBillionKm, heartbeats, breaths, sleepYears, fullMoons, yaldasSeen, nowruzSeen,
+        closestMilestone: smartMilestones[0] || null,
         birthTsMs: Date.UTC(gBirth.gy, gBirth.gm - 1, gBirth.gd, 0, 0, 0),
         nextBdayMs: Date.UTC(gNext.gy, gNext.gm - 1, gNext.gd, 0, 0, 0) - 3.5 * 3600 * 1000
       };
       tickLiveAgeSeconds();
+    }
+
+    function copyAgeSummary() {
+      if (!lastAgeState) { showToast('ابتدا سال تولد را وارد کنید'); return; }
+      const s = lastAgeState;
+      const msLine = s.closestMilestone
+        ? `\n🏆 ایستگاه رند بعدی: ${s.closestMilestone.title} (${toFaDigits(s.closestMilestone.mj.jd)} ${FA_MONTHS[s.closestMilestone.mj.jm]} ${toFaDigits(s.closestMilestone.mj.jy)} — ${toFaDigits(s.closestMilestone.diffD.toLocaleString('en-US'))} روز مانده)`
+        : '';
+      const txt =
+        `✨ شناسنامه تولد${s.name ? ' ' + s.name : ''} (${s.meta.sign} • ${s.season.name})\n` +
+        `📅 تاریخ تولد: ${s.birthWd}، ${toFaDigits(s.bd)} ${FA_MONTHS[s.bm]} ${toFaDigits(s.by)} (${s.gregText})\n` +
+        `🎂 سن دقیق امروز: ${toFaDigits(s.diff.years)} سال و ${toFaDigits(s.diff.months)} ماه و ${toFaDigits(s.diff.days)} روز\n` +
+        `📆 معادل ${toFaDigits(s.totalDays.toLocaleString('en-US'))} روز (${toFaDigits(s.totalWeeks.toLocaleString('en-US'))} هفته) روی زمین\n` +
+        `⏳ تا تولد بعدی: ${s.isBdayToday ? 'همین امروز! 🎉' : `${toFaDigits(s.daysUntilBday)} روز مانده (${s.nextWd})`}` +
+        msLine +
+        `\n🌙 ماه شب تولد: ${s.moon.name} (روشنایی ${toFaDigits(s.moon.illum)}٪)\n` +
+        `💎 سنگ و حیوان سال: ${s.meta.stone} • سال ${s.anim.n}\n` +
+        `❤️ تپش قلب تقریبی: ${fmtBigCountFa(s.heartbeats)} بار | 🍉 ${toFaDigits(s.yaldasSeen)} یلدا و ${toFaDigits(s.nowruzSeen)} نوروز\n` +
+        `🪐 سن روی مریخ: ${toFaDigits(s.marsAge)} سال | 🚀 ${toFaDigits(s.orbitBillionKm)} میلیارد کیلومتر دور خورشید\n\n` +
+        `🔗 hesabtick.ir/date/#age`;
+      safeCopyText(txt, 'متن کامل شناسنامه تولد کپی شد 📋');
     }
 
     function tickLiveAgeSeconds() {
@@ -1680,35 +1828,180 @@
       }
     }
 
-    // ==================== 3. ROYAL YALDA HAFEZ DIVINATION (ZERO-REPEAT SHUFFLE BAG + MUSEUM-GRADE CANVAS!) ====================
-    const HF_BAG_KEY = 'hesabtick_hafez_bag_v2';
-    let activeHafezFal = null, hfFontMode = 'nastaliq', hfThemeMode = 'yalda';
+    // ==================== 3. AUTHENTIC FULL-DIVAN HAFEZ ENGINE (ALL 495 GHAZALS • 100% PURE RANDOM!) ====================
+    let hfFullDivanCache = null;
+    let hfShowAllVerses = false;
+    let hfIsLoading = false;
 
-    function drawShuffledIndex() {
-      let bag = [];
-      try { bag = JSON.parse(localStorage.getItem(HF_BAG_KEY) || '[]'); } catch (e) { bag = []; }
-      bag = Array.isArray(bag) ? bag.filter(i => Number.isInteger(i) && i >= 0 && i < HAFEZ_BANK.length) : [];
-      if (bag.length === 0) {
-        bag = Array.from({ length: HAFEZ_BANK.length }, (_, i) => i);
-        for (let i = bag.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const tmp = bag[i]; bag[i] = bag[j]; bag[j] = tmp;
+    function trueRandomIndex(max) {
+      if (max <= 1) return 0;
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        const limit = Math.floor(0x100000000 / max) * max;
+        let r;
+        do { window.crypto.getRandomValues(arr); r = arr[0]; } while (r >= limit);
+        return r % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    const HAFEZ_BY_NUM = {};
+    HAFEZ_BANK.forEach(item => { HAFEZ_BY_NUM[item.num] = item; });
+
+    function analyzeHafezGhazal(verses, num) {
+      if (HAFEZ_BY_NUM[num]) {
+        return {
+          mood: HAFEZ_BY_NUM[num].mood,
+          emoji: HAFEZ_BY_NUM[num].emoji,
+          meaning: HAFEZ_BY_NUM[num].meaning,
+          tip: HAFEZ_BY_NUM[num].tip
+        };
+      }
+      const fullText = verses.map(v => v[0] + ' ' + v[1]).join(' ');
+      const themes = [
+        {
+          id: 'glad', score: 0,
+          keys: ['مژده', 'بشارت', 'وصال', 'گلستان', 'بهار', 'سحر', 'مراد', 'فیروز', 'فتح', 'گشایش', 'عید', 'فرخنده', 'خجسته', 'شاد', 'طرب', 'دولت', 'بخت', 'اقبال'],
+          mood: 'مژده، گشایش و خبر خوش', emoji: '✨',
+          meaning: 'حال‌وهوای این غزل سرشار از امید، گشایش و رسیدن به خبرهای خوش است. حافظ به تو یادآوری می‌کند که روزهای انتظار و تردید در حال تمام شدن است و گره‌ای که مدتی ذهنت را درگیر کرده، به‌زودی به شکل خوشایندی باز می‌شود. با دل روشن و اعتماد به مسیرت قدم بردار که بخت و اقبال با تو همراه است.',
+          tip: 'خبر خوب و گشایش نزدیک است؛ با دلِ روشن و امید پیش برو ✨'
+        },
+        {
+          id: 'patience', score: 0,
+          keys: ['صبر', 'شکیب', 'غم مخور', 'انتظار', 'هجر', 'فراق', 'شب', 'تاریک', 'اشک', 'ناله', 'درد', 'درمان', 'تحمل', 'روزگار', 'دوران', 'آرام'],
+          mood: 'صبر، آرامش و پایان دلتنگی', emoji: '🌿',
+          meaning: 'این غزل با لحنی همدلانه کنار دلت می‌نشیند و می‌گوید سختی‌ها و دلتنگی‌های این روزها ماندگار نیستند. حافظ تو را به آرامش، شکیبایی و پرهیز از عجله دعوت می‌کند؛ گاهی بهترین تصمیم این است که کمی مکث کنی، غبارها بنشیند و بعد با ذهن آرام مسیر درست را ببینی. پایان این صبر، آرامش و سربلندی است.',
+          tip: 'عجله نکن؛ کمی صبر و آرامش گره کار را خیلی بهتر باز می‌کند 🌿'
+        },
+        {
+          id: 'effort', score: 0,
+          keys: ['همت', 'طلب', 'کوشش', 'سفر', 'راه', 'قدم', 'مقصد', 'منزل', 'کعبه', 'دریا', 'گوهر', 'گنج', 'رنج', 'تلاش', 'عزم', 'رهرو'],
+          mood: 'همت بلند و حرکت رو به جلو', emoji: '🚀',
+          meaning: 'پیام روشن این غزل، حرکت، پشتکار و اعتمادبه‌نفس است. حافظ به تو می‌گوید آنچه در نیت داری دست‌یافتنی است، اما به شرط اینکه از حاشیه‌ها بگذری و با اراده و همت بلند قدم اول را محکم برداری. اگر در مسیرت کمی سختی هست، نشانه ارزشمند بودن مقصد توست؛ متوقف نشو.',
+          tip: 'با همت بلند و برنامه‌ریزی جلو برو؛ نتیجه‌اش ارزشمند است 🚀'
+        },
+        {
+          id: 'caution', score: 0,
+          keys: ['راز', 'حسود', 'رقیب', 'زاهد', 'ریا', 'فریب', 'حذر', 'خاموش', 'پنهان', 'مدعی', 'بدخواه', 'دشمن', 'احتیاط', 'پرده', 'سرّ'],
+          mood: 'رازداری، هوشیاری و دوری از حاشیه', emoji: '🧭',
+          meaning: 'حافظ در این غزل با ظرافت به تو توصیه می‌کند که تصمیم‌ها و برنامه‌های مهمت را فعلاً پیش خودت نگه داری و با هر کسی در میان نگذاری. مراقب حرف‌های ظاهربینانه یا مشاوره‌های نسنجیده باش؛ با چشمان باز، صداقت و تکیه بر عقل و تشخیص خودت تصمیم بگیر تا از هر حاشیه‌ای در امان بمانی.',
+          tip: 'نیت و برنامه‌ات را فعلاً در دل نگه دار و هوشمندانه عمل کن 🧭'
+        },
+        {
+          id: 'love', score: 0,
+          keys: ['عشق', 'معشوق', 'یار', 'دلبر', 'دوست', 'محبت', 'مهر', 'وفا', 'آشنا', 'نگار', 'زلف', 'رخ', 'جانان', 'صنما', 'حبیب'],
+          mood: 'مهر، همدلی و صمیمیت', emoji: '💛',
+          meaning: 'محور این غزل، صداقت دل، مهربانی و قدر دانستن رابطه‌های واقعی است. حافظ یادآوری می‌کند هر کاری که با دلِ صاف، وفاداری و محبت انجام شود، برکت و ماندگاری دارد. اگر نیتت درباره یک رابطه یا دوستی است، یک گفت‌وگوی صمیمی و بی‌تکلف می‌تواند همه کدورت‌ها یا ابهام‌ها را برطرف کند.',
+          tip: 'با صداقت، مهربانی و دلِ صاف جلو برو که بهترین جواب را می‌گیری 💛'
+        },
+        {
+          id: 'joy', score: 0,
+          keys: ['ساقی', 'می', 'باده', 'جام', 'چنگ', 'مطرب', 'شکر', 'غنیمت', 'دم', 'فرصت', 'خنده', 'نشاط', 'عیش', 'گل', 'بلبل', 'چمن'],
+          mood: 'شکرگزاری و غنیمت شمردن لحظه', emoji: '🌸',
+          meaning: 'این غزل تو را دعوت می‌کند کمی از نگرانی‌های فردا فاصله بگیری و زیباییِ همین لحظه را ببینی. حافظ با طراوت و سرزندگی می‌گوید فرصت‌های خوب زندگی زمانی خودشان را نشان می‌دهند که دلت سبک و شکرگزار باشد. سخت نگیر، حالِ خوبت را بساز که اتفاق‌های قشنگ جذب همین انرژی می‌شوند.',
+          tip: 'نگرانی را کنار بگذار و این فرصت خوب زندگی را با دل خوش دریاب 🌸'
         }
-        // Avoid immediate repeat across bag boundary
-        if (activeHafezFal && bag[bag.length - 1] === activeHafezFal.idx && bag.length > 1) {
-          const tmp = bag[0]; bag[0] = bag[bag.length - 1]; bag[bag.length - 1] = tmp;
+      ];
+
+      themes.forEach(t => {
+        t.keys.forEach(k => {
+          if (fullText.includes(k)) t.score += (k.length >= 4 ? 2 : 1);
+        });
+      });
+      themes.sort((a, b) => b.score - a.score);
+      const best = themes[0].score > 0 ? themes[0] : themes[num % themes.length];
+      return { mood: best.mood, emoji: best.emoji, meaning: best.meaning, tip: best.tip };
+    }
+
+    function parseGanjoorPoem(data) {
+      if (!data) return null;
+      let pairs = [];
+      if (Array.isArray(data.verses) && data.verses.length >= 2) {
+        const cleanVerses = data.verses.filter(v => v && typeof v.text === 'string' && v.text.trim());
+        for (let i = 0; i + 1 < cleanVerses.length; i += 2) {
+          pairs.push([cleanVerses[i].text.trim(), cleanVerses[i + 1].text.trim()]);
+        }
+      } else if (typeof data.plainText === 'string') {
+        const lines = data.plainText.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        for (let i = 0; i + 1 < lines.length; i += 2) {
+          pairs.push([lines[i], lines[i + 1]]);
         }
       }
-      const nextIdx = bag.pop();
-      try { localStorage.setItem(HF_BAG_KEY, JSON.stringify(bag)); } catch (e) {}
-      return { idx: nextIdx, remaining: bag.length };
+      if (pairs.length < 2) return null;
+
+      let num = 0;
+      const titleEn = toEnDigits(String(data.title || data.fullTitle || ''));
+      const mTitle = titleEn.match(/(\d+)/);
+      if (mTitle) num = parseInt(mTitle[1], 10);
+      if (!num && typeof data.urlSlug === 'string') {
+        const mSlug = data.urlSlug.match(/(\d+)/);
+        if (mSlug) num = parseInt(mSlug[1], 10);
+      }
+      if (!num) num = trueRandomIndex(495) + 1;
+
+      const interp = analyzeHafezGhazal(pairs, num);
+      return {
+        num,
+        verses: pairs,
+        mood: interp.mood,
+        emoji: interp.emoji,
+        meaning: interp.meaning,
+        tip: interp.tip,
+        source: 'دیوان کامل ۴۹۵ غزل (گنجور)'
+      };
+    }
+
+    async function tryLoadLocalDivan() {
+      if (hfFullDivanCache !== null) return hfFullDivanCache;
+      try {
+        const res = await fetch('/assets/hafez-divan.json', { cache: 'force-cache' });
+        if (res.ok) {
+          const arr = await res.json();
+          if (Array.isArray(arr) && arr.length >= 100) {
+            hfFullDivanCache = arr;
+            return arr;
+          }
+        }
+      } catch (e) {}
+      hfFullDivanCache = false;
+      return false;
+    }
+
+    async function drawAuthenticRandomGhazal() {
+      const localDivan = await tryLoadLocalDivan();
+      if (Array.isArray(localDivan) && localDivan.length >= 100) {
+        const raw = localDivan[trueRandomIndex(localDivan.length)];
+        if (raw && Array.isArray(raw.verses) && raw.verses.length >= 2) {
+          const num = parseInt(raw.num || raw.id || 1, 10) || 1;
+          const interp = raw.meaning ? { mood: raw.mood || 'پیام دیوان حافظ', emoji: raw.emoji || '✨', meaning: raw.meaning, tip: raw.tip || 'با دل روشن و امید جلو برو' } : analyzeHafezGhazal(raw.verses, num);
+          return { num, verses: raw.verses, ...interp, source: 'دیوان کامل ۴۹۵ غزل حافظ' };
+        }
+      }
+
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3200);
+        const res = await fetch(`https://api.ganjoor.net/api/ganjoor/hafez/faal?_t=${Date.now()}`, {
+          cache: 'no-store',
+          signal: ctrl.signal
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          const parsed = parseGanjoorPoem(data);
+          if (parsed) return parsed;
+        }
+      } catch (e) {}
+
+      const g = HAFEZ_BANK[trueRandomIndex(HAFEZ_BANK.length)];
+      return { ...g, source: 'دیوان حافظ شیرازی (حالت آفلاین)' };
     }
 
     function setHafezFont(mode) {
-      hfFontMode = mode;
-      ['nastaliq', 'divan', 'modern'].forEach(k => {
+      hfFontMode = (mode === 'modern') ? 'modern' : 'nastaliq';
+      ['nastaliq', 'modern'].forEach(k => {
         const b = document.getElementById('hfFont-' + k);
-        if (b) b.classList.toggle('active', k === mode);
+        if (b) b.classList.toggle('active', k === hfFontMode);
       });
       renderActiveHafezPoem();
     }
@@ -1735,81 +2028,117 @@
       renderActiveHafezPoem();
     }
 
+    function toggleFullHafezGhazal() {
+      hfShowAllVerses = !hfShowAllVerses;
+      renderActiveHafezPoem();
+    }
+
     function renderActiveHafezPoem() {
       if (!activeHafezFal) return;
       const g = activeHafezFal.ghazal;
       const isLight = hfThemeMode === 'divan';
       const isAzure = hfThemeMode === 'azure';
 
-      // High-contrast dynamic header/footer styling for ALL 3 themes (Fixes light-theme badge & status readability!)
       document.getElementById('hfGhazalNum').className = isLight
         ? 'text-xs sm:text-sm font-black text-[#881337]'
         : (isAzure ? 'text-xs sm:text-sm font-black text-sky-300' : 'text-xs sm:text-sm font-black text-amber-300');
 
       document.getElementById('hfOwnerChip').className = isLight
-        ? 'text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-xl border bg-[#9F1239]/12 border-[#9F1239]/35 text-[#881337]'
+        ? 'text-[11px] font-extrabold px-2.5 py-1 rounded-xl border bg-[#9F1239]/12 border-[#9F1239]/35 text-[#881337]'
         : (isAzure
-          ? 'text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-xl border bg-sky-500/15 border-sky-400/35 text-sky-200'
-          : 'text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-xl border bg-rose-500/20 border-rose-400/40 text-rose-100');
+          ? 'text-[11px] font-extrabold px-2.5 py-1 rounded-xl border bg-sky-500/15 border-sky-400/35 text-sky-200'
+          : 'text-[11px] font-extrabold px-2.5 py-1 rounded-xl border bg-rose-500/20 border-rose-400/40 text-rose-100');
 
-      document.getElementById('hfCardHeaderRow').className = 'flex flex-wrap items-center justify-between gap-2 pb-4 border-b ' + (isLight ? 'border-amber-900/20' : (isAzure ? 'border-sky-400/20' : 'border-amber-400/20'));
-      document.getElementById('hfCardFooterRow').className = 'pt-4 border-t flex flex-wrap items-center justify-between gap-2 text-[11px] ' + (isLight ? 'border-amber-900/20' : (isAzure ? 'border-sky-400/20' : 'border-amber-400/15'));
+      document.getElementById('hfCardHeaderRow').className = 'flex flex-wrap items-center justify-between gap-2 pb-3 border-b ' + (isLight ? 'border-amber-900/20' : (isAzure ? 'border-sky-400/20' : 'border-amber-400/20'));
+      document.getElementById('hfCardFooterRow').className = 'pt-3 border-t flex flex-wrap items-center justify-between gap-2 text-[10.5px] ' + (isLight ? 'border-amber-900/20' : (isAzure ? 'border-sky-400/20' : 'border-amber-400/15'));
       document.getElementById('hfDiwanSign').className = isLight ? 'font-bold text-[#6B4423]' : 'font-bold text-slate-400';
       document.getElementById('hfBagStatus').className = isLight ? 'font-extrabold text-[#9A3412]' : (isAzure ? 'font-extrabold text-sky-300' : 'font-extrabold text-amber-300');
+      document.getElementById('hfDividerBadge').className = 'text-[11px] font-black flex items-center gap-1.5 ' + (isLight ? 'text-[#881337]' : (isAzure ? 'text-sky-300' : 'text-amber-300'));
+      document.getElementById('hfSourceTag').className = 'text-[10px] font-bold ' + (isLight ? 'text-[#6B4423]' : 'text-slate-400');
+      document.getElementById('hfMeaningText').className = 'text-[12.5px] sm:text-[14px] leading-7 sm:leading-8 font-medium ' + (isLight ? 'text-[#26140C]' : 'text-slate-100');
+      document.getElementById('hfMoodBadge').className = isLight
+        ? 'px-2.5 py-1 rounded-xl bg-[#9F1239]/12 border border-[#9F1239]/30 text-[11px] font-black text-[#881337]'
+        : 'px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-black text-emerald-200';
+      document.getElementById('hfTipBox').className = isLight
+        ? 'p-3 sm:p-3.5 rounded-2xl bg-[#9F1239]/08 border border-[#9F1239]/25 flex items-start gap-2.5'
+        : 'p-3 sm:p-3.5 rounded-2xl bg-gradient-to-l from-amber-500/15 via-rose-500/10 to-transparent border border-amber-400/35 flex items-start gap-2.5';
+      document.getElementById('hfTipLabel').className = 'text-[10.5px] font-black ' + (isLight ? 'text-[#9F1239]' : 'text-amber-300');
+      document.getElementById('hfShortTip').className = 'text-xs sm:text-[13px] font-extrabold leading-relaxed ' + (isLight ? 'text-[#26140C]' : 'text-amber-50');
 
-      // Lush, readable, zero-awkward-wrap typography per font
       const fontCfg = hfFontMode === 'nastaliq'
-        ? { cls: 'font-poetry-nastaliq text-[34px] sm:text-[44px] md:text-[48px]', coupletGap: 'space-y-1', blockPad: 'py-3.5' }
-        : (hfFontMode === 'divan'
-          ? { cls: 'font-poetry-divan text-[22px] sm:text-[27px]', coupletGap: 'space-y-2', blockPad: 'py-3.5' }
-          : { cls: 'font-poetry-modern text-[17px] sm:text-[21px]', coupletGap: 'space-y-2.5', blockPad: 'py-3.5' });
+        ? { cls: 'font-poetry-nastaliq text-[25px] sm:text-[34px] md:text-[38px]', coupletGap: 'space-y-0.5', blockPad: 'py-2' }
+        : { cls: 'font-poetry-modern text-[15px] sm:text-[18.5px]', coupletGap: 'space-y-1.5', blockPad: 'py-2.5' };
 
       const c1 = isLight ? 'text-[#1F120A]' : (isAzure ? 'text-white' : 'text-amber-50');
       const c2 = isLight ? 'text-[#4A2511]' : (isAzure ? 'text-sky-100' : 'text-amber-100');
       const divLine = isLight ? 'bg-amber-900/20' : (isAzure ? 'bg-sky-400/25' : 'bg-amber-400/25');
       const divStar = isLight ? 'text-[#9F1239]' : (isAzure ? 'text-sky-300' : 'text-amber-300');
 
-      // Centered clean stacked couplets — EVERY hemistich breathes on ONE crisp line with ZERO broken wrapping!
-      document.getElementById('hfPoemLines').innerHTML = g.verses.map(([m1, m2], idx) => `
-        <div class="${fontCfg.blockPad} ${fontCfg.coupletGap} text-center">
-          <div class="${fontCfg.cls} ${c1} px-2">${m1}</div>
-          <div class="${fontCfg.cls} ${c2} px-2">${m2}</div>
+      const totalCouplets = g.verses.length;
+      const visibleVerses = (hfShowAllVerses || totalCouplets <= 5) ? g.verses : g.verses.slice(0, 5);
+
+      document.getElementById('hfPoemLines').innerHTML = visibleVerses.map(([m1, m2], idx) => `
+        <div class="${fontCfg.blockPad} ${fontCfg.coupletGap}">
+          <div class="${fontCfg.cls} ${c1} px-1">${m1}</div>
+          <div class="${fontCfg.cls} ${c2} px-1">${m2}</div>
+          ${idx < visibleVerses.length - 1 ? `<div class="flex items-center justify-center gap-2.5 pt-2 opacity-65"><span class="w-12 h-px ${divLine}"></span><span class="text-[9px] ${divStar}">✦</span><span class="w-12 h-px ${divLine}"></span></div>` : ''}
         </div>
-        ${idx < g.verses.length - 1 ? `
-          <div class="flex items-center justify-center gap-3 my-1" aria-hidden="true">
-            <span class="h-px w-20 sm:w-28 ${divLine}"></span>
-            <span class="text-[10px] ${divStar}">❖</span>
-            <span class="h-px w-20 sm:w-28 ${divLine}"></span>
-          </div>` : ''}`).join('');
+      `).join('');
+
+      const expWrap = document.getElementById('hfExpandWrap');
+      const expBtn = document.getElementById('hfExpandBtn');
+      if (totalCouplets > 5) {
+        expWrap.classList.remove('hidden');
+        expBtn.className = isLight
+          ? 'px-3.5 py-1.5 rounded-xl text-[11px] font-extrabold border border-amber-900/30 bg-amber-900/10 text-[#6B4423] hover:bg-amber-900/15 transition'
+          : 'px-3.5 py-1.5 rounded-xl text-[11px] font-extrabold border border-amber-400/35 bg-white/[0.06] text-amber-200 hover:bg-white/12 transition';
+        expBtn.textContent = hfShowAllVerses
+          ? '🔼 جمع کردن ابیات اضافی'
+          : `📖 نمایش کامل غزل (همه ${toFaDigits(totalCouplets)} بیت)`;
+      } else {
+        expWrap.classList.add('hidden');
+      }
     }
 
-    function takeHafezFal() {
-      const { idx, remaining } = drawShuffledIndex();
-      const g = HAFEZ_BANK[idx];
-      const userName = document.getElementById('hfUserName').value.trim();
-      const occasion = document.getElementById('hfOccasion').value;
-      activeHafezFal = { idx, ghazal: g, userName, occasion };
+    async function takeHafezFal() {
+      if (hfIsLoading) return;
+      hfIsLoading = true;
+      const btn = document.getElementById('hfTakeBtn');
+      const origTxt = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = '✨ در حال گشودن دیوان حافظ...'; }
 
-      document.getElementById('hafezNiyyatBox').classList.add('hidden');
-      const wrap = document.getElementById('hafezResultWrap');
-      wrap.classList.remove('hidden');
-      wrap.classList.remove('book-reveal'); void wrap.offsetWidth; wrap.classList.add('book-reveal');
+      try {
+        const g = await drawAuthenticRandomGhazal();
+        const userName = document.getElementById('hfUserName').value.trim();
+        const occasion = document.getElementById('hfOccasion').value;
+        activeHafezFal = { ghazal: g, userName, occasion };
+        hfShowAllVerses = false;
 
-      document.getElementById('hfGhazalNum').textContent = `غزل شماره ${toFaDigits(g.num)} دیوان حافظ`;
-      document.getElementById('hfOwnerChip').textContent = userName ? `به نیتِ ${userName} • ${occasion}` : `🍉 ${occasion}`;
-      document.getElementById('hfMoodBadge').textContent = `${g.emoji} ${g.mood}`;
-      document.getElementById('hfMeaningText').textContent = g.meaning;
-      document.getElementById('hfShortTip').textContent = g.tip;
-      document.getElementById('hfBagStatus').textContent = '✦ لسان‌الغیب شیراز ✦';
+        document.getElementById('hafezNiyyatBox').classList.add('hidden');
+        const wrap = document.getElementById('hafezResultWrap');
+        wrap.classList.remove('hidden');
+        wrap.classList.remove('book-reveal'); void wrap.offsetWidth; wrap.classList.add('book-reveal');
 
-      renderActiveHafezPoem();
-      const stage = document.getElementById('panel-hafez');
-      if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('hfGhazalNum').textContent = `غزل شماره ${toFaDigits(g.num)} دیوان حافظ`;
+        document.getElementById('hfOwnerChip').textContent = userName ? `به نیتِ ${userName} • ${occasion}` : `🍉 ${occasion}`;
+        document.getElementById('hfMoodBadge').textContent = `${g.emoji} ${g.mood}`;
+        document.getElementById('hfSourceTag').textContent = g.source || 'دیوان کامل حافظ شیرازی';
+        document.getElementById('hfMeaningText').textContent = g.meaning;
+        document.getElementById('hfShortTip').textContent = g.tip;
+        document.getElementById('hfBagStatus').textContent = '✦ لسان‌الغیب شیراز ✦';
+
+        renderActiveHafezPoem();
+        const stage = document.getElementById('panel-hafez');
+        if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } finally {
+        hfIsLoading = false;
+        if (btn) { btn.disabled = false; btn.textContent = origTxt || '✨ نیت کردم؛ گشودن دیوان حافظ 🍉'; }
+      }
     }
 
-    // Clean Exit & Reset for Next Person (clears name & returns to fresh Niyyat stage!)
     function exitHafezForNextPerson() {
       activeHafezFal = null;
+      hfShowAllVerses = false;
       document.getElementById('hafezResultWrap').classList.add('hidden');
       document.getElementById('hafezNiyyatBox').classList.remove('hidden');
       const nameInp = document.getElementById('hfUserName');
@@ -1825,14 +2154,19 @@
       if (!activeHafezFal) return;
       const { ghazal, userName, occasion } = activeHafezFal;
       const poem = ghazal.verses.map(v => `${v[0]}\n${v[1]}`).join('\n\n');
-      const txt = `🍉 فال حافظ (${occasion})${userName ? ' — به نیت ' + userName : ''}\nغزل شماره ${toFaDigits(ghazal.num)} • ${ghazal.emoji} ${ghazal.mood}\n\n${poem}\n\n☕ تعبیر ساده و خودمونی:\n${ghazal.meaning}\n\n✨ خلاصه برای نیتت: ${ghazal.tip}\n\n🔗 فال حافظت رو رایگان بگیر:\nhttps://hesabtick.ir/date/#hafez`;
-      if (navigator.share) {
-        navigator.share({ title: `فال حافظ ${occasion}`, text: txt, url: 'https://hesabtick.ir/date/#hafez' }).catch(() => {
-          navigator.clipboard.writeText(txt).then(() => showToast('متن کامل فال حافظ کپی شد 📋')).catch(() => {});
-        });
-      } else {
-        navigator.clipboard.writeText(txt).then(() => showToast('متن کامل فال حافظ کپی شد 📋')).catch(() => {});
-      }
+      const headerLine = userName
+        ? `🍉 فال حافظ (${occasion}) — به نیتِ ${userName}`
+        : `🍉 فال حافظ (${occasion})`;
+      const txt =
+        `${headerLine}\n` +
+        `📜 غزل شماره ${toFaDigits(ghazal.num)} دیوان حافظ • ${ghazal.emoji} ${ghazal.mood}\n` +
+        `──────────────────\n` +
+        `${poem}\n` +
+        `──────────────────\n` +
+        `☕ تعبیر ساده و خودمونی:\n${ghazal.meaning}\n\n` +
+        `✨ خلاصه برای نیتت: ${ghazal.tip}\n\n` +
+        `🔗 فال حافظت رو رایگان بگیر:\nhttps://hesabtick.ir/date/#hafez`;
+      safeCopyText(txt, 'متن کامل فال حافظ (شعر + تفسیر) کپی شد 📋');
     }
 
     function stripCanvasEmojis(str) {
@@ -1937,29 +2271,29 @@
       ctx.fillText(text, cx, y);
     }
 
-    async function downloadHafezCard(format, shareDirectly = false) {
+    async function downloadHafezCard(format) {
       if (!activeHafezFal) { showToast('ابتدا نیت کنید و فال بگیرید'); return; }
       const { ghazal, userName, occasion } = activeHafezFal;
       const isStory = format === 'story';
       const isYaldaOccasion = occasion.includes('یلدا');
 
-      // Spacious, zero-collision calligraphy metrics
+      const cardVerses = ghazal.verses.slice(0, isStory ? 5 : 4);
+      const hasMoreVerses = ghazal.verses.length > cardVerses.length;
+
+      // 100% Self-Hosted Local Fonts ONLY (IranNastaliq or Vazirmatn)
       const fontSpec = hfFontMode === 'nastaliq'
-        ? { family: "'IranNastaliq', 'Amiri', 'Vazirmatn', serif", loadStr: "400 58px 'IranNastaliq'", weight: '400', storySz: 58, sqSz: 48, hGapStory: 102, hGapSq: 84, cStepStory: 226, cStepSq: 186, divRatio: 0.44 }
-        : (hfFontMode === 'divan'
-          ? { family: "'Amiri', 'Vazirmatn', serif", loadStr: "700 42px 'Amiri'", weight: '700', storySz: 42, sqSz: 36, hGapStory: 68, hGapSq: 56, cStepStory: 164, cStepSq: 136, divRatio: 0.48 }
-          : { family: "'Vazirmatn', Tahoma, sans-serif", loadStr: "700 34px 'Vazirmatn'", weight: '700', storySz: 32, sqSz: 27, hGapStory: 56, hGapSq: 48, cStepStory: 144, cStepSq: 118, divRatio: 0.50 });
+        ? { family: "'IranNastaliq', 'Vazirmatn', serif", loadStr: "400 54px 'IranNastaliq'", weight: '400', storySz: 52, sqSz: 44, hGapStory: 88, hGapSq: 76, cStepStory: 196, cStepSq: 168, divRatio: 0.44 }
+        : { family: "'Vazirmatn', Tahoma, sans-serif", loadStr: "700 32px 'Vazirmatn'", weight: '700', storySz: 31, sqSz: 27, hGapStory: 52, hGapSq: 46, cStepStory: 134, cStepSq: 116, divRatio: 0.50 };
 
       try {
         if (document.fonts && document.fonts.load) {
           await Promise.race([
-            Promise.all([document.fonts.load(fontSpec.loadStr), document.fonts.load("700 40px 'Amiri'"), document.fonts.load("600 26px 'Vazirmatn'")]),
-            new Promise(r => setTimeout(r, 1500))
+            Promise.all([document.fonts.load(fontSpec.loadStr), document.fonts.load("800 36px 'Vazirmatn'"), document.fonts.load("500 24px 'Vazirmatn'")]),
+            new Promise(r => setTimeout(r, 1200))
           ]);
         }
       } catch (e) {}
 
-      // 3 Museum-Grade Persian Manuscript Palettes (Refined & Artistic!)
       const PALETTES = {
         yalda: {
           bg1: '#230816', bg2: '#130715', bg3: '#090914',
@@ -1974,7 +2308,6 @@
           footBg: 'rgba(12, 6, 16, 0.90)', footBorder: 'rgba(245, 194, 107, 0.50)', footMain: '#FFFBEB', footUrl: '#FCD34D', stars: 'rgba(253, 230, 138, 0.26)'
         },
         azure: {
-          // Royal Shiraz Lapis & Turquoise Tilework (inspired by Hafezieh!)
           bg1: '#0A253A', bg2: '#071B2C', bg3: '#061224',
           glow1: 'rgba(20, 184, 166, 0.26)', glow2: 'rgba(245, 158, 11, 0.18)',
           shamseh: 'rgba(94, 234, 212, 0.06)',
@@ -1987,7 +2320,6 @@
           footBg: 'rgba(4, 15, 26, 0.92)', footBorder: 'rgba(217, 179, 108, 0.55)', footMain: '#FFFFFF', footUrl: '#5EEAD4', stars: 'rgba(204, 251, 241, 0.24)'
         },
         divan: {
-          // Sunlit Warm Parchment & Crimson Ink
           bg1: '#FCF5E5', bg2: '#F5E7CC', bg3: '#EBDCB9',
           glow1: 'rgba(180, 83, 9, 0.08)', glow2: 'rgba(159, 18, 57, 0.06)',
           shamseh: 'rgba(154, 52, 18, 0.065)',
@@ -2007,26 +2339,25 @@
 
       const W = 1080, pad = 72, innerW = W - pad * 2;
       const tmpC = document.createElement('canvas').getContext('2d');
-      tmpC.font = isStory ? '500 25px Vazirmatn, Tahoma' : '500 21.5px Vazirmatn, Tahoma';
+      tmpC.font = isStory ? '500 24.5px Vazirmatn, Tahoma' : '500 21px Vazirmatn, Tahoma';
       const mLines = wrapCanvasLines(tmpC, cleanMeaning, innerW - 76);
-      const lineGap = isStory ? 44 : 36;
+      const lineGap = isStory ? 42 : 35;
 
       const cStep = isStory ? fontSpec.cStepStory : fontSpec.cStepSq;
       const hGap = isStory ? fontSpec.hGapStory : fontSpec.hGapSq;
-      const poemTopPad = isStory ? 104 : 84;
-      const poemBotPad = isStory ? 66 : 54;
-      const poemBoxH = poemTopPad + (ghazal.verses.length - 1) * cStep + hGap + poemBotPad;
-      const tipStripH = isStory ? 64 : 54;
-      const meanBoxH = (isStory ? 96 : 80) + mLines.length * lineGap + tipStripH + (isStory ? 36 : 28);
+      const poemTopPad = isStory ? 92 : 76;
+      const poemBotPad = hasMoreVerses ? (isStory ? 84 : 70) : (isStory ? 60 : 48);
+      const poemBoxH = poemTopPad + (cardVerses.length - 1) * cStep + hGap + poemBotPad;
+      const tipStripH = isStory ? 62 : 52;
+      const meanBoxH = (isStory ? 92 : 78) + mLines.length * lineGap + tipStripH + (isStory ? 34 : 26);
 
-      const headerBottom = isStory ? (userName ? 356 : 316) : (userName ? 286 : 254);
-      const neededH = headerBottom + poemBoxH + (isStory ? 32 : 24) + meanBoxH + (isStory ? 168 : 138);
+      const headerBottom = isStory ? 336 : 272;
+      const neededH = headerBottom + poemBoxH + (isStory ? 28 : 22) + meanBoxH + (isStory ? 164 : 134);
       const H = isStory ? Math.max(1920, neededH) : Math.max(1350, neededH);
 
       const c = document.createElement('canvas'); c.width = W; c.height = H;
       const ctx = c.getContext('2d');
 
-      // Rich Layered Manuscript Background + Geometric Shamseh Watermark
       const bg = ctx.createLinearGradient(0, 0, W, H);
       bg.addColorStop(0, P.bg1); bg.addColorStop(0.5, P.bg2); bg.addColorStop(1, P.bg3);
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -2034,7 +2365,6 @@
       const glowTop = ctx.createRadialGradient(W / 2, 220, 40, W / 2, 220, 640); glowTop.addColorStop(0, P.glow1); glowTop.addColorStop(1, 'transparent'); ctx.fillStyle = glowTop; ctx.fillRect(0, 0, W, H);
       const glowBot = ctx.createRadialGradient(W / 2, H - 220, 40, W / 2, H - 220, 580); glowBot.addColorStop(0, P.glow2); glowBot.addColorStop(1, 'transparent'); ctx.fillStyle = glowBot; ctx.fillRect(0, 0, W, H);
 
-      // Subtle Illuminated Shamseh Mandala behind the poem
       drawShamsehWatermark(ctx, W / 2, H * 0.44, 340, P.shamseh);
 
       ctx.fillStyle = P.stars;
@@ -2045,50 +2375,45 @@
 
       drawPersianArchFrame(ctx, W, H, P.border1, P.border2);
 
-      // Context-Aware Top Emblem (Pomegranate for Yalda, Golden Crescent for other occasions!)
-      if (isYaldaOccasion) drawYaldaPomegranate(ctx, W / 2, isStory ? 118 : 96, isStory ? 30 : 24, P.border1);
-      else drawGoldenCrescentEmblem(ctx, W / 2, isStory ? 118 : 96, isStory ? 28 : 22, P.title);
+      if (isYaldaOccasion) drawYaldaPomegranate(ctx, W / 2, isStory ? 114 : 94, isStory ? 28 : 22, P.border1);
+      else drawGoldenCrescentEmblem(ctx, W / 2, isStory ? 114 : 94, isStory ? 26 : 20, P.title);
 
-      // REFINED LITERARY HEADER (Amiri Literary Serif + Ornamental Gold Rule — NO clunky heavy block!)
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
-      let y = isStory ? 192 : 154;
+      let y = isStory ? 186 : 150;
       ctx.fillStyle = P.title;
-      ctx.font = isStory ? '700 24px Vazirmatn, Tahoma' : '700 20px Vazirmatn, Tahoma';
+      ctx.font = isStory ? '800 23px Vazirmatn, Tahoma' : '800 19.5px Vazirmatn, Tahoma';
       ctx.fillText(`فال حافظ  •  ${occasion}`, W / 2, y);
-      y += isStory ? 58 : 46;
+      y += isStory ? 56 : 44;
 
       ctx.fillStyle = P.mainText;
-      ctx.font = isStory ? "700 54px 'Amiri', 'Vazirmatn', serif" : "700 44px 'Amiri', 'Vazirmatn', serif";
-      ctx.fillText(userName ? `به نیتِ ${userName}` : `غزل شماره ${toFaDigits(ghazal.num)} دیوان حافظ`, W / 2, y);
-      y += isStory ? 50 : 38;
+      drawFittedCalligraphy(ctx, userName ? `به نیتِ ${userName}` : `غزل شماره ${toFaDigits(ghazal.num)} دیوان حافظ`, W / 2, y, innerW - 60, '900', isStory ? 46 : 38, 'Vazirmatn, Tahoma');
+      y += isStory ? 48 : 38;
 
-      // Delicate Subtitle + Decorative Line
       ctx.fillStyle = P.subText;
-      ctx.font = isStory ? '600 22px Vazirmatn, Tahoma' : '600 19px Vazirmatn, Tahoma';
+      ctx.font = isStory ? '700 21px Vazirmatn, Tahoma' : '700 18.5px Vazirmatn, Tahoma';
       const subLine = userName
-        ? `غزل شماره ${toFaDigits(ghazal.num)}   ❖   ${ghazal.mood}`
+        ? `غزل شماره ${toFaDigits(ghazal.num)}   ✦   ${ghazal.mood}`
         : `حال‌وهوای فال: ${ghazal.mood}`;
       ctx.fillText(subLine, W / 2, y);
-      y += isStory ? 44 : 34;
+      y += isStory ? 42 : 32;
 
-      const extraSlack = Math.max(0, Math.floor((H - neededH) * 0.36));
+      const extraSlack = Math.max(0, Math.floor((H - neededH) * 0.35));
       y += extraSlack;
 
-      // Poetry Manuscript Box
       drawRoundedRect(ctx, pad, y, innerW, poemBoxH, 32);
       ctx.fillStyle = P.poemBg; ctx.fill(); ctx.strokeStyle = P.poemBorder; ctx.lineWidth = 1.8; ctx.stroke();
       drawTazhibCorners(ctx, pad, y, innerW, poemBoxH, P.poemBorder);
 
       let py = y + poemTopPad;
       const baseSz = isStory ? fontSpec.storySz : fontSpec.sqSz;
-      ghazal.verses.forEach(([m1, m2], idx) => {
+      cardVerses.forEach(([m1, m2], idx) => {
         ctx.direction = 'rtl'; ctx.textAlign = 'center';
         ctx.fillStyle = P.v1;
         drawFittedCalligraphy(ctx, m1, W / 2, py, innerW - 84, fontSpec.weight, baseSz, fontSpec.family);
         ctx.fillStyle = P.v2;
         drawFittedCalligraphy(ctx, m2, W / 2, py + hGap, innerW - 84, fontSpec.weight, baseSz, fontSpec.family);
 
-        if (idx < ghazal.verses.length - 1) {
+        if (idx < cardVerses.length - 1) {
           const divY = py + hGap + Math.round((cStep - hGap) * fontSpec.divRatio);
           ctx.strokeStyle = P.divCol; ctx.lineWidth = 1.1;
           ctx.beginPath(); ctx.moveTo(W / 2 - 175, divY); ctx.lineTo(W / 2 - 18, divY); ctx.moveTo(W / 2 + 18, divY); ctx.lineTo(W / 2 + 175, divY); ctx.stroke();
@@ -2096,58 +2421,45 @@
         }
         py += cStep;
       });
-      y += poemBoxH + (isStory ? 32 : 24);
+      if (hasMoreVerses) {
+        ctx.direction = 'rtl'; ctx.textAlign = 'center';
+        ctx.fillStyle = P.subText; ctx.font = '600 17px Vazirmatn, Tahoma';
+        ctx.fillText(`✦ گزیده ابیات غزل شماره ${toFaDigits(ghazal.num)} دیوان حافظ ✦`, W / 2, y + poemBoxH - 28);
+      }
+      y += poemBoxH + (isStory ? 28 : 22);
 
-      // Warm Interpretation Box
       drawRoundedRect(ctx, pad, y, innerW, meanBoxH, 28);
       ctx.fillStyle = P.meanBg; ctx.fill(); ctx.strokeStyle = P.meanBorder; ctx.lineWidth = 1.8; ctx.stroke();
 
       ctx.direction = 'rtl'; ctx.textAlign = 'right';
-      ctx.fillStyle = P.meanHead; ctx.font = isStory ? '800 24px Vazirmatn, Tahoma' : '800 21px Vazirmatn, Tahoma';
-      ctx.fillText(`تعبیر گرم و خودمونی  (${ghazal.mood}):`, W - pad - 36, y + (isStory ? 46 : 38));
+      ctx.fillStyle = P.meanHead; ctx.font = isStory ? '800 23px Vazirmatn, Tahoma' : '800 20px Vazirmatn, Tahoma';
+      ctx.fillText(`تعبیر ساده و خودمونی  (${ghazal.mood}):`, W - pad - 36, y + (isStory ? 44 : 36));
 
-      ctx.fillStyle = P.meanText; ctx.font = isStory ? '500 24.5px Vazirmatn, Tahoma' : '500 21px Vazirmatn, Tahoma';
-      mLines.forEach((ln, i) => ctx.fillText(ln, W - pad - 36, y + (isStory ? 96 : 78) + i * lineGap));
+      ctx.fillStyle = P.meanText; ctx.font = isStory ? '500 24px Vazirmatn, Tahoma' : '500 20.5px Vazirmatn, Tahoma';
+      mLines.forEach((ln, i) => ctx.fillText(ln, W - pad - 36, y + (isStory ? 92 : 76) + i * lineGap));
 
-      const pillTop = y + (isStory ? 96 : 78) + mLines.length * lineGap + 8;
+      const pillTop = y + (isStory ? 92 : 76) + mLines.length * lineGap + 8;
       drawRoundedRect(ctx, pad + 26, pillTop, innerW - 52, tipStripH, 16);
       ctx.fillStyle = P.tipBg; ctx.fill(); ctx.strokeStyle = P.tipBorder; ctx.lineWidth = 1.4; ctx.stroke();
       ctx.direction = 'rtl'; ctx.textAlign = 'center';
       ctx.fillStyle = P.tipText;
-      drawFittedCalligraphy(ctx, `✦ خلاصه برای نیتت: ${cleanTip}`, W / 2, pillTop + tipStripH / 2 + 1, innerW - 92, '700', isStory ? 22 : 19, 'Vazirmatn, Tahoma');
+      drawFittedCalligraphy(ctx, `✦ خلاصه برای نیتت: ${cleanTip}`, W / 2, pillTop + tipStripH / 2 + 1, innerW - 92, '700', isStory ? 21.5 : 18.5, 'Vazirmatn, Tahoma');
 
-      // Context-aware Brand Footer Badge
-      const footY = H - (isStory ? 100 : 82);
-      drawRoundedRect(ctx, W / 2 - 235, footY - 36, 470, 72, 22);
+      const footY = H - (isStory ? 96 : 78);
+      drawRoundedRect(ctx, W / 2 - 235, footY - 35, 470, 70, 22);
       ctx.fillStyle = P.footBg; ctx.fill(); ctx.strokeStyle = P.footBorder; ctx.lineWidth = 1.6; ctx.stroke();
       ctx.direction = 'rtl'; ctx.textAlign = 'center';
       ctx.fillStyle = P.footMain; ctx.font = '800 21px Vazirmatn, Tahoma';
       ctx.fillText(isYaldaOccasion ? 'حساب‌تیک  •  فال حافظ شب یلدا' : 'حساب‌تیک  •  فال حافظ شیرازی', W / 2, footY - 10);
-      ctx.direction = 'ltr'; ctx.fillStyle = P.footUrl; ctx.font = '700 17px Tahoma';
+      ctx.direction = 'ltr'; ctx.fillStyle = P.footUrl; ctx.font = '700 17px Vazirmatn, Tahoma';
       ctx.fillText('hesabtick.ir/date/#hafez', W / 2, footY + 18);
 
       const fname = `hesabtick-hafez-${hfThemeMode}-${format}.jpg`;
-      if (shareDirectly && navigator.canShare) {
-        c.toBlob(async blob => {
-          if (!blob) return;
-          const file = new File([blob], fname, { type: 'image/jpeg' });
-          if (navigator.canShare({ files: [file] })) {
-            try {
-              await navigator.share({ title: `فال حافظ ${occasion}`, text: `فال حافظم در حساب‌تیک (${occasion}) 🍉`, files: [file] });
-              return;
-            } catch (e) {}
-          }
-          const a = document.createElement('a'); a.download = fname; a.href = URL.createObjectURL(blob); a.click();
-          showToast('کارت فال حافظ ذخیره شد 🍉');
-        }, 'image/jpeg', 0.95);
-        return;
-      }
-
       const a = document.createElement('a');
       a.download = fname;
       a.href = c.toDataURL('image/jpeg', 0.95);
       a.click();
-      showToast(isStory ? 'کارت استوری فال حافظ (۹:۱۶) دانلود شد 🍉' : 'کارت پست فال حافظ دانلود شد 🍉');
+      showToast(isStory ? 'کارت استوری فال حافظ (۹:۱۶) دانلود شد 🍉' : 'کارت پست فال حافظ (۴:۵) دانلود شد 🍉');
     }
 
     function launchConfetti() {
@@ -2170,104 +2482,125 @@
     function downloadBirthdayCard(format) {
       if (!lastAgeState) { showToast('ابتدا سال تولد را وارد کنید'); return; }
       const s = lastAgeState, isStory = format === 'story';
-      const W = 1080, H = isStory ? 1920 : 1080;
+      const W = 1080, H = isStory ? 1920 : 1350;
       const c = document.createElement('canvas'); c.width = W; c.height = H;
       const ctx = c.getContext('2d');
       const palettes = {
-        neon:    { bg1: '#080C1C', bg2: '#140E30', glow1: 'rgba(168,85,247,0.34)', glow2: 'rgba(56,189,248,0.26)', acc: '#C084FC', acc2: '#38BDF8', border: 'rgba(192,132,252,0.45)' },
+        neon:    { bg1: '#070B1A', bg2: '#140E30', glow1: 'rgba(168,85,247,0.34)', glow2: 'rgba(56,189,248,0.26)', acc: '#C084FC', acc2: '#38BDF8', border: 'rgba(192,132,252,0.45)' },
         gold:    { bg1: '#0A0A0F', bg2: '#1C1407', glow1: 'rgba(245,158,11,0.34)', glow2: 'rgba(251,191,36,0.20)', acc: '#FBBF24', acc2: '#34D399', border: 'rgba(251,191,36,0.48)' },
         sunset:  { bg1: '#15081B', bg2: '#260C1E', glow1: 'rgba(244,114,182,0.34)', glow2: 'rgba(251,146,60,0.24)', acc: '#F472B6', acc2: '#FDBA74', border: 'rgba(244,114,182,0.48)' },
         emerald: { bg1: '#061214', bg2: '#0B2220', glow1: 'rgba(16,185,129,0.32)', glow2: 'rgba(56,189,248,0.22)', acc: '#34D399', acc2: '#38BDF8', border: 'rgba(52,211,153,0.45)' }
       };
       const pal = palettes[storyTheme] || palettes.neon;
+
       const bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, pal.bg1); bg.addColorStop(1, pal.bg2); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
       const g1 = ctx.createRadialGradient(W * 0.18, H * 0.14, 40, W * 0.18, H * 0.14, 620); g1.addColorStop(0, pal.glow1); g1.addColorStop(1, 'transparent'); ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
       const g2 = ctx.createRadialGradient(W * 0.85, H * 0.84, 40, W * 0.85, H * 0.84, 620); g2.addColorStop(0, pal.glow2); g2.addColorStop(1, 'transparent'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(255,255,255,0.24)';
-      for (let i = 0; i < 48; i++) { const sx = (Math.sin(i * 78.23) * 0.5 + 0.5) * W, sy = (Math.cos(i * 45.11) * 0.5 + 0.5) * H; ctx.beginPath(); ctx.arc(sx, sy, (i % 3) + 1.1, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      for (let i = 0; i < 44; i++) { const sx = (Math.sin(i * 78.23) * 0.5 + 0.5) * W, sy = (Math.cos(i * 45.11) * 0.5 + 0.5) * H; ctx.beginPath(); ctx.arc(sx, sy, (i % 3) + 1.0, 0, Math.PI * 2); ctx.fill(); }
 
-      const pad = 72, innerW = W - pad * 2;
+      drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 36);
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+      const pad = 68, innerW = W - pad * 2;
       ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
 
-      let y = isStory ? 115 : 46;
-      const pillH = 56;
-      drawRoundedRect(ctx, W / 2 - 220, y, 440, pillH, 28);
-      ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill(); ctx.strokeStyle = pal.border; ctx.lineWidth = 2; ctx.stroke();
-      ctx.direction = 'rtl'; ctx.fillStyle = pal.acc; ctx.font = '800 24px Vazirmatn, Tahoma';
-      ctx.fillText(`شناسنامه تولد • ${s.meta.sign}`, W / 2, y + pillH / 2 + 1);
-      y += pillH + (isStory ? 62 : 44);
+      let y = isStory ? 96 : 64;
+      const pillH = 52;
+      drawRoundedRect(ctx, W / 2 - 250, y, 500, pillH, 26);
+      ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.fill(); ctx.strokeStyle = pal.border; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.direction = 'rtl'; ctx.fillStyle = pal.acc; ctx.font = '800 22px Vazirmatn, Tahoma';
+      ctx.fillText(`شناسنامه تولد  •  ${s.meta.sign}  •  فصل ${s.season.name}`, W / 2, y + pillH / 2 + 1);
+      y += pillH + (isStory ? 56 : 42);
 
       ctx.direction = 'rtl'; ctx.fillStyle = '#FFFFFF';
-      ctx.font = isStory ? '900 56px Vazirmatn, Tahoma' : '900 44px Vazirmatn, Tahoma';
-      ctx.fillText(s.name ? `${s.name} — متولد ${FA_MONTHS[s.bm]}` : `متولد ${toFaDigits(s.bd)} ${FA_MONTHS[s.bm]} ${toFaDigits(s.by)}`, W / 2, y);
-      y += isStory ? 54 : 42;
+      drawFittedCalligraphy(ctx, s.name ? `${s.name} — متولد ${FA_MONTHS[s.bm]}` : `متولد ${toFaDigits(s.bd)} ${FA_MONTHS[s.bm]} ${toFaDigits(s.by)}`, W / 2, y, innerW, '900', isStory ? 52 : 42, 'Vazirmatn, Tahoma');
+      y += isStory ? 50 : 40;
 
-      ctx.direction = 'rtl'; ctx.fillStyle = '#E2E8F0'; ctx.font = '700 25px Vazirmatn, Tahoma';
-      ctx.fillText(`${s.birthWd}، ${toFaDigits(s.bd)} ${FA_MONTHS[s.bm]} ${toFaDigits(s.by)}`, W / 2, y);
-      y += isStory ? 38 : 30;
-      ctx.direction = 'ltr'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 22px Vazirmatn, Tahoma';
+      ctx.direction = 'rtl'; ctx.fillStyle = '#E2E8F0'; ctx.font = '700 23px Vazirmatn, Tahoma';
+      ctx.fillText(`${s.birthWd}، ${toFaDigits(s.bd)} ${FA_MONTHS[s.bm]} ${toFaDigits(s.by)}  •  ${s.hijriBirth}`, W / 2, y);
+      y += isStory ? 34 : 28;
+      ctx.direction = 'ltr'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 20px Vazirmatn, Tahoma';
       ctx.fillText(s.gregText, W / 2, y);
-      y += isStory ? 46 : 30;
+      y += isStory ? 44 : 30;
 
-      if (isStory) {
-        const moonCardH = 178;
-        drawRoundedRect(ctx, pad, y, innerW, moonCardH, 30);
-        ctx.fillStyle = 'rgba(8, 13, 28, 0.78)'; ctx.fill(); ctx.strokeStyle = 'rgba(254, 243, 199, 0.25)'; ctx.lineWidth = 1.6; ctx.stroke();
-        drawMoonOnCtx(ctx, pad + 115, y + moonCardH / 2, 56, s.moon.phase);
-        ctx.direction = 'rtl'; ctx.textAlign = 'right';
-        ctx.fillStyle = '#FCD34D'; ctx.font = '800 22px Vazirmatn, Tahoma'; ctx.fillText('🌙 شکل واقعی ماه در شب تولد تو', W - pad - 36, y + 54);
-        ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Vazirmatn, Tahoma'; ctx.fillText(s.moon.name, W - pad - 36, y + 102);
-        ctx.fillStyle = '#94A3B8'; ctx.font = '700 21px Vazirmatn, Tahoma'; ctx.fillText(`روشنایی ماه: ${toFaDigits(s.moon.illum)}٪  •  ${getGenerationLabel(s.by)}`, W - pad - 36, y + 142);
-        ctx.textAlign = 'center'; y += moonCardH + 34;
-      }
+      const moonCardH = isStory ? 168 : 138;
+      drawRoundedRect(ctx, pad, y, innerW, moonCardH, 28);
+      ctx.fillStyle = 'rgba(8, 13, 28, 0.80)'; ctx.fill(); ctx.strokeStyle = 'rgba(254, 243, 199, 0.24)'; ctx.lineWidth = 1.5; ctx.stroke();
+      drawMoonOnCtx(ctx, pad + 108, y + moonCardH / 2, isStory ? 52 : 44, s.moon.phase);
+      ctx.direction = 'rtl'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#FCD34D'; ctx.font = '800 20px Vazirmatn, Tahoma'; ctx.fillText('شکل واقعی ماه در شب تولد تو', W - pad - 34, y + (isStory ? 46 : 38));
+      ctx.fillStyle = '#FFFFFF'; ctx.font = isStory ? '900 30px Vazirmatn, Tahoma' : '900 26px Vazirmatn, Tahoma'; ctx.fillText(s.moon.name, W - pad - 34, y + (isStory ? 92 : 76));
+      ctx.fillStyle = '#94A3B8'; ctx.font = '700 19.5px Vazirmatn, Tahoma'; ctx.fillText(`روشنایی ماه: ${toFaDigits(s.moon.illum)}٪  •  ${getGenerationLabel(s.by)}${s.isLeapBirth ? ' • سال کبیسه' : ''}`, W - pad - 34, y + (isStory ? 132 : 110));
+      ctx.textAlign = 'center'; y += moonCardH + (isStory ? 28 : 20);
 
-      const heroH = isStory ? 260 : 196;
-      drawRoundedRect(ctx, pad, y, innerW, heroH, 32);
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)'; ctx.fill(); ctx.strokeStyle = pal.border; ctx.lineWidth = 2.4; ctx.stroke();
+      const heroH = isStory ? 234 : 186;
+      drawRoundedRect(ctx, pad, y, innerW, heroH, 30);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)'; ctx.fill(); ctx.strokeStyle = pal.border; ctx.lineWidth = 2.2; ctx.stroke();
       ctx.direction = 'rtl'; ctx.textAlign = 'center';
-      ctx.fillStyle = pal.acc2; ctx.font = '800 24px Vazirmatn, Tahoma'; ctx.fillText('سن دقیق تا همین امروز', W / 2, y + (isStory ? 52 : 42));
-      ctx.fillStyle = '#FFFFFF'; ctx.font = isStory ? '900 66px Vazirmatn, Tahoma' : '900 50px Vazirmatn, Tahoma';
-      ctx.fillText(`${toFaDigits(s.diff.years)} سال و ${toFaDigits(s.diff.months)} ماه و ${toFaDigits(s.diff.days)} روز`, W / 2, y + (isStory ? 138 : 106));
-      ctx.fillStyle = '#94A3B8'; ctx.font = '700 23px Vazirmatn, Tahoma'; ctx.fillText(`معادل ${toFaDigits(s.totalDays.toLocaleString('en-US'))} روز روی زمین`, W / 2, y + (isStory ? 210 : 160));
-      y += heroH + (isStory ? 34 : 24);
+      ctx.fillStyle = pal.acc2; ctx.font = '800 22px Vazirmatn, Tahoma'; ctx.fillText('سن دقیق تو تا همین امروز', W / 2, y + (isStory ? 48 : 38));
+      ctx.fillStyle = '#FFFFFF';
+      drawFittedCalligraphy(ctx, `${toFaDigits(s.diff.years)} سال و ${toFaDigits(s.diff.months)} ماه و ${toFaDigits(s.diff.days)} روز`, W / 2, y + (isStory ? 124 : 98), innerW - 56, '900', isStory ? 60 : 48, 'Vazirmatn, Tahoma');
+      ctx.fillStyle = '#CBD5E1'; ctx.font = '700 21px Vazirmatn, Tahoma';
+      ctx.fillText(`معادل ${toFaDigits(s.totalDays.toLocaleString('en-US'))} روز  •  ${toFaDigits(s.totalWeeks.toLocaleString('en-US'))} هفته روی زمین`, W / 2, y + (isStory ? 188 : 150));
+      y += heroH + (isStory ? 28 : 20);
+
+      const ms = s.closestMilestone;
+      const msLabel = ms ? `ایستگاه رند بعدی: ${ms.title}` : 'ایستگاه رند بعدی';
+      const msVal = ms
+        ? (ms.diffD === 0 ? 'همین امروز!' : `${toFaDigits(ms.mj.jd)} ${FA_MONTHS[ms.mj.jm]} ${toFaDigits(ms.mj.jy)} (${toFaDigits(ms.diffD.toLocaleString('en-US'))} روز)`)
+        : '---';
 
       const statCards = [
-        ['⏳ تا تولد بعدی', s.isBdayToday ? 'همین امروز! 🎉' : `${toFaDigits(s.daysUntilBday)} روز مانده (${s.nextWd})`, pal.acc],
-        ['💎 سنگ و حیوان سال', `${s.meta.stone}  •  سال ${s.anim.n}`, '#34D399'],
-        ['🪐 سن تو روی مریخ', `${toFaDigits(s.marsAge)} سال مریخی`, '#38BDF8'],
-        [isStory ? '🚀 سفر دور خورشید' : '🌙 ماه شب تولد', isStory ? `${toFaDigits(s.orbitBillionKm)} میلیارد کیلومتر` : `${s.moon.name} (${toFaDigits(s.moon.illum)}٪)`, '#FBBF24']
+        ['تا تولد بعدی', s.isBdayToday ? 'تولدت مبارک! همین امروز' : `${toFaDigits(s.daysUntilBday)} روز مانده (${s.nextWd})`, pal.acc],
+        [msLabel, msVal, '#FBBF24'],
+        ['آمار شگفت‌انگیز عمر', `${fmtBigCountFa(s.heartbeats)} تپش قلب • ${toFaDigits(s.yaldasSeen)} یلدا و ${toFaDigits(s.nowruzSeen)} نوروز`, '#34D399'],
+        ['سنگ، حیوان و سن مریخی', `${s.meta.stone} • سال ${s.anim.n} • ${toFaDigits(s.marsAge)} سال مریخی`, '#38BDF8']
       ];
-      const boxW = (innerW - 24) / 2, boxH = isStory ? 156 : 118;
+      const boxW = (innerW - 22) / 2, boxH = isStory ? 148 : 118;
       statCards.forEach((sc, i) => {
         const col = i % 2, row = Math.floor(i / 2);
-        const bx = pad + (col === 0 ? boxW + 24 : 0), by = y + row * (boxH + 20);
-        drawRoundedRect(ctx, bx, by, boxW, boxH, 24);
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.80)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.5; ctx.stroke();
+        const bx = pad + (col === 0 ? boxW + 22 : 0), by = y + row * (boxH + 18);
+        drawRoundedRect(ctx, bx, by, boxW, boxH, 22);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.82)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.4; ctx.stroke();
         ctx.direction = 'rtl'; ctx.textAlign = 'center';
-        ctx.fillStyle = '#94A3B8'; ctx.font = '700 21px Vazirmatn, Tahoma'; ctx.fillText(sc[0], bx + boxW / 2, by + (isStory ? 50 : 38));
-        ctx.fillStyle = sc[2]; ctx.font = '900 25px Vazirmatn, Tahoma'; ctx.fillText(sc[1], bx + boxW / 2, by + (isStory ? 108 : 82));
+        ctx.fillStyle = '#94A3B8';
+        drawFittedCalligraphy(ctx, sc[0], bx + boxW / 2, by + (isStory ? 46 : 36), boxW - 32, '700', isStory ? 19.5 : 17.5, 'Vazirmatn, Tahoma');
+        ctx.fillStyle = sc[2];
+        drawFittedCalligraphy(ctx, sc[1], bx + boxW / 2, by + (isStory ? 102 : 82), boxW - 32, '900', isStory ? 23 : 20, 'Vazirmatn, Tahoma');
       });
-      y += 2 * (boxH + 20) + (isStory ? 22 : 14);
+      y += 2 * (boxH + 18) + (isStory ? 24 : 16);
 
       if (isStory) {
-        ctx.font = '700 23px Vazirmatn, Tahoma';
-        const tLines = wrapCanvasLines(ctx, s.meta.trait, innerW - 60);
-        const pH = 92 + tLines.length * 36;
-        drawRoundedRect(ctx, pad, y, innerW, pH, 26);
-        ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fill(); ctx.strokeStyle = pal.border; ctx.lineWidth = 1.5; ctx.stroke();
+        const cosmicStripH = 74;
+        drawRoundedRect(ctx, pad, y, innerW, cosmicStripH, 20);
+        ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.2; ctx.stroke();
         ctx.direction = 'rtl'; ctx.textAlign = 'center';
-        ctx.fillStyle = pal.acc; ctx.font = '800 23px Vazirmatn, Tahoma'; ctx.fillText(`✨ ویژگی متولدین ${FA_MONTHS[s.bm]} (${s.meta.elem})`, W / 2, y + 46);
-        ctx.fillStyle = '#E2E8F0'; ctx.font = '700 23px Vazirmatn, Tahoma';
-        tLines.forEach((ln, idx) => ctx.fillText(ln, W / 2, y + 92 + idx * 36));
+        ctx.fillStyle = '#E2E8F0';
+        drawFittedCalligraphy(ctx, `سفر با زمین دور خورشید: ${toFaDigits(s.orbitBillionKm)} میلیارد کیلومتر   •   ${toFaDigits(s.fullMoons)} بدر   •   ${toFaDigits(s.sleepYears)} سال خواب`, W / 2, y + cosmicStripH / 2 + 1, innerW - 44, '700', 20, 'Vazirmatn, Tahoma');
+        y += cosmicStripH + 22;
+
+        ctx.font = '700 22px Vazirmatn, Tahoma';
+        const tLines = wrapCanvasLines(ctx, stripCanvasEmojis(s.meta.trait), innerW - 60);
+        const pH = 88 + tLines.length * 35;
+        drawRoundedRect(ctx, pad, y, innerW, pH, 24);
+        ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.fill(); ctx.strokeStyle = pal.border; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.direction = 'rtl'; ctx.textAlign = 'center';
+        ctx.fillStyle = pal.acc; ctx.font = '800 21.5px Vazirmatn, Tahoma';
+        ctx.fillText(`ویژگی متولدین ${FA_MONTHS[s.bm]} (${s.meta.elem} • رنگ خوش‌یمن: ${s.meta.color})`, W / 2, y + 42);
+        ctx.fillStyle = '#E2E8F0'; ctx.font = '600 22px Vazirmatn, Tahoma';
+        tLines.forEach((ln, idx) => ctx.fillText(ln, W / 2, y + 86 + idx * 35));
       }
 
-      const footY = H - (isStory ? 108 : 56);
+      const footY = H - (isStory ? 102 : 76);
+      drawRoundedRect(ctx, W / 2 - 210, footY - 34, 420, 68, 20);
+      ctx.fillStyle = 'rgba(8, 13, 28, 0.86)'; ctx.fill(); ctx.strokeStyle = pal.border; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.direction = 'rtl'; ctx.textAlign = 'center';
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 25px Vazirmatn, Tahoma'; ctx.fillText('تاریخ‌تیک • حساب‌تیک', W / 2, footY);
-      ctx.direction = 'ltr'; ctx.fillStyle = pal.acc2; ctx.font = '700 19px Vazirmatn, Tahoma'; ctx.fillText('hesabtick.ir/date', W / 2, footY + 32);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 22px Vazirmatn, Tahoma'; ctx.fillText('تاریخ‌تیک  •  حساب‌تیک', W / 2, footY - 10);
+      ctx.direction = 'ltr'; ctx.fillStyle = pal.acc2; ctx.font = '700 18px Vazirmatn, Tahoma'; ctx.fillText('hesabtick.ir/date/#age', W / 2, footY + 17);
 
       const a = document.createElement('a'); a.download = `hesabtick-birthday-${format}.png`; a.href = c.toDataURL('image/png', 1.0); a.click();
-      showToast(isStory ? 'کارت عمودی شناسنامه تولد (۹:۱۶) دانلود شد 📱' : 'کارت مربعی شناسنامه تولد دانلود شد 🖼️');
+      showToast(isStory ? 'کارت استوری شناسنامه تولد (۹:۱۶) دانلود شد 📱' : 'کارت پست شناسنامه تولد (۴:۵) دانلود شد 🖼️');
     }
 
     // ==================== 4. DIFF & ANNIVERSARY ====================
@@ -2320,7 +2653,7 @@
     function setChequeSub(sub) { document.getElementById('chPanel-maturity').classList.toggle('hidden', sub !== 'maturity'); document.getElementById('chPanel-between').classList.toggle('hidden', sub !== 'between'); document.getElementById('chSub-maturity').classList.toggle('active', sub === 'maturity'); document.getElementById('chSub-between').classList.toggle('active', sub === 'between'); }
     function setChequeDays(d) { document.getElementById('chAddDays').value = String(d); calcCheque(); }
     function shiftChequeToNextWorkday(extraDays) { document.getElementById('chAddDays').value = String((parseInt(document.getElementById('chAddDays').value, 10) || 0) + extraDays); calcCheque(); showToast('سررسید به اولین روز کاری منتقل شد ✓'); }
-    function copyChequeWords() { if (lastChequeWords) navigator.clipboard.writeText(lastChequeWords).then(() => showToast('تاریخ به حروف کپی شد 📋')).catch(() => {}); }
+    function copyChequeWords() { if (lastChequeWords) safeCopyText(lastChequeWords, 'تاریخ به حروف کپی شد 📋'); }
 
     function calcCheque() {
       const y = parseInt(document.getElementById('chYear').value, 10) || TODAY.jy, m = parseInt(document.getElementById('chMonth').value, 10) || TODAY.jm, d = Math.min(jalMonthLen(y, m), parseInt(document.getElementById('chDay').value, 10) || TODAY.jd);
