@@ -2039,7 +2039,7 @@
       const sumLines = wrapCanvasLines(mCtx, p.plainSummary, innerW - 48);
       const sumBoxH = 62 + sumLines.length * 30;
 
-      const rowH = 62;
+      const rowH = p.evaluated.length >= 16 ? 50 : 62;
       const H = 190 + sumBoxH + 26 + 48 + (p.evaluated.length * rowH) + 84;
       const c = document.createElement('canvas'); c.width = W; c.height = H;
       const ctx = c.getContext('2d');
@@ -2054,7 +2054,7 @@
       ctx.fillStyle = '#FFFFFF'; ctx.font = '900 28px Vazirmatn, Tahoma';
       ctx.fillText('گزارش خلاصه آزمایش خون و آمادگی ویزیت پزشک', W - pad - 26, 92);
       ctx.fillStyle = '#94A3B8'; ctx.font = '700 17px Vazirmatn, Tahoma';
-      ctx.fillText(`${p.name ? p.name + ' • ' : ''}${p.sex === 'female' ? 'خانم' : 'آقا'} • سن ${toFaDigits(p.age)} سال | سلامت‌تیک`, W - pad - 26, 130);
+      let _pn = `${p.name ? p.name + ' • ' : ''}${p.sex === 'female' ? 'خانم' : 'آقا'} • سن ${toFaDigits(p.age)} سال | سلامت‌تیک`; while (_pn.length > 10 && ctx.measureText(_pn).width > innerW - 280) _pn = _pn.slice(0, -1); ctx.fillText(_pn, W - pad - 26, 130);
       ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '900 20px Tahoma';
       ctx.fillText('hesabtick.ir/health', pad + 26, 108);
 

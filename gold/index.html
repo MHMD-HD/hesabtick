@@ -1166,7 +1166,11 @@
       let y = 46;
       ctx.direction = 'rtl'; ctx.textAlign = 'right';
       ctx.fillStyle = '#FBBF24'; ctx.font = '800 21px Vazirmatn, Tahoma'; ctx.fillText(s.subtitle, W - pad, y + 26);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 28px Vazirmatn, Tahoma'; ctx.fillText(s.title, W - pad, y + 72);
+      let _gt = String(s.title || ''); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 26px Vazirmatn, Tahoma';
+      while (_gt.length > 6 && ctx.measureText(_gt).width > innerW - 250) _gt = _gt.slice(0, -1);
+      if (_gt !== s.title) _gt += '…';
+      ctx.fillText(_gt, W - pad, y + 72);
+      try { const _jn = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tehran' }).format(new Date()); ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 14.5px Vazirmatn, Tahoma'; ctx.fillText('تاریخ محاسبه: ' + _jn, pad, y + 72); } catch (e) {}
       ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '900 19px Tahoma'; ctx.fillText('hesabtick.ir/gold', pad, y + 48);
       y += 116;
 

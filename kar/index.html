@@ -1080,7 +1080,7 @@
       ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, W, H);
       let y = 46; ctx.direction = 'rtl'; ctx.textAlign = 'right';
       ctx.fillStyle = '#34D399'; ctx.font = '800 21px Vazirmatn, Tahoma'; ctx.fillText(`فیش حقوقی قانون کار • کارکرد ${toFaDigits(s.workDays)} روز`, W - pad, y + 26);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Vazirmatn, Tahoma'; ctx.fillText(s.workerName.slice(0, 32), W - pad, y + 74);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Vazirmatn, Tahoma'; let _wn = String(s.workerName || ''); while (_wn.length > 4 && ctx.measureText(_wn).width > innerW - 260) _wn = _wn.slice(0, -1); if (_wn !== s.workerName) _wn += '…'; ctx.fillText(_wn, W - pad, y + 74);
       drawPrecisionBrandBadge(ctx, pad, y + 12); y += 116;
 
       drawRoundedRect(ctx, pad, y, innerW, 148, 24); ctx.fillStyle = '#111827'; ctx.fill(); ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)'; ctx.lineWidth = 2; ctx.stroke();
@@ -1109,7 +1109,7 @@
       ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, W, H);
       let y = 46; ctx.direction = 'rtl'; ctx.textAlign = 'right';
       ctx.fillStyle = '#38BDF8'; ctx.font = '800 20px Vazirmatn, Tahoma'; ctx.fillText(s.subtitle, W - pad, y + 26);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 30px Vazirmatn, Tahoma'; ctx.fillText(s.title, W - pad, y + 72);
+      let _kt = String(s.title || ''); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 28px Vazirmatn, Tahoma'; while (_kt.length > 6 && ctx.measureText(_kt).width > innerW - 260) _kt = _kt.slice(0, -1); if (_kt !== s.title) _kt += '…'; ctx.fillText(_kt, W - pad, y + 72);
       drawPrecisionBrandBadge(ctx, pad, y + 12); y += 116;
 
       drawRoundedRect(ctx, pad, y, innerW, 166, 24); ctx.fillStyle = '#111827'; ctx.fill(); ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)'; ctx.lineWidth = 2; ctx.stroke();

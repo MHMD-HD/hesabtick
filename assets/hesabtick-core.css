@@ -1023,8 +1023,8 @@ header nav a {
 [id$="Words"] {
   min-height: 2.2em;
 }
-.grid:has(> div > .stepper-box),
-.grid:has(> div > label + input.field-input) {
+.grid:not(.items-end):not(.items-center):has(> div > .stepper-box),
+.grid:not(.items-end):not(.items-center):has(> div > label + input.field-input) {
   align-items: start;
 }
 

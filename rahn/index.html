@@ -932,7 +932,7 @@
       let y = 46;
       ctx.direction = 'rtl'; ctx.textAlign = 'right';
       ctx.fillStyle = '#FBBF24'; ctx.font = '800 21px Vazirmatn, Tahoma'; ctx.fillText(`جدول توافق رهن و اجاره • نرخ تبدیل ${s.cleanRate}٪ ماهانه`, W - pad, y + 26);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Vazirmatn, Tahoma'; ctx.fillText((s.title.length > 46 ? s.title.slice(0, 45) + '…' : s.title), W - pad, y + 74);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Vazirmatn, Tahoma'; let _rt = String(s.title || ''); while (_rt.length > 6 && ctx.measureText(_rt).width > innerW - 270) _rt = _rt.slice(0, -1); if (_rt !== s.title) _rt += '…'; ctx.fillText(_rt, W - pad, y + 74);
       drawPrecisionBrandBadge(ctx, pad, y + 12);
       y += 116;
 

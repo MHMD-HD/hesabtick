@@ -394,10 +394,12 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
               <h2 id="previewPanelTitle" class="text-sm font-black text-white">پیش‌نمایش زنده فاکتور</h2>
 
-              <div id="invoiceThemeBar" class="flex items-center gap-1 p-1 rounded-xl bg-slate-950 border border-white/10">
+              <div id="invoiceThemeBar" class="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-950 border border-white/10">
                 <button id="thm-light" type="button" onclick="setTheme('light')" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold transition">سفید رسمی</button>
                 <button id="thm-dark" type="button" onclick="setTheme('dark')" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold transition">تیره پرمیوم</button>
                 <button id="thm-gold" type="button" onclick="setTheme('gold')" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold transition">لوکس طلایی</button>
+                <button id="thm-emerald" type="button" onclick="setTheme('emerald')" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold transition">زمردی مدرن</button>
+                <button id="thm-royal" type="button" onclick="setTheme('royal')" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold transition">سرمه‌ای اداری</button>
               </div>
 
               <div id="labelOptionsBar" class="hidden flex items-center gap-2 flex-wrap">
@@ -531,6 +533,9 @@
         <h3 class="text-[15px] font-black text-white">آرشیو فاکتورهای ذخیره‌شده 🗂️</h3>
         <button type="button" aria-label="بستن پنجره" onclick="closeModal('historyModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold">✕</button>
       </div>
+      <div class="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-400/25 text-[11px] text-cyan-100 leading-6">
+        <b>راهنمای ذخیره و بکاپ:</b> مشخصات فروشگاه (نام، لوگو، امضا، کارت) خودکار ذخیره می‌شود. دکمه <b>«ذخیره آرشیو»</b> فاکتور فعلی را اینجا ثبت می‌کند و دکمه <b>«دانلود بکاپ»</b> هر سه بخش (فروشگاه + کل آرشیو + پیش‌نویس فعلی) را در یک فایل JSON برای انتقال به گوشی یا سیستم دیگر ذخیره می‌کند.
+      </div>
       <div id="archiveList" class="space-y-2.5"></div>
       <div class="grid grid-cols-2 gap-2 pt-3 border-t border-white/10">
         <button type="button" onclick="exportFactorBackup()" class="py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 font-extrabold text-xs">دانلود بکاپ فروشگاه و آرشیو ⬇️</button>
@@ -629,7 +634,7 @@
     const SELLER_KEY = 'hesabtick_factor_seller_v1', ARCHIVE_KEY = 'hesabtick_factor_archive_v1', SEQ_KEY = 'hesabtick_factor_seq_v1';
     const DOC_LABELS = { invoice: 'فاکتور فروش', proforma: 'پیش‌فاکتور فروش', receipt: 'رسید تحویل کالا' };
     const SHIP_LABELS = { none: '', snapp: 'اسنپ‌باکس / پیک موتوری', post: 'پست پیشتاز / ویژه', tipax: 'تیپاکس', mahex: 'ماهکس', barbari: 'باربری / اتوبوس', custom: '' };
-    const UNITS = ['عدد', 'بسته', 'کیلو', 'گرم', 'متر', 'جفت', 'ست', 'ساعت', 'خدمت'];
+    const UNITS = ['عدد', 'بسته', 'کیلو', 'گرم', 'مثقال', 'متر', 'جفت', 'ست', 'ساعت', 'خدمت'];
     const NOTE_PRESETS = {
       tracking: 'پس از ارسال بسته، کد پیگیری مرسوله برایتان ارسال خواهد شد. از اعتماد و خرید شما سپاسگزاریم 💛',
       exchange: 'کالاهای خریداری‌شده در صورت عدم استفاده تا ۴۸ ساعت پس از تحویل قابل تعویض می‌باشند.',
@@ -722,7 +727,7 @@
 
     function setTheme(thm) {
       currentTheme = thm;
-      ['light', 'dark', 'gold'].forEach(k => { document.getElementById('thm-' + k).className = 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold transition ' + (k === thm ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'); });
+      ['light', 'dark', 'gold', 'emerald', 'royal'].forEach(k => { document.getElementById('thm-' + k).className = 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold transition ' + (k === thm ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'); });
       renderLivePreview();
     }
     function toggleSellerSection() { const w = document.getElementById('sellerFieldsWrap'), h = w.classList.toggle('hidden'); document.getElementById('toggleSellerBtn').textContent = h ? 'ویرایش ▼' : 'بستن ▲'; }
@@ -781,24 +786,43 @@
       document.getElementById('removeSigBtn').classList.toggle('hidden', !seller.sig);
     }
 
+    function onItemUnitSelect(idx, val) {
+      if (val === '__custom__') {
+        inv.items[idx].customUnitMode = true;
+        if (UNITS.includes(inv.items[idx].unit)) inv.items[idx].unit = '';
+        renderItemsUI();
+        setTimeout(() => { const inp = document.getElementById('customUnitInp_' + idx); if (inp) inp.focus(); }, 20);
+      } else {
+        inv.items[idx].customUnitMode = false;
+        inv.items[idx].unit = val;
+        renderItemsUI();
+        scheduleLivePreview(); scheduleDraftSave();
+      }
+    }
     function renderItemsUI() {
       document.getElementById('itemsCountTag').textContent = toFaDigits(inv.items.length);
-      document.getElementById('itemsContainer').innerHTML = inv.items.map((it, idx) => `
+      document.getElementById('itemsContainer').innerHTML = inv.items.map((it, idx) => {
+        const isCustom = Boolean(it.customUnitMode) || (it.unit && !UNITS.includes(it.unit));
+        const unitSelVal = isCustom ? '__custom__' : (it.unit || 'عدد');
+        const rowAmt = Math.round(parseQty(it.qty) * (it.price || 0));
+        return `
         <div class="p-3 rounded-2xl bg-slate-950/85 border border-white/10 space-y-2">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-white/10 text-[11px] font-black text-amber-300 flex items-center justify-center shrink-0">${toFaDigits(idx + 1)}</span>
             <input type="text" dir="auto" value="${esc(it.title)}" placeholder="شرح کالا یا خدمات (فارسی یا انگلیسی — مثلاً: کفش ورزشی Nike)"
-              oninput="inv.items[${idx}].title=this.value; renderLivePreview();"
+              oninput="inv.items[${idx}].title=this.value; scheduleLivePreview(); scheduleDraftSave();"
               class="field-input flex-1 px-3 py-1.5 rounded-xl text-xs text-white placeholder:text-slate-500" />
             ${inv.items.length > 1 ? `<button type="button" onclick="removeItemRow(${idx})" title="حذف ردیف" class="w-7 h-7 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-bold shrink-0">✕</button>` : ''}
           </div>
           <div class="grid grid-cols-12 gap-2 items-center">
-            <div class="col-span-3"><input type="text" inputmode="decimal" dir="ltr" value="${esc(it.qty)}" placeholder="تعداد" oninput="inv.items[${idx}].qty=toEnDigits(this.value).replace(/[^0-9.]/g,''); updateRowTotalBadge(${idx}); renderLivePreview();" class="field-input w-full px-2 py-1.5 rounded-lg text-xs font-bold text-white text-center" /></div>
-            <div class="col-span-3"><select onchange="inv.items[${idx}].unit=this.value; renderLivePreview();" class="field-input field-select w-full px-2 py-1.5 rounded-lg text-[11px] font-bold text-slate-200">${UNITS.map(u => `<option value="${u}" ${it.unit === u ? 'selected' : ''}>${u}</option>`).join('')}</select></div>
-            <div class="col-span-6"><input type="text" inputmode="numeric" dir="${it.price > 0 ? 'ltr' : 'rtl'}" value="${it.price > 0 ? Math.round(it.price).toLocaleString('en-US') : ''}" placeholder="قیمت واحد (تومان)" oninput="handleMoneyInput(this, () => { inv.items[${idx}].price = parseMoney(this.value); updateRowTotalBadge(${idx}); renderLivePreview(); })" class="field-input w-full px-2.5 py-1.5 rounded-lg text-xs font-black text-emerald-300 text-right placeholder:text-slate-500 placeholder:font-normal" /></div>
+            <div class="col-span-3"><input type="text" inputmode="decimal" dir="ltr" value="${esc(it.qty)}" placeholder="تعداد" oninput="inv.items[${idx}].qty=toEnDigits(this.value).replace(/٫/g,'.').replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1'); updateRowTotalBadge(${idx}); scheduleLivePreview(); scheduleDraftSave();" class="field-input w-full px-2 py-1.5 rounded-lg text-xs font-bold text-white text-center" /></div>
+            <div class="col-span-3"><select onchange="onItemUnitSelect(${idx}, this.value)" class="field-input field-select w-full px-2 py-1.5 rounded-lg text-[11px] font-bold text-slate-200">${UNITS.map(u => `<option value="${u}" ${unitSelVal === u ? 'selected' : ''}>${u}</option>`).join('')}<option value="__custom__" ${isCustom ? 'selected' : ''}>✏️ دلخواه...</option></select></div>
+            <div class="col-span-6"><input type="text" inputmode="numeric" dir="${it.price > 0 ? 'ltr' : 'rtl'}" value="${it.price > 0 ? Math.round(it.price).toLocaleString('en-US') : ''}" placeholder="قیمت واحد (تومان)" oninput="handleMoneyInput(this, () => { inv.items[${idx}].price = parseMoney(this.value); updateRowTotalBadge(${idx}); scheduleLivePreview(); scheduleDraftSave(); })" class="field-input w-full px-2.5 py-1.5 rounded-lg text-xs font-black text-emerald-300 text-right placeholder:text-slate-500 placeholder:font-normal" /></div>
           </div>
-          <div class="flex justify-end text-[11px] text-slate-400">جمع ردیف: <b id="rowTot_${idx}" class="text-slate-100 mr-1">${fmtTomanHtml(Math.round(parseQty(it.qty) * (it.price || 0)))} تومان</b></div>
-        </div>`).join('');
+          ${isCustom ? `<div class="flex items-center gap-2"><span class="text-[10.5px] font-bold text-amber-300 shrink-0">واحد دلخواه:</span><input id="customUnitInp_${idx}" type="text" maxlength="16" dir="auto" value="${esc(UNITS.includes(it.unit) ? '' : (it.unit || ''))}" placeholder="مثلاً: کارتن، شاخه، بطری، مترمربع..." oninput="inv.items[${idx}].unit=this.value.trim(); scheduleLivePreview(); scheduleDraftSave();" class="field-input flex-1 px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-200 placeholder:text-slate-500" /></div>` : ''}
+          <div class="flex justify-end text-[11px] text-slate-400">جمع ردیف: <b id="rowTot_${idx}" class="text-slate-100 mr-1">${fmtTomanHtml(rowAmt)} تومان</b></div>
+        </div>`;
+      }).join('');
     }
     function updateRowTotalBadge(idx) { const it = inv.items[idx], el = document.getElementById('rowTot_' + idx); if (el && it) el.innerHTML = `${fmtTomanHtml(Math.round(parseQty(it.qty) * (it.price || 0)))} تومان`; }
     function addItemRow() { inv.items.push({ title: '', qty: '1', unit: 'عدد', price: 0 }); renderItemsUI(); renderLivePreview(); }
@@ -885,6 +909,13 @@
         </div>`).join('');
       openModal('historyModal');
     }
+    function duplicateFromArchive(idx) {
+      const a = archive[idx]; if (!a || !a.data) return;
+      const fresh = createFreshInvoice();
+      inv = Object.assign(fresh, JSON.parse(JSON.stringify(a.data)), { docNum: fresh.docNum, docDate: fresh.docDate });
+      closeModal('historyModal'); hydrateFormFromState(); scheduleDraftSave();
+      showToast(`فاکتور با شماره جدید #${toFaDigits(inv.docNum)} آماده شد ✓`);
+    }
     function loadFromArchive(idx) { const it = archive[idx]; if (!it || !it.data) return; inv = JSON.parse(JSON.stringify(it.data)); hydrateFormFromState(); closeModal('historyModal'); showToast(`فاکتور شماره ${toFaDigits(inv.docNum)} بارگذاری شد ✓`); }
     function exportFactorBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'HesabTick-Factor', version: 1, seller, archive }, null, 2)], { type: 'application/json' })); a.download = 'hesabtick-factor-backup.json'; a.click(); showToast('فایل بکاپ فروشگاه و آرشیو دانلود شد 💾'); }
     function importFactorBackup(input) {
@@ -947,9 +978,11 @@
     function drawRoundedRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
     const THEMES = {
-      light: { bg: '#FFFFFF', card: '#F8FAFC', cardBorder: '#CBD5E1', headBg: '#0F172A', headText: '#FFFFFF', headSub: '#94A3B8', text: '#0F172A', muted: '#475569', accent: '#059669', tableHeadBg: '#1E293B', tableHeadText: '#FFFFFF', rowAlt: '#F8FAFC', rowMain: '#FFFFFF', totalBg: '#0F172A', totalText: '#FFFFFF', totalAccent: '#34D399', cardBoxBg: '#FFFBEB', cardBoxBorder: '#F59E0B', cardBoxText: '#0F172A', brandPillBg: '#F1F5F9', brandText: '#334155' },
-      dark:  { bg: '#050811', card: '#111827', cardBorder: 'rgba(255,255,255,0.12)', headBg: '#0F172A', headText: '#FFFFFF', headSub: '#94A3B8', text: '#F8FAFC', muted: '#94A3B8', accent: '#34D399', tableHeadBg: '#1E293B', tableHeadText: '#34D399', rowAlt: '#0F172A', rowMain: '#111827', totalBg: '#0F172A', totalText: '#FFFFFF', totalAccent: '#34D399', cardBoxBg: '#1E293B', cardBoxBorder: 'rgba(251,191,36,0.55)', cardBoxText: '#FFFFFF', brandPillBg: 'rgba(15,23,42,0.9)', brandText: '#94A3B8' },
-      gold:  { bg: '#FFFDF7', card: '#FEF9EB', cardBorder: '#E5CFA0', headBg: '#1C1917', headText: '#FEF3C7', headSub: '#D6D3D1', text: '#1C1917', muted: '#57534E', accent: '#B45309', tableHeadBg: '#292524', tableHeadText: '#FDE68A', rowAlt: '#FFFBF0', rowMain: '#FFFFFF', totalBg: '#1C1917', totalText: '#FEF3C7', totalAccent: '#FBBF24', cardBoxBg: '#FEF3C7', cardBoxBorder: '#D97706', cardBoxText: '#1C1917', brandPillBg: '#F5EFE0', brandText: '#57534E' }
+      light:   { bg: '#FFFFFF', bgRgb: [1, 1, 1], card: '#F8FAFC', cardBorder: '#CBD5E1', headBg: '#0F172A', headText: '#FFFFFF', headSub: '#94A3B8', text: '#0F172A', muted: '#475569', accent: '#059669', tableHeadBg: '#1E293B', tableHeadText: '#FFFFFF', rowAlt: '#F8FAFC', rowMain: '#FFFFFF', totalBg: '#0F172A', totalText: '#FFFFFF', totalAccent: '#34D399', cardBoxBg: '#FFFBEB', cardBoxBorder: '#F59E0B', cardBoxText: '#0F172A', brandPillBg: '#F1F5F9', brandText: '#334155', sigBg: '#FFFFFF' },
+      dark:    { bg: '#070D19', bgRgb: [0.027, 0.051, 0.098], card: '#111B2E', cardBorder: 'rgba(148,163,184,0.22)', headBg: '#0F1B33', headText: '#FFFFFF', headSub: '#94A3B8', text: '#F8FAFC', muted: '#94A3B8', accent: '#34D399', tableHeadBg: '#172540', tableHeadText: '#34D399', rowAlt: '#0D1526', rowMain: '#111B2E', totalBg: '#0F1B33', totalText: '#FFFFFF', totalAccent: '#34D399', cardBoxBg: '#172540', cardBoxBorder: 'rgba(251,191,36,0.55)', cardBoxText: '#FFFFFF', brandPillBg: 'rgba(17,27,46,0.95)', brandText: '#CBD5E1', sigBg: '#F8FAFC' },
+      gold:    { bg: '#FFFDF7', bgRgb: [1, 0.992, 0.969], card: '#FEF9EB', cardBorder: '#E5CFA0', headBg: '#1C1917', headText: '#FEF3C7', headSub: '#D6D3D1', text: '#1C1917', muted: '#57534E', accent: '#B45309', tableHeadBg: '#292524', tableHeadText: '#FDE68A', rowAlt: '#FFFBF0', rowMain: '#FFFFFF', totalBg: '#1C1917', totalText: '#FEF3C7', totalAccent: '#FBBF24', cardBoxBg: '#FEF3C7', cardBoxBorder: '#D97706', cardBoxText: '#1C1917', brandPillBg: '#FEF3C7', brandText: '#78350F', sigBg: '#FFFFFF' },
+      emerald: { bg: '#F4FBF8', bgRgb: [0.957, 0.984, 0.973], card: '#FFFFFF', cardBorder: '#A7F3D0', headBg: '#064E3B', headText: '#ECFDF5', headSub: '#A7F3D0', text: '#064E3B', muted: '#475569', accent: '#059669', tableHeadBg: '#065F46', tableHeadText: '#ECFDF5', rowAlt: '#ECFDF5', rowMain: '#FFFFFF', totalBg: '#064E3B', totalText: '#FFFFFF', totalAccent: '#6EE7B7', cardBoxBg: '#ECFDF5', cardBoxBorder: '#10B981', cardBoxText: '#064E3B', brandPillBg: '#D1FAE5', brandText: '#065F46', sigBg: '#FFFFFF' },
+      royal:   { bg: '#F5F8FF', bgRgb: [0.961, 0.973, 1], card: '#FFFFFF', cardBorder: '#BFDBFE', headBg: '#1E3A8A', headText: '#FFFFFF', headSub: '#BFDBFE', text: '#0F172A', muted: '#475569', accent: '#2563EB', tableHeadBg: '#1E40AF', tableHeadText: '#FFFFFF', rowAlt: '#EFF6FF', rowMain: '#FFFFFF', totalBg: '#1E3A8A', totalText: '#FFFFFF', totalAccent: '#7DD3FC', cardBoxBg: '#EFF6FF', cardBoxBorder: '#3B82F6', cardBoxText: '#1E3A8A', brandPillBg: '#DBEAFE', brandText: '#1E3A8A', sigBg: '#FFFFFF' }
     };
 
     function drawSymmetricalFooterBrand(ctx, W, y, thm) {
@@ -967,6 +1000,12 @@
       ctx.restore();
     }
 
+    function fitCanvasText(ctx, txt, maxW) {
+      let s = String(txt || '');
+      if (ctx.measureText(s).width <= maxW) return s;
+      while (s.length > 2 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+      return s + '…';
+    }
     function drawInvoiceCanvas(canvas, opts = {}) {
       const effTheme = opts.themeOverride || currentTheme;
       const calc = calcTotals(inv), thm = THEMES[effTheme] || THEMES.light;
@@ -1004,7 +1043,7 @@
       const measuredRows = rows.map(it => {
         const txt = it.title || 'شرح کالا وارد نشده';
         const lines = wrapLinesStrict(mCtx, txt, colDescW);
-        const rowH = Math.max(58, 28 + lines.length * 25);
+        const _dense = rows.length >= 14; const rowH = Math.max(_dense ? 46 : 58, (_dense ? 20 : 28) + lines.length * (_dense ? 22 : 25));
         return { it, lines, rowH, latin: isMostlyLatin(txt) };
       });
       const actualItemsBodyH = measuredRows.reduce((s, r) => s + r.rowH, 0);
@@ -1088,9 +1127,10 @@
         drawRoundedRect(ctx, pad, y, innerW, customerH, 20); ctx.fillStyle = thm.card; ctx.fill(); ctx.strokeStyle = thm.cardBorder; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.direction = 'rtl'; ctx.textAlign = 'right';
         ctx.fillStyle = thm.muted; ctx.font = '700 15px Vazirmatn, Tahoma'; ctx.fillText('مشخصات خریدار / گیرنده:', W - pad - 24, y + 30);
-        ctx.fillStyle = thm.text; ctx.font = '900 21px Vazirmatn, Tahoma'; ctx.fillText(inv.cName || 'مشتری گرامی', W - pad - 24, y + 62);
         const cMeta = [inv.cPhone ? `تماس: ${toFaDigits(inv.cPhone)}` : '', inv.cPostal ? `کد پستی: ${toFaDigits(inv.cPostal)}` : ''].filter(Boolean).join('   •   ');
-        if (cMeta) { ctx.textAlign = 'left'; ctx.fillStyle = thm.muted; ctx.font = '700 16.5px Vazirmatn, Tahoma'; ctx.fillText(cMeta, pad + 24, y + 60); }
+        let cMetaW = 0;
+        if (cMeta) { ctx.textAlign = 'left'; ctx.fillStyle = thm.muted; ctx.font = '700 16px Vazirmatn, Tahoma'; const safeMeta = fitCanvasText(ctx, cMeta, innerW * 0.54); cMetaW = ctx.measureText(safeMeta).width + 26; ctx.fillText(safeMeta, pad + 24, y + 60); }
+        ctx.textAlign = 'right'; ctx.fillStyle = thm.text; ctx.font = '900 21px Vazirmatn, Tahoma'; ctx.fillText(fitCanvasText(ctx, inv.cName || 'مشتری گرامی', Math.max(180, innerW - 48 - cMetaW)), W - pad - 24, y + 62);
         if (cAddrLines.length) { ctx.textAlign = 'right'; ctx.fillStyle = thm.muted; ctx.font = '600 16px Vazirmatn, Tahoma'; cAddrLines.forEach((ln, i) => ctx.fillText(ln, W - pad - 24, y + 92 + i * 26)); }
         y += customerH + 20;
       }
@@ -1235,11 +1275,11 @@
           drawRoundedRect(ctx, cx, y, cardW, bottomRowH, 22); ctx.fillStyle = thm.cardBoxBg; ctx.fill(); ctx.strokeStyle = thm.cardBoxBorder; ctx.lineWidth = 2; ctx.stroke();
           ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = '#D97706'; ctx.font = '800 18px Vazirmatn, Tahoma'; ctx.fillText(`واریز به ${detectBank(seller.card) || 'کارت بانکی'}`, cx + cardW - 24, y + 36);
           ctx.direction = 'ltr'; ctx.textAlign = 'center'; ctx.fillStyle = thm.cardBoxText; ctx.font = '900 28px Tahoma, monospace'; ctx.fillText(formatCardSpaced(seller.card), cx + cardW / 2, y + 84);
-          ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = thm.muted; ctx.font = '700 17px Vazirmatn, Tahoma'; ctx.fillText(`به نام: ${seller.cardHolder || seller.name || '---'}`, cx + cardW - 24, y + 126);
+          ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = thm.muted; ctx.font = '700 17px Vazirmatn, Tahoma'; ctx.fillText(fitCanvasText(ctx, `به نام: ${seller.cardHolder || seller.name || '---'}`, cardW - 48), cx + cardW - 24, y + 126);
         }
         if (hasSig) {
           const sx = pad;
-          drawRoundedRect(ctx, sx, y, sigW, bottomRowH, 22); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = thm.cardBorder; ctx.lineWidth = 1.5; ctx.stroke();
+          drawRoundedRect(ctx, sx, y, sigW, bottomRowH, 22); ctx.fillStyle = thm.sigBg || '#FFFFFF'; ctx.fill(); ctx.strokeStyle = thm.cardBorder; ctx.lineWidth = 1.5; ctx.stroke();
           ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.fillStyle = '#64748B'; ctx.font = '700 14px Vazirmatn, Tahoma'; ctx.fillText('مهر و امضای فروشنده', sx + sigW / 2, y + 26);
           const sr = Math.min((sigW - 40) / sigImgObj.width, (bottomRowH - 46) / sigImgObj.height);
           ctx.drawImage(sigImgObj, sx + (sigW - sigImgObj.width * sr) / 2, y + 34 + (bottomRowH - 46 - sigImgObj.height * sr) / 2, sigImgObj.width * sr, sigImgObj.height * sr);
@@ -1274,9 +1314,19 @@
       const rAddrLns = wrapLinesStrict(mCtx, 'آدرس: ' + (inv.cAddr || '---'), innerW - 48);
       const receiverH = 152 + rAddrLns.length * 30 + 18;
 
-      const shownItems = showItems ? validItems.slice(0, 10) : [];
-      const itemsH = shownItems.length > 0 ? (58 + shownItems.length * 36 + 16) : 0;
-      const H = 42 + 114 + 20 + 66 + 20 + senderH + 20 + receiverH + 22 + (itemsH ? itemsH + 22 : 0) + 74;
+      const showCodBox = (inv.payStatus === 'unpaid' || inv.payStatus === 'partial') && calc.payable > 0;
+      const codH = showCodBox ? 64 : 0;
+
+      // Smart 1-column (1..6 items) or 2-column (7..24 items) layout so items never overflow!
+      const useTwoCols = showItems && validItems.length >= 7;
+      const maxShow = useTwoCols ? 24 : 6;
+      const hasOverflow = showItems && validItems.length > maxShow;
+      const shownItems = showItems ? validItems.slice(0, hasOverflow ? maxShow - 1 : maxShow) : [];
+      const itemRowsCount = shownItems.length > 0 ? (useTwoCols ? Math.ceil((shownItems.length + (hasOverflow ? 1 : 0)) / 2) : shownItems.length) : 0;
+      const rowStep = useTwoCols ? 32 : 36;
+      const itemsH = itemRowsCount > 0 ? (58 + itemRowsCount * rowStep + 18) : 0;
+
+      const H = 42 + 114 + 20 + 66 + 20 + (codH ? codH + 20 : 0) + senderH + 20 + receiverH + 22 + (itemsH ? itemsH + 22 : 0) + 74;
 
       canvas.width = W; canvas.height = H;
       const ctx = canvas.getContext('2d');
@@ -1296,7 +1346,7 @@
       }
       ctx.direction = 'rtl'; ctx.textAlign = 'right';
       ctx.fillStyle = '#FBBF24'; ctx.font = '800 17px Vazirmatn, Tahoma'; ctx.fillText('برچسب ارسال بسته و رسید تحویل', titleRight, y + 40);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 28px Vazirmatn, Tahoma'; ctx.fillText((seller.name || 'نام فروشگاه').slice(0, 32), titleRight, y + 80);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 28px Vazirmatn, Tahoma'; ctx.fillText(fitCanvasText(ctx, seller.name || 'نام فروشگاه', titleRight - pad - 220), titleRight, y + 80);
       ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 20px Vazirmatn, Tahoma'; ctx.fillText(`سفارش #${toFaDigits(inv.docNum || '---')}`, pad + 26, y + 50);
       ctx.fillStyle = '#94A3B8'; ctx.font = '600 16px Vazirmatn, Tahoma'; ctx.fillText(toFaDigits(inv.docDate || ''), pad + 26, y + 82);
       y += 134;
@@ -1304,25 +1354,30 @@
       const shipMethodName = inv.shipMethod === 'none' ? 'ارسال با پیک / پست' : (inv.shipMethod === 'custom' ? (inv.shipCustomName || 'ارسال سفارشی') : SHIP_LABELS[inv.shipMethod]);
       const freightBadge = inv.shipMethod === 'none' ? 'تحویل حضوری' : (inv.shipPayType === 'cod' ? 'پس‌کرایه (بر عهده گیرنده)' : (inv.shipPayType === 'free' ? 'ارسال رایگان' : 'کرایه پرداخت‌شده'));
       drawRoundedRect(ctx, pad, y, innerW, 66, 16); ctx.fillStyle = '#FEF3C7'; ctx.fill(); ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.textAlign = 'right'; ctx.fillStyle = '#78350F'; ctx.font = '900 20px Vazirmatn, Tahoma'; ctx.fillText(`🚚 روش ارسال: ${shipMethodName}`, W - pad - 22, y + 41);
-      ctx.textAlign = 'left'; ctx.fillStyle = inv.shipPayType === 'cod' ? '#DC2626' : '#059669'; ctx.font = '900 19px Vazirmatn, Tahoma'; ctx.fillText(freightBadge, pad + 22, y + 41);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#78350F'; ctx.font = '900 19.5px Vazirmatn, Tahoma'; ctx.fillText(fitCanvasText(ctx, `🚚 روش ارسال: ${shipMethodName}`, innerW * 0.58), W - pad - 22, y + 41);
+      ctx.textAlign = 'left'; ctx.fillStyle = inv.shipPayType === 'cod' ? '#DC2626' : '#059669'; ctx.font = '900 18.5px Vazirmatn, Tahoma'; ctx.fillText(freightBadge, pad + 22, y + 41);
       y += 86;
 
-      // SENDER
+      if (showCodBox) {
+        drawRoundedRect(ctx, pad, y, innerW, codH, 16); ctx.fillStyle = '#FFF1F2'; ctx.fill(); ctx.strokeStyle = '#E11D48'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.textAlign = 'right'; ctx.fillStyle = '#9F1239'; ctx.font = '900 18.5px Vazirmatn, Tahoma'; ctx.fillText('💵 مبلغ قابل دریافت در محل (مانده فاکتور):', W - pad - 22, y + 40);
+        ctx.textAlign = 'left'; ctx.fillStyle = '#BE123C'; ctx.font = '900 22px Vazirmatn, Tahoma'; ctx.fillText(`${fmtTomanRaw(calc.payable)} تومان`, pad + 22, y + 40);
+        y += codH + 20;
+      }
+
       drawRoundedRect(ctx, pad, y, innerW, senderH, 18); ctx.fillStyle = '#F8FAFC'; ctx.fill(); ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.6; ctx.stroke();
       ctx.textAlign = 'right'; ctx.fillStyle = '#475569'; ctx.font = '800 16px Vazirmatn, Tahoma'; ctx.fillText('فرستنده:', W - pad - 22, y + 32);
-      ctx.fillStyle = '#0F172A'; ctx.font = '900 21px Vazirmatn, Tahoma'; ctx.fillText(seller.name || '---', W - pad - 22, y + 66);
+      ctx.fillStyle = '#0F172A'; ctx.font = '900 21px Vazirmatn, Tahoma'; ctx.fillText(fitCanvasText(ctx, seller.name || '---', innerW * 0.56), W - pad - 22, y + 66);
       if (seller.phone) { ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '900 20px Vazirmatn, Tahoma'; ctx.fillText(`📞 ${toFaDigits(seller.phone)}`, pad + 22, y + 66); }
       if (sAddrLns[0]) { ctx.textAlign = 'right'; ctx.fillStyle = '#334155'; ctx.font = '600 17px Vazirmatn, Tahoma'; sAddrLns.forEach((ln, i) => ctx.fillText(ln, W - pad - 22, y + 98 + i * 26)); }
       y += senderH + 20;
 
-      // RECEIVER (EXTRA BOLD & FULL MULTI-LINE ADDRESS!)
       drawRoundedRect(ctx, pad, y, innerW, receiverH, 22); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3; ctx.stroke();
       drawRoundedRect(ctx, pad + 14, y + 14, 150, 34, 10); ctx.fillStyle = '#0F172A'; ctx.fill();
       ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 17px Vazirmatn, Tahoma'; ctx.fillText('گیرنده مرسوله', pad + 89, y + 37);
       if (isFragile) { drawRoundedRect(ctx, pad + 180, y + 14, 210, 34, 10); ctx.fillStyle = '#DC2626'; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 16px Vazirmatn, Tahoma'; ctx.fillText('⚠️ شکستنی — با احتیاط', pad + 285, y + 37); }
 
-      ctx.textAlign = 'right'; ctx.fillStyle = '#0F172A'; ctx.font = '900 28px Vazirmatn, Tahoma'; ctx.fillText(inv.cName || 'نام گیرنده وارد نشده', W - pad - 24, y + 84);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#0F172A'; ctx.font = '900 28px Vazirmatn, Tahoma'; ctx.fillText(fitCanvasText(ctx, inv.cName || 'نام گیرنده وارد نشده', innerW - 220), W - pad - 24, y + 84);
       ctx.fillStyle = '#0F172A'; ctx.font = '800 22px Vazirmatn, Tahoma'; ctx.fillText(`📞 موبایل: ${toFaDigits(inv.cPhone || '---')}`, W - pad - 24, y + 124);
       if (inv.cPostal) { ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '900 20px Vazirmatn, Tahoma'; ctx.fillText(`کد پستی: ${toFaDigits(inv.cPostal)}`, pad + 24, y + 124); }
       ctx.textAlign = 'right'; ctx.fillStyle = '#1E293B'; ctx.font = '700 19px Vazirmatn, Tahoma';
@@ -1331,9 +1386,28 @@
 
       if (itemsH > 0) {
         drawRoundedRect(ctx, pad, y, innerW, itemsH, 18); ctx.fillStyle = '#F8FAFC'; ctx.fill(); ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.textAlign = 'right'; ctx.fillStyle = '#0F172A'; ctx.font = '800 16px Vazirmatn, Tahoma'; ctx.fillText('محتویات بسته:', W - pad - 22, y + 32);
-        let iy = y + 66;
-        shownItems.forEach((it, idx) => { ctx.fillStyle = '#334155'; ctx.font = '700 16px Vazirmatn, Tahoma'; ctx.fillText(`${toFaDigits(idx + 1)}. ${it.title.slice(0, 58)}  —  ${toFaDigits(it.qty)} ${it.unit}`, W - pad - 22, iy); iy += 36; });
+        ctx.textAlign = 'right'; ctx.fillStyle = '#0F172A'; ctx.font = '800 16px Vazirmatn, Tahoma'; ctx.fillText(`محتویات بسته (${toFaDigits(validItems.length)} قلم):`, W - pad - 22, y + 32);
+        if (useTwoCols) {
+          const halfW = (innerW - 60) / 2;
+          const entries = shownItems.map((it, idx) => `${toFaDigits(idx + 1)}. ${it.title} — ${toFaDigits(it.qty)} ${it.unit || 'عدد'}`);
+          if (hasOverflow) entries.push(`+ ${toFaDigits(validItems.length - shownItems.length)} قلم دیگر (طبق فاکتور)`);
+          entries.forEach((lineTxt, idx) => {
+            const col = idx < itemRowsCount ? 0 : 1;
+            const row = col === 0 ? idx : (idx - itemRowsCount);
+            const rx = col === 0 ? (W - pad - 22) : (W - pad - 22 - halfW - 18);
+            const ry = y + 64 + row * rowStep;
+            ctx.fillStyle = (hasOverflow && idx === entries.length - 1) ? '#059669' : '#334155';
+            ctx.font = '700 15px Vazirmatn, Tahoma';
+            ctx.fillText(fitCanvasText(ctx, lineTxt, halfW), rx, ry);
+          });
+        } else {
+          let iy = y + 66;
+          shownItems.forEach((it, idx) => {
+            ctx.fillStyle = '#334155'; ctx.font = '700 16px Vazirmatn, Tahoma';
+            ctx.fillText(fitCanvasText(ctx, `${toFaDigits(idx + 1)}. ${it.title}  —  ${toFaDigits(it.qty)} ${it.unit || 'عدد'}`, innerW - 44), W - pad - 22, iy);
+            iy += rowStep;
+          });
+        }
       }
       drawSymmetricalFooterBrand(ctx, W, H - 64, THEMES.light);
     }
@@ -1349,11 +1423,18 @@
     }
 
     // ==================== EXPORTS: PNG, OFFLINE PDF, PRINT, TEXT ====================
-    function downloadCurrentPng() {
+    async function ensureFactorFonts() {
+      try { if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]); } catch (e) {}
+    }
+
+    async function downloadCurrentPng() {
+      await ensureFactorFonts();
+      renderLivePreview();
       const c = document.getElementById('previewCanvas'), prefix = currentMode === 'label' ? 'hesabtick-label' : 'hesabtick-factor';
       const a = document.createElement('a'); a.download = `${prefix}-${inv.docNum || 'doc'}.png`; a.href = c.toDataURL('image/png', 1.0); a.click();
       showToast(currentMode === 'label' ? 'برچسب ارسال (PNG) دانلود شد 📦' : 'تصویر فاکتور (PNG) دانلود شد 📸');
     }
+
     function buildPrintCanvases(forceWhitePaper) {
       if (currentMode === 'label') {
         const lc = document.createElement('canvas');
@@ -1362,7 +1443,7 @@
       }
       const themeUse = forceWhitePaper ? 'light' : currentTheme;
       const calc = calcTotals(inv), allRows = calc.computedItems;
-      const ROWS_PER_PAGE = 11;
+      const ROWS_PER_PAGE = allRows.length > 22 ? 15 : 12;
       if (allRows.length <= ROWS_PER_PAGE) {
         const sc = document.createElement('canvas');
         drawInvoiceCanvas(sc, { themeOverride: themeUse });
@@ -1385,10 +1466,15 @@
       return pages;
     }
 
-    function downloadCurrentPdf() {
-      const wasDark = (currentMode === 'invoice' && currentTheme !== 'light');
-      const canvases = buildPrintCanvases(true);
-      const pageW = currentMode === 'label' ? 419.53 : 595.28, pageH = currentMode === 'label' ? 595.28 : 841.89, margin = 18;
+    async function downloadCurrentPdf() {
+      await ensureFactorFonts();
+      const thm = THEMES[currentTheme] || THEMES.light;
+      const canvases = buildPrintCanvases(false);
+      const baseW = currentMode === 'label' ? 419.53 : 595.28;
+      const maxA4H = currentMode === 'label' ? 595.28 : 841.89;
+      const margin = currentMode === 'label' ? 10 : 12;
+      const bgRgb = currentMode === 'label' ? [1, 1, 1] : (thm.bgRgb || [1, 1, 1]);
+
       const enc = new TextEncoder(), chunks = [], offsets = [0]; let offset = 0;
       const pushStr = s => { const b = enc.encode(s); chunks.push(b); offset += b.length; };
       const pushBin = b => { chunks.push(b); offset += b.length; };
@@ -1399,17 +1485,26 @@
       offsets[3] = offset; pushStr('3 0 obj\n<< /Producer (HesabTick.ir) /Creator (https://hesabtick.ir/factor/) >>\nendobj\n');
 
       canvases.forEach((c, idx) => {
-        const b64 = c.toDataURL('image/jpeg', 0.94).split(',')[1], binStr = atob(b64), imgBytes = new Uint8Array(binStr.length);
+        const b64 = c.toDataURL('image/jpeg', 0.92).split(',')[1], binStr = atob(b64), imgBytes = new Uint8Array(binStr.length);
         for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
         const cw = c.width, ch = c.height;
-        const r = Math.min((pageW - margin * 2) / cw, (pageH - margin * 2) / ch);
+        const pageW = baseW;
+        let pageH = maxA4H;
+        let r = Math.min((pageW - margin * 2) / cw, (pageH - margin * 2) / ch);
+        if (canvases.length === 1) {
+          r = (pageW - margin * 2) / cw;
+          const naturalH = ch * r + margin * 2;
+          pageH = Math.min(maxA4H * 1.45, Math.max(260, naturalH));
+          if (naturalH > pageH) r = (pageH - margin * 2) / ch;
+        }
         const dw = (cw * r).toFixed(2), dh = (ch * r).toFixed(2);
-        const dx = ((pageW - dw) / 2).toFixed(2), dy = (pageH - margin - dh).toFixed(2);
+        const dx = ((pageW - Number(dw)) / 2).toFixed(2), dy = ((pageH - Number(dh)) / 2).toFixed(2);
         const pId = firstPageObj + idx * 3, imId = pId + 1, ctId = pId + 2;
         offsets[pId] = offset; pushStr(`${pId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 ${imId} 0 R >> >> /Contents ${ctId} 0 R >>\nendobj\n`);
         offsets[imId] = offset; pushStr(`${imId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cw} /Height ${ch} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
         pushBin(imgBytes); pushStr('\nendstream\nendobj\n');
-        const stream = `q\n${dw} 0 0 ${dh} ${dx} ${dy} cm\n/Im0 Do\nQ\n`;
+        const bgCmd = `${bgRgb[0].toFixed(3)} ${bgRgb[1].toFixed(3)} ${bgRgb[2].toFixed(3)} rg\n0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)} re f\n`;
+        const stream = `q\n${bgCmd}${dw} 0 0 ${dh} ${dx} ${dy} cm\n/Im0 Do\nQ\n`;
         offsets[ctId] = offset; pushStr(`${ctId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`);
       });
 
@@ -1417,13 +1512,16 @@
       pushStr(`xref\n0 ${objCount}\n0000000000 65535 f \n`);
       for (let id = 1; id < objCount; id++) pushStr(String(offsets[id]).padStart(10, '0') + ' 00000 n \n');
       pushStr(`trailer\n<< /Size ${objCount} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type: 'application/pdf' })); a.download = `${currentMode === 'label' ? 'hesabtick-label' : 'hesabtick-factor'}-${inv.docNum || 'doc'}.pdf`; a.click();
-      showToast(wasDark ? 'PDF چاپی با پس‌زمینه سفید (صرفه‌جویی در جوهر) دانلود شد 📄' : (canvases.length > 1 ? `فایل PDF (${toFaDigits(canvases.length)} صفحه) دانلود شد 📄` : 'فایل PDF آماده چاپ دانلود شد 📄'));
+      const blobUrl = URL.createObjectURL(new Blob(chunks, { type: 'application/pdf' }));
+      const a = document.createElement('a'); a.href = blobUrl; a.download = `${currentMode === 'label' ? 'hesabtick-label' : 'hesabtick-factor'}-${inv.docNum || 'doc'}.pdf`; a.click();
+      setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 15000);
+      showToast(canvases.length > 1 ? `فایل PDF (${toFaDigits(canvases.length)} صفحه با تم انتخابی) دانلود شد 📄` : 'فایل PDF دقیقاً مطابق رنگ انتخابی دانلود شد 📄');
     }
 
-    function printCurrent() {
+    async function printCurrent() {
+      await ensureFactorFonts();
       const stage = document.getElementById('printStage');
-      const canvases = buildPrintCanvases(true);
+      const canvases = buildPrintCanvases(false);
       stage.innerHTML = '';
       let loaded = 0;
       canvases.forEach((c, idx) => {
@@ -1434,6 +1532,7 @@
         stage.appendChild(img);
       });
     }
+
     function copyTextInvoice() {
       const calc = calcTotals(inv);
       let txt = `🧾 ${DOC_LABELS[inv.docType] || 'فاکتور'} شماره ${toFaDigits(inv.docNum)} — ${seller.name || 'فروشگاه'}\n📅 تاریخ: ${toFaDigits(inv.docDate)}\n`;
