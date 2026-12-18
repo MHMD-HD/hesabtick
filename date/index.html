@@ -127,8 +127,25 @@
     .font-poetry-nastaliq { font-family: 'IranNastaliq', 'Vazirmatn', serif !important; line-height: 2.25 !important; letter-spacing: 0 !important; font-weight: 400 !important; }
     .font-poetry-modern { font-family: 'Vazirmatn', Tahoma, sans-serif !important; line-height: 1.95 !important; font-weight: 700 !important; }
     .font-poetry { font-family: 'IranNastaliq', 'Vazirmatn', serif !important; line-height: 2.25 !important; }
-    .hf-invocation { font-size: clamp(20px, 4.4vw, 29px) !important; line-height: 2.05 !important; text-wrap: balance; }
-    .hf-invocation span { display: block; }
+    .hf-invocation,
+    .hf-invocation span {
+      font-family: 'IranNastaliq', 'Vazirmatn', serif !important;
+      font-weight: 400 !important;
+      font-size: clamp(23px, 4.8vw, 33px) !important;
+      line-height: 2.35 !important;
+      letter-spacing: 0 !important;
+      text-shadow: 0 2px 14px rgba(251, 191, 36, 0.22);
+      text-wrap: balance;
+    }
+    .hf-invocation span { display: block; padding-block: 1px; }
+    html.ht-ios .hf-invocation,
+    html.ht-ios .hf-invocation span {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif !important;
+      font-weight: 700 !important;
+      font-size: clamp(14.5px, 3.8vw, 17.5px) !important;
+      line-height: 2.05 !important;
+      text-shadow: none;
+    }
     .num-bidi { unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
     .glass-bar { background: rgba(5, 8, 17, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 
@@ -244,8 +261,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="switchTab('hafez', true)" class="inline-flex items-center gap-1 text-[11px] font-black text-rose-100 bg-gradient-to-l from-rose-500/30 to-amber-500/25 hover:from-rose-500/45 hover:to-amber-500/35 border border-rose-400/45 px-2.5 py-1.5 rounded-lg transition">🍉 فال حافظ یلدا</button>
-        <a href="./fal-hafez/" class="hidden md:inline-flex text-[11px] font-bold text-rose-200 bg-rose-500/15 border border-rose-400/35 px-2.5 py-1.5 rounded-lg transition">فال حافظ آنلاین و تعبیر غزل ↗</a>
+        <a href="./fal-hafez/" class="inline-flex items-center gap-1 text-[11px] font-black text-rose-100 bg-gradient-to-l from-rose-500/30 to-amber-500/25 hover:from-rose-500/45 hover:to-amber-500/35 border border-rose-400/45 px-2.5 py-1.5 rounded-lg transition">🍉 فال حافظ ↗</a>
         <a href="../" class="text-[11px] font-bold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1.5 rounded-lg transition">همه ابزارها</a>
       </div>
     </div>
@@ -560,8 +576,8 @@
             <div class="space-y-1.5">
               <div class="text-[11.5px] font-black text-amber-300">🕯️ آرام نفس بکشید، نیت کنید و دیوان را بگشایید:</div>
               <blockquote class="hf-invocation font-poetry text-amber-100 px-1">
-                <span>«ای حافظِ شیرازی، تو محرمِ هر رازی؛</span>
-                <span>تو را به شاخِ نباتت قسم می‌دهم</span>
+                <span>«ای حافظ شیرازی، تو محرم هر رازی؛</span>
+                <span>تو را به شاخ نباتت قسم می‌دهم</span>
                 <span>که هر چه صلاح و مصلحت می‌بینی برایم آشکار سازی...»</span>
               </blockquote>
             </div>
@@ -1486,6 +1502,7 @@
 
     // ==================== 3. AUTHENTIC FULL-DIVAN HAFEZ ENGINE (ALL 495 GHAZALS • 100% PURE RANDOM!) ====================
     const IS_IOS_DEVICE = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (typeof IS_IOS_DEVICE !== 'undefined' && IS_IOS_DEVICE) document.documentElement.classList.add('ht-ios');
     let activeHafezFal = null, hfFontMode = IS_IOS_DEVICE ? 'modern' : 'nastaliq', hfThemeMode = 'yalda';
     let hfFullDivanCache = null;
     let hfShowAllVerses = false;

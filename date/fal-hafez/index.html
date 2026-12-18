@@ -138,17 +138,27 @@
       font-family: 'IranNastaliq', 'Vazirmatn', serif !important;
       line-height: 2.2 !important;
     }
-    .hf-invocation {
-      font-size: clamp(20px, 4.4vw, 29px) !important;
-      line-height: 2.05 !important;
+    .hf-invocation,
+    .hf-invocation span {
+      font-family: 'IranNastaliq', 'Vazirmatn', serif !important;
+      font-weight: 400 !important;
+      font-size: clamp(24px, 5vw, 34px) !important;
+      line-height: 2.38 !important;
+      letter-spacing: 0 !important;
+      text-shadow: 0 2px 14px rgba(251, 191, 36, 0.24);
       text-wrap: balance;
     }
     .hf-invocation span {
       display: block;
+      padding-block: 1px;
     }
-    html.ht-ios .hf-invocation {
+    html.ht-ios .hf-invocation,
+    html.ht-ios .hf-invocation span {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif !important;
+      font-weight: 700 !important;
       font-size: clamp(14.5px, 3.9vw, 18px) !important;
-      line-height: 1.95 !important;
+      line-height: 2.05 !important;
+      text-shadow: none;
     }
 
     .glass-bar { background: rgba(5, 8, 17, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
@@ -281,8 +291,8 @@
         <div class="space-y-2">
           <div class="text-xs font-black text-amber-300">🕯️ لحظه‌ای آرام نفس بکشید، نیت کنید و دیوان را بگشایید:</div>
           <blockquote class="hf-invocation font-poetry text-amber-100 px-1">
-            <span>«ای حافظِ شیرازی، تو محرمِ هر رازی؛</span>
-            <span>تو را به شاخِ نباتت قسم می‌دهم</span>
+            <span>«ای حافظ شیرازی، تو محرم هر رازی؛</span>
+            <span>تو را به شاخ نباتت قسم می‌دهم</span>
             <span>که هر چه صلاح و مصلحت می‌بینی برایم آشکار سازی...»</span>
           </blockquote>
         </div>
@@ -499,6 +509,7 @@
     const HAFEZ_DATA_URL = '/assets/hafez-495.json?v=1';
     const VERDICT_EMOJI = { good: '✨', cond: '🌿', warn: '⚠️', tough: '🌧️' };
     const IS_IOS_DEVICE = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (typeof IS_IOS_DEVICE !== 'undefined' && IS_IOS_DEVICE) document.documentElement.classList.add('ht-ios');
     let activeHafezFal = null, hfFontMode = IS_IOS_DEVICE ? 'modern' : 'nastaliq', hfThemeMode = 'yalda';
     let hfShowAllVerses = false, hfIsLoading = false;
     let hafezDiwanCache = null, hafezDiwanPromise = null;
