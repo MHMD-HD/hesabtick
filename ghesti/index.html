@@ -51,6 +51,7 @@
     "@graph": [
       {
         "@type": "WebApplication",
+        "image": "https://hesabtick.ir/assets/og/ghesti.png?v=3",
         "name": "محاسبه‌گر وام بانکی، خرید اعتباری (BNPL) و مقایسه خرید نقدی و چکی حساب‌تیک",
         "url": "https://hesabtick.ir/ghesti/",
         "applicationCategory": "FinanceApplication",
@@ -1258,7 +1259,7 @@
       const nowPay = (payFirst && installments[0] ? installments[0].total : 0) + extraUpfrontFee;
       const futureInsts = installments.filter(x => !x.isNow), eachFuture = futureInsts.length > 0 ? futureInsts[0].total : 0;
       const grandTotal = price + totalFee, markupPct = price > 0 ? (totalFee / price) * 100 : 0, netCreditAtT0 = Math.max(0, price - nowPay);
-      let effApr = 0; if (netCreditAtT0 > 0 && futureInsts.length > 0 && totalFee > 0) const _bnIrr = solveMonthlyIRR([netCreditAtT0, ...futureInsts.map(x => -x.total)]); effApr = _bnIrr === null ? NaN : _bnIrr * 1200;
+      let effApr = 0; if (netCreditAtT0 > 0 && futureInsts.length > 0 && totalFee > 0) { const _bnIrr = solveMonthlyIRR([netCreditAtT0, ...futureInsts.map(x => -x.total)]); effApr = _bnIrr === null ? NaN : _bnIrr * 1200; }
 
       document.getElementById('bnNowPay').innerHTML = `${fmtTomanHtml(nowPay)} تومان`;
       document.getElementById('bnEachFuturePay').innerHTML = futureInsts.length > 0 ? `${fmtTomanHtml(eachFuture)} تومان` : '۰ تومان';
