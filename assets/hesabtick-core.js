@@ -416,9 +416,10 @@
     if (metaTheme && THEME_META[eff]) {
       metaTheme.setAttribute('content', THEME_META[eff].chromeColor);
     }
+    root.style.colorScheme = eff === 'light' ? 'light only' : 'dark';
     var metaCs = document.querySelector('meta[name="color-scheme"]');
     if (metaCs) {
-      metaCs.setAttribute('content', eff === 'light' ? 'only light' : 'only dark');
+      metaCs.setAttribute('content', eff === 'light' ? 'only light' : 'dark');
     }
 
     // Tell Service Worker the active theme so the NEXT page arrives pre-themed from byte 0 (ZERO flash!)

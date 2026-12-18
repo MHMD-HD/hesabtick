@@ -51,6 +51,24 @@ html {
   background-color: #050811;
 }
 
+/* Native Dark Mode Declaration for Samsung Internet & Chromium Force-Dark Opt-Out */
+@media (prefers-color-scheme: dark) {
+  :root,
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+    background-color: #0B1324;
+  }
+  html[data-theme="light"] {
+    color-scheme: light only;
+  }
+}
+html,
+body,
+.bento-card,
+[class*="bg-gradient-"] {
+  forced-color-adjust: none;
+}
+
 /* Instant Zero-Flash Guard for OS-Light Devices before JS/SW runs */
 @media (prefers-color-scheme: light) {
   html:not([data-theme]) {
@@ -260,7 +278,7 @@ body {
    THEME 1: DARK VIVID (شب کهکشانی — ANDROID & DESKTOP CLARITY BOOST)
    ========================================================================== */
 html[data-theme="dark"] {
-  color-scheme: only dark;
+  color-scheme: dark;
   background-color: #0B1324 !important;
 }
 
@@ -289,7 +307,7 @@ html[data-theme="dark"] [class~="text-slate-400"]:not(:hover) {
    THEME 2: PORCELAIN SILK LIGHT (سفید ابریشمی — SMART INVERTED CONTRAST!)
    ========================================================================== */
 html[data-theme="light"] {
-  color-scheme: only light;
+  color-scheme: light only;
   background-color: #F4F7FC !important;
 }
 
@@ -725,7 +743,7 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #94A3B8; }
    and button shines like genuine Apple VisionOS frosted transparent crystal.
    ========================================================================== */
 html[data-theme="glass"] {
-  color-scheme: only dark;
+  color-scheme: dark;
   background-color: #070B18 !important;
 }
 
