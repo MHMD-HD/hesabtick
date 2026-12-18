@@ -967,3 +967,16 @@ img,video{max-width:100%;height:auto}
 .xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .xl\:w-auto{width:auto}
 }
+.text-\[14\.5px\]{font-size:14.5px}
+.text-\[13\.5px\]{font-size:13.5px}
+.bg-black\/45{background-color:rgb(0 0 0 / 0.45)}
+.bg-black\/25{background-color:rgb(0 0 0 / 0.25)}
+.bg-rose-500\/25{background-color:rgb(244 63 94 / 0.25)}
+.border-rose-400\/50{border-color:rgb(251 113 133 / 0.5)}
+.pb-3\.5{padding-bottom:0.875rem}
+.ml-0\.5{margin-left:0.125rem}
+
+@media (min-width:640px){
+.sm\:text-\[14\.5px\]{font-size:14.5px}
+.sm\:text-\[13\.5px\]{font-size:13.5px}
+}

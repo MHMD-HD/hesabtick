@@ -1,5 +1,5 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v7.2)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v8.0)
  * Features:
  *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
  *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
@@ -343,7 +343,7 @@
       label: 'تیره',
       title: 'شب کهکشانی',
       sub: 'تیره عمیق و خوانا',
-      chromeColor: '#050811',
+      chromeColor: '#0B1324',
       svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.24"/></svg>'
     },
     light: {
@@ -407,7 +407,7 @@
     }
     var metaCs = document.querySelector('meta[name="color-scheme"]');
     if (metaCs) {
-      metaCs.setAttribute('content', eff === 'light' ? 'light' : 'dark');
+      metaCs.setAttribute('content', eff === 'light' ? 'only light' : 'only dark');
     }
 
     // Tell Service Worker the active theme so the NEXT page arrives pre-themed from byte 0 (ZERO flash!)
