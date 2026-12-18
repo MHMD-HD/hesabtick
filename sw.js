@@ -1,4 +1,4 @@
-/* HesabTick Instant-Update Service Worker — v18.0
+/* HesabTick Instant-Update Service Worker — v20.0
  * Features:
  * 1) Preserves genuine HTTP 404/410 responses (never hides real 404s behind cache or 503 offline!)
  * 2) Precaches homepage, ALL 12 tool routes, shared core assets & self-hosted fonts reliably
@@ -7,7 +7,7 @@
  *    site.webmanifest revalidatable (Network-First, not immutable)
  * 4) Network-First (2.5s timeout -> cache fallback -> Persian Offline Screen only on network/5xx error)
  */
-const CACHE_NAME = 'hesabtick-static-v18';
+const CACHE_NAME = 'hesabtick-static-v20';
 const OFFLINE_ASSETS = [
   '/',
   '/gold/',
@@ -140,7 +140,7 @@ self.addEventListener('fetch', event => {
   }
 
   // Immutable media (fonts & icons — EXCLUDING .webmanifest): Cache-First WITH query-string support!
-  const isImmutable = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico)$/i.test(url.pathname);
+  const isImmutable = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico)$/i.test(url.pathname) || url.pathname === '/assets/hafez-495.json';
   if (isImmutable) {
     event.respondWith(
       caches.match(req).then(cached => {

@@ -51,6 +51,7 @@
     "@graph": [
       {
         "@type": "WebApplication",
+        "dateModified": "2026-12-18",
         "image": "https://hesabtick.ir/assets/og/dong.png?v=3",
         "name": "دُنگ‌تیک — محاسبه‌گر آنلاین دُنگ سفر حساب‌تیک",
         "url": "https://hesabtick.ir/dong/",
@@ -264,7 +265,7 @@
         <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
           <div>
             <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">🔒 گزارش فقط‌خواندنی دُنگ‌تیک</span>
-            <h2 id="gTripName" class="text-xl sm:text-2xl font-black text-white mt-2">---</h2>
+            <div id="gTripName" class="text-xl sm:text-2xl font-black text-white mt-2">---</div>
             <div id="gTripMeta" class="text-xs text-slate-300 mt-1">---</div>
           </div>
           <div class="text-right sm:text-left p-3.5 rounded-2xl bg-slate-950/85 border border-emerald-400/25">
@@ -282,6 +283,30 @@
         </div>
       </div>
 
+            <article class="dong-card rounded-3xl p-5 sm:p-7 space-y-3.5 text-xs sm:text-[13px] text-slate-300 leading-7 text-right">
+        <h2 class="text-base sm:text-lg font-black text-white">مثال عددی تقسیم دُنگ سفر برای ۴ همسفر</h2>
+        <p>فرض کنید در یک سفر چهارنفره مجموع هزینه‌ها ۸٬۰۰۰٬۰۰۰ تومان شده است (سهم مساوی هر نفر: ۲٬۰۰۰٬۰۰۰ تومان). علی ۵٬۰۰۰٬۰۰۰ تومان و سارا ۳٬۰۰۰٬۰۰۰ تومان پرداخت کرده‌اند، اما رضا و نیما پرداختی نداشته‌اند. الگوریتم تسویه کمینه، به‌جای چند واریز پراکنده، فقط ۳ انتقال دقیق پیشنهاد می‌دهد:</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-right border-collapse">
+            <thead>
+              <tr class="bg-slate-950/90 text-emerald-300 border-b border-white/10">
+                <th class="py-2 px-3 rounded-r-xl font-black">همسفر</th>
+                <th class="py-2 px-3 font-black">پرداختی</th>
+                <th class="py-2 px-3 font-black">سهم واقعی</th>
+                <th class="py-2 px-3 rounded-l-xl font-black">وضعیت تراز</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-slate-200">
+              <tr><td class="py-2 px-3 font-bold">علی</td><td class="py-2 px-3">۵٬۰۰۰٬۰۰۰</td><td class="py-2 px-3">۲٬۰۰۰٬۰۰۰</td><td class="py-2 px-3 text-emerald-300 font-bold">طلبکار ۳٬۰۰۰٬۰۰۰</td></tr>
+              <tr><td class="py-2 px-3 font-bold">سارا</td><td class="py-2 px-3">۳٬۰۰۰٬۰۰۰</td><td class="py-2 px-3">۲٬۰۰۰٬۰۰۰</td><td class="py-2 px-3 text-emerald-300 font-bold">طلبکار ۱٬۰۰۰٬۰۰۰</td></tr>
+              <tr><td class="py-2 px-3 font-bold">رضا</td><td class="py-2 px-3">۰</td><td class="py-2 px-3">۲٬۰۰۰٬۰۰۰</td><td class="py-2 px-3 text-rose-300 font-bold">بدهکار ۲٬۰۰۰٬۰۰۰ ← به علی</td></tr>
+              <tr><td class="py-2 px-3 font-bold">نیما</td><td class="py-2 px-3">۰</td><td class="py-2 px-3">۲٬۰۰۰٬۰۰۰</td><td class="py-2 px-3 text-rose-300 font-bold">بدهکار ۱م به علی + ۱م به سارا</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>پیش از کارت‌به‌کارت می‌توانید شماره کارت همسفرها را در <a href="../bank/" class="text-emerald-300 underline font-bold">ابزار بررسی شماره کارت و شبا</a> کنترل کنید.</p>
+      </article>
+
       <div class="dong-card rounded-3xl p-5 sm:p-6 space-y-3.5 text-right">
         <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
           <h2 class="text-[15px] font-black text-white">لیست ریز خریدها و هزینه‌ها</h2>
@@ -293,7 +318,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start text-right">
         <div class="lg:col-span-7 space-y-5">
           <div class="dong-card rounded-3xl p-5 space-y-3.5">
-            <h2 class="text-[15px] font-black text-white pb-2 border-b border-white/10">برنامه تسویه نهایی (کی به کی واریز کنه؟)</h2>
+            <h2 class="text-[15px] font-black text-white pb-2 border-b border-white/10">برنامه تسویه نهایی (کمترین تعداد کارت‌به‌کارت)</h2>
             <div id="gTransfersList" class="space-y-3"></div>
           </div>
           <div class="dong-card rounded-3xl p-5 space-y-3">
@@ -318,7 +343,7 @@
 
         <div class="space-y-3 max-w-2xl mx-auto">
           <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight">
-            دُنگ سفر، ویلا و دورهمی را با <span class="bg-gradient-to-l from-emerald-300 via-teal-300 to-cyan-300 bg-clip-text text-transparent">دُنگ‌تیک</span> تمیز و دقیق ببند!
+            محاسبه و تقسیم <span class="bg-gradient-to-l from-emerald-300 via-teal-300 to-cyan-300 bg-clip-text text-transparent">دُنگ سفر، ویلا و دورهمی</span> آنلاین
           </h1>
           <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
             بدون نیاز به کاغذ، اکسل یا نصب اپلیکیشن؛ خرج‌های سفر را در چند ثانیه ثبت کن و آخر سفر کارت عکس گرافیکی با نمودار رنگی، تیک تسویه و شماره کارت مستقیم بفرست تو گروه.

@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
   <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
-  <title>محاسبه قسط وام بانکی و خرید قسطی (IRR) | حساب‌تیک</title>
-  <meta name="description" content="محاسبه دقیق اقساط وام بانکی، کشف نرخ سود واقعی وام‌های اشتراک‌دار و BNPL و مقایسه خرید نقدی با قسطی و چکی با فرمول IRR و NPV در حساب‌تیک." />
+  <title>محاسبه قسط وام بانکی و سود واقعی خرید قسطی | حساب‌تیک</title>
+  <meta name="description" content="محاسبه قسط ثابت وام بانکی (فرمول PMT) و وام قرض‌الحسنه ۴٪، کشف نرخ سود واقعی خرید اقساطی (دیجی‌پی، اسنپ‌پی، ازکی‌وام) و مقایسه مالی خرید نقدی با چکی." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/ghesti/" />
   <meta name="theme-color" content="#050811" />
@@ -28,18 +28,18 @@
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
-  <meta property="og:title" content="محاسبه وام بانکی، سود واقعی خرید قسطی و مقایسه نقدی با چکی | حساب‌تیک" />
-  <meta property="og:description" content="قبل از گرفتن وام یا خرید قسطی و چکی، قسط دقیق، سود پنهان پشت هزینه اشتراک و به‌صرفه بودن خرید نقدی یا قسطی را تا تک‌تومان حساب کن." />
+  <meta property="og:title" content="محاسبه قسط وام بانکی و سود واقعی خرید قسطی | حساب‌تیک" />
+  <meta property="og:description" content="ماشین‌حساب قسط وام بانکی، قرض‌الحسنه، کشف سود پنهان خرید اعتباری (BNPL) و مقایسه خرید نقدی و چکی." />
   <meta property="og:url" content="https://hesabtick.ir/ghesti/" />
   <meta property="og:image" content="https://hesabtick.ir/assets/og/ghesti.png?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="محاسبه قسط وام بانکی و خرید قسطی (IRR) | حساب‌تیک" />
+  <meta property="og:image:alt" content="محاسبه قسط وام بانکی و سود واقعی خرید قسطی | حساب‌تیک" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="محاسبه قسط وام بانکی و خرید قسطی (IRR) | حساب‌تیک" />
-  <meta name="twitter:description" content="محاسبه دقیق اقساط وام بانکی، کشف نرخ سود واقعی وام‌های اشتراک‌دار و BNPL و مقایسه خرید نقدی با قسطی و چکی با فرمول IRR و NPV در حساب‌تیک." />
+  <meta name="twitter:title" content="محاسبه قسط وام بانکی و سود واقعی خرید قسطی | حساب‌تیک" />
+  <meta name="twitter:description" content="ماشین‌حساب قسط وام بانکی، قرض‌الحسنه، کشف سود پنهان خرید اعتباری (BNPL) و مقایسه خرید نقدی و چکی." />
   <meta name="twitter:image" content="https://hesabtick.ir/assets/og/ghesti.png?v=3" />
-  <meta name="twitter:image:alt" content="محاسبه قسط وام بانکی و خرید قسطی (IRR) | حساب‌تیک" />
+  <meta name="twitter:image:alt" content="محاسبه قسط وام بانکی و سود واقعی خرید قسطی | حساب‌تیک" />
 
   <!-- Fallback Web Font -->
 
@@ -51,6 +51,7 @@
     "@graph": [
       {
         "@type": "WebApplication",
+        "dateModified": "2026-12-18",
         "image": "https://hesabtick.ir/assets/og/ghesti.png?v=3",
         "name": "محاسبه‌گر وام بانکی، خرید اعتباری (BNPL) و مقایسه خرید نقدی و چکی حساب‌تیک",
         "url": "https://hesabtick.ir/ghesti/",
@@ -278,7 +279,7 @@
             <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
               <div class="flex items-center gap-2">
                 <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-sm">🏦</span>
-                <h2 class="text-[15px] font-black text-white">محاسبه اقساط وام بانکی (فرمول رسمی بانک مرکزی)</h2>
+                <h2 class="text-[15px] font-black text-white">محاسبه اقساط وام بانکی (روش اقساط مساوی PMT)</h2>
               </div>
               <span class="tip-wrap">
                 <button type="button" class="tip-btn" aria-label="توضیح فرمول بانکی" onclick="toggleTip(this, event)">!</button>
@@ -688,7 +689,7 @@
 
           <div id="bnAmtSection" class="hidden p-3.5 rounded-2xl bg-amber-500/[0.06] border border-amber-400/30 space-y-3">
             <div class="text-xs font-bold text-amber-200 leading-relaxed">
-              🔍 <b>درصد کارمزد را نمی‌دانی؟</b> دقیقاً عدد قسط‌هایی که سایت بهت نشون داده رو بزن تا حساب کنیم چقدر داره سود و کارمزد روت می‌کشه!
+              🔍 <b>درصد کارمزد را نمی‌دانی؟</b> مبلغ دقیق اقساطی را که فروشگاه یا پلتفرم اعلام کرده وارد کنید تا نرخ سود و کارمزد واقعی آن محاسبه شود.
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div id="bnActualFirstWrap">
@@ -804,7 +805,7 @@
           </div>
 
           <p class="text-[11px] text-slate-400 leading-relaxed">
-            💡 <b>چطور حکم می‌دهد؟</b> اگر پولت را الان نقد ندهی و در صندوق درآمد ثابت یا سرمایه‌گذاری با بازده سالانه دلخواهت نگه داری، ارزش واقعی چک‌ها و اقساط آینده به پول امروز (NPV) حساب می‌شود و دقیقاً می‌گوید نقدی بخر یا قسطی!
+            💡 <b>نتیجه را چطور بخوانیم؟</b> با وارد کردن نرخ بازده مورد انتظار خودتان، ارزش فعلی اقساط و چک‌های آینده به پول امروز (NPV) محاسبه می‌شود تا بتوانید دو گزینه نقدی و قسطی را شفاف مقایسه کنید.
           </p>
         </div>
 
@@ -839,8 +840,9 @@
 
       <!-- GUIDE 1: ONLY ON BANK TAB -->
       <article id="guide-bank" class="loan-card rounded-3xl p-5 sm:p-7 space-y-3.5 text-xs sm:text-[13px] text-slate-300 leading-7 text-right">
-        <h2 class="text-lg font-black text-white">تفاوت فرمول رسمی بانکی (PMT)، قرض‌الحسنه ۴٪ و فرمول قدیم ۲۴۰۰</h2>
-        <p>اکثر بانک‌های ایران برای تسهیلات مرابحه و فروش اقساطی از <b>فرمول استاندارد اقساط مساوی (PMT)</b> استفاده می‌کنند؛ در این روش مبلغ قسط هر ماه ثابت است اما در ماه‌های ابتدایی سهم سود بیشتر و به مرور سهم اصل وام بیشتر می‌شود. در <b>وام‌های قرض‌الحسنه ۴٪</b> (از جمله وام ازدواج، فرزندآوری و طرح‌های مهربانی/امید) کارمزد سالانه ابتدای هر سال روی مانده بدهی همان سال حساب شده و پلکانی کاهش می‌یابد.</p>
+        <h2 class="text-lg font-black text-white">تفاوت روش اقساط مساوی (PMT)، قرض‌الحسنه ۴٪ و فرمول قدیم ۲۴۰۰</h2>
+        <p>در <b>فرمول قدیم ۲۴۰۰</b>، کل سود برابر با «مبلغ وام × نرخ سود × (تعداد اقساط + ۱) تقسیم بر ۲۴۰۰» محاسبه می‌شد؛ در حالی که روش استاندارد جدید (PMT) سود هر ماه را دقیقاً روی مانده اصل بدهی محاسبه می‌کند. برای مثال در وام ۱۰۰ میلیون تومانی با نرخ ۲۳٪ و ۳۶ قسط، قسط ماهانه حدود ۳٬۸۷۱٬۰۰۰ تومان و کل سود پرداختی حدود ۳۹٬۳۵۵٬۰۰۰ تومان خواهد بود. پیش از پرداخت اقساط یا صدور چک می‌توانید از <a href="../date/#cheque" class="text-purple-300 underline font-bold">محاسبه سررسید چک</a> و <a href="../bank/" class="text-emerald-300 underline font-bold">بررسی شماره کارت و شبا</a> استفاده کنید.</p>
+        <p>اکثر بانک‌های ایران برای تسهیلات مرابحه و فروش اقساطی از <b>فرمول استاندارد اقساط مساوی (PMT)</b> استفاده می‌کنند (نرخ ۲۳٪ درج‌شده در ابزار صرفاً یک مقدار نمونه برای شروع است و باید نرخ دقیق قرارداد بانکی خود را وارد کنید)؛ در این روش مبلغ قسط هر ماه ثابت است اما در ماه‌های ابتدایی سهم سود بیشتر و به مرور سهم اصل وام بیشتر می‌شود. در <b>وام‌های قرض‌الحسنه ۴٪</b> (از جمله وام ازدواج، فرزندآوری و طرح‌های مهربانی/امید) کارمزد سالانه ابتدای هر سال روی مانده بدهی همان سال حساب شده و پلکانی کاهش می‌یابد.</p>
         <p>اگر برای دریافت وام مجبور به <b>خرید امتیاز</b> یا <b>مسدودی سپرده</b> هستید، کافی است مبلغ آن را در بخش هزینه‌های جانبی بزنید تا نرخ سود مؤثر سالانه (IRR) واقعی شما محاسبه شود.</p>
       </article>
 
