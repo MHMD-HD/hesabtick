@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حروفی چک حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>تبدیل مبلغ چک صیادی به حروف (ریال و تومان آنلاین) | حساب‌تیک</title>
   <meta name="description" content="تبدیل فوری عدد به حروف فارسی برای نوشتن دقیق مبلغ چک صیادی به ریال و تومان، پیش‌نمایش برگ چک بنفش، کنترل صفرها و کپی یک‌کلیکی؛ رایگان و محلی." />
   <meta name="robots" content="index, follow" />
@@ -356,7 +356,7 @@
       calcChequeWords();
     }
     function handleChequeMoneyInput(el) {
-      const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14);
+      const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 13);
       el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : '';
       el.dir = el.value.length > 0 ? 'ltr' : 'rtl';
       calcChequeWords();
@@ -411,6 +411,18 @@
     function copyTomanWords() { if (lastTomanWords) copyText(lastTomanWords, 'مبلغ به حروف (تومان) کپی شد 📋'); }
 
     (function init() {
+      try {
+        const ho = window.htReceive && window.htReceive();
+        if (ho && ho.payload && ho.payload.amount > 0) {
+          if (ho.payload.unit === 'rial') setChequeUnit('rial');
+          else setChequeUnit('toman');
+          const inp = document.getElementById('chAmountInput');
+          if (inp) {
+            inp.value = toFaDigits(String(Math.round(ho.payload.amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
+            showToast(ho.payload.source === 'factor' ? 'مبلغ فاکتور برای نوشتن چک منتقل شد ✓' : 'مبلغ منتقل شد ✓');
+          }
+        }
+      } catch (e) {}
       calcChequeWords();
     })();
   </script>

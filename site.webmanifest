@@ -51,7 +51,7 @@
     {
       "name": "فال حافظ و تقویم",
       "short_name": "تاریخ‌تیک",
-      "url": "/date/#hafez"
+      "url": "/date/fal-hafez/"
     },
     {
       "name": "تایم‌تیک و فارکس",
@@ -60,7 +60,7 @@
     },
     {
       "name": "عکس ۳×۴ و PDF",
-      "short_name": "مدیا‌تیک",
+      "short_name": "رسانه‌تیک",
       "url": "/media/"
     }
   ]

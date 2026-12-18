@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>بررسی شماره کارت، شبا و کد ملی آنلاین | بانک‌تیک حساب‌تیک</title>
   <meta name="description" content="تشخیص نام بانک از شماره کارت و شبا، بررسی صحت ساختاری کارت (Luhn) و شبا (ISO 7064)، ساخت کارت عکس واریز و کنترل کد ملی و شناسه ملی شرکت؛ رایگان و محلی." />
   <meta name="robots" content="index, follow" />
@@ -318,7 +318,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
               <label for="mkOwner" class="block font-bold text-slate-200 mb-1">نام و نام خانوادگی صاحب حساب <span class="text-rose-400">*</span></label>
-              <input id="mkOwner" type="text" dir="rtl" value="" placeholder="مثلاً: آرش کریمی / فروشگاه نمونه" oninput="renderVisualBankCard()" class="field-input w-full h-10 px-3 rounded-xl font-bold text-white placeholder:text-slate-600 placeholder:font-normal" />
+              <input id="mkOwner" type="text" dir="rtl" value="" placeholder="مثلاً: آرش کریمی / فروشگاه نمونه" oninput="scheduleVisualBankCard()" class="field-input w-full h-10 px-3 rounded-xl font-bold text-white placeholder:text-slate-600 placeholder:font-normal" />
             </div>
             <div>
               <label for="mkTheme" class="block font-bold text-slate-200 mb-1">تم رنگی کارت</label>
@@ -660,7 +660,7 @@
 
     // Standard ISO/IEC 7812 Luhn Check
     function isValidLuhn(digits16) {
-      if (!/^\d{16}$/.test(digits16)) return false;
+      if (!/^\d{16}$/.test(digits16) || /^0+$/.test(digits16)) return false;
       let sum = 0;
       for (let i = 0; i < 16; i++) {
         let d = Number(digits16[i]);
@@ -672,7 +672,7 @@
 
     // Standard ISO 7064 MOD 97-10 Check for Iranian IBAN (IR + 24 digits)
     function isValidIranIban(digits24) {
-      if (!/^\d{24}$/.test(digits24)) return false;
+      if (!/^\d{24}$/.test(digits24) || /^0+$/.test(digits24.slice(2))) return false;
       // Move 'IR' + check digits (first 4 chars of IRxx...) to end: BBAN + '1827' + checkDigits
       const rearranged = digits24.slice(2) + '1827' + digits24.slice(0, 2);
       let rem = 0;
@@ -865,6 +865,7 @@
 
     function drawRoundedRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
+    let _bkCardT = null; function scheduleVisualBankCard() { clearTimeout(_bkCardT); _bkCardT = setTimeout(() => requestAnimationFrame(renderVisualBankCard), 140); }
     function renderVisualBankCard() {
       const owner = document.getElementById('mkOwner').value.trim() || 'نام صاحب حساب';
       const cardDigits = toEnDigits(document.getElementById('mkCard').value).replace(/\D/g, '').slice(0, 16);
@@ -1081,8 +1082,9 @@
     };
 
     function checkNationalId() {
-      const code = toEnDigits(document.getElementById('inNid').value).replace(/\D/g, '');
+      let code = toEnDigits(document.getElementById('inNid').value).replace(/\D/g, '');
       const box = document.getElementById('nidResultBox');
+      if (code.length >= 8 && code.length <= 9) code = code.padStart(10, '0');
       if (code.length < 10) {
         box.className = 'p-4 rounded-2xl bg-slate-950/85 border border-white/10 text-xs text-slate-400 text-center';
         box.textContent = `۱۰ رقم کد ملی را وارد کنید (${toFaDigits(code.length)} از ۱۰ رقم وارد شده).`;

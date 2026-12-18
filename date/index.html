@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>تقویم شمسی ۱۴۰۵، تبدیل تاریخ، محاسبه سن و سررسید چک | حساب‌تیک</title>
   <meta name="description" content="تقویم شمسی ۱۴۰۵ با تعطیلات رسمی، تبدیل تاریخ شمسی، میلادی و قمری، محاسبه سن دقیق با شکل ماه شب تولد، اختلاف دو تاریخ و نوشتن سررسید چک به حروف؛ رایگان و محلی." />
   <meta name="robots" content="index, follow" />
@@ -978,6 +978,9 @@
     }
 
     const IRAN_HOLIDAYS_1405 = {
+      '1406-01-01': 'عید نوروز ۱۴۰۶', '1406-01-02': 'عید نوروز', '1406-01-03': 'عید نوروز', '1406-01-04': 'عید نوروز',
+      '1406-01-12': 'روز جمهوری اسلامی', '1406-01-13': 'روز طبیعت (سیزده‌بدر)',
+      '1406-03-14': 'رحلت امام خمینی (ره)', '1406-03-15': 'قیام ۱۵ خرداد', '1406-11-22': 'پیروزی انقلاب اسلامی', '1406-12-29': 'روز ملی شدن صنعت نفت',
       '1405-01-01': 'آغاز نوروز و عید فطر', '1405-01-02': 'عید نوروز', '1405-01-03': 'عید نوروز', '1405-01-04': 'عید نوروز',
       '1405-01-12': 'روز جمهوری اسلامی', '1405-01-13': 'روز طبیعت (سیزده‌بدر)', '1405-01-25': 'شهادت امام صادق (ع)',
       '1405-03-06': 'عید سعید قربان', '1405-03-14': 'رحلت امام (ره) و عید غدیر', '1405-03-15': 'قیام ۱۵ خرداد',
@@ -1156,7 +1159,7 @@
     function runConverter() {
       let jy, jm, jd, gy, gm, gd;
       if (convDir === 'j2g') { jy = parseInt(document.getElementById('convJYear').value, 10) || TODAY.jy; jm = parseInt(document.getElementById('convJMonth').value, 10) || 1; jd = Math.min(jalMonthLen(jy, jm), parseInt(document.getElementById('convJDay').value, 10) || 1); const g = jalToGreg(jy, jm, jd); gy = g.gy; gm = g.gm; gd = g.gd; }
-      else { gy = parseInt(document.getElementById('convGYear').value, 10) || TODAY.gy; gm = parseInt(document.getElementById('convGMonth').value, 10) || 1; gd = parseInt(document.getElementById('convGDay').value, 10) || 1; const j = gregToJal(gy, gm, gd); jy = j.jy; jm = j.jm; jd = j.jd; }
+      else { const rawGy = toEnDigits(document.getElementById('convGYear').value).replace(/\D/g, ''); if (rawGy.length > 0 && rawGy.length < 4) return; gy = parseInt(rawGy, 10) || TODAY.gy; gm = Math.max(1, Math.min(12, parseInt(document.getElementById('convGMonth').value, 10) || 1)); const maxGd = new Date(Date.UTC(gy, gm, 0)).getUTCDate(); gd = Math.max(1, Math.min(maxGd, parseInt(document.getElementById('convGDay').value, 10) || 1)); const j = gregToJal(gy, gm, gd); jy = j.jy; jm = j.jm; jd = j.jd; }
       const dt = new Date(Date.UTC(gy, gm - 1, gd, 12, 0, 0)), iso = `${gy}-${pad2(gm)}-${pad2(gd)}`;
       document.getElementById('outConvJalali').textContent = `${FA_WEEKDAYS[dt.getUTCDay()]}، ${toFaDigits(jd)} ${FA_MONTHS[jm]} ${toFaDigits(jy)}`;
       document.getElementById('outConvJalaliNum').textContent = `${jy}/${pad2(jm)}/${pad2(jd)}`;
@@ -1469,6 +1472,7 @@
     }
 
     function tickLiveAgeSeconds() {
+      if (document.hidden) return;
       if (!lastAgeState) return;
       const nowMs = Date.now(), secs = Math.max(0, Math.floor((nowMs - lastAgeState.birthTsMs) / 1000));
       document.getElementById('ageLiveSeconds').textContent = toFaDigits(secs.toLocaleString('en-US')) + ' ثانیه';
@@ -2272,7 +2276,7 @@
       const todayDt = jalToUtcDate(TODAY.jy, TODAY.jm, TODAY.jd);
       document.getElementById('countdownCardsGrid').innerHTML = [...customCountdowns, ...defaults].map(ev => {
         const dt = jalToUtcDate(ev.jy, ev.jm, ev.jd), rem = Math.round((dt - todayDt) / 86400000);
-        return `<div class="date-card rounded-3xl p-5 space-y-3"><div class="flex items-start justify-between gap-2"><div class="text-sm font-black text-white">${esc(ev.title)}</div>${!ev.sys ? `<button type="button" onclick="removeCountdown('${ev.id}')" class="text-slate-500 hover:text-rose-300 text-xs font-bold">✕</button>` : ''}</div><div class="text-center p-3.5 rounded-2xl bg-slate-950/90 border border-purple-400/25"><div class="text-2xl font-black ${rem >= 0 ? 'text-purple-300' : 'text-emerald-300'}">${rem === 0 ? 'همین امروز! 🎉' : (rem > 0 ? `${toFaDigits(rem)} روز مانده` : `${toFaDigits(Math.abs(rem))} روز گذشته`)}</div></div><div class="text-[11px] text-slate-400 text-center">${FA_WEEKDAYS[dt.getUTCDay()]}، ${toFaDigits(ev.jd)} ${FA_MONTHS[ev.jm]} ${toFaDigits(ev.jy)}</div></div>`;
+        return `<div class="date-card rounded-3xl p-5 space-y-3"><div class="flex items-start justify-between gap-2"><div class="text-sm font-black text-white">${esc(ev.title)}</div>${!ev.sys ? `<button type="button" data-rm-cd="${esc(ev.id)}" onclick="removeCountdown(this.dataset.rmCd)" class="text-slate-500 hover:text-rose-300 text-xs font-bold">✕</button>` : ''}</div><div class="text-center p-3.5 rounded-2xl bg-slate-950/90 border border-purple-400/25"><div class="text-2xl font-black ${rem >= 0 ? 'text-purple-300' : 'text-emerald-300'}">${rem === 0 ? 'همین امروز! 🎉' : (rem > 0 ? `${toFaDigits(rem)} روز مانده` : `${toFaDigits(Math.abs(rem))} روز گذشته`)}</div></div><div class="text-[11px] text-slate-400 text-center">${FA_WEEKDAYS[dt.getUTCDay()]}، ${toFaDigits(ev.jd)} ${FA_MONTHS[ev.jm]} ${toFaDigits(ev.jy)}</div></div>`;
       }).join('');
     }
 

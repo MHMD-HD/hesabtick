@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>محاسبه قسط وام بانکی و سود واقعی خرید قسطی | حساب‌تیک</title>
   <meta name="description" content="محاسبه قسط ثابت وام بانکی (فرمول PMT) و وام قرض‌الحسنه ۴٪، کشف نرخ سود واقعی خرید اقساطی (دیجی‌پی، اسنپ‌پی، ازکی‌وام) و مقایسه مالی خرید نقدی با چکی." />
   <meta name="robots" content="index, follow" />
@@ -963,9 +963,10 @@
     // ==================== CORE FINANCIAL MATH ENGINE ====================
     function calcPMT(principal, annualRatePct, months) {
       if (principal <= 0 || months <= 0) return 0;
-      if (annualRatePct <= 0) return principal / months;
-      const r = annualRatePct / 1200, pow = Math.pow(1 + r, months);
-      return (principal * r * pow) / (pow - 1);
+      const r = annualRatePct / 1200;
+      if (r < 1e-9) return principal / months;
+      const denom = -Math.expm1(-months * Math.log1p(r));
+      return denom > 0 ? (principal * r) / denom : principal / months;
     }
     function solveMonthlyIRR(cashflows) {
       if (!Array.isArray(cashflows) || cashflows.length < 2) return 0;
@@ -1002,8 +1003,8 @@
         return Number.isFinite(npv(root)) ? root : null;
       }
       let lo = 0.0, hi = 2.0;
-      while (npv(hi) < 0 && hi < 20) hi *= 2;
-      if (npv(hi) < 0) return hi;
+      while (npv(hi) < 0 && hi < 1e4) hi *= 2;
+      if (npv(hi) < 0) return null;
       for (let i = 0; i < 90; i++) {
         const mid = (lo + hi) / 2;
         if (npv(mid) < 0) lo = mid; else hi = mid;
@@ -1170,12 +1171,16 @@
 
       document.getElementById('pSubPctHint').textContent = subFee > 0 ? `معادل ${fmtPctRaw((subFee / P) * 100, 1)} از مبلغ کل وام` : '';
       const monthly = customMonthly > 0 ? customMonthly : calcPMT(P, R, n), totalInst = monthly * n;
+      const subModeEl = document.getElementById('pSubMode');
+      const isDeducted = subModeEl && subModeEl.value === 'deduct';
       const bankInterest = Math.max(0, totalInst - P), totalUpfrontLeak = subFee + extraFee + markup;
-      const netPower = Math.max(0, P - totalUpfrontLeak), totalRealCost = bankInterest + totalUpfrontLeak;
+      const netPower = Math.max(0, isDeducted ? (P - subFee - extraFee - markup) : (P - extraFee - markup));
+      const cashAtT0 = Math.max(0, P - totalUpfrontLeak);
+      const totalRealCost = bankInterest + totalUpfrontLeak;
       const costRatio = netPower > 0 ? (totalRealCost / netPower) * 100 : 0;
 
-      let realApr = 0, realEar = 0;
-      if (netPower > 0 && monthly > 0) { const cfs = [netPower]; for (let m = 1; m <= n; m++) cfs.push(-monthly); const mIrr = solveMonthlyIRR(cfs); realApr = mIrr === null ? NaN : mIrr * 1200; realEar = mIrr === null ? NaN : (Math.pow(1 + mIrr, 12) - 1) * 100; }
+      let realApr = NaN, realEar = NaN;
+      if (cashAtT0 > 0 && monthly > 0) { const cfs = [cashAtT0]; for (let m = 1; m <= n; m++) cfs.push(-monthly); const mIrr = solveMonthlyIRR(cfs); realApr = mIrr === null ? NaN : mIrr * 1200; realEar = mIrr === null ? NaN : (Math.pow(1 + mIrr, 12) - 1) * 100; }
 
       document.getElementById('pRealAprOut').textContent = fmtPctRaw(realApr, 1); document.getElementById('pRealEarSub').textContent = `مرکب سالانه: ${fmtPctRaw(realEar, 1)}`;
       document.getElementById('pMonthlyOut').innerHTML = `${fmtTomanHtml(monthly)} تومان`; document.getElementById('pNetBuyingPower').innerHTML = `${fmtTomanHtml(netPower)} تومان`;
@@ -1261,7 +1266,7 @@
       const nowPay = (payFirst && installments[0] ? installments[0].total : 0) + extraUpfrontFee;
       const futureInsts = installments.filter(x => !x.isNow), eachFuture = futureInsts.length > 0 ? futureInsts[0].total : 0;
       const grandTotal = price + totalFee, markupPct = price > 0 ? (totalFee / price) * 100 : 0, netCreditAtT0 = Math.max(0, price - nowPay);
-      let effApr = 0; if (netCreditAtT0 > 0 && futureInsts.length > 0 && totalFee > 0) { const _bnIrr = solveMonthlyIRR([netCreditAtT0, ...futureInsts.map(x => -x.total)]); effApr = _bnIrr === null ? NaN : _bnIrr * 1200; }
+      let effApr = NaN; if (netCreditAtT0 > 0 && futureInsts.length > 0) { const _bnIrr = solveMonthlyIRR([netCreditAtT0, ...futureInsts.map(x => -x.total)]); effApr = _bnIrr === null ? NaN : _bnIrr * 1200; } else if (totalFee === 0 && futureInsts.length > 0) { effApr = 0; }
 
       document.getElementById('bnNowPay').innerHTML = `${fmtTomanHtml(nowPay)} تومان`;
       document.getElementById('bnEachFuturePay').innerHTML = futureInsts.length > 0 ? `${fmtTomanHtml(eachFuture)} تومان` : '۰ تومان';
@@ -1299,7 +1304,7 @@
       }
 
       const totalInstPrice = downPay + monthlyAmt * n, diff = totalInstPrice - cashPrice;
-      let mIrr = 0, aIrr = 0; if (financed > 0) { const cfs = [financed]; for (let m = 1; m <= n; m++) cfs.push(-monthlyAmt); const _cIrr = solveMonthlyIRR(cfs); mIrr = _cIrr === null ? NaN : _cIrr; aIrr = _cIrr === null ? NaN : _cIrr * 1200; }
+      let mIrr = 0, aIrr = 0; if (financed > 0) { const cfs = [financed]; for (let m = 1; m <= n; m++) cfs.push(-monthlyAmt); const _cIrr = solveMonthlyIRR(cfs); mIrr = _cIrr === null ? NaN : _cIrr; aIrr = _cIrr === null ? NaN : (Math.pow(1 + _cIrr, 12) - 1) * 100; }
       const rAltMonthly = altReturn / 1200; let pvOfInst = downPay; for (let m = 1; m <= n; m++) pvOfInst += monthlyAmt / Math.pow(1 + rAltMonthly, m);
       const savingsByInst = cashPrice - pvOfInst;
 

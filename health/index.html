@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>راهنمای خواندن آزمایش خون، BMI و نمودار رشد کودک | حساب‌تیک</title>
   <meta name="description" content="راهنمای آموزشی خواندن اعداد آزمایش خون (CBC، قند، چربی، فریتین، تیروئید)، محاسبه شاخص BMI و کالری، نمودار رشد نوزاد WHO و چرخه خواب؛ جایگزین پزشک نیست." />
   <meta name="robots" content="index, follow" />
@@ -1461,11 +1461,11 @@
       document.getElementById('reportDetailCards').innerHTML = ordered.map(({ m, ev }) => {
         const cm = CAT_META[m.cat];
         const barHtml = (ev.pct !== undefined) ? `
-          <div class="relative h-2.5 rounded-full bg-slate-900 overflow-hidden flex my-2">
-            <div style="width:${Math.min(35, (ev.rng[0]/m.maxScale)*100).toFixed(1)}%" class="h-full bg-sky-500/45"></div>
-            <div style="width:${Math.min(72, ((ev.rng[1]-ev.rng[0])/m.maxScale)*100).toFixed(1)}%" class="h-full bg-emerald-500/60"></div>
-            <div class="h-full flex-1 bg-rose-500/45"></div>
-            <div style="left:${ev.pct.toFixed(1)}%" class="absolute top-0 bottom-0 w-2 bg-white shadow-[0_0_10px_#fff] rounded-full"></div>
+          <div dir="ltr" class="relative h-3 rounded-full bg-slate-900 overflow-hidden flex my-2 border border-white/15">
+            <div style="width:${Math.max(0, Math.min(92, (ev.rng[0]/m.maxScale)*100)).toFixed(1)}%" class="h-full bg-sky-500/50"></div>
+            <div style="width:${Math.max(4, Math.min(96 - (ev.rng[0]/m.maxScale)*100, ((ev.rng[1]-ev.rng[0])/m.maxScale)*100)).toFixed(1)}%" class="h-full bg-emerald-500/70"></div>
+            <div class="h-full flex-1 bg-rose-500/55"></div>
+            <div style="left:calc(${Math.max(2, Math.min(97, ev.pct)).toFixed(1)}% - 5px)" class="absolute top-0 bottom-0 w-2.5 bg-white ring-2 ring-slate-950 rounded-full"></div>
           </div>` : '';
 
         return `
@@ -1548,9 +1548,15 @@
 
     function calcBodyFitness() {
       const sex = document.getElementById('fitSex').value;
-      const age = parseFloat(document.getElementById('fitAge').value);
-      const h = parseFloat(document.getElementById('fitHeight').value);
-      const w = parseFloat(document.getElementById('fitWeight').value);
+      const age = parseFloat(toEnDigits(document.getElementById('fitAge').value));
+      let h = parseFloat(toEnDigits(document.getElementById('fitHeight').value));
+      if (Number.isFinite(h) && h > 0.5 && h < 2.8) h = Math.round(h * 100);
+      const w = parseFloat(toEnDigits(document.getElementById('fitWeight').value));
+      if ((Number.isFinite(h) && (h < 50 || h > 250)) || (Number.isFinite(w) && (w < 10 || w > 350)) || age === 0) {
+        document.getElementById('fitBmiOut').textContent = 'مقدار نامعتبر';
+        document.getElementById('fitBmiCat').textContent = 'قد (۵۰ تا ۲۵۰ سانتی‌متر)، وزن (۱۰ تا ۳۵۰ کیلو) و سن معتبر وارد کنید';
+        return;
+      }
       const name = document.getElementById('fitName').value.trim();
       const act = parseFloat(document.getElementById('fitActivity').value) || 1.375;
 

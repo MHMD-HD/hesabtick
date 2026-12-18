@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>فاکتورساز آنلاین فروش و پیش‌فاکتور قابل چاپ با برچسب پستی | حساب‌تیک</title>
   <meta name="description" content="ساخت رایگان فاکتور فروش و پیش‌فاکتور قابل چاپ با لوگو، امضا، تخفیف، مالیات، خروجی PNG/PDF و برچسب پستی. توجه: این ابزار به سامانهٔ مؤدیان متصل نیست و صورتحساب الکترونیکی صادر نمی‌کند." />
   <meta name="robots" content="index, follow" />
@@ -198,6 +198,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="sendFactorAmountToWords()" class="hidden md:inline-flex items-center gap-1 text-[11px] font-bold text-purple-200 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/35 px-2.5 py-1.5 rounded-lg transition">🧾 مبلغ به حروف چک ↗</button>
         <button type="button" onclick="openHistoryModal()" class="text-[11px] font-bold text-amber-200 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 px-2.5 py-1.5 rounded-lg transition">آرشیو فاکتورها 🗂️</button>
         <a href="#seo-guide" class="hidden sm:inline-block text-[11px] font-bold text-slate-300 hover:text-amber-300 px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition">راهنما</a>
         <a href="../" class="text-[11px] font-bold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1.5 rounded-lg transition">همه ابزارها</a>
@@ -348,8 +349,8 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <div class="flex items-center justify-between mb-1"><label for="invDiscount" class="text-[11px] font-bold text-slate-200">تخفیف کل</label><select id="invDiscountType" onchange="onInvChange()" class="bg-slate-900 border border-white/15 rounded-md text-[10px] font-bold text-amber-300 px-1.5 py-0.5"><option value="amount">تومان</option><option value="percent">درصد ٪</option></select></div>
-                <input id="invDiscount" type="text" inputmode="numeric" dir="rtl" value="" placeholder="۰" oninput="handleMoneyInput(this, onInvChange)" class="field-input w-full px-3 py-2 rounded-xl text-xs font-bold text-rose-300 text-right placeholder:text-slate-500" />
+                <div class="flex items-center justify-between mb-1"><label for="invDiscount" class="text-[11px] font-bold text-slate-200">تخفیف کل</label><select id="invDiscountType" onchange="onDiscountTypeChange()" class="bg-slate-900 border border-white/15 rounded-md text-[10px] font-bold text-amber-300 px-1.5 py-0.5"><option value="amount">تومان</option><option value="percent">درصد ٪</option></select></div>
+                <input id="invDiscount" type="text" inputmode="decimal" dir="rtl" value="" placeholder="۰" oninput="handleDiscountInput(this)" class="field-input w-full px-3 py-2 rounded-xl text-xs font-bold text-rose-300 text-right placeholder:text-slate-500" />
               </div>
               <div><label for="invTaxPct" class="block text-[11px] font-bold text-slate-200 mb-1">مالیات بر ارزش افزوده</label><select id="invTaxPct" onchange="onInvChange()" class="field-input field-select w-full px-2.5 py-2 rounded-xl text-xs font-bold text-white"><option value="0" selected>بدون مالیات (۰٪)</option><option value="10">۱۰٪ (ارزش افزوده رسمی)</option><option value="9">۹٪</option></select></div>
               <div><label for="invPrepay" class="block text-[11px] font-bold text-slate-200 mb-1">بیعانه / پیش‌پرداخت (تومان)</label><input id="invPrepay" type="text" inputmode="numeric" dir="rtl" value="" placeholder="۰" oninput="handleMoneyInput(this, onInvChange)" class="field-input w-full px-3 py-2 rounded-xl text-xs font-bold text-cyan-300 text-right placeholder:text-slate-500" /></div>
@@ -733,6 +734,7 @@
       const reader = new FileReader();
       reader.onload = ev => {
         const img = new Image();
+        img.onerror = () => showToast('⚠️ این فرمت تصویر (مانند HEIC) پشتیبانی نمی‌شود؛ لطفاً JPG یا PNG انتخاب کنید');
         img.onload = () => {
           const sc = Math.min(1, 240 / Math.max(img.width, img.height)), c = document.createElement('canvas');
           c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
@@ -753,7 +755,7 @@
       const outC = document.createElement('canvas'); outC.width = c.width; outC.height = c.height;
       const octx = outC.getContext('2d'), outData = octx.createImageData(c.width, c.height);
       for (let i = 0; i < d.length; i += 4) { const lum = (d[i] + d[i+1] + d[i+2]) / 3; if (lum < 220) { outData.data[i] = 15; outData.data[i+1] = 23; outData.data[i+2] = 42; outData.data[i+3] = 255 - Math.round(lum); } else outData.data[i+3] = 0; }
-      octx.putImageData(outData, 0, 0); seller.sig = outC.toDataURL('image/png'); saveSeller(); closeModal('sigModal'); loadBrandImages(() => renderLivePreview()); syncBrandButtons(); showToast('امضای دیجیتال ذخیره شد ✍️');
+      let _ink = 0; for (let _k = 3; _k < outData.data.length; _k += 4) { if (outData.data[_k] > 40) _ink++; } if (_ink < 25) { showToast("کادر امضا خالی است؛ ابتدا امضا کنید"); return; } octx.putImageData(outData, 0, 0); seller.sig = outC.toDataURL('image/png'); saveSeller(); closeModal('sigModal'); loadBrandImages(() => renderLivePreview()); syncBrandButtons(); showToast('امضای دیجیتال ذخیره شد ✍️');
     }
     function removeSignature() { seller.sig = ''; sigImgObj = null; saveSeller(); syncBrandButtons(); renderLivePreview(); }
     (function bindSigCanvas() {
@@ -818,13 +820,35 @@
     function onShippingChange() { inv.shipMethod = document.getElementById('shipMethod').value; inv.shipPayType = document.getElementById('shipPayType').value; const has = inv.shipMethod !== 'none'; document.getElementById('shipModeWrap').classList.toggle('hidden', !has); document.getElementById('shipCostWrap').classList.toggle('hidden', !has || inv.shipPayType !== 'fixed'); document.getElementById('shipCustomWrap').classList.toggle('hidden', inv.shipMethod !== 'custom'); onInvChange(); }
     function onPayStatusChange() { inv.payStatus = document.getElementById('payStatus').value; document.getElementById('chequesWrap').classList.toggle('hidden', inv.payStatus !== 'cheque'); if (inv.payStatus === 'cheque') renderChequesUI(); renderLivePreview(); }
     function setNotePreset(key) { document.getElementById('invNote').value = NOTE_PRESETS[key]; onInvChange(); }
+    const DRAFT_KEY = 'hesabtick_factor_draft_v1';
+    let _facDraftT = null, _facPreviewT = null;
+    function scheduleDraftSave() { clearTimeout(_facDraftT); _facDraftT = setTimeout(() => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(inv)); } catch (e) {} }, 450); }
+    function scheduleLivePreview() { clearTimeout(_facPreviewT); _facPreviewT = setTimeout(() => { requestAnimationFrame(renderLivePreview); }, 160); }
+    function handleDiscountInput(el) {
+      const dtype = document.getElementById('invDiscountType').value;
+      if (dtype === 'percent') {
+        let v = toEnDigits(el.value).replace(/٫/g, '.').replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        if (parseFloat(v) > 100) v = '100';
+        el.value = v;
+        onInvChange();
+      } else {
+        handleMoneyInput(el, onInvChange);
+      }
+    }
+    function onDiscountTypeChange() { handleDiscountInput(document.getElementById('invDiscount')); }
+    function sendFactorAmountToWords() {
+      const calc = calcTotals(inv);
+      if (!calc.grandTotal || calc.grandTotal <= 0) { showToast('ابتدا مبلغ اقلام فاکتور را وارد کنید'); return; }
+      if (window.htSend) window.htSend('/bank/number-to-words/', { source: 'factor', amount: Math.round(calc.grandTotal), unit: 'toman', docNum: inv.docNum });
+    }
+
     function onInvChange() {
       inv.docType = document.getElementById('docType').value; inv.docNum = document.getElementById('docNum').value.trim(); inv.docDate = document.getElementById('docDate').value.trim();
       inv.cName = document.getElementById('cName').value.trim(); inv.cPhone = document.getElementById('cPhone').value.trim(); inv.cAddr = document.getElementById('cAddr').value.trim(); inv.cPostal = document.getElementById('cPostal').value.trim();
       inv.shipCost = parseMoney(document.getElementById('shipCost').value); inv.shipCustomName = document.getElementById('shipCustomName').value.trim();
-      inv.discountType = document.getElementById('invDiscountType').value; inv.discountVal = parseMoney(document.getElementById('invDiscount').value);
+      inv.discountType = document.getElementById('invDiscountType').value; inv.discountVal = inv.discountType === 'percent' ? Math.min(100, Math.max(0, parseFloat(toEnDigits(document.getElementById('invDiscount').value).replace(/٫/g, '.').replace(/[^0-9.]/g, '')) || 0)) : parseMoney(document.getElementById('invDiscount').value);
       inv.taxPct = parseInt(document.getElementById('invTaxPct').value, 10) || 0; inv.prepay = parseMoney(document.getElementById('invPrepay').value); inv.note = document.getElementById('invNote').value.trim();
-      renderLivePreview();
+      scheduleLivePreview(); scheduleDraftSave();
     }
 
     function hydrateFormFromState() {
@@ -845,8 +869,12 @@
     // ==================== ARCHIVE ====================
     function saveToArchive() {
       const calc = calcTotals(inv);
-      archive.unshift({ id: 'arc_' + Date.now(), savedAt: getTodayJalali(), docNum: inv.docNum, docType: inv.docType, cName: inv.cName || 'مشتری حضوری', grandTotal: calc.grandTotal, data: JSON.parse(JSON.stringify(inv)) });
-      saveArchive(); bumpSeqNum(inv.docNum); showToast(`فاکتور شماره ${toFaDigits(inv.docNum)} در آرشیو ذخیره شد 💾`);
+      const entry = { id: 'arc_' + Date.now(), savedAt: getTodayJalali(), docNum: inv.docNum, docType: inv.docType, cName: inv.cName || 'مشتری حضوری', grandTotal: calc.grandTotal, data: JSON.parse(JSON.stringify(inv)) };
+      archive.unshift(entry);
+      if (!saveArchive()) { archive.shift(); return; }
+      bumpSeqNum(inv.docNum);
+      if (archive.length >= 35) showToast(`فاکتور ذخیره شد (⚠️ آرشیو به ${toFaDigits(archive.length)} از ۴۰ رسید؛ بکاپ بگیرید)`);
+      else showToast(`فاکتور شماره ${toFaDigits(inv.docNum)} در آرشیو ذخیره شد 💾`);
     }
     function openHistoryModal() {
       const list = document.getElementById('archiveList');
@@ -1425,6 +1453,13 @@
     }
 
     (function init() {
+      try {
+        const dRaw = localStorage.getItem(DRAFT_KEY);
+        if (dRaw) {
+          const dParsed = JSON.parse(dRaw);
+          if (dParsed && Array.isArray(dParsed.items) && dParsed.items.length) inv = Object.assign(createFreshInvoice(), dParsed);
+        }
+      } catch (e) {}
       loadBrandImages(() => {
         hydrateFormFromState();
         setTheme('light');

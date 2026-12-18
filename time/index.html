@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>ساعت دقیق ایران و جهان، سشن فارکس و ساعات بورس | تایم‌تیک حساب‌تیک</title>
   <meta name="description" content="نمایش ساعت رسمی ایران و شهرهای جهان، نقشه زنده شب و روز، وضعیت سشن‌های فارکس (لندن، نیویورک، توکیو) با DST خودکار، ساعات بورس تهران، آلارم و پومودورو." />
   <meta name="robots" content="index, follow" />
@@ -713,8 +713,13 @@
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2600); }
 
+    const _tzFmtCache = new Map();
     function getTzParts(date, timeZone) {
-      const fmt = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+      let fmt = _tzFmtCache.get(timeZone);
+      if (!fmt) {
+        fmt = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+        _tzFmtCache.set(timeZone, fmt);
+      }
       const out = {}; fmt.formatToParts(date).forEach(p => { if (p.type !== 'literal') out[p.type] = p.value; });
       const wdMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
       return { year: Number(out.year), month: Number(out.month), day: Number(out.day), weekday: wdMap[out.weekday] ?? 0, hour: Number(out.hour) % 24, minute: Number(out.minute), second: Number(out.second), totalMins: (Number(out.hour) % 24) * 60 + Number(out.minute) };
@@ -1057,9 +1062,13 @@
     }
     let visualRafId = null;
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function animateVisuals() {
+    let _lastGlobeTs = 0;
+    function animateVisuals(ts) {
       visualRafId = null;
       if (document.hidden) return;
+      if (ts && (ts - _lastGlobeTs) < 50) { visualRafId = requestAnimationFrame(animateVisuals); return; }
+      _lastGlobeTs = ts || performance.now();
+      if (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { visualRafId = requestAnimationFrame(animateVisuals); return; }
       try {
         if (globeAutoSpin && !globeDragging && !prefersReducedMotion) globeRotLon = (globeRotLon + 0.14) % 360;
         const now = new Date();
@@ -1244,7 +1253,7 @@
     const ALARMS_KEY = 'hesabtick_time_alarms_v3', ORIG_TITLE = document.title;
     let sharedAudioCtx = null, alarms = [], ringingInterval = null, titleFlashInterval = null, ringingAutoStop = null, triggeredAlarmKeys = new Set();
     function loadAlarms() { try { const r = JSON.parse(localStorage.getItem(ALARMS_KEY)); if (r && Array.isArray(r.list)) { alarms = r.list; if (r.tone) document.getElementById('alarmToneSelect').value = r.tone; } } catch (e) {} }
-    function saveAlarms() { try { localStorage.setItem(ALARMS_KEY, JSON.stringify({ list: alarms, tone: document.getElementById('alarmToneSelect').value })); } catch (e) {} }
+    function saveAlarms() { try { localStorage.setItem(ALARMS_KEY, JSON.stringify({ list: alarms, tone: document.getElementById('alarmToneSelect').value })); return true; } catch (e) { showToast('⚠️ حافظه مرورگر محدود است؛ آلارم فقط تا زمان باز بودن تب فعال می‌ماند'); return false; } }
     function unlockAudio() { const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return null; if (!sharedAudioCtx) sharedAudioCtx = new Ctx(); if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {}); return sharedAudioCtx; }
     function playLoudAlarmTone() {
       try {
@@ -1286,8 +1295,8 @@
         const ah = parseInt(parts[0], 10), am = parseInt(parts[1], 10);
         if (isNaN(ah) || isNaN(am)) continue;
         const alarmMins = ah * 60 + am;
-        const diffMins = nowMins - alarmMins;
-        if (diffMins >= 0 && diffMins <= 1) {
+        const diffMins = (nowMins - alarmMins + 1440) % 1440;
+        if (diffMins >= 0 && diffMins <= 2) {
           const key = `${a.id || a.label}__${t.year}-${t.month}-${t.day}-${a.time}`;
           if (triggeredAlarmKeys.has(key)) continue;
           triggeredAlarmKeys.add(key);

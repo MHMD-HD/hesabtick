@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>ساخت QR Code ایستا و دائمی با لوگو و بارکد فروشگاهی | کدتیک حساب‌تیک</title>
   <meta name="description" content="ساخت رایگان QR کد ایستا (لینک، وای‌فای، واتساپ، اینستاگرام و کارت ویزیت) با لوگوی دلخواه و بارکد فروشگاهی EAN-13 و Code 128 با خروجی PNG و SVG." />
   <meta name="robots" content="index, follow" />
@@ -331,10 +331,10 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div><label for="vcName" class="block text-[11px] text-slate-300 mb-1">نام و نام خانوادگی <span class="text-rose-400">*</span></label><input id="vcName" type="text" dir="rtl" value="" placeholder="مثلاً: آرش کریمی" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
                 <div><label for="vcOrg" class="block text-[11px] text-slate-300 mb-1">نام کسب‌وکار / سمت</label><input id="vcOrg" type="text" dir="rtl" value="" placeholder="مثلاً: مدیر فروش حساب‌تیک" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
-                <div><label for="vcMobile" class="block text-[11px] text-slate-300 mb-1">شماره موبایل</label><input id="vcMobile" type="text" dir="ltr" value="" placeholder="09120000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-emerald-300" /></div>
-                <div><label for="vcTel" class="block text-[11px] text-slate-300 mb-1">تلفن ثابت (اختیاری)</label><input id="vcTel" type="text" dir="ltr" value="" placeholder="02188000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300" /></div>
+                <div><label for="vcMobile" class="block text-[11px] text-slate-300 mb-1">شماره موبایل</label><input id="vcMobile" type="tel" inputmode="tel" maxlength="20" dir="ltr" value="" placeholder="09120000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-emerald-300" /></div>
+                <div><label for="vcTel" class="block text-[11px] text-slate-300 mb-1">تلفن ثابت (اختیاری)</label><input id="vcTel" type="tel" inputmode="tel" maxlength="20" dir="ltr" value="" placeholder="02188000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300" /></div>
                 <div><label for="vcEmail" class="block text-[11px] text-slate-300 mb-1">ایمیل</label><input id="vcEmail" type="text" dir="ltr" value="" placeholder="info@example.ir" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
-                <div><label for="vcWeb" class="block text-[11px] text-slate-300 mb-1">وب‌سایت</label><input id="vcWeb" type="text" dir="ltr" value="" placeholder="https://hesabtick.ir" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300" /></div>
+                <div><label for="vcWeb" class="block text-[11px] text-slate-300 mb-1">وب‌سایت</label><input id="vcWeb" type="url" inputmode="url" dir="ltr" value="" placeholder="https://hesabtick.ir" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300" /></div>
               </div>
               <div><label for="vcAddr" class="block text-[11px] text-slate-300 mb-1">آدرس (اختیاری)</label><input id="vcAddr" type="text" dir="rtl" value="" placeholder="تهران، ..." oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
             </div>
@@ -360,8 +360,8 @@
                   <span class="faq-arrow">⌄</span>
                 </summary>
                 <div class="grid grid-cols-2 gap-2.5 pt-2.5">
-                  <div><label for="geoLat" class="block text-[10.5px] text-slate-400 mb-1">عرض (Lat)</label><input id="geoLat" type="text" dir="ltr" value="" placeholder="35.6892" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.-]/g,''); renderQrStudio();" class="field-input w-full h-9 px-3 rounded-xl font-bold text-emerald-300 text-center" /></div>
-                  <div><label for="geoLng" class="block text-[10.5px] text-slate-400 mb-1">طول (Lng)</label><input id="geoLng" type="text" dir="ltr" value="" placeholder="51.3890" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.-]/g,''); renderQrStudio();" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300 text-center" /></div>
+                  <div><label for="geoLat" class="block text-[10.5px] text-slate-400 mb-1">عرض (Lat)</label><input id="geoLat" type="text" inputmode="decimal" dir="ltr" value="" placeholder="35.6892" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.-]/g,''); renderQrStudio();" class="field-input w-full h-9 px-3 rounded-xl font-bold text-emerald-300 text-center" /></div>
+                  <div><label for="geoLng" class="block text-[10.5px] text-slate-400 mb-1">طول (Lng)</label><input id="geoLng" type="text" inputmode="decimal" dir="ltr" value="" placeholder="51.3890" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.-]/g,''); renderQrStudio();" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300 text-center" /></div>
                 </div>
               </details>
             </div>
@@ -378,7 +378,7 @@
                 </div>
                 <div>
                   <label for="phNum" class="block text-[11px] text-slate-300 mb-1">شماره تلفن</label>
-                  <input id="phNum" type="text" dir="ltr" value="" placeholder="09120000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-emerald-300" />
+                  <input id="phNum" type="tel" inputmode="tel" maxlength="20" dir="ltr" value="" placeholder="09120000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-emerald-300" />
                 </div>
               </div>
               <div id="smsMsgWrap" class="hidden">
@@ -390,7 +390,7 @@
             <!-- EMAIL -->
             <div id="qrForm-email" class="hidden space-y-2.5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label for="emTo" class="block text-[11px] text-slate-300 mb-1">ایمیل گیرنده</label><input id="emTo" type="text" dir="ltr" value="" placeholder="info@hesabtick.ir" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300" /></div>
+                <div><label for="emTo" class="block text-[11px] text-slate-300 mb-1">ایمیل گیرنده</label><input id="emTo" type="email" inputmode="email" dir="ltr" value="" placeholder="info@hesabtick.ir" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300" /></div>
                 <div><label for="emSubj" class="block text-[11px] text-slate-300 mb-1">موضوع ایمیل (Subject)</label><input id="emSubj" type="text" dir="rtl" value="" placeholder="استعلام قیمت / همکاری" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
               </div>
               <div><label for="emBody" class="block text-[11px] text-slate-300 mb-1">متن پیام</label><input id="emBody" type="text" dir="rtl" value="" placeholder="سلام و وقت بخیر..." oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
@@ -981,7 +981,8 @@
         const p = document.getElementById('wfPass').value;
         const enc = document.getElementById('wfEnc').value;
         const hid = document.getElementById('wfHidden').checked ? 'true' : 'false';
-        return `WIFI:T:${enc};S:${s};P:${enc === 'nopass' ? '' : p};H:${hid};;`;
+        const escWifi = v => String(v || '').replace(/([\\;,:"])/g, '\\$1');
+        return `WIFI:T:${enc};S:${escWifi(s)};P:${enc === 'nopass' ? '' : escWifi(p)};H:${hid};;`;
       }
       if (qrType === 'vcard') {
         const n = document.getElementById('vcName').value.trim() || 'حساب‌تیک';

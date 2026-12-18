@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="فال حافظ حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>فال حافظ آنلاین با تعبیر اختصاصی ۴۹۵ غزل و کارت استوری | حساب‌تیک</title>
   <meta name="description" content="یک غزل تصادفی از کل ۴۹۵ غزل دیوان حافظ با خط نستعلیق، تعبیر اختصاصی و روان برای هر غزل و دانلود کارت استوری شب یلدا با نام خودتان؛ رایگان و آفلاین." />
   <meta name="robots" content="index, follow" />
@@ -505,14 +505,14 @@
     const SEEN_KEY = 'hesabtick_hafez_seen_v2';
 
     function getSeenNums() {
-      try { const a = JSON.parse(sessionStorage.getItem(SEEN_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+      try { const a = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
     }
     function recordSeenNum(num) {
       try {
         let a = getSeenNums().filter(x => x !== num);
         a.push(num);
-        if (a.length > 35) a = a.slice(-35);
-        sessionStorage.setItem(SEEN_KEY, JSON.stringify(a));
+        if (a.length >= 494) a = [];
+        localStorage.setItem(SEEN_KEY, JSON.stringify(a));
       } catch (e) {}
     }
 
@@ -549,7 +549,7 @@
           return res.json();
         })
         .then(arr => {
-          if (!Array.isArray(arr) || arr.length < 100) throw new Error('Invalid dataset');
+          if (!Array.isArray(arr) || arr.length !== 495) throw new Error('Invalid 495 dataset');
           hafezDiwanCache = arr;
           return arr;
         })
@@ -966,6 +966,14 @@
     // Dynamic Yalda seasonal badge (auto-updates after Azar 30 so it NEVER looks stale!)
     (function initHafezPage() {
       loadHafezDiwan();
+      try {
+        const forName = (new URLSearchParams(location.search).get('for') || '').trim().slice(0, 40);
+        if (forName) {
+          document.getElementById('hfUserName').value = forName;
+          const btn = document.getElementById('hfTakeBtn');
+          if (btn) btn.textContent = `✨ ${forName} جان، نیت کن و دیوان حافظ را بگشا 🍉`;
+        }
+      } catch (e) {}
       if (IS_IOS_DEVICE) {
         const fg = document.getElementById('hfFontGroup');
         if (fg) fg.classList.add('hidden');

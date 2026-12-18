@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>ماشین‌حساب آنلاین فارسی: طلا، وام، حقوق، رهن و فال حافظ | حساب‌تیک</title>
   <meta name="description" content="۱۲ ابزار و ماشین‌حساب آنلاین و رایگان فارسی: محاسبه قیمت طلا و سکه، تبدیل رهن و اجاره، قسط وام، حقوق ۱۴۰۵، دُنگ سفر، فاکتورساز، عکس ۳×۴ و فال حافظ؛ بدون ثبت‌نام." />
   <meta name="robots" content="index, follow" />
@@ -1164,126 +1164,18 @@
 
     // ==================== ALL 12 FLAGSHIP TOOLS REGISTRY ====================
     const TOOLS = [
-      {
-        id: 'gold', cat: 'finance', tag: 'طلا و سکه',
-        title: 'محاسبه‌گر طلا و سکه',
-        desc: 'محاسبه دقیق قیمت نهایی طلای ۱۸ و ۲۴ عیار، اجرت ساخت، سود فروشنده، مالیات، آب‌شده و حباب واقعی سکه.',
-        url: './gold/', accent: 'text-amber-300', iconCls: 'bg-amber-500/15 border-amber-400/30 text-amber-300',
-        glow: 'rgba(245, 158, 11, 0.16)', ring: 'rgba(251, 191, 36, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-        keywords: 'طلا سکه اجرت حباب مثقال گرم عیار مالیات آبشده خرید فروش مظنه',
-        links: [{ label: 'محاسبه طلا', href: './gold/' }, { label: 'حباب سکه', href: './gold/#coin' }]
-      },
-      {
-        id: 'rahn', cat: 'finance', tag: 'املاک',
-        title: 'رهن، اجاره و املاک',
-        desc: 'تبدیل رهن و اجاره با جدول توافق ۵ حالته و خروجی عکس، مقایسه رهن یا اجاره، کمیسیون املاک و تمدید قرارداد.',
-        url: './rahn/', accent: 'text-emerald-300', iconCls: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300',
-        glow: 'rgba(16, 185, 129, 0.16)', ring: 'rgba(52, 211, 153, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/><path d="M9.5 21v-6a1 1 0 011-1h3a1 1 0 011 1v6"/></svg>',
-        keywords: 'رهن اجاره تبدیل املاک خانه مسکن کمیسیون مشاور املاک تمدید ودیعه مستاجر',
-        links: [{ label: 'تبدیل رهن', href: './rahn/?tab=convert' }, { label: 'کمیسیون املاک', href: './rahn/?tab=commission' }]
-      },
-      {
-        id: 'ghesti', cat: 'finance', tag: 'وام و قسط',
-        title: 'وام بانکی و خرید قسطی',
-        desc: 'محاسبه اقساط وام بانکی، تحلیل سرویس‌های خرید قسطی (دیجی‌پی، اسنپ‌پی، ازکی‌وام) و کشف نرخ سود واقعی.',
-        url: './ghesti/', accent: 'text-teal-300', iconCls: 'bg-teal-500/15 border-teal-400/30 text-teal-300',
-        glow: 'rgba(20, 184, 166, 0.16)', ring: 'rgba(45, 212, 191, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
-        keywords: 'وام قسط اقساط بانکی خرید قسطی دیجی پی اسنپ پی ازکی وام تارا سود واقعی بازپرداخت',
-        links: [{ label: 'وام بانکی', href: './ghesti/?tab=loan' }, { label: 'خرید قسطی', href: './ghesti/?tab=bnpl' }]
-      },
-      {
-        id: 'bank', cat: 'finance', tag: 'بانکی',
-        title: 'بانک‌تیک (شبا، کارت و سود)',
-        desc: 'تشخیص بانک و اعتبارسنجی شماره کارت و شبای ایران، محاسبه سود سپرده روزشمار و بلندمدت و تفکیک کارمزدها.',
-        url: './bank/', accent: 'text-blue-300', iconCls: 'bg-blue-500/15 border-blue-400/30 text-blue-300',
-        glow: 'rgba(59, 130, 246, 0.16)', ring: 'rgba(96, 165, 250, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>',
-        keywords: 'بانک شبا شماره کارت تشخیص بانک سود سپرده بانکی پایا ساتنا کارمزد کارت به کارت IBAN',
-        links: [{ label: 'کارت و شبا', href: './bank/' }, { label: 'سود سپرده', href: './bank/?tab=deposit' }]
-      },
-      {
-        id: 'dong', cat: 'business', tag: 'سفر و گروه',
-        title: 'دُنگ‌تیک (دُنگ سفر و ویلا)',
-        desc: 'تقسیم ۳ حالته تا تک‌تومان، حالت مادرخرج یا مستقیم، تیک تسویه، پین لوکیشن، کارت عکس نموداردار و لینک بیننده.',
-        url: './dong/', accent: 'text-rose-300', iconCls: 'bg-rose-500/15 border-rose-400/30 text-rose-300',
-        glow: 'rgba(244, 63, 94, 0.16)', ring: 'rgba(251, 113, 133, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-        keywords: 'دنگ دونگ سفر ویلا دورهمی تقسیم هزینه مادرخرج تسویه حساب گروهی همخانه',
-        links: [{ label: 'ثبت هزینه‌ها', href: './dong/?tab=expenses' }, { label: 'تسویه و عکس', href: './dong/?tab=settle' }]
-      },
-      {
-        id: 'factor', cat: 'business', tag: 'فروشگاه',
-        title: 'فاکتورساز آنلاین',
-        desc: 'صدور فوری فاکتور فروش و پیش‌فاکتور رسمی با لوگوی فروشگاه، تخفیف، مالیات، هزینه ارسال و خروجی عکس HD و چاپ.',
-        url: './factor/', accent: 'text-cyan-300', iconCls: 'bg-cyan-500/15 border-cyan-400/30 text-cyan-300',
-        glow: 'rgba(6, 182, 212, 0.16)', ring: 'rgba(34, 211, 238, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
-        keywords: 'فاکتور پیش فاکتور فروش آنلاین فروشگاه اینستاگرام رسید ارسال تیپاکس پست چاپ pdf png',
-        links: [{ label: 'صدور فاکتور جدید', href: './factor/' }]
-      },
-      {
-        id: 'kar', cat: 'business', tag: 'قانون کار',
-        title: 'حقوق قانون کار و عیدی',
-        desc: 'محاسبه فیش حقوقی، اضافه‌کاری، شب‌کاری، جمعه‌کاری، بیمه ۷٪ و ۲۳٪، عیدی پایان سال، سنوات و بازخرید مرخصی.',
-        url: './kar/', accent: 'text-indigo-300', iconCls: 'bg-indigo-500/15 border-indigo-400/30 text-indigo-300',
-        glow: 'rgba(99, 102, 241, 0.16)', ring: 'rgba(129, 140, 248, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M5 7l-2 7h6l-2-7z"/><path d="M19 7l-2 7h6l-2-7z"/></svg>',
-        keywords: 'حقوق قانون کار اضافه کاری شب کاری جمعه کاری عیدی سنوات مرخصی بیمه تامین اجتماعی مالیات فیش حقوقی',
-        links: [{ label: 'فیش حقوقی', href: './kar/?tab=salary' }, { label: 'عیدی و سنوات', href: './kar/?tab=eydi' }]
-      },
-      {
-        id: 'qr', cat: 'business', tag: 'QR کد',
-        title: 'کدتیک (ساخت QR کد)',
-        desc: 'ساخت QR کد اختصاصی و بدون انقضا برای لینک، وای‌فای، کارت ویزیت، لوکیشن و شماره تماس با رنگ و لوگوی دلخواه.',
-        url: './qr/', accent: 'text-fuchsia-300', iconCls: 'bg-fuchsia-500/15 border-fuchsia-400/30 text-fuchsia-300',
-        glow: 'rgba(217, 70, 239, 0.16)', ring: 'rgba(232, 121, 249, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/><path d="M14 20h2"/></svg>',
-        keywords: 'qr کد کیو آر بارکد وای فای wifi لینک سایت کارت ویزیت اینستاگرام واتساپ لوکیشن رایگان',
-        links: [{ label: 'ساخت QR کد', href: './qr/' }]
-      },
-      {
-        id: 'time', cat: 'time', tag: 'زمان و بازار',
-        title: 'تایم‌تیک (ایران، کره و فارکس)',
-        desc: 'ساعت دقیق ایران مستقل از VPN، کره زمین و نقشه شب و روز، استودیو تمام‌صفحه شرکتی ۴ حالته، فارکس DST و بورس ۱۴۰۵.',
-        url: './time/', accent: 'text-sky-300', iconCls: 'bg-sky-500/15 border-sky-400/30 text-sky-300',
-        glow: 'rgba(56, 189, 248, 0.16)', ring: 'rgba(56, 189, 248, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-        keywords: 'ساعت ایران تهران کره زمین نقشه شب و روز فارکس سشن لندن نیویورک بورس صندوق طلا تمام صفحه شرکتی آلارم پومودورو کرنومتر',
-        links: [{ label: 'ساعت فارکس', href: './time/?tab=forex' }, { label: 'بورس ۱۴۰۵', href: './time/?tab=bourse' }]
-      },
-      {
-        id: 'date', cat: 'time', tag: 'تقویم و سن',
-        title: 'تاریخ‌تیک (تقویم، سن و چک)',
-        desc: 'تقویم شمسی ۱۴۰۵، تبدیل تاریخ ۳ طرفه، محاسبه سن دقیق + فاز ماه شب تولد و کارت شناسنامه، و سررسید چک صیادی.',
-        url: './date/', accent: 'text-purple-300', iconCls: 'bg-purple-500/15 border-purple-400/30 text-purple-300',
-        glow: 'rgba(168, 85, 247, 0.16)', ring: 'rgba(192, 132, 252, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-        keywords: 'تقویم شمسی میلادی قمری تبدیل تاریخ محاسبه سن تولد ماه شب تولد اختلاف سن سالگرد ازدواج سررسید چک صیادی راس گیری',
-        links: [{ label: 'محاسبه سن', href: './date/?tab=age' }, { label: 'سررسید چک', href: './date/?tab=cheque' }]
-      },
-      {
-        id: 'health', cat: 'life', tag: 'سلامت',
-        title: 'سلامت‌تیک (BMI و کالری)',
-        desc: 'محاسبه شاخص توده بدنی (BMI)، وزن ایده‌آل، کالری روزانه (TDEE و BMR)، میزان آب مورد نیاز بدن و شاخص‌های تناسب اندام.',
-        url: './health/', accent: 'text-lime-300', iconCls: 'bg-lime-500/15 border-lime-400/30 text-lime-300',
-        glow: 'rgba(132, 204, 22, 0.16)', ring: 'rgba(163, 230, 53, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
-        keywords: 'سلامت bmi وزن ایده آل کالری رژیم لاغری چاقی آب بدن bmr tdee تناسب اندام قد وزن',
-        links: [{ label: 'محاسبه BMI', href: './health/?tab=bmi' }, { label: 'کالری روزانه', href: './health/?tab=calorie' }]
-      },
-      {
-        id: 'media', cat: 'life', tag: 'عکس و PDF',
-        title: 'رسانه‌تیک (عکس ۳×۴ و PDF)',
-        desc: 'ساخت عکس ۳×۴، سنجش، لاتاری ۶۰۰×۶۰۰ و شنگن با زوم‌اوت پس‌زمینه سفید، چاپ ۶ تایی، واترمارک کارت ملی و عکس به PDF.',
-        url: './media/', accent: 'text-violet-300', iconCls: 'bg-violet-500/15 border-violet-400/30 text-violet-300',
-        glow: 'rgba(139, 92, 246, 0.16)', ring: 'rgba(167, 139, 250, 0.45)',
-        svg: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
-        keywords: 'عکس 3 در 4 پرسنلی سنجش کنکور لاتاری پاسپورت شنگن زوم اوت پس زمینه سفید کاهش حجم واترمارک کارت ملی تبدیل عکس به pdf webp jpg',
-        links: [{ label: 'عکس ۳×۴ و لاتاری', href: './media/?tab=photo34' }, { label: 'واترمارک مدارک', href: './media/?tab=watermark' }, { label: 'عکس به PDF', href: './media/?tab=pdf' }]
-      }
+      { id: 'gold', cat: 'finance', tag: 'طلا و سکه', emoji: '💰', accent: 'text-amber-300', badgeBg: 'bg-amber-500/15 border-amber-400/30 text-amber-200', glow: 'rgba(245,158,11,0.15)', ring: 'rgba(251,191,36,0.45)', title: 'محاسبه‌گر طلا و سکه', desc: 'خرید و فروش طلای ۱۸ عیار با اجرت، حق‌العمل، سود و مالیات، فروش ۷۴۰، حباب سکه و تبدیل مظنه.', cta: 'ورود به محاسبه‌گر طلا', href: './gold/', keywords: 'طلا سکه اجرت سود مالیات حق العمل حباب سکه پارسیان مثقال مظنه عیار 740 750 18', links: [{ label: 'محاسبه طلا', href: './gold/' }, { label: 'حباب سکه', href: './gold/#coin' }] },
+      { id: 'rahn', cat: 'finance', tag: 'املاک', emoji: '🏠', accent: 'text-emerald-300', badgeBg: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-200', glow: 'rgba(16,185,129,0.15)', ring: 'rgba(52,211,153,0.45)', title: 'رهن، اجاره و املاک', desc: 'تبدیل رهن کامل به اجاره با نرخ دلخواه، کارت توافق ۵ حالته، کمیسیون املاک و مقایسه تمدید قرارداد.', cta: 'ورود به تبدیل رهن و اجاره', href: './rahn/', keywords: 'رهن اجاره تبدیل رهن کامل کمیسیون املاک بنگاه تمدید قرارداد اسباب کشی مسکن', links: [{ label: 'تبدیل رهن', href: './rahn/' }, { label: 'کمیسیون املاک', href: './rahn/#commission' }] },
+      { id: 'ghesti', cat: 'finance', tag: 'وام و قسط', emoji: '🏦', accent: 'text-teal-300', badgeBg: 'bg-teal-500/15 border-teal-400/30 text-teal-200', glow: 'rgba(20,184,166,0.15)', ring: 'rgba(45,212,191,0.45)', title: 'وام بانکی و خرید قسطی', desc: 'محاسبه اقساط وام بانکی (PMT) و قرض‌الحسنه، کشف سود واقعی خرید اقساطی (دیجی‌پی، اسنپ‌پی) و نقدی یا چکی.', cta: 'ورود به وام و قسطی', href: './ghesti/', keywords: 'وام قسط اقساط بانک قرض الحسنه سود واقعی irr ear خرید قسطی دیجی پی اسنپ پی ازکی وام چک نقدی', links: [{ label: 'وام بانکی', href: './ghesti/' }, { label: 'خرید قسطی', href: './ghesti/#bnpl' }] },
+      { id: 'bank', cat: 'finance', tag: 'بانکی', emoji: '💳', accent: 'text-blue-300', badgeBg: 'bg-blue-500/15 border-blue-400/30 text-blue-200', glow: 'rgba(59,130,246,0.15)', ring: 'rgba(96,165,250,0.45)', title: 'بانک‌تیک (کارت، شبا و چک)', desc: 'تشخیص بانک از شماره کارت و شبا، بررسی کد ملی، ساخت کارت عکس واریز و صفحه مستقل تبدیل مبلغ چک به حروف.', cta: 'ورود به بانک‌تیک', href: './bank/', keywords: 'بانک کارت شبا تشخیص بانک luhn iban کد ملی شناسه ملی چک صیادی عدد به حروف ریال تومان', links: [{ label: 'کارت و شبا', href: './bank/' }, { label: 'چک به حروف', href: './bank/number-to-words/' }] },
+      { id: 'dong', cat: 'business', tag: 'سفر و گروه', emoji: '✈️', accent: 'text-rose-300', badgeBg: 'bg-rose-500/15 border-rose-400/30 text-rose-200', glow: 'rgba(244,63,94,0.15)', ring: 'rgba(251,113,133,0.45)', title: 'دُنگ‌تیک سفر و دورهمی', desc: 'تقسیم عادلانه هزینه‌های سفر، ویلا و دورهمی با کمترین کارت‌به‌کارت، کارت عکس تسویه و لینک بیننده.', cta: 'ورود به دُنگ‌تیک سفر', href: './dong/', keywords: 'دنگ دونگ سفر ویلا دورهمی تقسیم هزینه تسویه مادرخرج کارت به کارت گروهی', links: [{ label: 'ثبت هزینه‌ها', href: './dong/' }, { label: 'تسویه و عکس', href: './dong/#settle' }] },
+      { id: 'factor', cat: 'business', tag: 'فروشگاه', emoji: '📑', accent: 'text-cyan-300', badgeBg: 'bg-cyan-500/15 border-cyan-400/30 text-cyan-200', glow: 'rgba(6,182,212,0.15)', ring: 'rgba(34,211,238,0.45)', title: 'فاکتورساز و برچسب پستی', desc: 'صدور فوری فاکتور فروش و پیش‌فاکتور قابل چاپ با لوگو، امضا، ثبت چک، PDF چندصفحه‌ای و لیبل پستی.', cta: 'ورود به فاکتورساز', href: './factor/', keywords: 'فاکتور پیش فاکتور فروش آنلاین شاپ برچسب پستی لیبل کارتن رسید پیک چاپ pdf لوگو امضا', links: [{ label: 'صدور فاکتور', href: './factor/' }, { label: 'برچسب پستی', href: './factor/#label' }] },
+      { id: 'kar', cat: 'business', tag: 'قانون کار', emoji: '💼', accent: 'text-indigo-300', badgeBg: 'bg-indigo-500/15 border-indigo-400/30 text-indigo-200', glow: 'rgba(99,102,241,0.15)', ring: 'rgba(129,140,248,0.45)', title: 'حقوق قانون کار و عیدی', desc: 'محاسبه فیش حقوقی ۱۴۰۵، اضافه‌کاری، شب‌کاری، بیمه ۷٪ و ۲۳٪، مالیات پلکانی، عیدی، سنوات و مرخصی.', cta: 'ورود به قانون کار', href: './kar/', keywords: 'قانون کار حقوق 1405 فیش حقوقی اضافه کاری بیمه مالیات عیدی سنوات بازخرید مرخصی کارگر', links: [{ label: 'فیش حقوقی', href: './kar/' }, { label: 'عیدی و سنوات', href: './kar/#eydi' }] },
+      { id: 'qr', cat: 'business', tag: 'QR و بارکد', emoji: '📱', accent: 'text-fuchsia-300', badgeBg: 'bg-fuchsia-500/15 border-fuchsia-400/30 text-fuchsia-200', glow: 'rgba(217,70,239,0.15)', ring: 'rgba(232,121,249,0.45)', title: 'کدتیک (QR ایستا و بارکد)', desc: 'ساخت رایگان QR Code ایستا بدون تاریخ انقضا برای لینک، وای‌فای و کارت ویزیت با لوگو + بارکد فروشگاهی.', cta: 'ورود به کدتیک', href: './qr/', keywords: 'کیوآر کد qr code وای فای wifi لینک کارت ویزیت بارکد ean13 code128 لوگو svg رایگان', links: [{ label: 'ساخت QR کد', href: './qr/' }, { label: 'بارکد کالا', href: './qr/#barcode' }] },
+      { id: 'time', cat: 'time', tag: 'زمان و بازار', emoji: '🕰️', accent: 'text-sky-300', badgeBg: 'bg-sky-500/15 border-sky-400/30 text-sky-200', glow: 'rgba(56,189,248,0.15)', ring: 'rgba(56,189,248,0.45)', title: 'تایم‌تیک (ایران، کره و فارکس)', desc: 'ساعت رسمی ایران و جهان مستقل از VPN، کره زنده شب و روز، سشن‌های فارکس، بورس تهران، آلارم و پومودورو.', cta: 'ورود به تایم‌تیک', href: './time/', keywords: 'ساعت ایران تهران جهان فارکس forex بورس تهران آلارم پومودورو کرنومتر تمام صفحه کره زمین', links: [{ label: 'سشن فارکس', href: './time/#forex' }, { label: 'ساعت بورس', href: './time/#bourse' }] },
+      { id: 'date', cat: 'time', tag: 'تقویم و فال', emoji: '📅', accent: 'text-purple-300', badgeBg: 'bg-purple-500/15 border-purple-400/30 text-purple-200', glow: 'rgba(168,85,247,0.15)', ring: 'rgba(192,132,252,0.45)', title: 'تاریخ‌تیک (تقویم، سن و فال)', desc: 'تقویم شمسی ۱۴۰۵ و ۱۴۰۶، تبدیل سه تقویم، محاسبه سن دقیق با ماه شب تولد، سررسید چک و فال حافظ ۴۹۵ غزل.', cta: 'ورود به تاریخ‌تیک', href: './date/', keywords: 'تقویم 1405 1406 تبدیل تاریخ شمسی میلادی قمری محاسبه سن تولد ماه فال حافظ یلدا سررسید چک', links: [{ label: 'محاسبه سن', href: './date/#age' }, { label: '🍉 فال حافظ', href: './date/fal-hafez/' }] },
+      { id: 'health', cat: 'life', tag: 'سلامت', emoji: '🩺', accent: 'text-lime-300', badgeBg: 'bg-lime-500/15 border-lime-400/30 text-lime-200', glow: 'rgba(132,204,22,0.14)', ring: 'rgba(163,230,53,0.45)', title: 'سلامت‌تیک (آزمایش و BMI)', desc: 'راهنمای آموزشی اعداد آزمایش خون، محاسبه BMI و کالری روزانه، نمودار رشد نوزاد WHO، واکسن و چرخه خواب.', cta: 'ورود به سلامت‌تیک', href: './health/', keywords: 'سلامت آزمایش خون هموگلوبین فریتین قند تیروئید bmi کالری رژیم رشد نوزاد کودک واکسن خواب کافئین', links: [{ label: 'آزمایش خون', href: './health/' }, { label: 'BMI و کالری', href: './health/#body' }] },
+      { id: 'media', cat: 'life', tag: 'عکس و PDF', emoji: '🪪', accent: 'text-violet-300', badgeBg: 'bg-violet-500/15 border-violet-400/30 text-violet-200', glow: 'rgba(139,92,246,0.15)', ring: 'rgba(167,139,250,0.45)', title: 'رسانه‌تیک (عکس ۳×۴ و PDF)', desc: 'واترمارک امنیتی کارت ملی، تبدیل عکس به PDF، کاهش حجم و صفحه اختصاصی عکس ۳×۴، سنجش و لاتاری بدون آپلود.', cta: 'ورود به رسانه‌تیک', href: './media/', keywords: 'عکس 3x4 پرسنلی سنجش کنکور لاتاری شنگن واترمارک کارت ملی pdf تبدیل فرمت کاهش حجم webp بدون آپلود', links: [{ label: 'عکس ۳×۴ و سنجش', href: './media/photo-3x4/' }, { label: 'واترمارک مدارک', href: './media/' }] }
     ];
 
     // ==================== SMOOTH PAGE TRANSITION + RECENT TOOLS TRACKER ====================

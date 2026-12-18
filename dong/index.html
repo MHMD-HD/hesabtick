@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>دُنگ‌تیک | محاسبه و تقسیم دُنگ سفر و دورهمی | حساب‌تیک</title>
   <meta name="description" content="تقسیم عادلانه و سریع هزینه‌های سفر، ویلا و دورهمی با کمترین تعداد واریزی، صدور کارت تسویه‌حساب HD و لینک بیننده؛ بدون نیاز به نصب و ثبت‌نام." />
   <meta name="robots" content="index, follow" />
@@ -478,10 +478,10 @@
 
           <div class="dong-card rounded-3xl p-5 space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-white/10">
-              <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sm">📍</span><h2 class="text-sm font-black text-white">پین لوکیشن و برنامه سفر (اختیاری)</h2></div>
+              <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sm">📍</span><h2 class="text-sm font-black text-white">پین لوکیشن و برنامه سفر (اختیاری)</h2></div><span id="pinSaveStatus" class="text-[10.5px] font-bold text-emerald-300 opacity-0 transition">ذخیره شد ✓</span>
             </div>
             <input id="pinTitleInput" type="text" dir="rtl" maxlength="70" value="" placeholder="عنوان (مثلاً: لوکیشن ویلای شمال...)" oninput="updateTripPin()" class="field-input w-full px-3 py-2 rounded-xl text-xs text-white placeholder:text-slate-500" />
-            <input id="pinUrlInput" type="url" dir="ltr" maxlength="300" value="" placeholder="https://maps.app.goo.gl/... (لینک نقشه اختیاری)" oninput="updateTripPin()" class="field-input w-full px-3 py-2 rounded-xl text-xs text-sky-300 placeholder:text-slate-500" />
+            <input id="pinUrlInput" type="url" dir="ltr" maxlength="2048" value="" placeholder="لینک گوگل‌مپ، نشان یا بلد (متن اشتراک هم قبول است)" oninput="updateTripPin()" class="field-input w-full px-3 py-2 rounded-xl text-xs text-sky-300 placeholder:text-slate-500" />
             <input id="pinNoteInput" type="text" dir="rtl" maxlength="160" value="" placeholder="یادداشت یا ساعت قرار (مثلاً: تحویل ویلا ساعت ۱۴)" oninput="updateTripPin()" class="field-input w-full px-3 py-2 rounded-xl text-xs text-slate-200 placeholder:text-slate-500" />
           </div>
 
@@ -759,7 +759,7 @@
     function fmtTomanHtml(num) { return numSpan(fmtTomanRaw(num)); }
     function parseMoney(val) { const c = toEnDigits(val).replace(/[^\d]/g, ''); return c ? parseInt(c, 10) : 0; }
     function syncInputDir(el) { el.dir = el.value.trim().length > 0 ? 'ltr' : 'rtl'; }
-    function handleMoneyInput(el, cb) { const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; syncInputDir(el); if (cb) cb(); }
+    function handleMoneyInput(el, cb) { const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 13); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; syncInputDir(el); if (cb) cb(); }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
     function uid(p='id') { return p + '_' + Math.random().toString(36).slice(2, 9); }
     function openModal(id) {
@@ -821,6 +821,25 @@
       formal: 'سپاس از همراهی صمیمانه شما ✨ جهت تسویه حساب سفر، لطفاً مبلغ نهایی را به کارت درج‌شده واریز فرمایید.'
     };
 
+        const MAX_AMT = 9_999_999_999_999;
+    const MAP_HOSTS_RE = /(^|\.)(google\.[a-z.]+|goo\.gl|maps\.app\.goo\.gl|nshn\.ir|neshan\.org|balad\.ir|bld\.ir|waze\.com|osm\.org|openstreetmap\.org)$/i;
+    function normalizePinUrl(raw) {
+      const s = toEnDigits(String(raw || '')).trim();
+      if (!s) return { url: '', err: '', warn: '' };
+      const mHttp = s.match(/https?:\/\/[^\s<>"']+/i);
+      const mBare = !mHttp ? s.match(/(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s<>"']*/i) : null;
+      let cand = mHttp ? mHttp[0] : (mBare ? 'https://' + mBare[0] : '');
+      if (!cand) return { url: '', err: 'لینک معتبر پیدا نشد', warn: '' };
+      cand = cand.replace(/[),.;،؛]+$/, '');
+      try {
+        const u = new URL(cand);
+        if (!/^https?:$/i.test(u.protocol)) return { url: '', err: 'فقط http/https مجاز است', warn: '' };
+        return { url: u.href.slice(0, 2048), err: '', warn: MAP_HOSTS_RE.test(u.hostname) ? '' : 'خارج از نقشه‌های رایج' };
+      } catch (e) {
+        return { url: '', err: 'لینک نامعتبر است', warn: '' };
+      }
+    }
+
     function validateAndNormalizeTrip(raw, preserveIds = false) {
       if (!raw || typeof raw !== 'object') throw new Error('invalid');
       const name = String(raw.name || '').trim();
@@ -856,7 +875,7 @@
           const mappedPayer = idMap.get(String(e.payerId || ''));
           const payerId = (mappedPayer && seenIds.has(mappedPayer)) ? mappedPayer : members[0].id;
           const cat = validCatIds.has(e.cat) ? e.cat : 'other';
-          const splitMode = ['all', 'selected', 'exact'].includes(e.splitMode) ? e.splitMode : 'all';
+          let splitMode = ['all', 'selected', 'exact'].includes(e.splitMode) ? e.splitMode : 'all';
           const participants = Array.isArray(e.participants)
             ? e.participants.slice(0, 60).map(pid => idMap.get(String(pid || ''))).filter(pid => pid && seenIds.has(pid))
             : [];
@@ -868,7 +887,7 @@
               const entry = e.exact[oldMid];
               if (entry && typeof entry === 'object') {
                 const rawA = Number(entry.amount);
-                const a = (Number.isFinite(rawA) && rawA > 0 && rawA <= 1e13) ? Math.round(rawA) : 0;
+                const a = (Number.isFinite(rawA) && rawA > 0 && rawA <= MAX_AMT) ? Math.round(rawA) : 0;
                 const n = String(entry.note || '').trim().slice(0, 60);
                 if (a > 0 || n) exact[newMid] = { amount: a, note: n };
               }
@@ -891,21 +910,28 @@
         });
       }
       const rawPin = (raw.pin && typeof raw.pin === 'object') ? raw.pin : {};
-      let safePinUrl = String(rawPin.url || '').trim().slice(0, 300);
-      if (safePinUrl && !/^https?:\/\//i.test(safePinUrl)) safePinUrl = '';
+      const normPin = normalizePinUrl(rawPin.url || '');
+      const safePinUrl = normPin.url;
       const rawTripId = String(raw.id || '');
       const tripId = (preserveIds && SAFE_ID_RE.test(rawTripId)) ? rawTripId : uid('trip');
       return { id: tripId, name: name.slice(0, 80), hasManager, customMessage: String(raw.customMessage || PRESET_NOTES.warm).slice(0, 260), pin: { title: String(rawPin.title || '').trim().slice(0, 70), url: safePinUrl, note: String(rawPin.note || '').trim().slice(0, 160) }, settledKeys, members, expenses };
     }
 
     let store = (() => {
+      let rawStr = null;
+      try { rawStr = localStorage.getItem(STORE_KEY); } catch (e) { return { activeTripId: null, trips: [] }; }
+      if (!rawStr) return { activeTripId: null, trips: [] };
       try {
-        const parsed = JSON.parse(localStorage.getItem(STORE_KEY));
+        const parsed = JSON.parse(rawStr);
         if (parsed && Array.isArray(parsed.trips)) {
-          const valid = []; parsed.trips.forEach(t => { try { valid.push(validateAndNormalizeTrip(t, true)); } catch (e) {} });
+          const valid = [], corrupt = [];
+          parsed.trips.forEach(t => { try { valid.push(validateAndNormalizeTrip(t, true)); } catch (e) { corrupt.push(t); } });
+          if (corrupt.length) { try { localStorage.setItem(STORE_KEY + '_corrupt_' + Date.now(), JSON.stringify(corrupt)); } catch (e2) {} }
           return { activeTripId: parsed.activeTripId || (valid[0] ? valid[0].id : null), trips: valid };
         }
-      } catch (e) {}
+      } catch (e) {
+        try { localStorage.setItem(STORE_KEY + '_corrupt_' + Date.now(), rawStr); } catch (e2) {}
+      }
       return { activeTripId: null, trips: [] };
     })();
     function saveStore() {
@@ -1002,7 +1028,16 @@
     }
 
     function transferKey(tr) { return `${tr.from.id}__${tr.to.id}__${Math.round(tr.amount)}`; }
-    function isTransferPaid(trip, tr) { return Boolean(trip && trip.settledKeys && trip.settledKeys[transferKey(tr)]); }
+    function isTransferPaid(trip, tr) {
+      if (!trip || !trip.settledKeys) return false;
+      if (trip.settledKeys[transferKey(tr)]) return true;
+      const prefix = `${tr.from.id}__${tr.to.id}__`;
+      return Object.keys(trip.settledKeys).some(k => {
+        if (!trip.settledKeys[k] || !k.startsWith(prefix)) return false;
+        const oldAmt = parseInt(k.slice(prefix.length), 10);
+        return Number.isFinite(oldAmt) && Math.abs(oldAmt - tr.amount) <= 2;
+      });
+    }
     function toggleTransferPaid(key) { const trip = activeTrip(); if (!trip) return; if (!trip.settledKeys) trip.settledKeys = {}; if (trip.settledKeys[key]) delete trip.settledKeys[key]; else trip.settledKeys[key] = true; saveStore(); renderApp(); }
 
     document.addEventListener('click', ev => {
@@ -1168,11 +1203,27 @@
 
     function setTripHasManager(yes) { const t = activeTrip(); if (!t) return; t.hasManager = yes; if (yes && !t.members.some(m => m.isManager) && t.members[0]) t.members[0].isManager = true; saveStore(); renderApp(); showToast(yes ? 'حالت مادرخرج‌دار فعال شد' : 'حالت بدون مادرخرج فعال شد'); }
     function changeManagerFromSelect(mid) { const t = activeTrip(); if (!t) return; t.members.forEach(m => m.isManager = (m.id === mid)); saveStore(); renderApp(); showToast('مادرخرج تغییر کرد ✓'); }
-    function updateTripPin() { const t = activeTrip(); if (!t) return; let url = document.getElementById('pinUrlInput').value.trim().slice(0, 300); if (url && !/^https?:\/\//i.test(url)) url = ''; t.pin = { title: document.getElementById('pinTitleInput').value.trim().slice(0, 70), url, note: document.getElementById('pinNoteInput').value.trim().slice(0, 160) }; saveStore(); }
+    let _pinSaveTimer = null;
+    function commitTripPinNow() {
+      const t = activeTrip(); if (!t) return;
+      const res = normalizePinUrl(document.getElementById('pinUrlInput').value);
+      const stEl = document.getElementById('pinSaveStatus');
+      t.pin = { title: document.getElementById('pinTitleInput').value.trim().slice(0, 70), url: res.url, note: document.getElementById('pinNoteInput').value.trim().slice(0, 160) };
+      const ok = saveStore();
+      if (stEl) {
+        if (!ok) { stEl.textContent = 'ذخیره نشد ⚠️'; stEl.className = 'text-[10.5px] font-bold text-rose-300 opacity-100 transition'; }
+        else if (res.err) { stEl.textContent = res.err; stEl.className = 'text-[10.5px] font-bold text-amber-300 opacity-100 transition'; }
+        else { stEl.textContent = 'ذخیره شد ✓'; stEl.className = 'text-[10.5px] font-bold text-emerald-300 opacity-100 transition'; }
+        clearTimeout(window._pinFadeT);
+        window._pinFadeT = setTimeout(() => { stEl.classList.remove('opacity-100'); stEl.classList.add('opacity-0'); }, 2200);
+      }
+    }
+    function updateTripPin() { clearTimeout(_pinSaveTimer); _pinSaveTimer = setTimeout(commitTripPinNow, 380); }
+    window.addEventListener('pagehide', () => { if (_pinSaveTimer) { clearTimeout(_pinSaveTimer); _pinSaveTimer = null; commitTripPinNow(); } });
     function addQuickMember() {
       const inp = document.getElementById('quickMemberInput'), name = inp.value.trim(), t = activeTrip(); if (!name || !t) return;
       const inc = document.getElementById('includeNewInOld').checked;
-      if (!inc && t.expenses.length > 0) { const oldIds = t.members.map(m => m.id); t.expenses.forEach(e => { if (e.splitMode === 'all') { e.splitMode = 'selected'; e.participants = [...oldIds]; } }); }
+      if (!inc && t.expenses.length > 0) { const oldIds = t.members.map(m => m.id); t.expenses.forEach(e => { if (e.splitMode === 'all') { e.splitMode = 'selected'; e.participants = [...oldIds]; } else if (e.splitMode === 'exact' && (!e.participants || !e.participants.length)) { e.participants = [...oldIds]; } }); }
       t.members.push({ id: uid('m'), name, isManager: false, card: '', cardHolder: '' }); inp.value = ''; saveStore(); renderApp(); showToast(inc ? `${name} اضافه شد ✓` : `${name} اضافه شد (بدون مشارکت در خرج‌های قبلی) ✓`);
     }
     function openEditMemberModal(mid) { const t = activeTrip(), m = t && t.members.find(x => x.id === mid); if (!m) return; editingMemberId = mid; document.getElementById('emName').value = m.name; document.getElementById('emCard').value = formatCardSpaced(m.card || ''); document.getElementById('emBankLbl').textContent = detectBank(m.card || ''); document.getElementById('emHolder').value = m.cardHolder || ''; openModal('editMemberModal'); }
@@ -1234,8 +1285,10 @@
         if (restCnt === 0 && fixedSum !== amount) { showToast(`جمع مبالغ دقیق با مبلغ کل برابر نیست!`); return; }
       }
       const payload = { id: editingExpId || uid('e'), cat: modalCat, title, desc, amount, payerId, splitMode: modalSplitMode, participants: Array.from(modalSelSet), exact };
+      const prevExpenses = t.expenses.slice();
       if (editingExpId) { const idx = t.expenses.findIndex(x => x.id === editingExpId); if (idx !== -1) t.expenses[idx] = payload; } else t.expenses.push(payload);
-      saveStore(); closeModal('expenseModal'); renderApp(); showToast(editingExpId ? 'هزینه ویرایش شد ✓' : 'هزینه در حساب سفر ثبت شد ✓');
+      if (!saveStore()) { t.expenses = prevExpenses; return; }
+      closeModal('expenseModal'); renderApp(); showToast(editingExpId ? 'هزینه ویرایش شد ✓' : 'هزینه در حساب سفر ثبت شد ✓');
     }
     function confirmDeleteExpense(id) { const t = activeTrip(), exp = t && t.expenses.find(e => e.id === id); if (!exp) return; askConfirm('حذف این فاکتور؟', `آیا مطمئن هستید که هزینه «${exp.title}» (${fmtTomanRaw(exp.amount)} تومان) حذف شود؟`, 'بله، حذف کن', () => { t.expenses = t.expenses.filter(e => e.id !== id); saveStore(); renderApp(); showToast('هزینه حذف شد'); }); }
     function confirmDeleteActiveTrip() { const c = activeTrip(); if (!c) return; askConfirm('حذف کامل این سفر؟', `آیا مطمئن هستید که سفر «${c.name}» و تمام ${toFaDigits(c.expenses.length)} هزینه آن حذف شود؟`, 'بله، سفر حذف شود', () => { store.trips = store.trips.filter(t => t.id !== c.id); store.activeTripId = store.trips[0] ? store.trips[0].id : null; saveStore(); renderApp(); showToast('سفر حذف شد'); }); }
@@ -1248,13 +1301,13 @@
       clone.members = (clone.members || []).map(m => ({ ...m, card: '', cardHolder: '' }));
       return clone;
     }
-    function copyGuestLink() { const t = activeTrip(); if (!t) return; const payload = stripCardsIfPrivate(t); navigator.clipboard.writeText(location.href.split('#')[0] + '#view=' + encodeTripSafe(payload)).then(() => showToast('لینک فقط‌خواندنی بیننده کپی شد 🔗')).catch(() => {}); }
-    function copyPersonalGuestLink(mid) { const t = activeTrip(); if (!t) return; const m = t.members.find(x => x.id === mid); const payload = stripCardsIfPrivate(t); navigator.clipboard.writeText(location.href.split('#')[0] + '#view=' + encodeTripSafe(payload) + '&for=' + encodeURIComponent(mid)).then(() => showToast(`لینک اختصاصی «${m ? m.name : ''}» کپی شد 🔗`)).catch(() => {}); }
-    function copyBackupLink() { const t = activeTrip(); if (!t) return; navigator.clipboard.writeText(location.href.split('#')[0] + '#backup=' + encodeTripSafe(t)).then(() => showToast('لینک بکاپ شخصی کپی شد 🔐')).catch(() => {}); }
+    function copyGuestLink() { const t = activeTrip(); if (!t) return; const enc = encodeTripSafe(stripCardsIfPrivate(t)); if (enc.length > 110000) { showToast('⚠️ حجم سفر برای لینک زیاد است؛ از فایل بکاپ JSON یا کارت PNG استفاده کنید'); return; } window.htCopyText(location.href.split('#')[0] + '#view=' + enc, 'لینک فقط‌خواندنی بیننده کپی شد 🔗'); }
+    function copyPersonalGuestLink(mid) { const t = activeTrip(); if (!t) return; const m = t.members.find(x => x.id === mid); const enc = encodeTripSafe(stripCardsIfPrivate(t)); if (enc.length > 110000) { showToast('⚠️ حجم سفر برای لینک زیاد است؛ از کارت عکس استفاده کنید'); return; } window.htCopyText(location.href.split('#')[0] + '#view=' + enc + '&for=' + encodeURIComponent(mid), `لینک اختصاصی «${m ? m.name : ''}» کپی شد 🔗`); }
+    function copyBackupLink() { const t = activeTrip(); if (!t) return; const enc = encodeTripSafe(t); if (enc.length > 110000) { showToast('⚠️ حجم سفر برای لینک زیاد است؛ فایل بکاپ JSON بگیرید'); return; } window.htCopyText(location.href.split('#')[0] + '#backup=' + enc, 'لینک بکاپ شخصی کپی شد 🔐'); }
     function openGuestPreview() { const t = activeTrip(); if (t) showGuestView(t, 'preview', null); }
     function exitGuestPreview() { document.getElementById('guestViewSection').classList.add('hidden'); renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function exitGuestToOwnApp() { if (history.replaceState) history.replaceState(null, '', location.pathname); document.getElementById('guestViewSection').classList.add('hidden'); renderApp(); }
-    function restoreSharedTripToMyDevice() { if (!currentGuestTrip) return; try { const clean = validateAndNormalizeTrip(currentGuestTrip); clean.id = uid('trip'); store.trips.unshift(clean); store.activeTripId = clean.id; saveStore(); exitGuestToOwnApp(); showToast(`سفر «${clean.name}» بازیابی شد ✓`); } catch (e) { showToast('خطا در بازیابی سفر!'); } }
+    function restoreSharedTripToMyDevice() { if (!currentGuestTrip) return; try { const clean = validateAndNormalizeTrip(currentGuestTrip); clean.id = uid('trip'); const prevTrips = store.trips.slice(), prevId = store.activeTripId; store.trips.unshift(clean); store.activeTripId = clean.id; if (!saveStore()) { store.trips = prevTrips; store.activeTripId = prevId; return; } exitGuestToOwnApp(); showToast(`سفر «${clean.name}» بازیابی شد ✓`); } catch (e) { showToast('خطا در بازیابی سفر!'); } }
     function downloadGuestPng(type) { if (!currentGuestTrip) return; if (type === 'items') downloadItemizedPng(currentGuestTrip); else downloadSummaryPng(currentGuestTrip); }
 
     function showGuestView(trip, mode, focusMemberId = null) {
@@ -1280,7 +1333,7 @@
       if (pin.title || pin.note || pin.url) {
         pinBox.classList.remove('hidden'); document.getElementById('gPinTitle').textContent = pin.title || 'لوکیشن و برنامه سفر';
         document.getElementById('gPinNote').textContent = pin.note || ''; document.getElementById('gPinNote').classList.toggle('hidden', !pin.note);
-        const btn = document.getElementById('gPinLinkBtn'); if (pin.url && /^https?:\/\//i.test(pin.url)) { btn.href = pin.url; btn.classList.remove('hidden'); } else btn.classList.add('hidden');
+        const btn = document.getElementById('gPinLinkBtn'); if (pin.url && /^https?:\/\//i.test(pin.url)) { btn.href = pin.url; btn.rel = 'noopener noreferrer nofollow'; btn.target = '_blank'; btn.classList.remove('hidden'); } else btn.classList.add('hidden');
       } else pinBox.classList.add('hidden');
 
       document.getElementById('gTripName').textContent = trip.name;
@@ -1303,7 +1356,7 @@
     function importBackupFile(input) {
       const file = input.files && input.files[0]; if (!file) return;
       const r = new FileReader();
-      r.onload = ev => { try { const p = JSON.parse(ev.target.result), clean = validateAndNormalizeTrip(p && p.trip ? p.trip : p); clean.id = uid('trip'); store.trips.unshift(clean); store.activeTripId = clean.id; saveStore(); closeModal('backupModal'); renderApp(); showToast(`سفر «${clean.name}» بازیابی شد ✓`); } catch (e) { showToast('فایل بکاپ معتبر نیست!'); } };
+      r.onload = ev => { try { const p = JSON.parse(ev.target.result), clean = validateAndNormalizeTrip(p && p.trip ? p.trip : p); clean.id = uid('trip'); const prevT = store.trips.slice(), prevI = store.activeTripId; store.trips.unshift(clean); store.activeTripId = clean.id; if (!saveStore()) { store.trips = prevT; store.activeTripId = prevI; return; } closeModal('backupModal'); renderApp(); showToast(`سفر «${clean.name}» بازیابی شد ✓`); } catch (e) { showToast('فایل بکاپ معتبر نیست!'); } };
       r.readAsText(file); input.value = '';
     }
     function copyTextReport() {
@@ -1546,14 +1599,19 @@
     }
 
     (function init() {
-      if (location.hash.startsWith('#view=')) {
+      const initHash = window.__htInitHash || location.hash || '';
+      if (initHash.startsWith('#view=')) {
         try {
-          const raw = location.hash.slice(6), amp = raw.indexOf('&for=');
+          const raw = initHash.slice(6), amp = raw.indexOf('&for=');
           const enc = amp !== -1 ? raw.slice(0, amp) : raw, mid = amp !== -1 ? decodeURIComponent(raw.slice(amp + 5)) : null;
-          showGuestView(validateAndNormalizeTrip(decodeTripSafe(enc)), 'view', mid); return;
-        } catch (e) {}
-      } else if (location.hash.startsWith('#backup=')) {
-        try { showGuestView(validateAndNormalizeTrip(decodeTripSafe(location.hash.slice(8))), 'backup', null); return; } catch (e) {}
+          showGuestView(validateAndNormalizeTrip(decodeTripSafe(enc), true), 'view', mid); return;
+        } catch (e) {
+          showToast('⚠️ لینک اشتراکی ناقص یا خراب است؛ دوباره از فرستنده بخواهید');
+          if (history.replaceState) history.replaceState(null, '', location.pathname);
+        }
+      } else if (initHash.startsWith('#backup=')) {
+        try { showGuestView(validateAndNormalizeTrip(decodeTripSafe(initHash.slice(8)), true), 'backup', null); return; }
+        catch (e) { showToast('⚠️ لینک بکاپ ناقص یا خراب است'); if (history.replaceState) history.replaceState(null, '', location.pathname); }
       }
       const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase(), h = (location.hash || '').replace('#', '').toLowerCase();
       if (['expenses', 'members', 'settle'].includes(q)) switchTab(q, false);

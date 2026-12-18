@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');}catch(x){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'only dark');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>محاسبه حقوق ۱۴۰۵، اضافه‌کاری، عیدی و سنوات | حساب‌تیک</title>
   <meta name="description" content="محاسبه دقیق فیش حقوقی قانون کار ۱۴۰۵، اضافه‌کاری، شب‌کاری، حق بیمه ۷٪ و ۲۳٪، مالیات، عیدی پایان سال، سنوات و بازخرید مرخصی به‌صورت رایگان." />
   <meta name="robots" content="index, follow" />
@@ -232,7 +232,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               <div>
                 <label for="cfgMinDaily" class="block text-[11px] font-bold text-slate-100 mb-1">حداقل مزد روزانه مصوب (تومان)</label>
-                <input id="cfgMinDaily" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off"
+                <input id="cfgMinDaily" type="text" inputmode="numeric" value="۵۵۴٬۱۸۵" dir="rtl" autocomplete="off"
                   placeholder="عدد بخشنامه سال جاری را بزنید"
                   oninput="handleMoneyInput(this, onConfigChange)"
                   class="field-input w-full h-9 px-3 rounded-xl font-black text-emerald-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-[11px]" />
@@ -745,12 +745,17 @@
         }
       } catch (e) {}
     }
+    let _karStorageWarned = false;
     function saveCfg() {
       try {
         const obj = {};
         ['cfgMinDaily', 'cfgHousing', 'cfgGrocery', 'cfgMarriage', 'cfgTaxFreeMonth', 'cfgTaxRateMode'].forEach(id => { obj[id] = document.getElementById(id).value; });
         localStorage.setItem(CFG_KEY, JSON.stringify(obj));
-      } catch (e) {}
+        return true;
+      } catch (e) {
+        if (!_karStorageWarned) { _karStorageWarned = true; showToast('⚠️ تنظیمات در حالت خصوصی مرورگر ذخیره نمی‌شود'); }
+        return false;
+      }
     }
     function getCfg() {
       const minDaily = parseMoney(document.getElementById('cfgMinDaily').value);
@@ -867,7 +872,7 @@
       document.getElementById('slDailyOut').innerHTML = `${fmtTomanHtml(dailyWage)} ت`;
       document.getElementById('slHourlyOut').innerHTML = `${fmtTomanHtml(hourlyRate)} ت`;
 
-      const ratio30 = workDays / 30;
+      const ratio30 = Math.min(1, workDays / 30);
       const earnedBase = dailyWage * workDays;
       const earnedSanavat = sanavatDaily * workDays;
       const earnedHousing = cfg.housing30 * ratio30;
@@ -951,6 +956,7 @@
       const base30 = parseMoney(document.getElementById('eyBase30').value), san30 = parseMoney(document.getElementById('eySanavat30').value);
       const daysWorked = Math.max(1, Math.min(366, parseInt(toEnDigits(document.getElementById('eyDaysWorked').value) || '365', 10) || 365));
       const yearDays = parseInt(document.getElementById('eyYearDays').value, 10) || 365;
+      const effectiveDays = Math.min(daysWorked, yearDays);
       const pngBtn = document.getElementById('eyPngBtn');
 
       if (base30 <= 0) {
@@ -963,7 +969,7 @@
 
       const fullRaw60 = (base30 + san30) * 2, hasCap = cfg.minDaily > 0, maxCap90 = hasCap ? (cfg.minDaily * 90) : fullRaw60;
       const cappedFull = hasCap ? Math.min(fullRaw60, maxCap90) : fullRaw60;
-      const grossPro = cappedFull * (daysWorked / yearDays);
+      const grossPro = cappedFull * (effectiveDays / yearDays);
       const eydiTaxRes = calcProgressiveTax(grossPro, cfg.taxFreeMonth, cfg.taxMode);
       const tax = eydiTaxRes.tax;
       const netEydi = Math.max(0, grossPro - tax);

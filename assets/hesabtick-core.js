@@ -1,5 +1,5 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v8.0)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v9.0)
  * Features:
  *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
  *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
@@ -15,6 +15,7 @@
   var TOOL_IDS = ['gold', 'rahn', 'ghesti', 'bank', 'time', 'date', 'dong', 'factor', 'kar', 'health', 'qr', 'media'];
   var RECENT_KEY = 'hesabtick_recent_tools_v1';
   var SESSION_THEME_KEY = 'hesabtick_session_theme_v4';
+  var LOCAL_THEME_KEY = 'hesabtick_theme_v5';
 
   // Global Persian/Arabic text normalization for search & comparisons (preserves display text!)
   window.htNormFa = function (str) {
@@ -62,7 +63,7 @@
     var modal = document.getElementById('htManualCopyModal');
     if (!modal) {
       modal = document.createElement('div');
-      modal.id = 'htManualCopyModal';
+      modal.id = 'htManualCopyModal'; modal.setAttribute('data-clarity-mask', 'true');
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
       modal.setAttribute('aria-label', 'کپی متن آماده');
@@ -106,6 +107,10 @@
     }, 60);
   }
 
+  var _origWriteText = (navigator.clipboard && typeof navigator.clipboard.writeText === 'function')
+    ? navigator.clipboard.writeText.bind(navigator.clipboard)
+    : null;
+
   window.htCopyText = function (txt, msg) {
     var str = String(txt || '');
     var done = function () {
@@ -116,26 +121,28 @@
         clearTimeout(window._htCopyToast);
         window._htCopyToast = setTimeout(function () { t.classList.add('hidden'); }, 2400);
       }
+      if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
     };
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
-      navigator.clipboard.writeText(str).then(done).catch(function () {
-        if (htFallbackCopy(str)) done();
-        else showManualCopyModal(str);
+    if (_origWriteText && window.isSecureContext && !IS_IOS_PWA) {
+      return _origWriteText(str).then(function () { done(); return { ok: true, manual: false }; }).catch(function () {
+        if (htFallbackCopy(str)) { done(); return { ok: true, manual: false }; }
+        showManualCopyModal(str);
+        return { ok: false, manual: true };
       });
-    } else if (htFallbackCopy(str)) {
-      done();
-    } else {
-      showManualCopyModal(str);
     }
+    if (htFallbackCopy(str)) {
+      done();
+      return Promise.resolve({ ok: true, manual: false });
+    }
+    showManualCopyModal(str);
+    return Promise.resolve({ ok: false, manual: true });
   };
+
   try {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      var _origWriteText = navigator.clipboard.writeText.bind(navigator.clipboard);
+    if (_origWriteText) {
       navigator.clipboard.writeText = function (txt) {
         var str = String(txt || '');
-        if (IS_IOS_PWA && htFallbackCopy(str)) {
-          return Promise.resolve();
-        }
+        if (IS_IOS_PWA && htFallbackCopy(str)) return Promise.resolve();
         return _origWriteText(str).catch(function (err) {
           if (htFallbackCopy(str)) return Promise.resolve();
           showManualCopyModal(str);
@@ -173,7 +180,7 @@
     var modal = document.getElementById('htSaveImgModal');
     if (!modal) {
       modal = document.createElement('div');
-      modal.id = 'htSaveImgModal';
+      modal.id = 'htSaveImgModal'; modal.setAttribute('data-clarity-mask', 'true');
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
       modal.setAttribute('aria-label', 'ذخیره تصویر خروجی');
@@ -255,7 +262,7 @@
         var modal = document.getElementById('htSaveFileModal');
         if (!modal) {
           modal = document.createElement('div');
-          modal.id = 'htSaveFileModal';
+          modal.id = 'htSaveFileModal'; modal.setAttribute('data-clarity-mask', 'true');
           modal.setAttribute('role', 'dialog');
           modal.setAttribute('aria-modal', 'true');
           modal.setAttribute('aria-label', 'ذخیره فایل خروجی');
@@ -370,6 +377,10 @@
 
   function getSessionPref() {
     try {
+      var lv = localStorage.getItem(LOCAL_THEME_KEY);
+      if (lv === 'dark' || lv === 'light' || lv === 'glass' || lv === 'auto') return lv;
+    } catch (e) {}
+    try {
       var v = sessionStorage.getItem(SESSION_THEME_KEY);
       if (v === 'dark' || v === 'light' || v === 'glass' || v === 'auto') return v;
     } catch (e) {}
@@ -389,8 +400,8 @@
   function applyTheme(pref, persist) {
     if (persist) {
       try {
-        if (pref === 'auto') sessionStorage.removeItem(SESSION_THEME_KEY);
-        else sessionStorage.setItem(SESSION_THEME_KEY, pref);
+        if (pref === 'auto') { localStorage.removeItem(LOCAL_THEME_KEY); sessionStorage.removeItem(SESSION_THEME_KEY); }
+        else { localStorage.setItem(LOCAL_THEME_KEY, pref); sessionStorage.setItem(SESSION_THEME_KEY, pref); }
       } catch (e) {}
     }
     var eff = resolveEffectiveTheme(pref);
@@ -690,14 +701,108 @@
     }
   });
 
-  // ==================== 6B. PRIVACY MASKING FOR MICROSOFT CLARITY ON SENSITIVE TOOLS ====================
+  // ==================== 6B. PRIVACY MASKING FOR MICROSOFT CLARITY (ALL TOOL PAGES!) ====================
   function applyClarityPrivacyMasks() {
     var seg = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
-    if (['health', 'bank', 'factor', 'kar', 'dong'].indexOf(seg) !== -1) {
-      var mainEl = document.querySelector('main');
-      if (mainEl) mainEl.setAttribute('data-clarity-mask', 'true');
+    var toolRoutes = ['gold', 'rahn', 'ghesti', 'bank', 'time', 'date', 'dong', 'factor', 'kar', 'health', 'qr', 'media'];
+    if (toolRoutes.indexOf(seg) !== -1) {
+      document.body.setAttribute('data-clarity-mask', 'true');
+      var hdr = document.querySelector('header');
+      if (hdr) hdr.setAttribute('data-clarity-unmask', 'true');
     }
   }
+
+  // ==================== 6B2. SHARED V15 UTILITIES (DEBOUNCE, HANDOFF BUS, WEB SHARE, CLARITY EVENTS) ====================
+  window.htSchedule = function (fn, wait) {
+    var delay = typeof wait === 'number' ? wait : 150;
+    var timer = null, raf = null;
+    return function () {
+      var args = arguments, ctx = this;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          raf = null;
+          fn.apply(ctx, args);
+        });
+      }, delay);
+    };
+  };
+
+  var HT_HANDOFF_KEY = 'ht_handoff_v1';
+  window.htSend = function (toUrl, payload) {
+    try {
+      sessionStorage.setItem(HT_HANDOFF_KEY, JSON.stringify({
+        v: 1,
+        from: location.pathname,
+        to: toUrl,
+        ts: Date.now(),
+        payload: payload || {}
+      }));
+    } catch (e) {}
+    location.href = toUrl;
+  };
+
+  window.htReceive = function () {
+    try {
+      var raw = sessionStorage.getItem(HT_HANDOFF_KEY);
+      if (!raw) return null;
+      sessionStorage.removeItem(HT_HANDOFF_KEY);
+      var msg = JSON.parse(raw);
+      if (msg && msg.payload && (Date.now() - (msg.ts || 0)) < 10 * 60 * 1000) {
+        return msg;
+      }
+    } catch (e) {}
+    return null;
+  };
+
+  window.htTrack = function (eventName, toolName) {
+    try {
+      if (typeof window.clarity === 'function') {
+        if (toolName) window.clarity('set', 'tool', String(toolName));
+        window.clarity('event', String(eventName));
+      }
+    } catch (e) {}
+  };
+
+  window.htShareCanvas = async function (canvas, filename, title, text, onStatus) {
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })]);
+      }
+    } catch (e) {}
+    var blob = await new Promise(function (res) {
+      if (canvas && canvas.toBlob) canvas.toBlob(res, 'image/png');
+      else res(null);
+    });
+    if (!blob) {
+      if (onStatus) onStatus('ساخت تصویر ناموفق بود', false);
+      return false;
+    }
+    var fname = filename || 'hesabtick-card.png';
+    try {
+      var file = new File([blob], fname, { type: 'image/png' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: title || 'حساب‌تیک', text: text || '' });
+        window.htTrack('export_or_share', 'share');
+        if (onStatus) onStatus('کارت با موفقیت ارسال شد ✓', true);
+        return true;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return false;
+    }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 15000);
+    window.htTrack('export_or_share', 'download');
+    if (onStatus) onStatus('تصویر با موفقیت ذخیره شد ✓', true);
+    return true;
+  };
 
 
   // ==================== 6C. ACCESSIBLE DIALOG LIFECYCLE + ARIA TAB SYNC ====================
@@ -728,6 +833,7 @@
   };
 
   window.htCloseDialog = function (modalEl) {
+    if (modalEl && modalEl._activeBlobUrl) { try { URL.revokeObjectURL(modalEl._activeBlobUrl); } catch (e) {} modalEl._activeBlobUrl = null; }
     if (!modalEl) return;
     if (modalEl.classList.contains('open')) modalEl.classList.remove('open');
     else if (modalEl.id === 'htSaveFileModal') modalEl.style.display = 'none';
@@ -807,15 +913,18 @@
     }
   }
 
+  window.htSyncAria = syncAriaSelectionStates;
   function initA11yObservers() {
     syncAriaSelectionStates();
-    document.addEventListener('click', function () {
-      setTimeout(syncAriaSelectionStates, 20);
-    }, true);
   }
 
-  // ==================== 7. MICROSOFT CLARITY ANALYTICS (ALL 13 PAGES) ====================
-  if (location.protocol === 'https:') {
+  // ==================== 7. MICROSOFT CLARITY ANALYTICS (HASH-SAFE PRIVACY GUARD) ====================
+  var _hasSensitiveHash = /^#(view|backup)=/i.test(location.hash || '');
+  if (_hasSensitiveHash) {
+    window.__htInitHash = location.hash;
+    try { if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  if (location.protocol === 'https:' && !_hasSensitiveHash) {
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i + '?ref=bwt';
