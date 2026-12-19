@@ -14,3 +14,7 @@
 
 /sw.js
   Cache-Control: no-cache, must-revalidate
+
+/embed/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; frame-ancestors https:
+  X-Frame-Options: ALLOWALL

@@ -18,9 +18,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=17" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=17" />
-  <script defer src="/assets/hesabtick-core.js?v=17"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=18" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=18" />
+  <script defer src="/assets/hesabtick-core.js?v=18"></script>
 
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
@@ -440,11 +440,11 @@
     // ==================== 1. TAB 1: 3x4 / SANJESH / DV LOTTERY / SCHENGEN + ZOOM-OUT WHITE BG ====================
     const P34_PRESETS = {
       '3x4':      { w: 354, h: 472, recKB: '100', hint: 'ℹ️ استاندارد پرسنلی ۳×۴ (354×472 در 300 DPI) مناسب دانشگاه، فرم‌های اداری و چاپ عکاسی.' },
-      'sanjesh':  { w: 300, h: 400, recKB: '70',  hint: '🎓 استاندارد سازمان سنجش و کنکور: ابعاد دقیق 300×400 پیکسل، فرمت JPG، حجم زیر ۷۰ کیلوبایت و پس‌زمینه سفید.' },
-      'dv':       { w: 600, h: 600, recKB: '240', hint: '🇺🇸 استاندارد رسمی لاتاری آمریکا (DV Lottery): مربعی دقیق 600×600 پیکسل، حجم زیر ۲۴۰ کیلوبایت؛ چشم‌ها باید داخل نوار سبز راهنما قرار بگیرند.' },
-      'schengen': { w: 413, h: 531, recKB: '240', hint: '🇪🇺 استاندارد ویزای شنگن: 35×45 میلی‌متر (413×531 پیکسل در 300 DPI)، چهره ۷۰ تا ۸۰٪ کادر و پس‌زمینه روشن.' },
+      'sanjesh':  { w: 300, h: 400, recKB: '70',  hint: '🎓 رویه رایج سازمان سنجش (ارشد/کنکور): 200×300 تا 300×400 پیکسل، JPG زیر ۷۰ کیلوبایت (پیش از آپلود حتماً با دفترچه رسمی سال جاری تطبیق دهید) و پس‌زمینه سفید.' },
+      'dv':       { w: 600, h: 600, recKB: '240', hint: '🇺🇸 استاندارد رسمی وزارت خارجه آمریکا (DV Lottery): مربع ۶۰۰×۶۰۰ تا ۱۲۰۰×۱۲۰۰ پیکسل، JPEG رنگی ۲۴ بیت sRGB، حداکثر ۲۴۰ کیلوبایت؛ چشم‌ها باید داخل نوار سبز راهنما قرار بگیرند.' },
+      'schengen': { w: 413, h: 531, recKB: '240', hint: '🇪🇺 اندازه چاپی استاندارد ویزای شنگن: ۳۵×۴۵ میلی‌متر (معادل 413×531 در 300 DPI — مشخصات فایل دیجیتال بسته به کنسولگری مقصد متفاوت است)، چهره ۷۰ تا ۸۰٪ کادر و پس‌زمینه روشن.' },
       '4x6':      { w: 400, h: 600, recKB: '240', hint: '🛂 استاندارد عکس ۴×۶ / گذرنامه (400×600 پیکسل) با پس‌زمینه سفید و بدون سایه.' },
-      'sejam':    { w: 300, h: 400, recKB: '50',  hint: '🏛️ استاندارد سامانه‌های سجام، سخا، ثنا و استخدامی: ابعاد 300×400 و حجم سبک زیر ۵۰ کیلوبایت.' }
+      'sejam':    { w: 300, h: 400, recKB: '50',  hint: '🏛️ ابعاد رایج سامانه‌های اداری، سجام و ثنا: 300×400 و زیر ۵۰ کیلوبایت (پیش از بارگذاری راهنمای همان سامانه را بررسی کنید).' }
     };
 
     let p34Img = null, p34OrigBytes = 0, p34Zoom = 1, p34Rot = 0, p34OffX = 0, p34OffY = 0;

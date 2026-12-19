@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://hesabtick.ir/rahn/" />
+  <title>ویجت تبدیل رهن و اجاره | حساب‌تیک</title>
+  
+  <style>
+    @font-face { font-family:'Vazirmatn'; src:url('/assets/fonts/Vazirmatn-Variable.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+    :root { --bg:#ffffff; --card:#f8fafc; --ink:#0f172a; --muted:#475569; --bdr:#e2e8f0; --acc:#059669; --inp:#ffffff; color-scheme:light; }
+    :root[data-theme="dark"] { --bg:#0b1324; --card:#111c33; --ink:#f8fafc; --muted:#94a3b8; --bdr:rgba(255,255,255,0.14); --acc:#34d399; --inp:#070d1b; color-scheme:dark; }
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="auto"] { --bg:#0b1324; --card:#111c33; --ink:#f8fafc; --muted:#94a3b8; --bdr:rgba(255,255,255,0.14); --acc:#34d399; --inp:#070d1b; color-scheme:dark; }
+    }
+    * { box-sizing:border-box; font-family:'Vazirmatn',system-ui,Tahoma,sans-serif; }
+    body { margin:0; padding:12px; background:var(--bg); color:var(--ink); }
+    .w-box { background:var(--card); border:1px solid var(--bdr); border-radius:18px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+    .w-head { display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--bdr); padding-bottom:8px; }
+    .w-title { font-size:13.5px; font-weight:900; margin:0; }
+    .w-grid { display:grid; grid-template-columns:1fr; gap:8px; }
+    @media (min-width:440px) { .w-grid-2 { grid-template-columns:1fr 1fr; } }
+    label { display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input, select { width:100%; height:38px; padding:0 10px; border-radius:10px; border:1px solid var(--bdr); background:var(--inp); color:var(--ink); font-size:13px; font-weight:800; outline:none; }
+    input:focus, select:focus { border-color:var(--acc); }
+    .w-res { background:var(--bg); border:1px solid var(--bdr); border-radius:12px; padding:10px 12px; text-align:center; }
+    .w-res-val { font-size:18px; font-weight:900; color:var(--acc); margin-top:2px; unicode-bidi:isolate; }
+    .w-sub { font-size:11px; color:var(--muted); margin-top:4px; }
+    .w-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10.5px; color:var(--muted); padding-top:4px; }
+    .w-foot a { color:var(--acc); font-weight:800; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="w-box">
+    
+    <div class="w-head"><h1 class="w-title">🏠 تبدیل رهن و اجاره</h1><span style="font-size:10.5px;color:var(--muted)">نرخ توافقی دلخواه</span></div>
+    <div class="w-grid w-grid-2">
+      <div><label for="rDep">رهن / ودیعه فعلی (تومان)</label><input id="rDep" type="text" inputmode="numeric" placeholder="مبلغ رهن" oninput="_inpM(this,calcR)" /></div>
+      <div><label for="rRent">اجاره ماهانه فعلی (تومان)</label><input id="rRent" type="text" inputmode="numeric" placeholder="مبلغ اجاره" oninput="_inpM(this,calcR)" /></div>
+    </div>
+    <div class="w-grid w-grid-2">
+      <div><label for="rRate">نرخ تبدیل ماهانه (٪ توافقی)</label><input id="rRate" type="text" inputmode="decimal" value="3" dir="ltr" oninput="this.value=_toEn(this.value).replace(/[^0-9.]/g,'');calcR()" /></div>
+      <div><label for="rNewDep">رهن دلخواه جدید (تومان)</label><input id="rNewDep" type="text" inputmode="numeric" placeholder="اختیاری" oninput="_inpM(this,calcR)" /></div>
+    </div>
+    <div class="w-res">
+      <div id="rLbl" style="font-size:11px;color:var(--muted)">معادل رهن کامل</div>
+      <div id="rOut" class="w-res-val">مبلغ رهن یا اجاره را وارد کنید</div>
+      <div id="rSub" class="w-sub">نرخ تبدیل یک توافق بازاری است</div>
+    </div>
+    
+    <div class="w-foot">
+      <span>پردازش محلی روی مرورگر</span>
+      <a href="https://hesabtick.ir/rahn/" target="_blank" rel="noopener noreferrer nofollow">حساب‌تیک ↗</a>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var p = new URLSearchParams(location.search).get('theme');
+      document.documentElement.dataset.theme = (p==='light'||p==='dark'||p==='auto') ? p : 'auto';
+      var fa=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      window._toEn = function(s){ return String(s||'').replace(/[۰-۹]/g,d=>fa.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)); };
+      window._toFa = function(s){ return String(s).replace(/\d/g,d=>fa[Number(d)]); };
+      window._fmt = function(n){ return window._toFa(Math.round(n||0).toLocaleString('en-US')); };
+      window._pm = function(v){ var c=window._toEn(v).replace(/[^\d]/g,''); return c?parseInt(c,10):0; };
+      window._inpM = function(el,cb){ var r=window._toEn(el.value).replace(/\D/g,'').slice(0,14); el.value=r?parseInt(r,10).toLocaleString('en-US'):''; el.dir=el.value?'ltr':'rtl'; cb(); };
+      var lastH=0;
+      function sendH(){ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-lastH)<2) return; lastH=h; try{ window.parent.postMessage({channel:'HT_EMBED',version:1,type:'resize',height:h},'*'); }catch(e){} }
+      if(window.ResizeObserver) new ResizeObserver(sendH).observe(document.documentElement);
+      window.addEventListener('load', sendH); setTimeout(sendH, 80);
+    })();
+    
+    function calcR(){
+      var dep=_pm(document.getElementById('rDep').value), rent=_pm(document.getElementById('rRent').value);
+      var rate=parseFloat(_toEn(document.getElementById('rRate').value))||0;
+      var nd=_pm(document.getElementById('rNewDep').value), out=document.getElementById('rOut'), sub=document.getElementById('rSub'), lbl=document.getElementById('rLbl');
+      if(rate<=0){ out.textContent='نرخ تبدیل باید بالای ۰ باشد'; return; }
+      if(dep<=0 && rent<=0){ out.textContent='مبلغ رهن یا اجاره را وارد کنید'; sub.textContent='نرخ تبدیل یک توافق بازاری است'; return; }
+      var fullDep=dep+(rent/(rate/100));
+      if(document.getElementById('rNewDep').value.trim()!==''){
+        var clamped=Math.min(fullDep,nd), newRent=Math.max(0,(fullDep-clamped)*(rate/100));
+        lbl.textContent='اجاره ماهانه جدید با رهن '+_fmt(clamped)+' تومان';
+        out.textContent=_fmt(newRent)+' تومان';
+        sub.textContent='معادل رهن کامل ملک: '+_fmt(fullDep)+' تومان';
+      } else {
+        lbl.textContent='معادل رهن کامل ملک';
+        out.textContent=_fmt(fullDep)+' تومان';
+        sub.textContent='معادل اجاره کامل ماهانه: '+_fmt(fullDep*(rate/100))+' تومان';
+      }
+    }
+    
+  </script>
+</body>
+</html>

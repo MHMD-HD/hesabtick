@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#0B1324" />
   <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');r.style.colorScheme=e==='light'?'light':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>محاسبه عیدی و سنوات ۱۴۰۵ کارگران (حداقل، سقف ۹۰ روز و مالیات) | حساب‌تیک</title>
-  <meta name="description" content="ماشین‌حساب آنلاین و رایگان عیدی و سنوات ۱۴۰۵ طبق مصوبه شورای عالی کار (حداقل عیدی ۳۳٬۲۵۱٬۱۰۰ و سقف ۴۹٬۸۷۶٬۶۵۰ تومان)، محاسبه کارکرد کمتر از یک سال، مالیات عیدی و دانلود کارت گزارش." />
+  <meta name="description" content="ماشین‌حساب آنلاین و رایگان عیدی و سنوات کارگران ۱۴۰۵ طبق مصوبه شورای عالی کار (فرمول ۶۰ تا ۹۰ روز حداقل مزد)، محاسبه کارکرد کمتر از یک سال، مالیات عیدی و دانلود کارت گزارش." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/kar/eydi/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -18,9 +18,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=17" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=17" />
-  <script defer src="/assets/hesabtick-core.js?v=17"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=18" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=18" />
+  <script src="/assets/hesabtick-law-config.js?v=18"></script>
+  <script defer src="/assets/hesabtick-core.js?v=18"></script>
 
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
@@ -203,6 +204,7 @@
 
     <!-- Hero & 40-60 Word Direct Answer Box (GEO / AI Overview Snippet) -->
     <section class="space-y-4">
+      <div id="eyLawBadge"></div>
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="space-y-2 text-right">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-[11px] font-extrabold text-amber-300">
@@ -468,6 +470,8 @@
       <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
         <a href="../../" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">صفحه اصلی</a>
         <a href="../" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 transition">حقوق قانون کار</a>
+        <a href="../maliat/" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-200 transition">مالیات حقوق ۱۴۰۵</a>
+        <a href="../../guide/eydi-1405/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">راهنمای عیدی ۱۴۰۵</a>
         <a href="../../gold/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">طلا و سکه</a>
         <a href="../../rahn/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">رهن و اجاره</a>
         <a href="../../ghesti/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">وام و قسطی</a>
@@ -648,6 +652,7 @@
       showToast('کارت محاسبه عیدی ۱۴۰۵ دانلود شد 📸');
     }
 
+    if (window.HT_LAW) window.HT_LAW.renderLawBadge(document.getElementById('eyLawBadge'), ['labor', 'tax']);
     calcAll();
   </script>
 </body>
