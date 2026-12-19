@@ -39,6 +39,11 @@
   if (IS_IOS) {
     document.documentElement.classList.add('ht-ios');
   }
+  var IS_SAMSUNG = /SamsungBrowser/i.test(navigator.userAgent);
+  window.HT_IS_SAMSUNG = IS_SAMSUNG;
+  if (IS_SAMSUNG) {
+    document.documentElement.classList.add('ht-samsung');
+  }
 
   // Global Bulletproof Clipboard Engine (Sync iOS user-activation safe + Manual Copy Sheet fallback!)
   function htFallbackCopy(txt) {
@@ -561,13 +566,17 @@
       closeMenu();
       var toast = document.getElementById('toast');
       if (toast) {
-        var msg = chosen === 'auto' ? 'تم هماهنگ با گوشی برای کل سایت فعال شد 🔄'
+        var isSamsungForceDark = IS_SAMSUNG && chosen === 'light' &&
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var msg = isSamsungForceDark
+          ? 'حالت تیره مرورگر سامسونگ روشن است؛ برای دیدن تم روشن، از منوی ☰ مرورگر حالت روشن را بزنید ☀️'
+          : (chosen === 'auto' ? 'تم هماهنگ با گوشی برای کل سایت فعال شد 🔄'
           : (chosen === 'light' ? 'تم سفید ابریشمی برای کل سایت فعال شد ☀️'
-          : (chosen === 'glass' ? 'تم شیشه‌ای کریستالی برای کل سایت فعال شد ✨' : 'تم شب کهکشانی برای کل سایت فعال شد 🌙'));
+          : (chosen === 'glass' ? 'تم شیشه‌ای کریستالی برای کل سایت فعال شد ✨' : 'تم شب کهکشانی برای کل سایت فعال شد 🌙')));
         toast.textContent = msg;
         toast.classList.remove('hidden');
         clearTimeout(window._htThemeToast);
-        window._htThemeToast = setTimeout(function () { toast.classList.add('hidden'); }, 2200);
+        window._htThemeToast = setTimeout(function () { toast.classList.add('hidden'); }, isSamsungForceDark ? 4800 : 2200);
       }
     });
 

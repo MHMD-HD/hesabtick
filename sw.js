@@ -1,5 +1,5 @@
-/* HesabTick Lightweight Fast-Boot Service Worker — v24.0 */
-const CACHE_NAME = 'hesabtick-static-v24';
+/* HesabTick Lightweight Fast-Boot Service Worker — v25.0 */
+const CACHE_NAME = 'hesabtick-static-v25';
 const SHELL_ASSETS = [
   '/',
   '/favicon.svg',

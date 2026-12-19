@@ -398,6 +398,7 @@ html[data-theme="light"] .bento-card:hover {
 html[data-theme="light"] .hero-deck {
   background: rgba(255, 255, 255, 0.88) !important;
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(15, 23, 42, 0.10) !important;
   box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.16), inset 0 1px 0 #FFFFFF !important;
 }
@@ -791,6 +792,7 @@ html[data-theme="glass"] #htThemeTrigger {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.07));
   border-color: rgba(255, 255, 255, 0.32);
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 8px 22px -6px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.44);
 }
 html[data-theme="glass"] #htThemeMenu {
@@ -897,6 +899,7 @@ html[data-theme="glass"] .flip-tile {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 49.4%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.08) 50.6%, rgba(255, 255, 255, 0.04) 100%) !important;
   border-color: rgba(255, 255, 255, 0.24) !important;
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 /* ==========================================================================
@@ -1467,4 +1470,88 @@ html[data-theme="dark"] [class~="text-slate-400"]:not(:hover) {
 }
 html[data-theme="dark"] [class~="text-slate-300"]:not(:hover) {
   color: #E2E8F0 !important;
+}
+
+
+/* ==========================================================================
+   V15.4: iOS SAFARI WEBKIT POLISH + SAMSUNG INTERNET FORCE-DARK RESCUE
+   ========================================================================== */
+
+/* 1. Eliminate iOS Safari double-tap zoom delay & native text-input bevel shadow */
+a, button, input, select, textarea, summary, [role="button"] {
+  touch-action: manipulation;
+}
+input[type="text"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+input[type="email"],
+input[type="number"],
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 2. iOS Safari gradient headline & Persian descender (ی، ق، ج، چ) anti-clipping */
+.hero-gradient-text,
+.bg-clip-text.text-transparent {
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.08em;
+}
+
+/* 3. Prevent vertical clipping on tight h-8 selects/inputs when iOS enforces 16px no-zoom */
+@supports (-webkit-touch-callout: none) {
+  select.field-input,
+  select.hf-input,
+  select.h-8,
+  input.field-input.h-8,
+  input.h-8:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]) {
+    min-height: 40px !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* 4. Samsung Internet (SamsungBrowser) Force-Dark Anti-Inversion & Contrast Rescue
+   Scoped strictly to html.ht-samsung — ZERO visual change on Chrome, iOS Safari, Firefox, Edge! */
+html.ht-samsung:not([data-theme="light"]) .hero-gradient-text,
+html.ht-samsung:not([data-theme="light"]) .bg-clip-text.text-transparent {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #6EE7B7 !important;
+  -webkit-text-fill-color: #6EE7B7 !important;
+  text-shadow: 0 0 22px rgba(52, 211, 153, 0.30);
+}
+html.ht-samsung:not([data-theme="light"]) body,
+html.ht-samsung:not([data-theme="light"]) h1,
+html.ht-samsung:not([data-theme="light"]) h2,
+html.ht-samsung:not([data-theme="light"]) h3 {
+  color: #FFFFFF !important;
+}
+html.ht-samsung:not([data-theme="light"]) [class~="text-slate-300"]:not(:hover) {
+  color: #F8FAFC !important;
+}
+html.ht-samsung:not([data-theme="light"]) [class~="text-slate-400"]:not(:hover) {
+  color: #E2E8F0 !important;
+}
+html.ht-samsung:not([data-theme="light"]) [class~="text-emerald-300"]:not(:hover),
+html.ht-samsung:not([data-theme="light"]) [class~="text-emerald-400"]:not(:hover) {
+  color: #A7F3D0 !important;
+}
+html.ht-samsung:not([data-theme="light"]) [class~="text-sky-300"]:not(:hover),
+html.ht-samsung:not([data-theme="light"]) [class~="text-sky-400"]:not(:hover) {
+  color: #BAE6FD !important;
+}
+/* Prevent bright pastel CTA buttons from inverting into muddy dark blobs in Samsung Internet */
+html.ht-samsung:not([data-theme="light"]) [class*="bg-gradient-to-"][class*="text-[#050811]"] {
+  background: linear-gradient(270deg, #047857, #0369A1) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(110, 231, 183, 0.65) !important;
+}
+html.ht-samsung:not([data-theme="light"]) .bento-card,
+html.ht-samsung:not([data-theme="light"]) .hero-deck,
+html.ht-samsung:not([data-theme="light"]) [class*="-card"] {
+  border-color: rgba(148, 163, 184, 0.32) !important;
 }
