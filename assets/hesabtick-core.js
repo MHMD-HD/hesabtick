@@ -25,7 +25,11 @@
       .replace(/[٠-٩]/g, function (d) { return String(ar.indexOf(d)); })
       .replace(/[يیى]/g, 'ی')
       .replace(/[كک]/g, 'ک')
-      .replace(/[\u200c\u064B-\u065F\u0670]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/[\u200c\u200e\u200f\u00ad]/g, ' ')
+      .replace(/[\u0640\u064B-\u065F\u0670]/g, '')
+      .replace(/\s+/g, ' ')
       .toLowerCase()
       .trim();
   };
@@ -527,11 +531,12 @@
     var header = document.querySelector('header');
     if (!header) return;
 
-    // Guaranteed match on ALL 13 headers (Home + all 12 tool pages)
+    // Explicit slot first, safe fallback to header control container
     var bar = header.firstElementChild;
-    var targetGroup = (bar && bar.lastElementChild && bar.lastElementChild.tagName === 'DIV')
-      ? bar.lastElementChild
-      : header.querySelector('.shrink-0:last-child');
+    var targetGroup = header.querySelector('[data-ht-slot="controls"]') ||
+      ((bar && bar.lastElementChild && bar.lastElementChild.tagName === 'DIV')
+        ? bar.lastElementChild
+        : header.querySelector('.shrink-0:last-child'));
     if (!targetGroup) return;
 
     var wrap = document.createElement('div');

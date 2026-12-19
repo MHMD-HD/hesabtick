@@ -1,92 +1,179 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="https://hesabtick.ir/rahn/" />
   <title>ویجت تبدیل رهن و اجاره | حساب‌تیک</title>
   
   <style>
     @font-face { font-family:'Vazirmatn'; src:url('/assets/fonts/Vazirmatn-Variable.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
-    :root { --bg:#ffffff; --card:#f8fafc; --ink:#0f172a; --muted:#475569; --bdr:#e2e8f0; --acc:#059669; --inp:#ffffff; color-scheme:light; }
-    :root[data-theme="dark"] { --bg:#0b1324; --card:#111c33; --ink:#f8fafc; --muted:#94a3b8; --bdr:rgba(255,255,255,0.14); --acc:#34d399; --inp:#070d1b; color-scheme:dark; }
-    @media (prefers-color-scheme: dark) {
-      :root[data-theme="auto"] { --bg:#0b1324; --card:#111c33; --ink:#f8fafc; --muted:#94a3b8; --bdr:rgba(255,255,255,0.14); --acc:#34d399; --inp:#070d1b; color-scheme:dark; }
+    :root {
+      --bg:#f8fafc; --card:#ffffff; --panel:#f1f5f9; --ink:#0f172a; --muted:#475569;
+      --bdr:rgba(15,23,42,0.11); --acc:#0F766E; --inp:#ffffff; --bar-track:rgba(15,23,42,0.08);
+      color-scheme:light;
     }
-    * { box-sizing:border-box; font-family:'Vazirmatn',system-ui,Tahoma,sans-serif; }
-    body { margin:0; padding:12px; background:var(--bg); color:var(--ink); }
-    .w-box { background:var(--card); border:1px solid var(--bdr); border-radius:18px; padding:14px; display:flex; flex-direction:column; gap:10px; }
-    .w-head { display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--bdr); padding-bottom:8px; }
-    .w-title { font-size:13.5px; font-weight:900; margin:0; }
-    .w-grid { display:grid; grid-template-columns:1fr; gap:8px; }
-    @media (min-width:440px) { .w-grid-2 { grid-template-columns:1fr 1fr; } }
+    :root[data-theme="dark"] {
+      --bg:#060a14; --card:#0d1629; --panel:#080f1f; --ink:#f8fafc; --muted:#94a3b8;
+      --bdr:rgba(255,255,255,0.12); --acc:#2DD4BF; --inp:#070d1b; --bar-track:rgba(255,255,255,0.08);
+      color-scheme:dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="auto"] {
+        --bg:#060a14; --card:#0d1629; --panel:#080f1f; --ink:#f8fafc; --muted:#94a3b8;
+        --bdr:rgba(255,255,255,0.12); --acc:#2DD4BF; --inp:#070d1b; --bar-track:rgba(255,255,255,0.08);
+        color-scheme:dark;
+      }
+    }
+    *, *::before, *::after { box-sizing:border-box; font-family:'Vazirmatn',system-ui,Tahoma,sans-serif; }
+    html, body { margin:0; width:100%; height:auto !important; min-height:0 !important; overflow:hidden; background:var(--bg); color:var(--ink); }
+    body { padding:10px; }
+    #htEmbedRoot {
+      display:flow-root; width:100%; max-width:100%;
+      background:var(--card); border:1px solid var(--bdr); border-radius:20px; padding:14px;
+      box-shadow:0 12px 30px -16px rgba(0,0,0,0.35);
+    }
+    .w-stack { display:flex; flex-direction:column; gap:10px; min-width:0; }
+    .w-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; border-bottom:1px solid var(--bdr); padding-bottom:9px; min-width:0; }
+    .w-brand { display:inline-flex; align-items:center; gap:7px; min-width:0; }
+    .w-dot { width:9px; height:9px; border-radius:99px; background:var(--acc); flex-shrink:0; }
+    .w-title { font-size:13px; font-weight:900; margin:0; line-height:1.35; overflow-wrap:anywhere; }
+    .w-pill { font-size:10px; font-weight:800; padding:3px 8px; border-radius:99px; background:var(--panel); border:1px solid var(--bdr); color:var(--muted); white-space:nowrap; }
+    .w-grid { display:grid; grid-template-columns:1fr; gap:8px; min-width:0; }
+    @media (min-width:410px) { .w-grid-2 { grid-template-columns:1fr 1fr; } }
+    .w-field { min-width:0; }
     label { display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:4px; }
-    input, select { width:100%; height:38px; padding:0 10px; border-radius:10px; border:1px solid var(--bdr); background:var(--inp); color:var(--ink); font-size:13px; font-weight:800; outline:none; }
-    input:focus, select:focus { border-color:var(--acc); }
-    .w-res { background:var(--bg); border:1px solid var(--bdr); border-radius:12px; padding:10px 12px; text-align:center; }
-    .w-res-val { font-size:18px; font-weight:900; color:var(--acc); margin-top:2px; unicode-bidi:isolate; }
-    .w-sub { font-size:11px; color:var(--muted); margin-top:4px; }
-    .w-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10.5px; color:var(--muted); padding-top:4px; }
-    .w-foot a { color:var(--acc); font-weight:800; text-decoration:none; }
+    input { width:100%; min-width:0; height:38px; padding:0 10px; border-radius:11px; border:1px solid var(--bdr); background:var(--inp); color:var(--ink); font-size:13px; font-weight:800; outline:none; transition:border-color .15s; }
+    input:focus { border-color:var(--acc); }
+    .w-res { background:var(--panel); border:1px solid var(--bdr); border-radius:14px; padding:12px; text-align:center; min-width:0; }
+    .w-res-lbl { font-size:11px; font-weight:700; color:var(--muted); }
+    .w-res-val { font-size:19px; font-weight:900; color:var(--acc); margin-top:3px; unicode-bidi:isolate; overflow-wrap:anywhere; }
+    .w-sub { font-size:10.5px; color:var(--muted); margin-top:4px; line-height:1.55; overflow-wrap:anywhere; }
+    .w-bar-wrap { margin-top:8px; height:8px; border-radius:99px; background:var(--bar-track); overflow:hidden; display:flex; }
+    .w-bar-seg { height:100%; transition:width .25s ease; }
+    .w-cta {
+      display:none; align-items:center; justify-content:center; gap:6px; width:100%; padding:9px 12px;
+      border-radius:11px; background:var(--acc); color:#050811; font-size:11.5px; font-weight:900;
+      text-decoration:none; margin-top:2px; transition:opacity .15s;
+    }
+    :root[data-theme="light"] .w-cta { color:#ffffff; }
+    .w-cta.show { display:flex; }
+    .w-cta:hover { opacity:0.92; }
+    .w-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; font-size:10.5px; color:var(--muted); padding-top:4px; border-top:1px solid var(--bdr); }
+    .w-foot a { color:var(--acc); font-weight:800; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+    .w-foot a:hover { text-decoration:underline; }
   </style>
 </head>
 <body>
-  <div class="w-box">
-    
-    <div class="w-head"><h1 class="w-title">🏠 تبدیل رهن و اجاره</h1><span style="font-size:10.5px;color:var(--muted)">نرخ توافقی دلخواه</span></div>
+  <div id="htEmbedRoot">
+    <div class="w-stack">
+      
+    <div class="w-head"><div class="w-brand"><span class="w-dot"></span><h1 class="w-title">تبدیل رهن و اجاره</h1></div><span class="w-pill">نرخ توافقی دلخواه</span></div>
     <div class="w-grid w-grid-2">
-      <div><label for="rDep">رهن / ودیعه فعلی (تومان)</label><input id="rDep" type="text" inputmode="numeric" placeholder="مبلغ رهن" oninput="_inpM(this,calcR)" /></div>
-      <div><label for="rRent">اجاره ماهانه فعلی (تومان)</label><input id="rRent" type="text" inputmode="numeric" placeholder="مبلغ اجاره" oninput="_inpM(this,calcR)" /></div>
+      <div class="w-field"><label for="rDep">رهن / ودیعه فعلی (تومان)</label><input id="rDep" type="text" inputmode="numeric" placeholder="مبلغ رهن" oninput="_inpM(this,calcR)" /></div>
+      <div class="w-field"><label for="rRent">اجاره ماهانه فعلی (تومان)</label><input id="rRent" type="text" inputmode="numeric" placeholder="مبلغ اجاره" oninput="_inpM(this,calcR)" /></div>
     </div>
     <div class="w-grid w-grid-2">
-      <div><label for="rRate">نرخ تبدیل ماهانه (٪ توافقی)</label><input id="rRate" type="text" inputmode="decimal" value="3" dir="ltr" oninput="this.value=_toEn(this.value).replace(/[^0-9.]/g,'');calcR()" /></div>
-      <div><label for="rNewDep">رهن دلخواه جدید (تومان)</label><input id="rNewDep" type="text" inputmode="numeric" placeholder="اختیاری" oninput="_inpM(this,calcR)" /></div>
+      <div class="w-field"><label for="rRate">نرخ تبدیل ماهانه (٪ توافقی)</label><input id="rRate" type="text" inputmode="decimal" value="3" dir="ltr" oninput="_inpDec(this,calcR)" /></div>
+      <div class="w-field"><label for="rNewDep">رهن دلخواه جدید (تومان)</label><input id="rNewDep" type="text" inputmode="numeric" placeholder="اختیاری" oninput="_inpM(this,calcR)" /></div>
     </div>
     <div class="w-res">
-      <div id="rLbl" style="font-size:11px;color:var(--muted)">معادل رهن کامل</div>
+      <div id="rLbl" class="w-res-lbl">معادل رهن کامل ملک</div>
       <div id="rOut" class="w-res-val">مبلغ رهن یا اجاره را وارد کنید</div>
-      <div id="rSub" class="w-sub">نرخ تبدیل یک توافق بازاری است</div>
+      <div id="rSub" class="w-sub">نرخ تبدیل یک توافق بازاری و قابل تغییر است</div>
+      <div class="w-bar-wrap"><div id="rBarDep" class="w-bar-seg" style="width:0%;background:#2DD4BF;"></div><div id="rBarRent" class="w-bar-seg" style="width:0%;background:#FBBF24;"></div></div>
     </div>
     
-    <div class="w-foot">
-      <span>پردازش محلی روی مرورگر</span>
-      <a href="https://hesabtick.ir/rahn/" target="_blank" rel="noopener noreferrer nofollow">حساب‌تیک ↗</a>
+      <a id="wFullCta" class="w-cta" href="https://hesabtick.ir/rahn/?utm_source=embed&utm_medium=widget&utm_campaign=rahn" target="_blank" rel="noopener noreferrer">📸 دریافت کارت عکس و تحلیل کامل در حساب‌تیک ←</a>
+      <div class="w-foot">
+        <span>پردازش محلی و بدون تبلیغ</span>
+        <a href="https://hesabtick.ir/rahn/?utm_source=embed&utm_medium=widget&utm_campaign=rahn" target="_blank" rel="noopener noreferrer nofollow">ساخته‌شده با حساب‌تیک ↗</a>
+      </div>
     </div>
   </div>
   <script>
     (function(){
-      var p = new URLSearchParams(location.search).get('theme');
+      var params = new URLSearchParams(location.search);
+      var p = params.get('theme');
       document.documentElement.dataset.theme = (p==='light'||p==='dark'||p==='auto') ? p : 'auto';
       var fa=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-      window._toEn = function(s){ return String(s||'').replace(/[۰-۹]/g,d=>fa.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)); };
-      window._toFa = function(s){ return String(s).replace(/\d/g,d=>fa[Number(d)]); };
+      window._toFa = function(s){ return String(s).replace(/\d/g,function(d){return fa[Number(d)];}); };
       window._fmt = function(n){ return window._toFa(Math.round(n||0).toLocaleString('en-US')); };
-      window._pm = function(v){ var c=window._toEn(v).replace(/[^\d]/g,''); return c?parseInt(c,10):0; };
-      window._inpM = function(el,cb){ var r=window._toEn(el.value).replace(/\D/g,'').slice(0,14); el.value=r?parseInt(r,10).toLocaleString('en-US'):''; el.dir=el.value?'ltr':'rtl'; cb(); };
-      var lastH=0;
-      function sendH(){ var h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-lastH)<2) return; lastH=h; try{ window.parent.postMessage({channel:'HT_EMBED',version:1,type:'resize',height:h},'*'); }catch(e){} }
-      if(window.ResizeObserver) new ResizeObserver(sendH).observe(document.documentElement);
-      window.addEventListener('load', sendH); setTimeout(sendH, 80);
+      window._toEnInt = function(s){
+        return String(s||'')
+          .replace(/[۰-۹]/g,function(d){return String(fa.indexOf(d));})
+          .replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));})
+          .replace(/\D/g,'');
+      };
+      // P0-4 FIX: preserves Persian decimal separator (٫) as '.' and strips extra dots/commas!
+      window._toEnDec = function(s){
+        return String(s||'')
+          .replace(/[۰-۹]/g,function(d){return String(fa.indexOf(d));})
+          .replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));})
+          .replace(/٫/g,'.')
+          .replace(/[٬،]/g,'')
+          .replace(/[^0-9.]/g,'')
+          .replace(/(\..*)\./g,'$1');
+      };
+      window._pm = function(v){ var c=window._toEnInt(v); return c?parseInt(c,10):0; };
+      window._inpM = function(el,cb){ var r=window._toEnInt(el.value).slice(0,14); el.value=r?parseInt(r,10).toLocaleString('en-US'):''; el.dir=el.value?'ltr':'rtl'; cb(); };
+      window._inpDec = function(el,cb){ el.value=window._toEnDec(el.value).slice(0,10); el.dir=el.value?'ltr':'rtl'; cb(); };
+
+      // P0-5 FIX: Measure ONLY #htEmbedRoot + body padding (zero scrollHeight feedback loop; shrinks cleanly!)
+      var root = document.getElementById('htEmbedRoot');
+      var lastH = 0, raf = 0;
+      function sendH(){
+        raf = 0;
+        if (!root) return;
+        var cs = getComputedStyle(document.body);
+        var h = Math.ceil(root.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 2);
+        if (h < 120 || Math.abs(h - lastH) < 2) return;
+        lastH = h;
+        try { window.parent.postMessage({ channel:'HT_EMBED', version:2, type:'resize', height:h }, '*'); } catch(e) {}
+      }
+      function schedule(){ if (!raf) raf = requestAnimationFrame(sendH); }
+      window._htReportHeight = schedule;
+      if (window.ResizeObserver && root) new ResizeObserver(schedule).observe(root);
+      window.addEventListener('load', schedule);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+      window.addEventListener('message', function(ev){
+        if (ev.data && ev.data.channel==='HT_EMBED' && ev.data.type==='measure') { lastH = 0; schedule(); }
+      });
+      schedule();
     })();
     
     function calcR(){
-      var dep=_pm(document.getElementById('rDep').value), rent=_pm(document.getElementById('rRent').value);
-      var rate=parseFloat(_toEn(document.getElementById('rRate').value))||0;
-      var nd=_pm(document.getElementById('rNewDep').value), out=document.getElementById('rOut'), sub=document.getElementById('rSub'), lbl=document.getElementById('rLbl');
-      if(rate<=0){ out.textContent='نرخ تبدیل باید بالای ۰ باشد'; return; }
-      if(dep<=0 && rent<=0){ out.textContent='مبلغ رهن یا اجاره را وارد کنید'; sub.textContent='نرخ تبدیل یک توافق بازاری است'; return; }
-      var fullDep=dep+(rent/(rate/100));
-      if(document.getElementById('rNewDep').value.trim()!==''){
-        var clamped=Math.min(fullDep,nd), newRent=Math.max(0,(fullDep-clamped)*(rate/100));
-        lbl.textContent='اجاره ماهانه جدید با رهن '+_fmt(clamped)+' تومان';
-        out.textContent=_fmt(newRent)+' تومان';
-        sub.textContent='معادل رهن کامل ملک: '+_fmt(fullDep)+' تومان';
-      } else {
-        lbl.textContent='معادل رهن کامل ملک';
-        out.textContent=_fmt(fullDep)+' تومان';
-        sub.textContent='معادل اجاره کامل ماهانه: '+_fmt(fullDep*(rate/100))+' تومان';
+      var dep = _pm(document.getElementById('rDep').value), rent = _pm(document.getElementById('rRent').value);
+      var rate = parseFloat(_toEnDec(document.getElementById('rRate').value)) || 0;
+      var ndRaw = document.getElementById('rNewDep').value.trim(), nd = _pm(ndRaw);
+      var out = document.getElementById('rOut'), sub = document.getElementById('rSub'), lbl = document.getElementById('rLbl');
+      var bD = document.getElementById('rBarDep'), bR = document.getElementById('rBarRent'), cta = document.getElementById('wFullCta');
+      if (rate <= 0 || rate > 20) {
+        lbl.textContent = 'خطای نرخ تبدیل'; out.textContent = 'نرخ بین ۰٫۱ تا ۲۰٪ وارد کنید';
+        sub.textContent = ''; bD.style.width = '0%'; bR.style.width = '0%'; cta.classList.remove('show'); _htReportHeight(); return;
       }
+      if (dep <= 0 && rent <= 0) {
+        lbl.textContent = 'معادل رهن کامل ملک'; out.textContent = 'مبلغ رهن یا اجاره را وارد کنید';
+        sub.textContent = 'نرخ تبدیل یک توافق بازاری و قابل تغییر است';
+        bD.style.width = '0%'; bR.style.width = '0%'; cta.classList.remove('show'); _htReportHeight(); return;
+      }
+      var rDec = rate / 100, fullDep = dep + (rent / rDec);
+      var curDep = ndRaw !== '' ? Math.min(fullDep, nd) : dep;
+      var depPct = fullDep > 0 ? Math.round((curDep / fullDep) * 100) : 0;
+      bD.style.width = depPct + '%'; bR.style.width = (100 - depPct) + '%';
+      if (ndRaw !== '') {
+        var newRent = Math.max(0, (fullDep - curDep) * rDec);
+        lbl.textContent = 'اجاره ماهانه جدید با رهن ' + _fmt(curDep) + ' تومان';
+        out.textContent = newRent < 1000 ? '۰ (رهن کامل)' : (_fmt(newRent) + ' تومان');
+        sub.textContent = 'معادل رهن کامل ملک: ' + _fmt(fullDep) + ' تومان';
+      } else {
+        lbl.textContent = 'معادل رهن کامل ملک';
+        out.textContent = _fmt(fullDep) + ' تومان';
+        sub.textContent = 'معادل اجاره کامل ماهانه: ' + _fmt(fullDep * rDec) + ' تومان';
+      }
+      cta.href = 'https://hesabtick.ir/rahn/?dep=' + dep + '&rent=' + rent + '&rate=' + rate + '&utm_source=embed&utm_medium=widget&utm_campaign=rahn';
+      cta.classList.add('show');
+      _htReportHeight();
     }
     
   </script>

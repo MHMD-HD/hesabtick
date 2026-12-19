@@ -20,10 +20,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=18" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=18" />
-  <script src="/assets/hesabtick-law-config.js?v=18"></script>
-  <script defer src="/assets/hesabtick-core.js?v=18"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=19" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=19" />
+  <script src="/assets/hesabtick-law-config.js?v=19"></script>
+  <script defer src="/assets/hesabtick-card-studio.js?v=19"></script>
+  <script defer src="/assets/hesabtick-core.js?v=19"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -918,7 +919,7 @@
           <b class="${it.type === '+' ? 'text-emerald-300' : 'text-rose-300'} shrink-0">${it.type === '-' ? '−' : ''}${fmtTomanHtml(it.val)} ت</b>
         </div>`).join('');
 
-      lastPayslipState = { workerName, workDays, grossTotal, workerIns7, incomeTax, advance, netPay, items };
+      lastPayslipState = { workerName, hasCustomName: Boolean(document.getElementById('slWorkerName').value.trim()), workDays, grossTotal, employerIns23, insurableBase, taxableBase, workerIns7, incomeTax, advance, netPay, items };
     }
 
     function copyPayslipText() {
@@ -972,6 +973,7 @@
         : '۰ تومان (در سقف معافیت ۴۰ م)';
 
       lastEydiCard = {
+        fullRaw60, maxCap90, minFloor60: hasCap ? cfg.minDaily * 60 : fullRaw60, effectiveDays, yearDays, grossPro, tax, netEydi,
         subtitle: 'گزارش محاسبه عیدی پایان سال (ماده واحده ۱۳۷۰)',
         title: `کارکرد ${toFaDigits(daysWorked)} روز از ${toFaDigits(yearDays)} روز`,
         heroLabel: 'عیدی خالص قابل پرداخت',
@@ -1016,6 +1018,7 @@
       document.getElementById('snGrandSettleOut').innerHTML = `${fmtTomanHtml(grandTotal)} تومان`;
 
       lastSanavatCard = {
+        yrs, mos, dys, monthlyFixed, fullYearsAmt, partialAmt, leaveBuyback, totalSeverance, grandTotal,
         subtitle: 'برگه محاسبه سنوات پایان خدمت و تسویه‌حساب (ماده ۲۴)',
         title: `سابقه ${toFaDigits(yrs)} سال و ${toFaDigits(mos)} ماه و ${toFaDigits(dys)} روز`,
         heroLabel: 'جمع کل تسویه‌حساب (سنوات معاف از بیمه و مالیات)',
@@ -1062,61 +1065,87 @@
       ctx.direction = 'ltr'; ctx.fillStyle = '#7DD3FC'; ctx.font = '700 13px Vazirmatn, Tahoma'; ctx.fillText('hesabtick.ir/kar', textCenterX, y + H / 2 + 12); ctx.restore();
     }
 
-    function downloadPayslipPng() {
+    async function downloadPayslipPng() {
       if (!lastPayslipState) { showToast('ابتدا حقوق پایه را وارد کنید'); return; }
+      if (!window.HTCard) { showToast('ماژول کارت در حال بارگذاری است'); return; }
       const s = lastPayslipState;
-      const W = 1080, pad = 56, innerW = W - pad * 2, H = Math.max(660, 400 + s.items.length * 56 + 70);
-      const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
-      ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, W, H);
-      let y = 46; ctx.direction = 'rtl'; ctx.textAlign = 'right';
-      ctx.fillStyle = '#34D399'; ctx.font = '800 21px Vazirmatn, Tahoma'; ctx.fillText(`فیش حقوقی قانون کار • کارکرد ${toFaDigits(s.workDays)} روز`, W - pad, y + 26);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Vazirmatn, Tahoma'; let _wn = String(s.workerName || ''); while (_wn.length > 4 && ctx.measureText(_wn).width > innerW - 260) _wn = _wn.slice(0, -1); if (_wn !== s.workerName) _wn += '…'; ctx.fillText(_wn, W - pad, y + 74);
-      drawPrecisionBrandBadge(ctx, pad, y + 12); y += 116;
-
-      drawRoundedRect(ctx, pad, y, innerW, 148, 24); ctx.fillStyle = '#111827'; ctx.fill(); ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#CBD5E1'; ctx.font = '700 20px Vazirmatn, Tahoma'; ctx.fillText('خالص دریافتی قابل پرداخت', W / 2, y + 40);
-      ctx.fillStyle = '#34D399'; ctx.font = '900 44px Vazirmatn, Tahoma'; ctx.fillText(fmtTomanRaw(s.netPay) + ' تومان', W / 2, y + 96);
-      ctx.fillStyle = '#94A3B8'; ctx.font = '600 17px Vazirmatn, Tahoma'; ctx.fillText(`جمع ناخالص: ${fmtTomanRaw(s.grossTotal)} تومان`, W / 2, y + 132);
-      y += 174;
-
-      s.items.forEach(it => {
-        drawRoundedRect(ctx, pad, y, innerW, 46, 12); ctx.fillStyle = '#0F172A'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1; ctx.stroke();
-        ctx.textAlign = 'right'; ctx.fillStyle = '#E2E8F0'; ctx.font = '700 17.5px Vazirmatn, Tahoma'; ctx.fillText(`${it.label} (${it.tag})`.slice(0, 56), W - pad - 20, y + 29);
-        ctx.textAlign = 'left'; ctx.fillStyle = it.type === '+' ? '#34D399' : '#FB7185'; ctx.font = '900 18px Vazirmatn, Tahoma'; ctx.fillText(`${it.type === '-' ? '−' : ''}${fmtTomanRaw(it.val)} تومان`, pad + 20, y + 29);
-        y += 56;
-      });
-
-      const a = document.createElement('a'); a.download = 'hesabtick-payslip.png'; a.href = c.toDataURL('image/png', 1.0); a.click();
-      showToast('فیش حقوقی باکیفیت دانلود شد 📸');
+      const earnings = s.items.filter(it => it.type === '+').map(it => ({ label: it.label.replace(/\s*\([^)]*\)/g, '').slice(0, 22), value: Math.round(it.val) }));
+      const deductions = s.items.filter(it => it.type === '-').map(it => ({ label: it.label.replace(/\s*\([^)]*\)/g, '').slice(0, 22), value: Math.round(it.val) }));
+      const spec = {
+        tool: 'payslip', path: 'kar',
+        eyebrow: `فیش حقوقی قانون کار • کارکرد ${HTCard.fmt.fa(s.workDays)} روز`,
+        title: s.hasCustomName ? `فیش حقوقی ${s.workerName}` : 'فیش حقوقی قانون کار ۱۴۰۵',
+        hero: {
+          label: 'خالص دریافتی قابل پرداخت',
+          value: Math.round(s.netPay), unit: 'تومان',
+          sub: `جمع ناخالص حقوق و مزایا: ${HTCard.fmt.num(s.grossTotal)} تومان`
+        },
+        viz: {
+          type: 'balance', title: 'ترازوی دریافتی‌ها و کسورات',
+          earnings: earnings.length ? earnings : [{ label: 'حقوق پایه', value: Math.round(s.grossTotal) }],
+          deductions: deductions.length ? deductions : [{ label: 'کسورات', value: 0 }],
+          employer: { label: 'هزینه کامل کارفرما', note: 'ناخالص + ۲۳٪ سهم بیمه کارفرما از مبنای مشمول بیمه', value: Math.round(s.grossTotal + (s.employerIns23 || 0)) }
+        },
+        rows: [
+          { label: 'مبنای مشمول بیمه تأمین اجتماعی', value: Math.round(s.insurableBase || 0), unit: 'تومان', tone: 'fg' },
+          { label: 'درآمد مشمول مالیات حقوق', value: Math.round(s.taxableBase || 0), unit: 'تومان', tone: 'accent2' }
+        ],
+        disclaimer: 'برآورد آموزشی قانون کار ۱۴۰۵؛ جایگزین فیش رسمی نیست'
+      };
+      try {
+        const res = await HTCard.export(spec, { format: 'post', filename: 'hesabtick-payslip.png' });
+        showToast(res === 'opened' ? 'تصویر باز شد؛ انگشتتان را نگه دارید و ذخیره کنید' : 'کارت فیش حقوقی ذخیره شد');
+      } catch (e) { showToast('خطا در ساخت تصویر کارت'); }
     }
 
-    function downloadKarSummaryPng(kind) {
+    async function downloadKarSummaryPng(kind) {
       const s = kind === 'eydi' ? lastEydiCard : lastSanavatCard;
       if (!s) { showToast('ابتدا اطلاعات را وارد کنید'); return; }
-      const W = 1040, pad = 56, innerW = W - pad * 2, H = Math.max(640, 410 + s.rows.length * 64 + 66);
-      const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
-      ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, W, H);
-      let y = 46; ctx.direction = 'rtl'; ctx.textAlign = 'right';
-      ctx.fillStyle = '#38BDF8'; ctx.font = '800 20px Vazirmatn, Tahoma'; ctx.fillText(s.subtitle, W - pad, y + 26);
-      let _kt = String(s.title || ''); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 28px Vazirmatn, Tahoma'; while (_kt.length > 6 && ctx.measureText(_kt).width > innerW - 260) _kt = _kt.slice(0, -1); if (_kt !== s.title) _kt += '…'; ctx.fillText(_kt, W - pad, y + 72);
-      drawPrecisionBrandBadge(ctx, pad, y + 12); y += 116;
-
-      drawRoundedRect(ctx, pad, y, innerW, 166, 24); ctx.fillStyle = '#111827'; ctx.fill(); ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#CBD5E1'; ctx.font = '700 20px Vazirmatn, Tahoma'; ctx.fillText(s.heroLabel, W / 2, y + 42);
-      ctx.fillStyle = '#34D399'; ctx.font = '900 44px Vazirmatn, Tahoma'; ctx.fillText(s.heroValue, W / 2, y + 100);
-      ctx.fillStyle = '#94A3B8'; ctx.font = '600 17px Vazirmatn, Tahoma'; ctx.fillText(s.heroSub, W / 2, y + 142);
-      y += 192;
-
-      s.rows.forEach(r => {
-        drawRoundedRect(ctx, pad, y, innerW, 52, 14); ctx.fillStyle = '#0F172A'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.2; ctx.stroke();
-        ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 19px Vazirmatn, Tahoma'; ctx.fillText(r[0], W - pad - 22, y + 33);
-        ctx.textAlign = 'left'; ctx.fillStyle = r[2]; ctx.font = '900 19.5px Vazirmatn, Tahoma'; ctx.fillText(r[1], pad + 22, y + 33);
-        y += 64;
-      });
-      const a = document.createElement('a'); a.download = `hesabtick-kar-${kind}.png`; a.href = c.toDataURL('image/png', 1.0); a.click();
-      showToast('کارت گزارش دانلود شد 📸');
+      if (!window.HTCard) { showToast('ماژول کارت در حال بارگذاری است'); return; }
+      let spec = null;
+      if (kind === 'eydi') {
+        spec = {
+          tool: 'eydi', path: 'kar/eydi',
+          eyebrow: `کارکرد ${HTCard.fmt.fa(s.effectiveDays)} روز از ${HTCard.fmt.fa(s.yearDays)} روز`,
+          title: 'گزارش محاسبه عیدی پایان سال ۱۴۰۵',
+          hero: {
+            label: 'عیدی خالص قابل پرداخت', value: Math.round(s.netEydi), unit: 'تومان',
+            sub: 'معاف از حق بیمه تأمین اجتماعی',
+            ring: { frac: s.effectiveDays / s.yearDays, text: HTCard.fmt.fa(s.effectiveDays), label: `از ${HTCard.fmt.fa(s.yearDays)} روز` }
+          },
+          kpis: [
+            { label: 'عیدی ناخالص', value: Math.round(s.grossPro), unit: 'تومان', tone: 'accent' },
+            { label: 'سقف ۹۰ روزه', value: Math.round(s.maxCap90), unit: 'تومان', tone: 'accent2' },
+            { label: 'مالیات عیدی', value: Math.round(s.tax), unit: 'تومان', tone: s.tax > 0 ? 'neg' : 'pos' }
+          ],
+          viz: {
+            type: 'gauge', title: 'فرمول ۶۰ روزه در برابر سقف قانونی ۹۰ روزه',
+            formula: s.fullRaw60, cap: s.maxCap90, floor: s.minFloor60, payable: s.grossPro, days: s.effectiveDays, yearDays: s.yearDays
+          }
+        };
+      } else {
+        spec = {
+          tool: 'eydi', path: 'kar',
+          eyebrow: `سابقه ${HTCard.fmt.fa(s.yrs)} سال و ${HTCard.fmt.fa(s.mos)} ماه و ${HTCard.fmt.fa(s.dys)} روز`,
+          title: 'محاسبه سنوات پایان کار و تسویه‌حساب',
+          subtitle: `مبنای مزد ماهانه: ${HTCard.fmt.num(s.monthlyFixed)} تومان`,
+          hero: { label: 'جمع کل تسویه‌حساب', value: Math.round(s.grandTotal), unit: 'تومان', sub: 'حق سنوات طبق بند ۵ ماده ۹۱ معاف از بیمه و مالیات است' },
+          kpis: [
+            { label: 'سنوات کل', value: Math.round(s.totalSeverance), unit: 'تومان', tone: 'accent' },
+            { label: 'بازخرید مرخصی', value: Math.round(s.leaveBuyback), unit: 'تومان', tone: 'accent2' },
+            { label: 'مبنای ماهانه', value: Math.round(s.monthlyFixed), unit: 'تومان', tone: 'fg2' }
+          ],
+          rows: [
+            { label: 'سنوات سال‌های کامل', value: Math.round(s.fullYearsAmt), unit: 'تومان', tone: 'pos' },
+            { label: 'سنوات کسر سال (ماه و روز)', value: Math.round(s.partialAmt), unit: 'تومان', tone: 'accent2' },
+            { label: 'بهای مرخصی طلبکار', value: Math.round(s.leaveBuyback), unit: 'تومان', tone: 'fg' }
+          ]
+        };
+      }
+      try {
+        const res = await HTCard.export(spec, { format: 'post', filename: `hesabtick-kar-${kind}.png` });
+        showToast(res === 'opened' ? 'تصویر باز شد؛ انگشتتان را نگه دارید و ذخیره کنید' : 'کارت گزارش ذخیره شد');
+      } catch (e) { showToast('خطا در ساخت تصویر کارت'); }
     }
 
     function exportPayslipCsv() {

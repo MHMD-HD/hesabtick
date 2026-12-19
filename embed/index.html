@@ -12,16 +12,19 @@
   <link rel="canonical" href="https://hesabtick.ir/embed/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=18" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=18" />
-  <script defer src="/assets/hesabtick-core.js?v=18"></script>
-  <script defer src="/assets/embed/embed-resize.js?v=18"></script>
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=19" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=19" />
+  <script defer src="/assets/hesabtick-core.js?v=19"></script>
+  <script defer src="/assets/embed/embed-resize.js?v=19"></script>
   <style>
     * { font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; }
     body { background:#050811; color:#F8FAFC; min-height:100dvh; overflow-x:clip; }
     .glass-bar { background:rgba(5,8,17,0.88); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
     .bento-card { background:linear-gradient(162deg,rgba(16,25,46,0.93),rgba(8,13,27,0.97)); border:1px solid rgba(255,255,255,0.095); }
+    .field-input { background:rgba(3,8,22,0.92); border:1px solid rgba(255,255,255,0.14); }
     .chip-btn.active { background:linear-gradient(135deg,#10B981,#38BDF8); color:#050811; border-color:transparent; }
   </style>
 </head>
@@ -32,61 +35,116 @@
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-sky-400 p-[1.5px]"><div class="w-full h-full rounded-[10.5px] bg-[#050811] flex items-center justify-center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.2 4.2L19 7.2"/></svg></div></div>
         <div class="leading-tight text-right"><div class="text-sm font-black text-white">حساب‌تیک</div><div class="text-[10px] font-bold text-emerald-300">ویجت رایگان سایت‌ها</div></div>
       </a>
-      <div class="flex items-center gap-2 text-xs font-bold shrink-0">
-        <a href="../guide/" class="px-3 py-1.5 rounded-xl bg-white/[0.06] border border-white/10 text-slate-100">راهنماها</a>
-        <a href="../" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200">همه ابزارها</a>
+      <div class="flex items-center gap-2 text-xs font-bold shrink-0" data-ht-slot="controls">
+        <a href="../guide/" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/10 text-slate-100 transition">راهنماها</a>
+        <a href="../" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 transition">همه ابزارها</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-7 pb-14 space-y-6 text-right">
-    <section class="space-y-2">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[11px] font-extrabold text-emerald-300">🧩 رایگان، سبک و بدون تبلیغ برای وبمسترها</div>
-      <h1 class="text-2xl sm:text-3xl font-black text-white">ویجت آماده ماشین‌حساب برای قرار دادن در سایت شما</h1>
-      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">اگر سایت طلافروشی، املاک، حسابداری یا وبلاگ دارید، می‌توانید هر یک از ۳ ابزار زیر را فقط با کپی کردن یک کد کوتاه روی سایتتان بگذارید. ارتفاع خودکار، بدون نیاز به سرور و بدون تبلیغات.</p>
+  <main class="max-w-5xl mx-auto px-4 pt-5 pb-14 space-y-6 text-right">
+    <nav aria-label="مسیر صفحه" class="ht-crumbs">
+      <a href="../">حساب‌تیک</a>
+      <span class="ht-sep">‹</span>
+      <span aria-current="page">ویجت رایگان برای سایت‌ها</span>
+    </nav>
+
+    <section class="space-y-3">
+      <div class="flex flex-wrap gap-2 text-[11px] font-extrabold">
+        <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">🧩 ۱۰۰٪ رایگان و بدون تبلیغ</span>
+        <span class="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300">🛡️ بدون کوکی ردیاب</span>
+        <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300">⚡ هماهنگ با قوانین ۱۴۰۵</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black text-white">ماشین‌حساب حرفه‌ای رایگان، مستقیم داخل سایت شما</h1>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">سایت املاک، طلافروشی یا وبلاگ حسابداری دارید؟ بدون کدنویسی و بدون کاهش سرعت سایت، ابزارهای دقیق حساب‌تیک را با یک خط کد روی صفحه‌تان بگذارید تا کاربران بیشتر در سایت شما بمانند.</p>
     </section>
 
+    <!-- 3 Industry Presets -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-right">
+      <button id="ew-eydi" type="button" onclick="selectWidget('eydi')" class="chip-btn active p-4 rounded-2xl border border-white/10 text-right space-y-1 transition">
+        <div class="text-sm font-black">🎁 وبلاگ حسابداری و منابع انسانی</div>
+        <div class="text-[11px] opacity-85">ماشین‌حساب عیدی ۱۴۰۵ با سقف قانونی ۹۰ روز و کارکرد کسر سال</div>
+      </button>
+      <button id="ew-rent-converter" type="button" onclick="selectWidget('rent-converter')" class="chip-btn p-4 rounded-2xl border border-white/10 text-right space-y-1 text-slate-200 transition">
+        <div class="text-sm font-black">🏠 سایت مشاور املاک و آگهی</div>
+        <div class="text-[11px] opacity-85">تبدیل رهن و اجاره با نرخ توافقی دلخواه و نمایش گرافیکی نسبت رهن</div>
+      </button>
+      <button id="ew-gold-invoice" type="button" onclick="selectWidget('gold-invoice')" class="chip-btn p-4 rounded-2xl border border-white/10 text-right space-y-1 text-slate-200 transition">
+        <div class="text-sm font-black">✨ سایت طلافروشی و سرمایه‌گذاری</div>
+        <div class="text-[11px] opacity-85">محاسبه شفاف فاکتور طلا (مالیات ۱۰٪ فقط روی اجرت و سود) با نوار سهم</div>
+      </button>
+    </section>
+
+    <!-- Live Builder & Preview -->
     <section class="bento-card rounded-3xl p-5 sm:p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap gap-2">
-          <button id="ew-eydi" type="button" onclick="selectWidget('eydi')" class="chip-btn active px-3.5 py-2 rounded-xl border border-white/10 text-xs font-black">🎁 عیدی ۱۴۰۵</button>
-          <button id="ew-rent-converter" type="button" onclick="selectWidget('rent-converter')" class="chip-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-black text-slate-200">🏠 تبدیل رهن و اجاره</button>
-          <button id="ew-gold-invoice" type="button" onclick="selectWidget('gold-invoice')" class="chip-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-black text-slate-200">✨ محاسبه فاکتور طلا</button>
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10 text-xs">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400 font-bold">تم ویجت:</span>
+            <select id="ewTheme" onchange="updateWidget()" class="field-input px-3 py-1.5 rounded-xl text-xs font-bold text-white">
+              <option value="auto" selected>خودکار (هماهنگ با کاربر)</option>
+              <option value="light">روشن (سفید)</option>
+              <option value="dark">تیره (سرمه‌ای)</option>
+            </select>
+          </div>
+          <label class="inline-flex items-center gap-1.5 font-bold text-slate-300 cursor-pointer select-none">
+            <input id="ewIncludeLink" type="checkbox" checked onchange="updateWidget()" class="w-4 h-4 accent-emerald-400 rounded" />
+            <span>درج لینک اختیاری معرفی «حساب‌تیک» زیر ویجت</span>
+          </label>
         </div>
-        <div class="flex items-center gap-1.5 text-xs">
-          <span class="text-slate-400 font-bold">تم ویجت:</span>
-          <select id="ewTheme" onchange="updateWidget()" class="field-input px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-slate-950 border border-white/15">
-            <option value="auto" selected>خودکار (هماهنگ با کاربر)</option>
-            <option value="light">روشن (سفید)</option>
-            <option value="dark">تیره (سرمه‌ای)</option>
-          </select>
+
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400 font-bold">عرض پیش‌نمایش:</span>
+          <button id="vwDesk" type="button" onclick="setPreviewWidth('100%')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold">دسکتاپ</button>
+          <button id="vwMob" type="button" onclick="setPreviewWidth('320px')" class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-slate-300 font-bold">موبایل ۳۲۰px</button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div class="lg:col-span-6 space-y-2">
-          <div class="text-xs font-extrabold text-emerald-300">پیش‌نمایش زنده ویجت:</div>
-          <div class="rounded-2xl overflow-hidden border border-white/15 bg-slate-950/60">
-            <iframe id="ewPreview" data-ht-embed="1" src="./eydi/?theme=auto" title="پیش‌نمایش ویجت حساب‌تیک" style="width:100%;height:280px;border:0;display:block;" loading="lazy"></iframe>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-300">پیش‌نمایش زنده (تست کنید!):</span>
+            <a id="ewFullToolLink" href="../kar/eydi/" class="text-[11px] font-bold text-sky-300 hover:underline">باز کردن نسخه کامل ←</a>
+          </div>
+          <div id="ewPreviewWrap" class="mx-auto rounded-2xl overflow-hidden border border-white/15 bg-slate-950/60 transition-all" style="width:100%;">
+            <iframe id="ewPreview" data-ht-embed="1" src="./eydi/?theme=auto" title="پیش‌نمایش ویجت حساب‌تیک" style="width:100%;height:300px;border:0;display:block;transition:height 0.16s ease;"></iframe>
           </div>
         </div>
         <div class="lg:col-span-6 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-sky-300">کد آماده قرارگیری در سایت شما (HTML):</span>
-            <button type="button" onclick="copyEmbedCode()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-l from-emerald-400 to-sky-400 text-[#050811] font-black text-xs">کپی کد 📋</button>
+            <span class="text-xs font-extrabold text-sky-300">کد آماده نصب (HTML):</span>
+            <button type="button" onclick="copyEmbedCode()" class="px-4 py-2 rounded-xl bg-gradient-to-l from-emerald-400 to-sky-400 text-[#050811] font-black text-xs">کپی کد نصب 📋</button>
           </div>
           <textarea id="ewCode" readonly dir="ltr" rows="9" class="w-full p-3.5 rounded-2xl bg-slate-950 border border-white/15 text-[11.5px] font-mono text-emerald-200 leading-relaxed outline-none"></textarea>
-          <p class="text-[11px] text-slate-400 leading-relaxed">اسکریپت <code dir="ltr">embed-resize.js</code> ارتفاع ویجت را خودکار تنظیم می‌کند تا هیچ اسکرول اضافه‌ای در سایت شما نیفتد. لینک ارجاع کوچک زیر ویجت کاملاً اختیاری است.</p>
+          <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 text-[11px] text-slate-300 leading-relaxed space-y-1.5">
+            <div class="font-extrabold text-white">📌 راهنمای نصب در ۳۰ ثانیه:</div>
+            <div><b>• وردپرس / گوتنبرگ:</b> بلوک «HTML سفارشی» اضافه کنید و کد بالا را پیست کنید.</div>
+            <div><b>• المنتور (Elementor):</b> ویجت HTML را بکشید و کد را داخلش قرار دهید.</div>
+            <div><b>• سایت اختصاصی / بلاگفا:</b> کد را مستقیم در محل نمایش ابزار در HTML صفحه بگذارید.</div>
+          </div>
         </div>
       </div>
     </section>
+
+    <footer class="pt-6 border-t border-white/10 space-y-4 text-center">
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+        <a href="../" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">صفحه اصلی</a>
+        <a href="../gold/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">طلا و سکه</a>
+        <a href="../rahn/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">رهن و اجاره</a>
+        <a href="../kar/eydi/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">عیدی ۱۴۰۵</a>
+        <a href="../kar/maliat/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">مالیات حقوق ۱۴۰۵</a>
+        <a href="../guide/" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 transition">مرکز راهنماها</a>
+      </div>
+      <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/embed</bdi>) • پشتیبانی: <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline"><bdi dir="ltr">@HesabTickBot</bdi></a></div>
+    </footer>
   </main>
+
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold shadow-2xl"></div>
   <script>
     const W_META = {
-      'eydi': { title: 'محاسبه‌گر عیدی ۱۴۰۵ حساب‌تیک', toolUrl: 'https://hesabtick.ir/kar/eydi/' },
-      'rent-converter': { title: 'محاسبه‌گر تبدیل رهن و اجاره حساب‌تیک', toolUrl: 'https://hesabtick.ir/rahn/' },
-      'gold-invoice': { title: 'محاسبه‌گر قیمت خرید طلای ۱۸ عیار حساب‌تیک', toolUrl: 'https://hesabtick.ir/gold/' }
+      'eydi': { title: 'محاسبه‌گر عیدی ۱۴۰۵ حساب‌تیک', toolUrl: '../kar/eydi/', initH: 295 },
+      'rent-converter': { title: 'محاسبه‌گر تبدیل رهن و اجاره حساب‌تیک', toolUrl: '../rahn/', initH: 365 },
+      'gold-invoice': { title: 'محاسبه‌گر قیمت خرید طلای ۱۸ عیار حساب‌تیک', toolUrl: '../gold/', initH: 365 }
     };
     let curW = 'eydi';
     function selectWidget(id) {
@@ -94,23 +152,36 @@
       Object.keys(W_META).forEach(k => document.getElementById('ew-' + k).classList.toggle('active', k === id));
       updateWidget();
     }
+    function setPreviewWidth(w) {
+      document.getElementById('ewPreviewWrap').style.width = w;
+      document.getElementById('vwDesk').className = 'px-2.5 py-1 rounded-lg font-bold ' + (w === '100%' ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-200' : 'bg-white/[0.06] border border-white/10 text-slate-300');
+      document.getElementById('vwMob').className = 'px-2.5 py-1 rounded-lg font-bold ' + (w === '320px' ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-200' : 'bg-white/[0.06] border border-white/10 text-slate-300');
+    }
     function updateWidget() {
       const th = document.getElementById('ewTheme').value;
+      const withLink = document.getElementById('ewIncludeLink').checked;
       const m = W_META[curW];
-      document.getElementById('ewPreview').src = `./${curW}/?theme=${th}`;
+      const frame = document.getElementById('ewPreview');
+      // Reset initial height before switching src so shrinking is instant!
+      frame.style.height = m.initH + 'px';
+      frame.src = `./${curW}/?theme=${th}`;
+      document.getElementById('ewFullToolLink').href = m.toolUrl;
+      const optLink = withLink ? `\n<p style="font-size:11px;text-align:center;margin:6px 0 0;">ابزار رایگان از <a href="https://hesabtick.ir/" target="_blank" rel="nofollow noopener noreferrer">حساب‌تیک</a></p>` : '';
       document.getElementById('ewCode').value =
-`<iframe src="https://hesabtick.ir/embed/${curW}/?theme=${th}"
+`<iframe data-ht-embed="1"
+  src="https://hesabtick.ir/embed/${curW}/?theme=${th}"
   title="${m.title}"
-  loading="lazy" width="100%" height="310"
-  style="border:0;width:100%;max-width:100%;"
+  loading="lazy" width="100%" height="${m.initH}"
+  style="border:0;width:100%;max-width:100%;display:block;transition:height .16s ease;"
   referrerpolicy="strict-origin-when-cross-origin"
-  sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
-<script src="https://hesabtick.ir/assets/embed/embed-resize.js" defer><\/script>`;
+  sandbox="allow-scripts allow-popups"></iframe>${optLink}
+<script src="https://hesabtick.ir/assets/embed/embed-resize.js?v=19" async><\/script>`;
     }
     function copyEmbedCode() {
       const code = document.getElementById('ewCode').value;
+      if (window.htCopyText) { window.htCopyText(code, 'کد نصب ویجت کپی شد'); return; }
       navigator.clipboard.writeText(code).then(() => {
-        const t = document.getElementById('toast'); t.textContent = 'کد ویجت کپی شد 📋'; t.classList.remove('hidden');
+        const t = document.getElementById('toast'); t.textContent = 'کد نصب ویجت کپی شد'; t.classList.remove('hidden');
         setTimeout(() => t.classList.add('hidden'), 2200);
       }).catch(() => {});
     }

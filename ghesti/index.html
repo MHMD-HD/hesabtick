@@ -20,9 +20,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=18" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=18" />
-  <script defer src="/assets/hesabtick-core.js?v=18"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=19" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=19" />
+  <script defer src="/assets/hesabtick-card-studio.js?v=19"></script>
+  <script defer src="/assets/hesabtick-core.js?v=19"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -1343,53 +1344,100 @@
       ctx.direction = 'ltr'; ctx.fillStyle = '#7DD3FC'; ctx.font = '700 13px Vazirmatn, Tahoma'; ctx.fillText('hesabtick.ir/ghesti', textCenterX, y + H / 2 + 12); ctx.restore();
     }
 
-    function downloadReportPng(kind) {
-      let subtitle = '', title = '', heroLabel = '', heroValue = '', heroSub = '', rows = [];
+    async function downloadReportPng(kind) {
+      if (!window.HTCard) { showToast('ماژول کارت در حال بارگذاری است'); return; }
+      let spec = null;
       if (kind === 'bank' && lastBankState) {
-        const s = lastBankState; subtitle = 'گزارش محاسبه اقساط وام بانکی'; title = `وام ${fmtTomanRaw(s.P)} تومانی (${toFaDigits(s.n)} ماهه)`;
-        heroLabel = s.method === 'qarz' ? 'قسط ماهانه سال اول' : 'مبلغ هر قسط ماهانه'; heroValue = fmtTomanRaw(s.firstMonthly) + ' تومان';
-        heroSub = `نرخ اعلامی: ${fmtPctRaw(s.R, 1)}   |   نرخ مؤثر سالانه: ${fmtPctRaw(s.effApr, 1)}`;
-        rows = [['خالص دریافتی در روز اول', fmtTomanRaw(s.netReceived) + ' تومان', '#34D399'], ['جمع سود / کارمزد بانکی', fmtTomanRaw(s.totalInterest) + ' تومان', '#FB7185'], ['جمع کل بازپرداخت (+ هزینه‌ها)', fmtTomanRaw(s.totalWithUpfront) + ' تومان', '#FBBF24']];
+        const s = lastBankState;
+        const fees = Math.round(s.upfront || 0);
+        const totalCost = Math.round(s.totalInterest + fees);
+        const costPct = s.netReceived > 0 ? (totalCost / s.netReceived) * 100 : 0;
+        const parts = [
+          { label: 'خالص دریافتی', value: Math.max(0, Math.round(s.netReceived)), color: '#2DD4BF' },
+          { label: 'سود بانکی', value: Math.max(0, Math.round(s.totalInterest)), color: '#FB7185' },
+          ...(fees > 0 ? [{ label: 'کارمزد اولیه', value: fees, color: '#FBBF24' }] : [])
+        ];
+        spec = {
+          tool: 'ghesti', path: 'ghesti',
+          eyebrow: `${HTCard.fmt.fa(s.n)} ماهه • نرخ اعلامی ${HTCard.fmt.pct(s.R, 1)}`,
+          title: `وام ${HTCard.fmt.num(s.P)} تومانی بانکی`,
+          hero: {
+            label: s.method === 'qarz' ? 'قسط ماهانه سال اول' : 'مبلغ هر قسط ماهانه',
+            value: Math.round(s.firstMonthly), unit: 'تومان',
+            sub: `خالص دریافتی روز اول: ${HTCard.fmt.num(s.netReceived)} تومان`
+          },
+          kpis: [
+            { label: 'جمع بازپرداخت', value: Math.round(s.totalWithUpfront), unit: 'تومان', tone: 'fg' },
+            { label: 'جمع سود و هزینه', value: totalCost, unit: 'تومان', tone: 'neg' },
+            { label: 'نرخ مؤثر سالانه', value: Number.isFinite(s.effApr) ? HTCard.fmt.pct(s.effApr, 1) : 'نامشخص', tone: 'accent' }
+          ],
+          viz: {
+            type: 'donut', title: 'اصل وام در برابر هزینه واقعی',
+            parts,
+            center: { value: HTCard.fmt.pct(costPct, 0), label: 'هزینه روی پول دریافتی' },
+            rates: Number.isFinite(s.effApr) ? { nominal: s.R, real: s.effApr } : null
+          }
+        };
       } else if (kind === 'subscription' && lastPlatformState) {
-        const s = lastPlatformState; subtitle = 'آنالیز سود واقعی وام اشتراک‌دار'; title = `${s.platformName} — ${fmtTomanRaw(s.P)} تومان`;
-        heroLabel = 'نرخ سود واقعی سالانه (با احتساب اشتراک)'; heroValue = fmtPctRaw(s.realApr, 1) + ' سالانه';
-        heroSub = `در برابر نرخ اسمی ${fmtPctRaw(s.R, 1)}   |   قسط ماهانه: ${fmtTomanRaw(s.monthly)} تومان (${toFaDigits(s.n)} ماه)`;
-        rows = [['هزینه اشتراک و کارمزد اولیه', fmtTomanRaw(s.subFee + s.extraFee + s.markup) + ' تومان', '#FB7185'], ['قدرت خرید خالص واقعی شما', fmtTomanRaw(s.netPower) + ' تومان', '#34D399'], ['جمع کل اقساط پرداختی', fmtTomanRaw(s.totalInst) + ' تومان', '#F8FAFC'], ['کل هزینه واقعی (سود + اشتراک)', fmtTomanRaw(s.totalRealCost) + ' تومان', '#FBBF24']];
+        const s = lastPlatformState;
+        const fees = Math.round(s.subFee + s.extraFee + s.markup);
+        const costPct = s.netPower > 0 ? (s.totalRealCost / s.netPower) * 100 : 0;
+        spec = {
+          tool: 'ghesti', path: 'ghesti',
+          eyebrow: `${HTCard.fmt.fa(s.n)} ماهه • نرخ اسمی ${HTCard.fmt.pct(s.R, 1)}`,
+          title: `${s.platformName} — ${HTCard.fmt.num(s.P)} تومان`,
+          hero: {
+            label: 'قسط ماهانه (با اشتراک اولیه)', value: Math.round(s.monthly), unit: 'تومان',
+            sub: `قدرت خرید خالص واقعی شما: ${HTCard.fmt.num(s.netPower)} تومان`
+          },
+          kpis: [
+            { label: 'جمع اقساط', value: Math.round(s.totalInst), unit: 'تومان', tone: 'fg' },
+            { label: 'کل هزینه واقعی', value: Math.round(s.totalRealCost), unit: 'تومان', tone: 'neg' },
+            { label: 'نرخ سود واقعی', value: Number.isFinite(s.realApr) ? HTCard.fmt.pct(s.realApr, 1) : 'نامشخص', tone: 'accent' }
+          ],
+          viz: {
+            type: 'donut', title: 'قدرت خرید خالص در برابر سود و اشتراک',
+            parts: [
+              { label: 'قدرت خرید خالص', value: Math.max(0, Math.round(s.netPower)), color: '#2DD4BF' },
+              { label: 'سود اقساط', value: Math.max(0, Math.round(s.bankInterest)), color: '#FB7185' },
+              ...(fees > 0 ? [{ label: 'اشتراک و کارمزد', value: fees, color: '#FBBF24' }] : [])
+            ],
+            center: { value: HTCard.fmt.pct(costPct, 0), label: 'کل هزینه به خالص' },
+            rates: Number.isFinite(s.realApr) ? { nominal: s.R, real: s.realApr } : null
+          }
+        };
       } else if (kind === 'cash-vs-installment' && lastStoreState) {
-        const s = lastStoreState; subtitle = 'مقایسه هوشمند خرید نقدی و چکی'; title = `کالای ${fmtTomanRaw(s.cashPrice)} تومانی (${toFaDigits(s.n)} ماهه)`;
-        heroLabel = 'نرخ سود واقعی فروشنده (مؤثر سالانه)'; heroValue = fmtPctRaw(s.aIrr, 1) + ' سالانه';
-        heroSub = `معادل ماهی ${fmtPctRaw(s.mIrr * 100, 2)}   |   قسط ماهانه: ${fmtTomanRaw(s.monthlyAmt)} تومان`;
-        rows = [['پیش‌پرداخت نقدی', fmtTomanRaw(s.downPay) + ' تومان', '#38BDF8'], ['قیمت تمام‌شده قسطی / چکی', fmtTomanRaw(s.totalInstPrice) + ' تومان', '#F8FAFC'], ['اختلاف قیمت با نقدی', fmtTomanRaw(s.diff) + ' تومان', '#FB7185'], [`ارزش اقساط به پول امروز (بازده ${toFaDigits(s.altReturn)}٪)`, fmtTomanRaw(s.pvOfInst) + ' تومان', '#34D399']];
+        const s = lastStoreState;
+        const extraPct = s.cashPrice > 0 ? (Math.max(0, s.diff) / s.cashPrice) * 100 : 0;
+        spec = {
+          tool: 'ghesti', path: 'ghesti',
+          eyebrow: `مقایسه نقدی و چکی • ${HTCard.fmt.fa(s.n)} قسط`,
+          title: `کالای ${HTCard.fmt.num(s.cashPrice)} تومانی`,
+          hero: {
+            label: 'مبلغ هر قسط / چک ماهانه', value: Math.round(s.monthlyAmt), unit: 'تومان',
+            sub: `ارزش فعلی اقساط (با بازده ${HTCard.fmt.fa(s.altReturn)}٪): ${HTCard.fmt.num(s.pvOfInst)} تومان`
+          },
+          kpis: [
+            { label: 'تمام‌شده قسطی', value: Math.round(s.totalInstPrice), unit: 'تومان', tone: 'fg' },
+            { label: 'اختلاف با نقدی', value: Math.round(s.diff), unit: 'تومان', tone: s.diff > 0 ? 'neg' : 'pos' },
+            { label: 'نرخ مؤثر سالانه', value: Number.isFinite(s.aIrr) ? HTCard.fmt.pct(s.aIrr, 1) : 'نامشخص', tone: 'accent' }
+          ],
+          viz: {
+            type: 'donut', title: 'قیمت نقدی در برابر اضافه‌پرداخت اقساطی',
+            parts: [
+              { label: 'قیمت نقدی کالا', value: Math.max(0, Math.round(s.cashPrice)), color: '#2DD4BF' },
+              ...(s.diff > 0 ? [{ label: 'اضافه‌پرداخت قسطی', value: Math.round(s.diff), color: '#FB7185' }] : [])
+            ],
+            center: { value: HTCard.fmt.pct(extraPct, 0), label: 'اختلاف با نقدی' },
+            rates: Number.isFinite(s.aIrr) ? { nominal: s.altReturn, real: s.aIrr } : null
+          }
+        };
       } else { showToast('ابتدا مبالغ را وارد کنید تا کارت عکس ساخته شود'); return; }
 
-      const W = 1040, pad = 56, innerW = W - pad * 2, H = 430 + rows.length * 64 + 60;
-      const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
-      ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, W, H);
-      const g = ctx.createRadialGradient(W * 0.85, 90, 20, W * 0.85, 90, 620); g.addColorStop(0, 'rgba(16, 185, 129, 0.16)'); g.addColorStop(1, 'rgba(5, 8, 17, 0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-      let y = 44;
-      ctx.direction = 'rtl'; ctx.textAlign = 'right';
-      ctx.fillStyle = '#38BDF8'; ctx.font = '800 22px Vazirmatn, Tahoma'; ctx.fillText(subtitle, W - pad, y + 28);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 30px Vazirmatn, Tahoma'; ctx.fillText(title.slice(0, 38), W - pad, y + 76);
-      drawPrecisionBrandBadge(ctx, pad, y + 14);
-      y += 118;
-
-      drawRoundedRect(ctx, pad, y, innerW, 174, 26); ctx.fillStyle = '#111827'; ctx.fill(); ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#CBD5E1'; ctx.font = '700 20px Vazirmatn, Tahoma'; ctx.fillText(heroLabel, W / 2, y + 44);
-      ctx.fillStyle = kind === 'subscription' ? '#FB7185' : '#34D399'; ctx.font = '900 44px Vazirmatn, Tahoma'; ctx.fillText(heroValue, W / 2, y + 104);
-      ctx.fillStyle = '#94A3B8'; ctx.font = '600 18px Vazirmatn, Tahoma'; ctx.fillText(heroSub, W / 2, y + 148);
-      y += 200;
-
-      rows.forEach(r => {
-        drawRoundedRect(ctx, pad, y, innerW, 52, 14); ctx.fillStyle = '#0F172A'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.2; ctx.stroke();
-        ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 19px Vazirmatn, Tahoma'; ctx.fillText(r[0], W - pad - 22, y + 33);
-        ctx.textAlign = 'left'; ctx.fillStyle = r[2]; ctx.font = '900 20px Vazirmatn, Tahoma'; ctx.fillText(r[1], pad + 22, y + 33);
-        y += 64;
-      });
-
-      const a = document.createElement('a'); a.download = `hesabtick-ghesti-${kind}.png`; a.href = c.toDataURL('image/png', 1.0); a.click();
-      showToast('کارت عکس محاسبه باکیفیت دانلود شد 📸');
+      try {
+        const res = await HTCard.export(spec, { format: 'post', filename: `hesabtick-ghesti-${kind}.png` });
+        showToast(res === 'opened' ? 'تصویر باز شد؛ انگشتتان را نگه دارید و ذخیره کنید' : 'کارت محاسبه ذخیره شد');
+      } catch (e) { showToast('خطا در ساخت تصویر کارت'); }
     }
 
     // ==================== INIT & DIRECT URL ROUTING (?tab=, ?tool=, #hash) ====================

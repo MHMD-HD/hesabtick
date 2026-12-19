@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=18" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=18" />
-  <script defer src="/assets/hesabtick-core.js?v=18"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=19" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=19" />
+  <script defer src="/assets/hesabtick-core.js?v=19"></script>
 
   <!-- Open Graph & Twitter -->
   <meta property="og:locale" content="fa_IR" />
@@ -317,15 +317,15 @@
 
       <!-- Clean Center Nav -->
       <nav aria-label="منوی اصلی حساب‌تیک" class="hidden lg:flex items-center gap-6 text-xs font-bold text-slate-300">
-        <a href="#tools" class="hover:text-white transition">۱۲ ابزار</a>
-        <a href="#why-us" class="hover:text-white transition">امنیت و ویژگی‌ها</a>
-        <a href="#faq" class="hover:text-white transition">سوالات متداول</a>
-        <a href="#about" class="hover:text-white transition">درباره حساب‌تیک</a>
-        <a href="#contact" class="hover:text-white transition">ارتباط با ما</a>
+        <a href="#tools" class="hover:text-white transition">همه ابزارها</a>
+        <a href="./kar/maliat/" class="hover:text-sky-300 transition">مالیات حقوق ۱۴۰۵</a>
+        <a href="./kar/eydi/" class="hover:text-amber-300 transition">عیدی ۱۴۰۵</a>
+        <a href="./guide/" class="hover:text-emerald-300 transition">راهنما و قوانین</a>
+        <a href="./embed/" class="hover:text-sky-300 transition">ویجت رایگان سایت</a>
       </nav>
 
       <!-- Right Controls: Command Palette Trigger + Live Tehran Clock -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 shrink-0" data-ht-slot="controls">
         <button type="button" onclick="openCmdModal()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 text-[11px] font-bold text-slate-300 hover:text-white transition" title="جست‌وجوی سریع (Ctrl+K)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span class="hidden sm:inline">جست‌وجوی سریع</span>
@@ -960,6 +960,35 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== GUIDES & FREE WEBMASTER WIDGETS HUB ==================== -->
+    <section aria-label="مرکز راهنماهای رسمی ۱۴۰۵ و ویجت رایگان سایت‌ها" class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-right">
+      <div class="lg:col-span-7 bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-2.5 py-0.5 rounded-full">📚 مرکز راهنما و جداول رسمی ۱۴۰۵</div>
+          <h2 class="text-base sm:text-lg font-black text-white">جداول مالیاتی، قوانین عیدی و فرمول‌های مستند</h2>
+          <p class="text-xs text-slate-400 leading-6">راهنماهای دقیق و به‌روز بر اساس بخشنامه‌های رسمی ۱۴۰۵ — بدون تبلیغات مزاحم و متصل به ابزار محاسبه.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <a href="./guide/salary-tax-1405/" class="mini-link px-3 py-1.5 rounded-xl text-sky-200">📊 جدول مالیات حقوق ۱۴۰۵</a>
+          <a href="./guide/eydi-1405/" class="mini-link px-3 py-1.5 rounded-xl text-amber-200">🎁 قانون عیدی و سنوات ۱۴۰۵</a>
+          <a href="./guide/gold-vat-1405/" class="mini-link px-3 py-1.5 rounded-xl text-emerald-200">✨ فرمول مالیات ۱۰٪ طلا</a>
+          <a href="./guide/" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 transition">همه راهنماها ←</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2.5 py-0.5 rounded-full">🧩 ویژه مدیران سایت‌ها و وبلاگ‌ها</div>
+          <h2 class="text-base sm:text-lg font-black text-white">ویجت رایگان ماشین‌حساب برای سایت شما</h2>
+          <p class="text-xs text-slate-400 leading-6">ماشین‌حساب عیدی، تبدیل رهن و اجاره و فاکتور طلا را رایگان و بدون تبلیغ در سایتتان قرار دهید.</p>
+        </div>
+        <a href="./embed/" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-l from-sky-400 to-emerald-400 text-[#050811] font-black text-xs flex items-center justify-between transition">
+          <span>دریافت کد آماده ویجت (رایگان)</span>
+          <span>←</span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <!-- ==================== EXECUTIVE CORPORATE FOOTER (ALL 12 TOOLS) ==================== -->
@@ -997,6 +1026,7 @@
             <a href="./rahn/" data-transition-label="رهن و اجاره" class="hover:text-emerald-300 transition">رهن، اجاره و املاک</a>
             <a href="./ghesti/" data-transition-label="وام و قسطی" class="hover:text-emerald-300 transition">وام بانکی و قسطی</a>
             <a href="./bank/" data-transition-label="بانک‌تیک" class="hover:text-emerald-300 transition">بانک‌تیک (شبا و کارت)</a>
+            <a href="./bank/number-to-words/" class="hover:text-emerald-300 transition">مبلغ چک به حروف</a>
           </div>
         </div>
 
@@ -1005,7 +1035,9 @@
           <div class="font-black text-white">کسب‌وکار و گروه</div>
           <div class="flex flex-col gap-2 text-slate-400">
             <a href="./factor/" data-transition-label="فاکتورساز آنلاین" class="hover:text-emerald-300 transition">فاکتورساز آنلاین</a>
-            <a href="./kar/" data-transition-label="قانون کار و حقوق" class="hover:text-emerald-300 transition">قانون کار و عیدی</a>
+            <a href="./kar/" data-transition-label="قانون کار و حقوق" class="hover:text-emerald-300 transition">فیش حقوق قانون کار</a>
+            <a href="./kar/maliat/" class="hover:text-sky-300 transition">مالیات حقوق ۱۴۰۵</a>
+            <a href="./kar/eydi/" class="hover:text-amber-300 transition">عیدی و سنوات ۱۴۰۵</a>
             <a href="./dong/" data-transition-label="دُنگ‌تیک سفر" class="hover:text-emerald-300 transition">دُنگ‌تیک سفر و ویلا</a>
             <a href="./qr/" data-transition-label="کدتیک (QR)" class="hover:text-emerald-300 transition">کدتیک (ساخت QR)</a>
           </div>
@@ -1018,7 +1050,9 @@
             <a href="./time/" data-transition-label="تایم‌تیک" class="hover:text-emerald-300 transition">تایم‌تیک (ایران و فارکس)</a>
             <a href="./date/" data-transition-label="تاریخ‌تیک" class="hover:text-emerald-300 transition">تاریخ‌تیک (تقویم و سن)</a>
             <a href="./health/" data-transition-label="سلامت‌تیک" class="hover:text-emerald-300 transition">سلامت‌تیک (BMI و کالری)</a>
-            <a href="./media/" data-transition-label="رسانه‌تیک" class="hover:text-emerald-300 transition">عکس ۳×۴، واترمارک و PDF</a>
+            <a href="./media/photo-3x4/" class="hover:text-emerald-300 transition">ساخت عکس ۳×۴ و لاتاری</a>
+            <a href="./date/fal-hafez/" class="hover:text-rose-300 transition">فال حافظ آنلاین</a>
+            <a href="./media/" data-transition-label="رسانه‌تیک" class="hover:text-emerald-300 transition">واترمارک مدارک و PDF</a>
           </div>
         </div>
 
@@ -1026,6 +1060,8 @@
         <div class="md:col-span-2 space-y-2.5">
           <div class="font-black text-white">ضوابط و قوانین</div>
           <div class="flex flex-col gap-2 text-slate-400 items-start">
+            <a href="./guide/" class="hover:text-emerald-300 transition">مرکز راهنما و قوانین</a>
+            <a href="./embed/" class="hover:text-sky-300 transition">ویجت رایگان سایت‌ها</a>
             <a href="./about/" data-transition-label="درباره حساب‌تیک" class="hover:text-emerald-300 transition">درباره حساب‌تیک</a>
             <a href="./terms/" data-transition-label="شرایط و ضوابط استفاده" class="hover:text-emerald-300 transition">شرایط و ضوابط استفاده</a>
             <a href="./privacy/" data-transition-label="سیاست حریم خصوصی" class="hover:text-emerald-300 transition">سیاست حریم خصوصی</a>
@@ -1043,14 +1079,14 @@
   </footer>
 
   <!-- ==================== SPOTLIGHT COMMAND PALETTE MODAL (Ctrl+K / /) ==================== -->
-  <div id="cmdModal" role="dialog" aria-modal="true" aria-label="جست‌وجوی سریع ابزارهای حساب‌تیک" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4" onclick="if(event.target===this) closeCmdModal()">
+  <div id="cmdModal" role="dialog" aria-modal="true" aria-label="جست‌وجوی سریع ابزارهای حساب‌تیک" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-md flex items-start justify-center pt-4 sm:pt-[12vh] px-4" onclick="if(event.target===this) closeCmdModal()">
     <div class="w-full max-w-xl rounded-3xl bg-[#0B1222] border border-emerald-400/35 shadow-[0_30px_90px_rgba(0,0,0,0.9)] overflow-hidden text-right">
       <div id="cmdSearchBar" class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
         <svg class="text-emerald-400 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="cmdInput" type="text" aria-label="جست‌وجوی سریع ابزارهای حساب‌تیک" dir="rtl" autocomplete="off" value="" placeholder="هرچی می‌خوای بنویس (مثلاً: کار، مالیات، عیدی، طلا، چک، لاتاری، tala)..." oninput="renderCmdList()" onkeydown="handleCmdKey(event)" class="w-full bg-transparent text-sm font-bold text-white placeholder:text-slate-500 outline-none border-0" />
+        <input id="cmdInput" type="text" aria-label="جست‌وجوی سریع ابزارهای حساب‌تیک" dir="rtl" autocomplete="off" value="" placeholder="هرچی می‌خوای بنویس (مثلاً: کار، مالیات، عیدی، طلا، چک، لاتاری، tala)..." oninput="cmdSelected=0;renderCmdList()" onkeydown="handleCmdKey(event)" class="w-full bg-transparent text-sm font-bold text-white placeholder:text-slate-500 outline-none border-0" />
         <button type="button" onclick="closeCmdModal()" aria-label="بستن جست‌وجوی سریع" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-black text-slate-300 transition">Esc</button>
       </div>
-      <div id="cmdList" class="max-h-[55vh] overflow-y-auto p-2 space-y-1"></div>
+      <div id="cmdList" role="listbox" class="max-h-[55dvh] overflow-y-auto p-2 space-y-1"></div>
       <div class="px-4 py-2.5 border-t border-white/10 bg-slate-950/80 flex items-center justify-between text-[10.5px] text-slate-400">
         <span>حرکت با کلیدهای ↑ ↓ و ورود با Enter</span>
         <span id="cmdCountLbl">جست‌وجوی هوشمند ابزارها و راهنماها</span>
@@ -1344,15 +1380,35 @@
       setCategory('all');
     }
 
-    // ==================== SMART WEIGHTED + FUZZY + PINGLISH SEARCH ENGINE ====================
+    // ==================== SMART WEIGHTED + FUZZY + PINGLISH SEARCH ENGINE (v19.0) ====================
+    function normFaLocal(str) {
+      if (typeof window.htNormFa === 'function') return window.htNormFa(str);
+      var fa = '۰۱۲۳۴۵۶۷۸۹', ar = '٠١٢٣٤٥٦٧٨٩';
+      return String(str || '')
+        .replace(/[۰-۹]/g, d => String(fa.indexOf(d)))
+        .replace(/[٠-٩]/g, d => String(ar.indexOf(d)))
+        .replace(/[يیى]/g, 'ی').replace(/[كک]/g, 'ک').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه')
+        .replace(/[\u200c\u200e\u200f\u00ad]/g, ' ').replace(/[\u0640\u064B-\u065F\u0670]/g, '')
+        .replace(/\s+/g, ' ').toLowerCase().trim();
+    }
+
+    const HOVER_TEXT_MAP = {
+      'text-amber-300': 'hover:text-amber-300', 'text-emerald-300': 'hover:text-emerald-300',
+      'text-teal-300': 'hover:text-teal-300', 'text-blue-300': 'hover:text-blue-300',
+      'text-rose-300': 'hover:text-rose-300', 'text-cyan-300': 'hover:text-cyan-300',
+      'text-indigo-300': 'hover:text-indigo-300', 'text-fuchsia-300': 'hover:text-fuchsia-300',
+      'text-sky-300': 'hover:text-sky-300', 'text-purple-300': 'hover:text-purple-300',
+      'text-lime-300': 'hover:text-lime-300', 'text-violet-300': 'hover:text-violet-300'
+    };
+
     const EXTRA_CMD_ITEMS = [
-      { id: 'eydi', cat: 'business', tag: 'قانون کار', title: 'محاسبه عیدی و سنوات ۱۴۰۵', desc: 'حداقل و سقف ۹۰ روزه عیدی ۱۴۰۵، کارکرد کمتر از یک سال، سنوات و دانلود کارت گزارش.', url: './kar/eydi/', accent: 'text-amber-300', iconCls: 'bg-amber-500/15 border-amber-400/30 text-amber-300', svg: TOOLS.find(x=>x.id==='kar').svg, keywords: 'عیدی سنوات پاداش پایان سال قانون کار کارگر 1405 eydi sanavat' },
-      { id: 'maliat', cat: 'business', tag: 'مالیات حقوق', title: 'محاسبه مالیات حقوق ۱۴۰۵ (پلکانی و تجمعی)', desc: 'محاسبه مالیات حقوق ماهانه و تجمعی سالانه با جدول پلکان‌ها، بخشنامه ۵۹، بیمه و عیدی.', url: './kar/maliat/', accent: 'text-sky-300', iconCls: 'bg-sky-500/15 border-sky-400/30 text-sky-300', svg: TOOLS.find(x=>x.id==='kar').svg, keywords: 'مالیات حقوق پلکانی تجمعی بخشنامه 59 معافیت 40 میلیون مالیات کارمند maliat tax hoghoogh' },
-      { id: 'fal', cat: 'time', tag: 'فال حافظ', title: 'فال حافظ آنلاین با تعبیر و کارت استوری', desc: 'قرعه‌کشی از کل ۴۹۵ غزل دیوان حافظ با خط نستعلیق، تعبیر روان و کارت اختصاصی.', url: './date/fal-hafez/', accent: 'text-rose-300', iconCls: 'bg-rose-500/15 border-rose-400/30 text-rose-300', svg: TOOLS.find(x=>x.id==='date').svg, keywords: 'فال حافظ شب یلدا غزل دیوان تعبیر شعر کارت استوری fal hafez yalda' },
-      { id: 'photo3x4', cat: 'life', tag: 'عکس پرسنلی', title: 'ساخت عکس ۳×۴، سنجش، لاتاری و شنگن', desc: 'برش دقیق عکس ۳×۴، لاتاری ۶۰۰×۶۰۰، سنجش و شنگن با کنترل حجم کیلوبایت و چاپ ۶ تایی.', url: './media/photo-3x4/', accent: 'text-violet-300', iconCls: 'bg-violet-500/15 border-violet-400/30 text-violet-300', svg: TOOLS.find(x=>x.id==='media').svg, keywords: 'عکس 3x4 پرسنلی سنجش کنکور ارشد لاتاری ویزا شنگن پاسپورت photo lottery sanjesh' },
-      { id: 'cheque-words', cat: 'finance', tag: 'چک صیادی', title: 'تبدیل مبلغ چک صیادی به حروف (ریال و تومان)', desc: 'تبدیل فوری عدد به حروف فارسی با پیش‌نمایش برگ چک بنفش و کنترل صفرها.', url: './bank/number-to-words/', accent: 'text-emerald-300', iconCls: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300', svg: TOOLS.find(x=>x.id==='bank').svg, keywords: 'چک صیادی تبدیل عدد به حروف ریال تومان حروفی چک chek cheque horoof' },
-      { id: 'guide', cat: 'business', tag: 'راهنماها', title: 'مرکز راهنما، جداول و قوانین ۱۴۰۵', desc: 'جداول رسمی مالیات حقوق، قانون عیدی و سنوات ۱۴۰۵ و فرمول مالیات ۱۰٪ طلا.', url: './guide/', accent: 'text-emerald-300', iconCls: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300', svg: TOOLS.find(x=>x.id==='factor').svg, keywords: 'راهنما آموزش جدول قانون بخشنامه فرمول مالیات عیدی طلا guide blog' },
-      { id: 'embed', cat: 'business', tag: 'وبمسترها', title: 'ویجت رایگان ماشین‌حساب برای سایت شما', desc: 'کد iframe آماده و رایگان عیدی، رهن و اجاره و طلا با ارتفاع خودکار.', url: './embed/', accent: 'text-sky-300', iconCls: 'bg-sky-500/15 border-sky-400/30 text-sky-300', svg: TOOLS.find(x=>x.id==='qr').svg, keywords: 'ویجت iframe کد ابزار سایت بلاگ embed widget' }
+      { id: 'maliat', cat: 'business', tag: 'مالیات حقوق', title: 'محاسبه مالیات حقوق ۱۴۰۵ (پلکانی و تجمعی)', desc: 'محاسبه مالیات حقوق ماهانه و تجمعی سالانه با جدول پلکان‌ها، بخشنامه ۵۹، بیمه و عیدی.', url: './kar/maliat/', accent: 'text-sky-300', iconCls: 'bg-sky-500/15 border-sky-400/30 text-sky-300', glow: 'rgba(56, 189, 248, 0.16)', ring: 'rgba(56, 189, 248, 0.45)', svg: TOOLS.find(x=>x.id==='kar').svg, keywords: 'مالیات حقوق پلکانی تجمعی بخشنامه 59 معافیت 40 میلیون مالیات کارمند maliat tax hoghoogh hoquq salary', links: [{ label: 'مالیات حقوق', href: './kar/maliat/' }, { label: 'راهنمای جدول ۱۴۰۵', href: './guide/salary-tax-1405/' }] },
+      { id: 'eydi', cat: 'business', tag: 'قانون کار', title: 'محاسبه عیدی و سنوات ۱۴۰۵', desc: 'حداقل و سقف ۹۰ روزه عیدی ۱۴۰۵، کارکرد کمتر از یک سال، سنوات و دانلود کارت گزارش.', url: './kar/eydi/', accent: 'text-amber-300', iconCls: 'bg-amber-500/15 border-amber-400/30 text-amber-300', glow: 'rgba(245, 158, 11, 0.16)', ring: 'rgba(251, 191, 36, 0.45)', svg: TOOLS.find(x=>x.id==='kar').svg, keywords: 'عیدی سنوات پاداش پایان سال قانون کار کارگر 1405 eydi sanavat', links: [{ label: 'محاسبه عیدی', href: './kar/eydi/' }, { label: 'قانون عیدی ۱۴۰۵', href: './guide/eydi-1405/' }] },
+      { id: 'fal', cat: 'time', tag: 'فال حافظ', title: 'فال حافظ آنلاین با تعبیر و کارت استوری', desc: 'قرعه‌کشی از کل ۴۹۵ غزل دیوان حافظ با خط نستعلیق، تعبیر روان و کارت اختصاصی.', url: './date/fal-hafez/', accent: 'text-rose-300', iconCls: 'bg-rose-500/15 border-rose-400/30 text-rose-300', glow: 'rgba(244, 63, 94, 0.16)', ring: 'rgba(251, 113, 133, 0.45)', svg: TOOLS.find(x=>x.id==='date').svg, keywords: 'فال حافظ شب یلدا غزل دیوان تعبیر شعر کارت استوری fal hafez yalda', links: [{ label: 'گرفتن فال حافظ', href: './date/fal-hafez/' }] },
+      { id: 'photo3x4', cat: 'life', tag: 'عکس پرسنلی', title: 'ساخت عکس ۳×۴، سنجش، لاتاری و شنگن', desc: 'برش دقیق عکس ۳×۴، لاتاری ۶۰۰×۶۰۰، سنجش و شنگن با کنترل حجم کیلوبایت و چاپ ۶ تایی.', url: './media/photo-3x4/', accent: 'text-violet-300', iconCls: 'bg-violet-500/15 border-violet-400/30 text-violet-300', glow: 'rgba(139, 92, 246, 0.16)', ring: 'rgba(167, 139, 250, 0.45)', svg: TOOLS.find(x=>x.id==='media').svg, keywords: 'عکس 3x4 پرسنلی سنجش کنکور ارشد لاتاری ویزا شنگن پاسپورت photo lottery sanjesh', links: [{ label: 'ساخت عکس ۳×۴', href: './media/photo-3x4/' }] },
+      { id: 'cheque-words', cat: 'finance', tag: 'چک صیادی', title: 'تبدیل مبلغ چک صیادی به حروف (ریال و تومان)', desc: 'تبدیل فوری عدد به حروف فارسی با پیش‌نمایش برگ چک بنفش و کنترل صفرها.', url: './bank/number-to-words/', accent: 'text-emerald-300', iconCls: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300', glow: 'rgba(16, 185, 129, 0.16)', ring: 'rgba(52, 211, 153, 0.45)', svg: TOOLS.find(x=>x.id==='bank').svg, keywords: 'چک صیادی تبدیل عدد به حروف ریال تومان حروفی چک chek cheque horoof', links: [{ label: 'تبدیل به حروف', href: './bank/number-to-words/' }] },
+      { id: 'guide', cat: 'business', tag: 'راهنماها', title: 'مرکز راهنما، جداول و قوانین ۱۴۰۵', desc: 'جداول رسمی مالیات حقوق، قانون عیدی و سنوات ۱۴۰۵ و فرمول مالیات ۱۰٪ طلا.', url: './guide/', accent: 'text-emerald-300', iconCls: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300', glow: 'rgba(16, 185, 129, 0.16)', ring: 'rgba(52, 211, 153, 0.45)', svg: TOOLS.find(x=>x.id==='factor').svg, keywords: 'راهنما آموزش جدول قانون بخشنامه فرمول مالیات عیدی طلا guide blog amoozesh', links: [{ label: 'مالیات حقوق', href: './guide/salary-tax-1405/' }, { label: 'قانون عیدی', href: './guide/eydi-1405/' }] },
+      { id: 'embed', cat: 'business', tag: 'وبمسترها', title: 'ویجت رایگان ماشین‌حساب برای سایت شما', desc: 'کد iframe آماده و رایگان عیدی، رهن و اجاره و طلا با ارتفاع خودکار.', url: './embed/', accent: 'text-sky-300', iconCls: 'bg-sky-500/15 border-sky-400/30 text-sky-300', glow: 'rgba(56, 189, 248, 0.16)', ring: 'rgba(56, 189, 248, 0.45)', svg: TOOLS.find(x=>x.id==='qr').svg, keywords: 'ویجت iframe کد ابزار سایت بلاگ embed widget abzar', links: [{ label: 'دریافت کد ویجت', href: './embed/' }] }
     ];
 
     const PINGLISH_MAP = {
@@ -1362,7 +1418,7 @@
       bank: 'bank sheba shaba kart card kodmeli codemelli iban luhn',
       dong: 'dong safar vila group split travel',
       factor: 'factor faktor pishfaktor invoice label post tipax pdf',
-      kar: 'kar hoghoogh hoghugh fish bime eydi sanavat morakhasi maliat salary labor',
+      kar: 'kar hoghoogh hoghugh hoquq fish bime eydi sanavat morakhasi maliat salary labor',
       qr: 'qr qrcode barcode wifi link',
       time: 'time saat iran tehran forex bourse alarm pomodoro',
       date: 'date tarikh taghvim sen tavalod hafez fal yalda cheque',
@@ -1370,8 +1426,10 @@
       media: 'media aks photo 3x4 sanjesh konkur lottery schengen pdf watermark'
     };
 
+    const STOP_WORDS = new Set(['و','در','به','از','یا','برای','که','را','با','تا','سال','محاسبه','انلاین','آنلاین','چطور','چگونه','ابزار','سایت']);
+
     function tokenizeFa(str) {
-      return normFa(str).replace(/[()،,.:؛!؟/\-+×•–—_]+/g, ' ').split(/\s+/).filter(Boolean);
+      return normFaLocal(str).replace(/[()،,.:؛!؟/\-+×•–—_]+/g, ' ').split(/\s+/).filter(Boolean);
     }
 
     function editDist(a, b) {
@@ -1392,44 +1450,49 @@
       return prev[n];
     }
 
-    function scoreItem(item, queryTokens) {
-      const titleWords = tokenizeFa(item.title);
-      const tagWords = tokenizeFa(item.tag);
-      const kwWords = tokenizeFa((item.keywords || '') + ' ' + (PINGLISH_MAP[item.id] || '') + ' ' + (item.links ? item.links.map(l => l.label).join(' ') : ''));
-      const descWords = tokenizeFa(item.desc);
+    // Pre-tokenize once for zero-latency INP on every keystroke!
+    const ALL_CMD_POOL = [...TOOLS, ...EXTRA_CMD_ITEMS];
+    const TOKEN_CACHE = new Map();
+    ALL_CMD_POOL.forEach(item => {
+      TOKEN_CACHE.set(item.id, {
+        title: tokenizeFa(item.title),
+        tag: tokenizeFa(item.tag),
+        kw: tokenizeFa((item.keywords || '') + ' ' + (PINGLISH_MAP[item.id] || '') + ' ' + (item.links ? item.links.map(l => l.label).join(' ') : '')),
+        desc: tokenizeFa(item.desc)
+      });
+    });
 
-      let totalScore = 0, exactOrPrefixHits = 0, fuzzyHits = 0;
+    function scoreItem(item, queryTokens) {
+      const idx = TOKEN_CACHE.get(item.id) || { title: tokenizeFa(item.title), tag: tokenizeFa(item.tag), kw: tokenizeFa(item.keywords || ''), desc: tokenizeFa(item.desc) };
+      let totalScore = 0, fuzzyHits = 0;
 
       for (const tok of queryTokens) {
         let best = 0;
-        // 1. Exact whole-word match (e.g., 'کار' matches 'کار' in 'قانون کار' = 1200, NOT 'کارت'!)
-        if (titleWords.includes(tok)) best = Math.max(best, 1200);
-        if (tagWords.includes(tok)) best = Math.max(best, 1000);
-        if (kwWords.includes(tok)) best = Math.max(best, 800);
-        if (descWords.includes(tok)) best = Math.max(best, 500);
+        if (idx.title.includes(tok)) best = Math.max(best, 1200);
+        if (idx.tag.includes(tok)) best = Math.max(best, 1000);
+        if (idx.kw.includes(tok)) best = Math.max(best, 800);
+        if (idx.desc.includes(tok)) best = Math.max(best, 500);
 
-        // 2. Prefix word match (only for tokens >= 2 chars; shorter 2-3 char tokens get modest weight so 'کار' doesn't flood with 'کارت')
         if (best === 0 && tok.length >= 2) {
           const prefixPenalty = tok.length <= 3 ? 0.35 : 1.0;
-          if (titleWords.some(w => w.startsWith(tok))) best = Math.max(best, Math.round(420 * prefixPenalty));
-          else if (tagWords.some(w => w.startsWith(tok))) best = Math.max(best, Math.round(320 * prefixPenalty));
-          else if (kwWords.some(w => w.startsWith(tok))) best = Math.max(best, Math.round(240 * prefixPenalty));
-          else if (descWords.some(w => w.startsWith(tok))) best = Math.max(best, Math.round(140 * prefixPenalty));
+          if (idx.title.some(w => w.startsWith(tok))) best = Math.max(best, Math.round(420 * prefixPenalty));
+          else if (idx.tag.some(w => w.startsWith(tok))) best = Math.max(best, Math.round(320 * prefixPenalty));
+          else if (idx.kw.some(w => w.startsWith(tok))) best = Math.max(best, Math.round(240 * prefixPenalty));
+          else if (idx.desc.some(w => w.startsWith(tok))) best = Math.max(best, Math.round(140 * prefixPenalty));
         }
 
-        // 3. Mid-word substring (only for tokens >= 4 chars, prevents 'کار' matching 'کارت' or 'کارمزد')
         if (best === 0 && tok.length >= 4) {
-          if (titleWords.some(w => w.includes(tok))) best = Math.max(best, 160);
-          else if (kwWords.some(w => w.includes(tok))) best = Math.max(best, 110);
-          else if (descWords.some(w => w.includes(tok))) best = Math.max(best, 70);
+          if (idx.title.some(w => w.includes(tok))) best = Math.max(best, 160);
+          else if (idx.kw.some(w => w.includes(tok))) best = Math.max(best, 110);
+          else if (idx.desc.some(w => w.includes(tok))) best = Math.max(best, 70);
         }
 
-        // 4. Typo-tolerant Fuzzy fallback (for tokens >= 3 chars, edit distance <= 1 for len 3-5, <= 2 for len >= 6)
         if (best === 0 && tok.length >= 3) {
           const maxD = tok.length >= 6 ? 2 : 1;
-          const allW = [...titleWords, ...tagWords, ...kwWords];
+          const allW = idx.title.concat(idx.tag, idx.kw);
           let minD = 99;
-          for (const w of allW) {
+          for (let i = 0; i < allW.length; i++) {
+            const w = allW[i];
             if (Math.abs(w.length - tok.length) <= maxD) {
               const d = editDist(tok, w);
               if (d < minD) minD = d;
@@ -1440,26 +1503,26 @@
         }
 
         if (best === 0) return { score: 0, fuzzy: false };
-        if (best >= 240) exactOrPrefixHits++;
         totalScore += best;
       }
-      return { score: totalScore, strong: exactOrPrefixHits === queryTokens.length, fuzzy: fuzzyHits > 0 };
+      return { score: totalScore, fuzzy: fuzzyHits > 0 };
     }
 
     function smartSearchItems(items, rawQuery, catFilter) {
-      const tokens = tokenizeFa(rawQuery);
+      const rawTokens = tokenizeFa(rawQuery);
       const pool = catFilter && catFilter !== 'all' ? items.filter(t => t.cat === catFilter) : items;
-      if (!tokens.length) return { results: pool, isFuzzyFallback: false };
+      if (!rawTokens.length) return { results: pool, isFuzzyFallback: false };
+
+      const meaningful = rawTokens.filter(t => !STOP_WORDS.has(t));
+      const tokens = meaningful.length ? meaningful : rawTokens;
 
       const scored = pool.map(item => ({ item, ...scoreItem(item, tokens) })).filter(x => x.score > 0);
       scored.sort((a, b) => b.score - a.score);
 
-      // Anti-noise filter: if we have strong exact-word matches (score >= 700), hide accidental weak substring matches (e.g. 'کارت' when searching 'کار')!
       const hasExact = scored.some(x => x.score >= 700);
       const filtered = hasExact ? scored.filter(x => x.score >= 220) : scored;
       if (filtered.length) return { results: filtered.map(x => x.item), isFuzzyFallback: filtered.every(x => x.fuzzy) };
 
-      // Ultimate safety net: if multi-word query had zero full matches, match ANY token so user always lands on closest tool!
       if (tokens.length > 1) {
         const partial = pool.map(item => {
           let sum = 0;
@@ -1473,9 +1536,12 @@
 
     function filterTools() {
       const rawQ = document.getElementById('toolSearch').value;
-      document.getElementById('clearSearchBtn').classList.toggle('hidden', rawQ.trim().length === 0);
+      const hasQ = rawQ.trim().length > 0;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !hasQ);
 
-      const { results: list } = smartSearchItems(TOOLS, rawQ, activeCat);
+      // Search across ALL tools + sub-tools (maliat, eydi, guide, embed) when typing; show 12 flagship cards when empty!
+      const sourcePool = hasQ ? ALL_CMD_POOL : TOOLS;
+      const { results: list } = smartSearchItems(sourcePool, rawQ, activeCat);
 
       const container = document.getElementById('cardsContainer');
       const emptyEl = document.getElementById('emptySearchState');
@@ -1490,14 +1556,14 @@
               <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/[0.08] text-slate-300">${t.tag}</span>
             </div>
             <div class="space-y-1.5">
-              <h3 class="text-[15.5px] font-black text-white leading-snug"><a href="${t.url}" data-transition-label="${t.title}" class="hover:${t.accent} transition">${t.title}</a></h3>
+              <h3 class="text-[15.5px] font-black text-white leading-snug"><a href="${t.url}" data-transition-label="${t.title}" class="${HOVER_TEXT_MAP[t.accent] || 'hover:text-emerald-300'} transition">${t.title}</a></h3>
               <p class="text-xs text-slate-400 leading-6">${t.desc}</p>
             </div>
           </div>
 
           <div class="space-y-3 pt-3.5 border-t border-white/[0.07]">
             <div class="flex flex-wrap gap-1.5">
-              ${t.links.map(l => `<a href="${l.href}" data-transition-label="${l.label}" class="mini-link px-2.5 py-1 rounded-lg text-[10.5px] font-bold text-slate-300">${l.label}</a>`).join('')}
+              ${(t.links || []).map(l => `<a href="${l.href}" data-transition-label="${l.label}" class="mini-link px-2.5 py-1 rounded-lg text-[10.5px] font-bold text-slate-300">${l.label}</a>`).join('')}
             </div>
             <a href="${t.url}" data-transition-label="${t.title}" class="w-full py-2.5 px-3.5 rounded-xl bg-white/[0.06] hover:bg-white text-white hover:text-[#050811] flex items-center justify-between text-xs font-black transition">
               <span>ورود به ${t.title}</span>
@@ -1509,7 +1575,6 @@
     }
 
     // ==================== COMMAND PALETTE (Ctrl+K / /) ====================
-    const ALL_CMD_POOL = [...TOOLS, ...EXTRA_CMD_ITEMS];
     let cmdItems = [], cmdSelected = 0;
     let _cmdOpener = null;
     function openCmdModal() {
@@ -1530,18 +1595,22 @@
     function renderCmdList() {
       const rawQ = document.getElementById('cmdInput').value;
       const { results, isFuzzyFallback } = smartSearchItems(ALL_CMD_POOL, rawQ, 'all');
-      cmdItems = results;
-      if (cmdSelected >= cmdItems.length) cmdSelected = 0;
       const listEl = document.getElementById('cmdList');
       const cntEl = document.getElementById('cmdCountLbl');
-      if (cntEl) cntEl.textContent = rawQ.trim() ? `${toFaDigits(cmdItems.length)} نتیجه مرتبط` : `${toFaDigits(ALL_CMD_POOL.length)} ابزار و راهنما آماده اجرا`;
-      if (!cmdItems.length) {
-        listEl.innerHTML = `<div class="p-6 text-center space-y-2"><div class="text-xs font-bold text-slate-300">نتیجه دقیقی پیدا نشد؛ یکی از پرکاربردترین‌ها را انتخاب کنید:</div><div class="flex flex-wrap justify-center gap-1.5 pt-1">${TOOLS.slice(0,5).map(t=>`<a href="${t.url}" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-200">${t.title}</a>`).join('')}</div></div>`;
-        return;
+      let banner = '';
+      if (!results.length) {
+        // Populate cmdItems with top 5 tools so keyboard Arrow/Enter STILL work on fallback!
+        cmdItems = TOOLS.slice(0, 5);
+        banner = `<div class="px-3 py-2 text-[11px] font-bold text-amber-300">نتیجه دقیقی پیدا نشد؛ پرکاربردترین ابزارها برای انتخاب سریع:</div>`;
+      } else {
+        cmdItems = results;
+        banner = isFuzzyFallback ? `<div class="px-3 py-1.5 text-[10.5px] font-bold text-amber-300">✨ نزدیک‌ترین ابزارهای مرتبط با جست‌وجوی شما:</div>` : '';
       }
-      const fuzzyBanner = isFuzzyFallback ? `<div class="px-3 py-1.5 text-[10.5px] font-bold text-amber-300">✨ نزدیک‌ترین ابزارهای مرتبط با جست‌وجوی شما:</div>` : '';
-      listEl.innerHTML = fuzzyBanner + cmdItems.map((t, idx) => `
-        <a href="${t.url}" data-transition-label="${t.title}" onmouseenter="cmdSelected=${idx};highlightCmd();" class="cmd-row flex items-center justify-between gap-3 p-3 rounded-2xl border transition ${idx === cmdSelected ? 'bg-emerald-500/15 border-emerald-400/45' : 'bg-transparent border-transparent hover:bg-white/[0.05]'}">
+      if (cmdSelected >= cmdItems.length) cmdSelected = 0;
+      if (cntEl) cntEl.textContent = rawQ.trim() ? `${toFaDigits(results.length)} نتیجه مرتبط` : `${toFaDigits(ALL_CMD_POOL.length)} ابزار و راهنما آماده اجرا`;
+
+      listEl.innerHTML = banner + cmdItems.map((t, idx) => `
+        <a id="cmdOpt-${idx}" role="option" aria-selected="${idx === cmdSelected ? 'true' : 'false'}" href="${t.url}" data-transition-label="${t.title}" onmouseenter="cmdSelected=${idx};highlightCmd();" class="cmd-row flex items-center justify-between gap-3 p-3 rounded-2xl border transition ${idx === cmdSelected ? 'bg-emerald-500/15 border-emerald-400/45' : 'bg-transparent border-transparent hover:bg-white/[0.05]'}">
           <div class="flex items-center gap-3 min-w-0">
             <span class="w-9 h-9 rounded-xl border ${t.iconCls} flex items-center justify-center shrink-0">${t.svg}</span>
             <div class="min-w-0">
@@ -1553,18 +1622,25 @@
         </a>`).join('');
     }
     function highlightCmd() {
-      document.querySelectorAll('#cmdList .cmd-row').forEach((el, idx) => {
-        el.className = 'cmd-row flex items-center justify-between gap-3 p-3 rounded-2xl border transition ' + (idx === cmdSelected ? 'bg-emerald-500/15 border-emerald-400/45' : 'bg-transparent border-transparent hover:bg-white/[0.05]');
+      const rows = document.querySelectorAll('#cmdList .cmd-row');
+      rows.forEach((el, idx) => {
+        const on = idx === cmdSelected;
+        el.setAttribute('aria-selected', on ? 'true' : 'false');
+        el.className = 'cmd-row flex items-center justify-between gap-3 p-3 rounded-2xl border transition ' + (on ? 'bg-emerald-500/15 border-emerald-400/45' : 'bg-transparent border-transparent hover:bg-white/[0.05]');
       });
+      if (rows[cmdSelected] && rows[cmdSelected].scrollIntoView) rows[cmdSelected].scrollIntoView({ block: 'nearest' });
     }
     function handleCmdKey(e) {
+      if (e.isComposing) return;
       if (e.key === 'ArrowDown') { e.preventDefault(); if (cmdItems.length) { cmdSelected = (cmdSelected + 1) % cmdItems.length; highlightCmd(); } }
       else if (e.key === 'ArrowUp') { e.preventDefault(); if (cmdItems.length) { cmdSelected = (cmdSelected - 1 + cmdItems.length) % cmdItems.length; highlightCmd(); } }
-      else if (e.key === 'Enter' && cmdItems[cmdSelected]) { e.preventDefault(); closeCmdModal(); navigateSmooth(cmdItems[cmdSelected].url, cmdItems[cmdSelected].title); }
+      else if (e.key === 'Home') { e.preventDefault(); if (cmdItems.length) { cmdSelected = 0; highlightCmd(); } }
+      else if (e.key === 'End') { e.preventDefault(); if (cmdItems.length) { cmdSelected = cmdItems.length - 1; highlightCmd(); } }
+      else if (e.key === 'Enter' && cmdItems[cmdSelected]) { e.preventDefault(); closeCmdModal(); navigateSmooth(cmdItems[cmdSelected].url); }
     }
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdModal(); }
-      else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); openCmdModal(); }
+      else if (e.key === '/' && !(e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]'))) { e.preventDefault(); openCmdModal(); }
       else if (e.key === 'Escape') { closeCmdModal(); closeLegalModal(); closePwaModal(); closeEmailModal(); }
     });
 

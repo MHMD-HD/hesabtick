@@ -20,9 +20,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=18" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=18" />
-  <script defer src="/assets/hesabtick-core.js?v=18"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=19" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=19" />
+  <script src="/assets/hesabtick-law-config.js?v=19"></script>
+  <script defer src="/assets/hesabtick-card-studio.js?v=19"></script>
+  <script defer src="/assets/hesabtick-core.js?v=19"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -1044,6 +1046,8 @@
       lastBuySummaryText = `محاسبه خرید طلا (حساب‌تیک)\n• قیمت روز ۱۸ عیار: ${fmtTomanRaw(price18)} تومان\n• وزن خالص: ${fmtDecRaw(netWeight, 3)} گرم\n• طلای خام: ${fmtTomanRaw(rawGold)} تومان\n• اجرت ساخت: ${fmtTomanRaw(wageTotal)} تومان\n• سود فروشنده (${fmtDecRaw(profitPct)}٪): ${fmtTomanRaw(profitTotal)} تومان\n• مالیات قانونی (${fmtDecRaw(vatPct)}٪): ${fmtTomanRaw(vatTotal)} تومان\n• جمع کل قانونی: ${fmtTomanRaw(finalPrice)} تومان`;
       lastBuyCard = {
         mainVal: finalPrice,
+        buyMode, price18, netWeight, rawGold, wageTotal, wageRaw, wageType, profitTotal, profitPct, commissionTotal, vatTotal, vatPct, finalPrice, effectivePerGram, overheadTotal, overheadPct,
+        buybackCarat, sellBackVal, instantLoss, instantLossPct, quoted,
         subtitle: buyMode === 'used' ? 'گزارش محاسبه خرید طلای دست‌دوم' : 'گزارش محاسبه قانونی خرید طلای نو',
         title: `وزن خالص ${fmtDecRaw(netWeight, 3)} گرم • نرخ تابلو ${fmtTomanRaw(price18)} ت`,
         heroLabel: 'قیمت برآوردی طبق فرمول قانونی',
@@ -1088,6 +1092,7 @@
         <div class="flex justify-between items-center gap-2 p-2.5 rounded-xl bg-slate-950/80 border border-emerald-400/25"><span class="text-emerald-200">نرخ خالص خرید هر گرم از شما:</span><span class="font-extrabold text-emerald-300 shrink-0">${fmtTomanHtml(receive / weight)} تومان</span></div>`;
 
       lastSellCard = {
+        price18, weight, ownCarat, pureValue, receive, deduction, basisPlain,
         subtitle: 'گزارش محاسبه فروش طلای کارکرده',
         title: `وزن ${fmtDecRaw(weight, 3)} گرم • نرخ تابلو ${fmtTomanRaw(price18)} ت`,
         heroLabel: 'مبلغ خالص دریافتی شما',
@@ -1167,6 +1172,7 @@
         <div class="flex justify-between items-center gap-2 p-2.5 rounded-xl bg-slate-950/80 border border-white/10"><span class="text-slate-200">درصد حباب نسبت به ارزش ذاتی:</span><span class="font-extrabold ${bubble > 0 ? 'text-rose-300' : 'text-emerald-300'} shrink-0">${numSpan((bubble > 0 ? '+' : '') + fmtDecRaw(bubblePct, 2) + '٪')}</span></div>`;
 
       lastCoinCard = {
+        market, intrinsicRounded, bubble, bubblePct, weightDesc,
         subtitle: 'تحلیل ارزش ذاتی و حباب سکه',
         title: weightDesc,
         heroLabel: 'میزان حباب واقعی سکه',
@@ -1217,44 +1223,83 @@
     // ==================== HIGH-DPI DYNAMIC PNG CARD EXPORTER ====================
     function drawRoundedRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
     function sendGoldToGhesti() { if (!lastBuyCard || !lastBuyCard.mainVal) { showToast('ابتدا محاسبه خرید طلا را انجام دهید'); return; } if (window.htSend) window.htSend('/ghesti/#cash-vs-installment', { source: 'gold', cash: Math.round(lastBuyCard.mainVal) }); }
-    function downloadGoldCardPng(kind) {
+    async function downloadGoldCardPng(kind) {
       const s = kind === 'buy' ? lastBuyCard : (kind === 'sell' ? lastSellCard : lastCoinCard);
       if (!s) { showToast('ابتدا اطلاعات محاسبه را وارد کنید'); return; }
-      const W = 1040, pad = 56, innerW = W - pad * 2, H = Math.max(660, 410 + s.rows.length * 64 + 66);
-      const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
-      ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, W, H);
-      const g = ctx.createRadialGradient(W * 0.85, 85, 20, W * 0.85, 85, 620); g.addColorStop(0, 'rgba(245, 158, 11, 0.17)'); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-      let y = 46;
-      ctx.direction = 'rtl'; ctx.textAlign = 'right';
-      ctx.fillStyle = '#FBBF24'; ctx.font = '800 21px Vazirmatn, Tahoma'; ctx.fillText(s.subtitle, W - pad, y + 26);
-      let _gt = String(s.title || ''); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 26px Vazirmatn, Tahoma';
-      while (_gt.length > 6 && ctx.measureText(_gt).width > innerW - 250) _gt = _gt.slice(0, -1);
-      if (_gt !== s.title) _gt += '…';
-      ctx.fillText(_gt, W - pad, y + 72);
-      try { const _jn = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tehran' }).format(new Date()); ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 14.5px Vazirmatn, Tahoma'; ctx.fillText('تاریخ محاسبه: ' + _jn, pad, y + 72); } catch (e) {}
-      ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '900 19px Tahoma'; ctx.fillText('hesabtick.ir/gold', pad, y + 48);
-      y += 116;
-
-      drawRoundedRect(ctx, pad, y, innerW, 174, 26); ctx.fillStyle = '#111827'; ctx.fill(); ctx.strokeStyle = 'rgba(251, 191, 36, 0.38)'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.direction = 'rtl'; ctx.textAlign = 'center';
-      ctx.fillStyle = '#CBD5E1'; ctx.font = '700 20px Vazirmatn, Tahoma'; ctx.fillText(s.heroLabel, W / 2, y + 44);
-      ctx.fillStyle = s.heroColor; ctx.font = '900 44px Vazirmatn, Tahoma'; ctx.fillText(s.heroValue, W / 2, y + 104);
-      ctx.fillStyle = '#94A3B8'; ctx.font = '600 17.5px Vazirmatn, Tahoma'; ctx.fillText(s.heroSub, W / 2, y + 148);
-      y += 200;
-
-      s.rows.forEach(r => {
-        drawRoundedRect(ctx, pad, y, innerW, 52, 14); ctx.fillStyle = '#0F172A'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.2; ctx.stroke();
-        ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 19px Vazirmatn, Tahoma'; ctx.fillText(r[0], W - pad - 22, y + 33);
-        ctx.textAlign = 'left'; ctx.fillStyle = r[2]; ctx.font = '900 19.5px Vazirmatn, Tahoma'; ctx.fillText(r[1], pad + 22, y + 33);
-        y += 64;
-      });
-
-      ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.fillStyle = '#64748B'; ctx.font = '700 15px Vazirmatn, Tahoma';
-      ctx.fillText('محاسبه‌شده با ابزار رایگان طلا و سکه حساب‌تیک • hesabtick.ir/gold', W / 2, H - 28);
-
-      const a = document.createElement('a'); a.download = `hesabtick-gold-${kind}.png`; a.href = c.toDataURL('image/png', 1.0); a.click();
-      showToast('کارت عکس محاسبه طلا دانلود شد 📸');
+      if (!window.HTCard) { showToast('ماژول کارت در حال بارگذاری است'); return; }
+      let spec = null;
+      if (kind === 'buy') {
+        const segs = [
+          { label: 'طلای خام', value: Math.round(s.rawGold), color: '#F5B83D' },
+          ...(s.wageTotal > 0 ? [{ label: 'اجرت ساخت', value: Math.round(s.wageTotal), color: '#38BDF8' }] : []),
+          ...(s.profitTotal > 0 ? [{ label: 'سود فروشنده', value: Math.round(s.profitTotal), color: '#A78BFA' }] : []),
+          ...(s.commissionTotal > 0 ? [{ label: 'حق‌العمل', value: Math.round(s.commissionTotal), color: '#2DD4BF' }] : []),
+          ...(s.vatTotal > 0 ? [{ label: `مالیات ${HTCard.fmt.fa(s.vatPct)}٪`, value: Math.round(s.vatTotal), color: '#FB7185' }] : [])
+        ];
+        const chips = [];
+        if (s.buyMode === 'new' && s.wageType === 'percent' && s.wageRaw > 0) chips.push({ t: `اجرت ${HTCard.fmt.fa(s.wageRaw)}٪`, tone: 'accent' });
+        else if (s.buyMode === 'used') chips.push({ t: 'طلای دست‌دوم (اجرت ۰٪)', tone: 'pos' });
+        chips.push({ t: `سود فروشنده ${HTCard.fmt.fa(s.profitPct)}٪`, tone: 'warn' });
+        chips.push({ t: 'مالیات فقط روی اجرت، سود و حق‌العمل', tone: 'muted' });
+        let verdict = null;
+        if (s.quoted > 0) {
+          const diff = s.quoted - s.finalPrice, dPct = Math.abs(diff) / Math.max(1, s.finalPrice) * 100;
+          if (Math.abs(diff) <= 50000 || dPct < 0.5) verdict = { tone: 'pos', text: 'فاکتور فروشنده با فرمول قانونی می‌خواند', sub: `اختلاف کمتر از ۰٫۵٪ نسبت به محاسبه حساب‌تیک` };
+          else if (diff > 50000) verdict = { tone: 'warn', text: `فاکتور ${HTCard.fmt.num(diff)} تومان بالاتر از فرمول قانونی است`, sub: `اختلاف +${HTCard.fmt.pct(dPct, 1)} — جزئیات اجرت و مالیات فاکتور را بررسی کنید` };
+          else verdict = { tone: 'pos', text: `فاکتور ${HTCard.fmt.num(Math.abs(diff))} تومان به‌صرفه‌تر از فرمول است`, sub: `اصالت عیار ۷۵۰ و وزن خالص فاکتور را بررسی کنید` };
+        }
+        spec = {
+          tool: 'gold', path: 'gold',
+          eyebrow: `${HTCard.fmt.num(s.netWeight, 3)} گرم • طلای ۱۸ عیار`,
+          title: s.buyMode === 'used' ? 'بررسی فاکتور خرید طلای دست‌دوم' : 'بررسی فاکتور خرید طلای ۱۸ عیار',
+          subtitle: `نرخ تابلو واردشده توسط شما: هر گرم ${HTCard.fmt.num(s.price18)} تومان`,
+          hero: { label: 'مبلغ نهایی قانونی فاکتور', value: s.finalPrice, unit: 'تومان', sub: `تمام‌شده هر گرم: ${HTCard.fmt.num(s.effectivePerGram)} تومان`, chips },
+          viz: {
+            type: 'stack', title: 'سهم هر جزء از مبلغ فاکتور', segments: segs,
+            resale: { label: `برآورد فروش فوری (عرف ${HTCard.fmt.fa(s.buybackCarat)})`, value: Math.round(s.sellBackVal), delta: -s.instantLossPct, tone: 'neg' }
+          },
+          verdict,
+          disclaimer: 'برآورد آموزشی بر پایه نرخ واردشده شما؛ جایگزین فاکتور رسمی اتحادیه نیست'
+        };
+      } else if (kind === 'sell') {
+        spec = {
+          tool: 'gold', path: 'gold',
+          eyebrow: `وزن ${HTCard.fmt.num(s.weight, 3)} گرم • نرخ تابلو ${HTCard.fmt.num(s.price18)} ت`,
+          title: 'گزارش محاسبه فروش طلای کارکرده',
+          subtitle: s.basisPlain,
+          hero: { label: 'مبلغ خالص دریافتی شما', value: s.receive, unit: 'تومان', sub: `نرخ خالص خرید هر گرم: ${HTCard.fmt.num(s.receive / Math.max(0.001, s.weight))} تومان` },
+          rows: [
+            { label: 'ارزش خالص تابلو (عیار ۷۵۰)', value: Math.round(s.pureValue), unit: 'تومان', tone: 'fg' },
+            { label: s.basisPlain, value: -Math.round(s.deduction), unit: 'تومان', tone: 'neg' },
+            { label: 'خالص دریافتی نهایی', value: Math.round(s.receive), unit: 'تومان', tone: 'pos' }
+          ],
+          disclaimer: 'محاسبه بر پایه نرخ واردشده شما؛ عیار ۷۴۰ عرف بازار است نه نرخ اجباری'
+        };
+      } else {
+        spec = {
+          tool: 'gold', path: 'gold',
+          eyebrow: s.weightDesc,
+          title: 'تحلیل ارزش ذاتی و حباب سکه',
+          subtitle: `قیمت بازار واردشده: ${HTCard.fmt.num(s.market)} تومان`,
+          hero: { label: 'میزان حباب واقعی سکه', value: s.bubble, unit: 'تومان', sub: `درصد حباب نسبت به ارزش ذاتی: ${(s.bubble > 0 ? '+' : '')}${HTCard.fmt.pct(s.bubblePct, 2)}` },
+          viz: {
+            type: 'stack', title: 'ترکیب قیمت بازار سکه (طلای خالص در برابر حباب)',
+            segments: [
+              { label: 'ارزش ذاتی طلا', value: Math.max(0, Math.round(s.intrinsicRounded)), color: '#F5B83D' },
+              ...(s.bubble > 0 ? [{ label: 'حباب بازاری', value: Math.round(s.bubble), color: '#FB7185' }] : [])
+            ]
+          },
+          rows: [
+            { label: 'قیمت فروش در بازار', value: Math.round(s.market), unit: 'تومان', tone: 'fg' },
+            { label: 'ارزش ذاتی طلای داخل سکه', value: Math.round(s.intrinsicRounded), unit: 'تومان', tone: 'accent' }
+          ],
+          disclaimer: 'برآورد آموزشی؛ مبنای معامله نرخ لحظه‌ای بازار است'
+        };
+      }
+      try {
+        const res = await HTCard.export(spec, { format: 'post', filename: `hesabtick-gold-${kind}.png` });
+        showToast(res === 'opened' ? 'تصویر باز شد؛ انگشتتان را نگه دارید و ذخیره کنید' : 'کارت محاسبه طلا ذخیره شد');
+      } catch (e) { showToast('خطا در ساخت تصویر کارت'); }
     }
 
     let _wtTimer = null;
@@ -1297,6 +1342,13 @@
       const params = new URLSearchParams(location.search);
       const qTab = (params.get('tab') || '').toLowerCase(), hTab = (location.hash || '').replace('#', '').toLowerCase();
       switchTab(TAB_META[qTab] ? qTab : (TAB_META[hTab] ? hTab : 'buy'), false);
+      const qp = parseMoney(params.get('price') || ''), qw = parseDecimal(params.get('weight') || '');
+      const qwg = params.get('wage'), qpr = params.get('profit');
+      if (qp > 0) { const el = document.getElementById('buyPrice18'); el.value = qp.toLocaleString('en-US'); syncInputDir(el); }
+      if (qw > 0) { const el = document.getElementById('buyWeight'); el.value = String(qw); syncInputDir(el); }
+      if (qwg !== null && qwg !== '') { const el = document.getElementById('buyWageVal'); el.value = String(parseDecimal(qwg)); syncInputDir(el); }
+      if (qpr !== null && qpr !== '') { const el = document.getElementById('buyProfitPct'); el.value = String(parseDecimal(qpr)); }
+      if (qp > 0 || qw > 0) calcBuy();
     })();
   </script>
 </body>

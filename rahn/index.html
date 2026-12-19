@@ -20,9 +20,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=18" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=18" />
-  <script defer src="/assets/hesabtick-core.js?v=18"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=19" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=19" />
+  <script defer src="/assets/hesabtick-card-studio.js?v=19"></script>
+  <script defer src="/assets/hesabtick-core.js?v=19"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -938,47 +939,42 @@
       ctx.direction = 'ltr'; ctx.fillStyle = '#FCD34D'; ctx.font = '700 13px Vazirmatn, Tahoma'; ctx.fillText('hesabtick.ir/rahn', textCenterX, y + H / 2 + 12); ctx.restore();
     }
 
-    function downloadRahnPng() {
+    async function downloadRahnPng() {
       if (!lastConvState) { showToast('ابتدا مبلغ رهن یا اجاره را وارد کنید'); return; }
-      const s = lastConvState, W = 1080, pad = 56, innerW = W - pad * 2, H = 790;
-      const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
-      ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, W, H);
-      const g = ctx.createRadialGradient(W * 0.85, 80, 20, W * 0.85, 80, 620); g.addColorStop(0, 'rgba(245, 158, 11, 0.16)'); g.addColorStop(1, 'rgba(5, 8, 17, 0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-      let y = 46;
-      ctx.direction = 'rtl'; ctx.textAlign = 'right';
-      ctx.fillStyle = '#FBBF24'; ctx.font = '800 21px Vazirmatn, Tahoma'; ctx.fillText(`جدول توافق رهن و اجاره • نرخ تبدیل ${s.cleanRate}٪ ماهانه`, W - pad, y + 26);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Vazirmatn, Tahoma'; let _rt = String(s.title || ''); while (_rt.length > 6 && ctx.measureText(_rt).width > innerW - 270) _rt = _rt.slice(0, -1); if (_rt !== s.title) _rt += '…'; ctx.fillText(_rt, W - pad, y + 74);
-      drawPrecisionBrandBadge(ctx, pad, y + 12);
-      y += 116;
-
-      drawRoundedRect(ctx, pad, y, innerW, 130, 24); ctx.fillStyle = '#111827'; ctx.fill(); ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#CBD5E1'; ctx.font = '700 19px Vazirmatn, Tahoma'; ctx.fillText('معادل رهن کامل ملک', W * 0.72, y + 42);
-      ctx.fillStyle = '#34D399'; ctx.font = '900 30px Vazirmatn, Tahoma'; ctx.fillText(fmtTomanRaw(s.fullDeposit) + ' تومان', W * 0.72, y + 92);
-      ctx.fillStyle = '#CBD5E1'; ctx.font = '700 19px Vazirmatn, Tahoma'; ctx.fillText('معادل اجاره کامل ماهانه', W * 0.28, y + 42);
-      ctx.fillStyle = '#38BDF8'; ctx.font = '900 30px Vazirmatn, Tahoma'; ctx.fillText(fmtTomanRaw(s.fullRent) + ' تومان', W * 0.28, y + 92);
-      y += 160;
-
-      s.matrix.forEach((m, idx) => {
-        drawRoundedRect(ctx, pad, y, innerW, 74, 16);
-        ctx.fillStyle = idx === 2 ? 'rgba(16, 185, 129, 0.14)' : '#0F172A'; ctx.fill();
-        ctx.strokeStyle = idx === 2 ? 'rgba(52, 211, 153, 0.45)' : 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.4; ctx.stroke();
-        ctx.textAlign = 'right'; ctx.fillStyle = '#E2E8F0'; ctx.font = '800 18px Vazirmatn, Tahoma'; ctx.fillText(m.label, W - pad - 22, y + 45);
-        ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '900 18.5px Vazirmatn, Tahoma';
-        const lineVal = `رهن: ${fmtTomanRaw(m.dep)} ت  |  اجاره: ${m.rent < 1000 ? '۰ (رهن کامل)' : fmtTomanRaw(m.rent) + ' ت'}`;
-        ctx.fillText(lineVal, pad + 22, y + 45);
-        y += 88;
-      });
-
-      const a = document.createElement('a'); a.download = 'hesabtick-rahn-agreement.png'; a.href = c.toDataURL('image/png', 1.0); a.click();
-      showToast('کارت عکس جدول توافق رهن و اجاره دانلود شد 📸');
+      if (!window.HTCard) { showToast('ماژول کارت در حال بارگذاری است'); return; }
+      const s = lastConvState;
+      const shortLabels = ['رهن کامل', '۷۵٪ رهن', '۵۰٪ رهن', '۲۵٪ رهن', '۱۰٪ رهن'];
+      const spec = {
+        tool: 'rahn', path: 'rahn',
+        eyebrow: `نرخ تبدیل توافقی ${s.cleanRate}٪ ماهانه`,
+        title: s.title || 'جدول توافق رهن و اجاره',
+        hero: {
+          label: 'معادل رهن کامل ملک', value: Math.round(s.fullDeposit), unit: 'تومان',
+          sub: `معادل اجاره کامل ماهانه: ${HTCard.fmt.num(s.fullRent)} تومان`
+        },
+        viz: {
+          type: 'negotiation', title: 'نردبان مذاکره: ۵ حالت توافق',
+          fullDep: s.fullDeposit, fullRent: s.fullRent, highlight: 2, highlightLabel: 'پیشنهاد متعادل',
+          rows: s.matrix.map((m, i) => ({ label: shortLabels[i] || m.label, dep: Math.round(m.dep), rent: m.rent < 1000 ? 0 : Math.round(m.rent) }))
+        },
+        disclaimer: 'برآورد توافقی بر پایه نرخ تبدیل انتخابی؛ جایگزین قرارداد رسمی نیست'
+      };
+      try {
+        const res = await HTCard.export(spec, { format: 'post', filename: 'hesabtick-rahn-agreement.png' });
+        showToast(res === 'opened' ? 'تصویر باز شد؛ انگشتتان را نگه دارید و ذخیره کنید' : 'کارت توافق رهن و اجاره ذخیره شد');
+      } catch (e) { showToast('خطا در ساخت تصویر کارت'); }
     }
 
     (function init() {
       const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase();
       const h = (location.hash || '').replace('#', '').toLowerCase();
       switchTab(TAB_TITLES[q] ? q : (TAB_TITLES[h] ? h : 'convert'), false);
+      const sp = new URLSearchParams(location.search);
+      const qd = parseMoney(sp.get('dep') || ''), qr = parseMoney(sp.get('rent') || ''), qrt = sp.get('rate');
+      if (qrt && parseFloatSafe(qrt) > 0) document.getElementById('cvRate').value = String(parseFloatSafe(qrt));
+      if (qd > 0) { const el = document.getElementById('cvDeposit'); el.value = qd.toLocaleString('en-US'); el.dir = 'ltr'; }
+      if (qr > 0) { const el = document.getElementById('cvRent'); el.value = qr.toLocaleString('en-US'); el.dir = 'ltr'; }
+      if (qd > 0 || qr > 0) calcConvert(true);
     })();
   </script>
 </body>

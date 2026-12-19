@@ -18,10 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=18" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=18" />
-  <script src="/assets/hesabtick-law-config.js?v=18"></script>
-  <script defer src="/assets/hesabtick-core.js?v=18"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=19" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=19" />
+  <script src="/assets/hesabtick-law-config.js?v=19"></script>
+  <script defer src="/assets/hesabtick-card-studio.js?v=19"></script>
+  <script defer src="/assets/hesabtick-core.js?v=19"></script>
 
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
@@ -35,7 +36,7 @@
   <meta property="og:image:alt" content="محاسبه مالیات حقوق ۱۴۰۵ | حساب‌تیک" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="محاسبه مالیات حقوق ۱۴۰۵ | حساب‌تیک" />
-  <meta name="twitter:description" content="محاسبه دقیق مالیات حقوق پلکانی و تجمعی با جدول تفکیک پله‌ها." />
+  <meta name="twitter:description" content="محاسبه دقیق مالیات حقوق پلکانی و تجمعی با جدول تفکیک پله‌ها و کارت عکس حرفه‌ای." />
   <meta name="twitter:image" content="https://hesabtick.ir/assets/og/kar.png?v=3" />
 
   <script type="application/ld+json">
@@ -162,204 +163,257 @@
             <div class="text-[10px] font-bold text-sky-300/90">مالیات حقوق ۱۴۰۵</div>
           </div>
         </a>
-        <span class="hidden md:inline-block text-slate-600">/</span>
-        <a href="../" class="hidden md:inline-block text-xs font-bold text-slate-300 hover:text-emerald-300 transition">قانون کار</a>
+        <nav aria-label="ابزارهای قانون کار" class="hidden md:flex items-center gap-1.5 mr-2 text-xs font-bold">
+          <a href="../" class="px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">فیش حقوقی</a>
+          <a href="../eydi/" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 transition">عیدی ۱۴۰۵</a>
+          <a href="../../guide/salary-tax-1405/" class="px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">راهنما</a>
+        </nav>
       </div>
 
-      <div class="flex items-center gap-2 text-xs font-bold shrink-0">
-        <a href="../" class="hidden sm:inline-block px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/10 text-slate-100 transition">فیش حقوقی</a>
-        <a href="../eydi/" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 transition">عیدی ۱۴۰۵</a>
+      <div class="flex items-center gap-2 text-xs font-bold shrink-0" data-ht-slot="controls">
+        <a href="../" class="md:hidden px-2.5 py-1.5 rounded-xl bg-white/[0.06] border border-white/10 text-slate-100">قانون کار</a>
         <a href="../../" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 transition">همه ابزارها</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-6 pb-14 space-y-5">
+  <main class="max-w-5xl mx-auto px-4 pt-5 pb-14 space-y-5">
+
+    <!-- Visible Breadcrumb matching JSON-LD -->
+    <nav aria-label="مسیر صفحه" class="ht-crumbs">
+      <a href="../../">حساب‌تیک</a>
+      <span class="ht-sep">‹</span>
+      <a href="../">حقوق قانون کار</a>
+      <span class="ht-sep">‹</span>
+      <span aria-current="page">مالیات حقوق ۱۴۰۵</span>
+    </nav>
 
     <section class="space-y-3 text-right">
-      <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight">
-        محاسبه آنلاین <span class="bg-gradient-to-l from-sky-300 via-emerald-300 to-purple-300 bg-clip-text text-transparent">مالیات حقوق ۱۴۰۵</span> (پلکانی و تجمعی)
-      </h1>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+          محاسبه آنلاین <span class="bg-gradient-to-l from-sky-300 via-emerald-300 to-purple-300 bg-clip-text text-transparent">مالیات حقوق ۱۴۰۵</span> (پلکانی و تجمعی)
+        </h1>
+        <div class="flex items-center gap-2 text-xs">
+          <label for="mtLawYear" class="font-bold text-slate-300">سال قانونی:</label>
+          <select id="mtLawYear" onchange="onYearChange()" class="field-input field-select h-9 px-3 rounded-xl text-xs font-black text-sky-300">
+            <option value="1405" selected>۱۴۰۵ (تأییدشده)</option>
+            <option value="1406">۱۴۰۶ (در انتظار ابلاغ)</option>
+          </select>
+        </div>
+      </div>
       <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
         محاسبه دقیق مالیات حقوق و عیدی با تفکیک پله‌به‌پله (۰٪ تا ۳۰٪) بر اساس بخشنامه <b class="text-white num-bidi">۲۰۰/۱۰۰۵/ص</b> قانون بودجه ۱۴۰۵ و امکان اعمال بخشنامه <b class="text-white num-bidi">۲۰۰/۱۴۰۵/۵۹</b> (حدود متعارف مزایا) و کسر بیمه سهم کارگر.
       </p>
       <div id="mtLawBadge"></div>
     </section>
 
-    <!-- Mode Switcher: Single Month vs Cumulative Annual -->
-    <div role="tablist" aria-label="روش محاسبه مالیات حقوق" class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 max-w-lg">
-      <button id="mtMode-monthly" type="button" role="tab" aria-selected="true" onclick="setTaxCalcMode('monthly')" class="tab-btn active py-2.5 px-3 rounded-xl text-xs font-black">🗓️ محاسبه ماهانه (تک‌ماه)</button>
-      <button id="mtMode-cumulative" type="button" role="tab" aria-selected="false" onclick="setTaxCalcMode('cumulative')" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-black">📊 محاسبه تجمعی سالانه (تسویه)</button>
+    <!-- Blocking Banner for Unverified Year (e.g. 1406 before official decree) -->
+    <div id="mtYearBlockedBox" class="hidden p-5 rounded-3xl bg-amber-500/15 border border-amber-400/45 text-xs sm:text-sm text-amber-200 leading-relaxed text-right space-y-2">
+      <div class="font-black text-base text-amber-300">⚠️ ارقام مالیاتی سال انتخاب‌شده هنوز به صورت رسمی ابلاغ و تأیید نشده‌اند</div>
+      <p>برای جلوگیری از نمایش مالیات اشتباه، محاسبه برای سال تأییدنشده متوقف است. برای بررسی حقوق و تسویه سال گذشته، از انتخابگر بالا سال <b>۱۴۰۵</b> را انتخاب کنید.</p>
     </div>
 
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start" data-clarity-mask="true">
-      <!-- INPUTS -->
-      <div class="lg:col-span-7 kar-card rounded-3xl p-5 sm:p-6 space-y-4 text-right">
-        <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-          <h2 class="text-sm sm:text-[15px] font-black text-white">۱. درآمدها، مزایا و کسورات مالیاتی</h2>
-          <button type="button" onclick="resetTaxForm()" class="text-[11px] font-bold text-slate-300 hover:text-rose-300 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/10 transition">پاک کردن</button>
-        </div>
+    <div id="mtActiveArea" class="space-y-5">
+      <!-- Mode Switcher: Single Month vs Cumulative Annual -->
+      <div role="tablist" aria-label="روش محاسبه مالیات حقوق" class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-950/90 border border-white/10 max-w-lg">
+        <button id="mtMode-monthly" type="button" role="tab" aria-selected="true" onclick="setTaxCalcMode('monthly')" class="tab-btn active py-2.5 px-3 rounded-xl text-xs font-black">🗓️ محاسبه ماهانه (تک‌ماه)</button>
+        <button id="mtMode-cumulative" type="button" role="tab" aria-selected="false" onclick="setTaxCalcMode('cumulative')" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-black">📊 محاسبه تجمعی سالانه (تسویه)</button>
+      </div>
 
-        <!-- Cumulative Controls (shown only in cumulative mode) -->
-        <div id="mtCumBox" class="hidden p-3.5 rounded-2xl bg-sky-500/[0.08] border border-sky-400/30 space-y-3">
-          <div class="text-xs font-extrabold text-sky-300">📊 اطلاعات تجمعی سال ۱۴۰۵ (تا پایان ماه جاری)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start" data-clarity-mask="true">
+        <!-- INPUTS -->
+        <div class="lg:col-span-7 kar-card rounded-3xl p-5 sm:p-6 space-y-4 text-right">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <h2 class="text-sm sm:text-[15px] font-black text-white">۱. درآمدها، مزایا و کسورات مالیاتی</h2>
+            <button type="button" onclick="resetTaxForm()" class="text-[11px] font-bold text-slate-300 hover:text-rose-300 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/10 transition">پاک کردن</button>
+          </div>
+
+          <!-- Cumulative Controls (shown only in cumulative mode) -->
+          <div id="mtCumBox" class="hidden p-3.5 rounded-2xl bg-sky-500/[0.08] border border-sky-400/30 space-y-3">
+            <div class="text-xs font-extrabold text-sky-300">📊 اطلاعات تجمعی سال (تا پایان ماه جاری)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="mtMonthIdx" class="block text-[11px] font-bold text-slate-200 mb-1">ماه چندم سال؟ (۱ تا ۱۲)</label>
+                <select id="mtMonthIdx" onchange="onMonthIdxChange()" class="field-input field-select w-full h-10 px-2.5 rounded-xl text-xs font-bold text-white">
+                  <option value="1">۱ — فروردین</option><option value="2">۲ — اردیبهشت</option><option value="3">۳ — خرداد</option>
+                  <option value="4">۴ — تیر</option><option value="5">۵ — مرداد</option><option value="6">۶ — شهریور</option>
+                  <option value="7">۷ — مهر</option><option value="8">۸ — آبان</option><option value="9">۹ — آذر</option>
+                  <option value="10">۱۰ — دی</option><option value="11">۱۱ — بهمن</option><option value="12">۱۲ — اسفند (تسویه سالانه)</option>
+                </select>
+              </div>
+              <div>
+                <label for="mtPrevTaxable" class="block text-[11px] font-bold text-slate-200 mb-1">جمع مشمول ماه‌های قبل (شامل مازاد عیدی قبلی)</label>
+                <input id="mtPrevTaxable" type="text" inputmode="numeric" value="" dir="rtl" placeholder="مجموع مشمول ماه‌های قبل" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-black text-sky-300 text-right placeholder:text-slate-500 disabled:opacity-40" />
+              </div>
+              <div>
+                <label for="mtPrevTaxPaid" class="block text-[11px] font-bold text-slate-200 mb-1">جمع مالیات کسرشده قبلی (حقوق + عیدی قبلی)</label>
+                <input id="mtPrevTaxPaid" type="text" inputmode="numeric" value="" dir="rtl" placeholder="مالیات پرداخت‌شده قبلی" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-black text-rose-300 text-right placeholder:text-slate-500 disabled:opacity-40" />
+              </div>
+            </div>
+            <div id="mtCumMonthNote" class="text-[10.5px] text-amber-200 hidden"></div>
+          </div>
+
+          <!-- Core Taxable Pay (Split Insurable Recurring vs Non-Insurable Non-Recurring Bonus!) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="mtMonthIdx" class="block text-[11px] font-bold text-slate-200 mb-1">ماه چندم سال؟ (۱ تا ۱۲)</label>
-              <select id="mtMonthIdx" onchange="calcMaliat()" class="field-input field-select w-full h-10 px-2.5 rounded-xl text-xs font-bold text-white">
-                <option value="1">۱ — فروردین</option><option value="2">۲ — اردیبهشت</option><option value="3">۳ — خرداد</option>
-                <option value="4">۴ — تیر</option><option value="5">۵ — مرداد</option><option value="6">۶ — شهریور</option>
-                <option value="7">۷ — مهر</option><option value="8">۸ — آبان</option><option value="9" selected>۹ — آذر</option>
-                <option value="10">۱۰ — دی</option><option value="11">۱۱ — بهمن</option><option value="12">۱۲ — اسفند (تسویه سالانه)</option>
+              <label for="mtBasePay" class="block text-xs font-bold text-slate-100 mb-1.5">حقوق پایه و مزایای مستمر مشمول بیمه (تومان) <span class="text-rose-400">*</span></label>
+              <input id="mtBasePay" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off" placeholder="پایه + سنوات ماهانه + فوق‌العاده شغل + اضافه‌کار" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-11 px-3.5 rounded-xl text-sm font-black text-emerald-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-xs" />
+              <div id="mtBaseWords" class="text-[10.5px] text-emerald-200/80 mt-1 min-h-[16px]"></div>
+            </div>
+            <div>
+              <label for="mtBonusPay" class="block text-xs font-bold text-slate-100 mb-1.5">پاداش و کارانه غیرمستمر (تومان — غیرمشمول بیمه)</label>
+              <input id="mtBonusPay" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off" placeholder="مشمول مالیات تجمیعی، بدون کسر بیمه" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-11 px-3.5 rounded-xl text-sm font-black text-sky-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-xs" />
+              <div class="text-[10px] text-slate-400 mt-1">طبق بخشنامه ۲۰۰/۱۰۰۵/ص به درآمد مشمول مالیات تجمیع می‌شود</div>
+            </div>
+          </div>
+
+          <!-- Circular 59 Welfare Allowances (with Child Count Cap!) -->
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-white/10 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-amber-300">📦 مزایای رفاهی (حق مسکن، بن، حق اولاد و تأهل)</span>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-200 cursor-pointer select-none">
+                <input id="mtApplyCirc59" type="checkbox" checked onchange="calcMaliat()" class="w-4 h-4 accent-emerald-400 rounded" />
+                <span>اعمال بخشنامه ۲۰۰/۱۴۰۵/۵۹ (غیرمشمول تا سقف مصوب از ۲۷ مهر ۱۴۰۵)</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+              <div>
+                <label for="mtHousing" class="block text-[10.5px] font-bold text-slate-300 mb-1">حق مسکن (سقف ۳م)</label>
+                <input id="mtHousing" type="text" inputmode="numeric" value="" dir="rtl" placeholder="3,000,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
+              </div>
+              <div>
+                <label for="mtBon" class="block text-[10.5px] font-bold text-slate-300 mb-1">بن کارگری (سقف ۲.۲م)</label>
+                <input id="mtBon" type="text" inputmode="numeric" value="" dir="rtl" placeholder="2,200,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
+              </div>
+              <div>
+                <label for="mtChildCount" class="block text-[10.5px] font-bold text-slate-300 mb-1">تعداد فرزند</label>
+                <select id="mtChildCount" onchange="onChildCountChange()" class="field-input field-select w-full h-9 px-2 rounded-xl text-xs font-bold text-white">
+                  <option value="0">۰ فرزند</option><option value="1">۱ فرزند</option><option value="2">۲ فرزند</option>
+                  <option value="3">۳ فرزند</option><option value="4">۴ فرزند</option><option value="5">۵+ فرزند</option>
+                </select>
+              </div>
+              <div>
+                <label for="mtChild" class="block text-[10.5px] font-bold text-slate-300 mb-1">مبلغ حق اولاد</label>
+                <input id="mtChild" type="text" inputmode="numeric" value="" dir="rtl" placeholder="۱.۶۶ م / فرزند" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
+              </div>
+              <div>
+                <label for="mtMarriage" class="block text-[10.5px] font-bold text-slate-300 mb-1">حق تأهل (مشمول)</label>
+                <input id="mtMarriage" type="text" inputmode="numeric" value="" dir="rtl" placeholder="500,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-purple-200 text-right placeholder:text-slate-500" />
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-400 leading-relaxed">طبق بخشنامه ۵۹ (۲۷ مهر ۱۴۰۵)، حق مسکن تا ۳ میلیون، بن تا ۲.۲ میلیون و حق اولاد تا سقف قانونی هر فرزند (۱٬۶۶۲٬۵۵۵ ت) غیرمشمول بوده و صرفاً مازاد آن مشمول مالیات است.</div>
+          </div>
+
+          <!-- Insurance (with Insured Days!), Supplementary Insurance (documented toggle), Eydi & Special Regimes -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs">
+            <div class="sm:col-span-6">
+              <label for="mtInsMode" class="block text-[11px] font-bold text-slate-200 mb-1">کسر حق بیمه سهم کارگر (۷٪)</label>
+              <select id="mtInsMode" onchange="onInsModeChange()" class="field-input field-select w-full h-10 px-2.5 rounded-xl text-[11px] font-bold text-emerald-200">
+                <option value="full7" selected>کسر کامل سهم ۷٪ (رأی ۱۴۱۵ دیوان عدالت)</option>
+                <option value="legacy2of7">روش سازگاری قدیمی (کسر ۲/۷ سهم بیمه)</option>
+                <option value="manual">ورود دستی مبلغ بیمه قابل کسر</option>
+                <option value="none">بدون کسر بیمه (یا فاقد بیمه)</option>
               </select>
+              <div id="mtManualInsWrap" class="hidden mt-2">
+                <input id="mtManualIns" type="text" inputmode="numeric" value="" dir="rtl" placeholder="مبلغ حق بیمه قابل کسر (تومان)" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-3 rounded-xl text-xs font-bold text-emerald-300 text-right" />
+              </div>
             </div>
+            <div class="sm:col-span-2">
+              <label for="mtInsuredDays" class="block text-[11px] font-bold text-slate-200 mb-1">روز بیمه</label>
+              <input id="mtInsuredDays" type="text" inputmode="numeric" value="30" dir="ltr" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,2); calcMaliat();" class="field-input w-full h-10 px-2 rounded-xl text-xs font-black text-emerald-300 text-center" />
+            </div>
+            <div class="sm:col-span-4">
+              <label for="mtSuppIns" class="block text-[11px] font-bold text-slate-200 mb-1">بیمه تکمیلی (ماده ۱۳۷)</label>
+              <input id="mtSuppIns" type="text" inputmode="numeric" value="" dir="rtl" placeholder="سهم کارمند با مدرک" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-2.5 rounded-xl text-xs font-bold text-sky-300 text-right placeholder:text-slate-500" />
+              <label class="inline-flex items-center gap-1 text-[10px] text-slate-400 mt-1 cursor-pointer select-none">
+                <input id="mtSuppConfirmed" type="checkbox" onchange="calcMaliat()" class="w-3.5 h-3.5 accent-sky-400 rounded" />
+                <span>با مدرک رسمی پرداخت شخصی کسر شود</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <label for="mtPrevTaxable" class="block text-[11px] font-bold text-slate-200 mb-1">جمع درآمد مشمول ماه‌های قبل (تومان)</label>
-              <input id="mtPrevTaxable" type="text" inputmode="numeric" value="" dir="rtl" placeholder="مجموع مشمول ماه‌های قبل" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-black text-sky-300 text-right placeholder:text-slate-500" />
+              <label for="mtEydiGross" class="block text-[11px] font-bold text-amber-300 mb-1">عیدی پرداختی در این ماه (اختیاری — معاف تا ۴۰ م)</label>
+              <input id="mtEydiGross" type="text" inputmode="numeric" value="" dir="rtl" placeholder="مبلغ ناخالص عیدی (تومان)" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-amber-300 text-right placeholder:text-slate-500" />
+              <div class="text-[10px] text-slate-400 mt-0.5">مازاد عیدی بر ۴۰ میلیون روی پله مالیاتی حقوق جمع می‌شود</div>
             </div>
+
             <div>
-              <label for="mtPrevTaxPaid" class="block text-[11px] font-bold text-slate-200 mb-1">جمع مالیات پرداخت‌شده قبلی (تومان)</label>
-              <input id="mtPrevTaxPaid" type="text" inputmode="numeric" value="" dir="rtl" placeholder="مالیات کسرشده قبلی" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-black text-rose-300 text-right placeholder:text-slate-500" />
+              <label for="mtTaxRegime" class="block text-[11px] font-bold text-slate-200 mb-1">گروه مالیاتی و تخفیف ماده ۹۲</label>
+              <select id="mtTaxRegime" onchange="calcMaliat()" class="field-input field-select w-full h-10 px-2.5 rounded-xl text-[11px] font-bold text-white">
+                <option value="progressive" selected>عمومی (پلکانی بودجه ۱۴۰۵: ۰ تا ۳۰٪)</option>
+                <option value="flat10">اعضای هیئت علمی و قضات (نرخ مقطوع ۱۰٪)</option>
+              </select>
+              <label class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-slate-300 mt-2 cursor-pointer select-none">
+                <input id="mtDeprived50" type="checkbox" onchange="calcMaliat()" class="w-3.5 h-3.5 accent-sky-400 rounded" />
+                <span>تخفیف ۵۰٪ ماده ۹۲ (صرفاً در صورت اشتغال در فهرست مناطق کمترتوسعه‌یافته)</span>
+              </label>
             </div>
           </div>
         </div>
 
-        <!-- Core Taxable Pay -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="mtBasePay" class="block text-xs font-bold text-slate-100 mb-1.5">حقوق پایه و مزایای مستمر مشمول (تومان) <span class="text-rose-400">*</span></label>
-            <input id="mtBasePay" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off" placeholder="حقوق پایه + سنوات ماهانه + فوق‌العاده شغل" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-11 px-3.5 rounded-xl text-sm font-black text-emerald-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-xs" />
-            <div id="mtBaseWords" class="text-[10.5px] text-emerald-200/80 mt-1 min-h-[16px]"></div>
+        <!-- RESULTS -->
+        <div class="lg:col-span-5 kar-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="text-center p-5 rounded-2xl bg-slate-950/90 border border-sky-400/40 space-y-1.5">
+            <div id="mtHeroLbl" class="text-xs font-bold text-sky-300">مالیات حقوق قابل پرداخت این ماه</div>
+            <div id="mtTaxOut" class="text-2xl sm:text-3xl font-black text-white">---</div>
+            <div id="mtTaxRialOut" class="text-[11px] font-bold text-slate-400 num-bidi"></div>
+            <div id="mtTaxWords" class="text-[11px] font-medium text-emerald-200/85 min-h-[16px]"></div>
           </div>
-          <div>
-            <label for="mtExtraPay" class="block text-xs font-bold text-slate-100 mb-1.5">اضافه‌کاری، شب‌کاری، کارانه و پاداش (تومان)</label>
-            <input id="mtExtraPay" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off" placeholder="مشمول و تجمیعی با حقوق ماه" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-11 px-3.5 rounded-xl text-sm font-black text-sky-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-xs" />
-            <div class="text-[10px] text-slate-400 mt-1">طبق بخشنامه ۲۰۰/۱۰۰۵/ص به حقوق تجمیع می‌شود</div>
-          </div>
-        </div>
 
-        <!-- Circular 59 Welfare Allowances -->
-        <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-white/10 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-amber-300">📦 مزایای رفاهی (حق مسکن، بن، حق اولاد و تأهل)</span>
-            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-200 cursor-pointer select-none">
-              <input id="mtApplyCirc59" type="checkbox" checked onchange="calcMaliat()" class="w-4 h-4 accent-emerald-400 rounded" />
-              <span>اعمال بخشنامه ۵۹ (غیرمشمول تا سقف مصوب از ۲۷ مهر ۱۴۰۵)</span>
-            </label>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span id="mtGrossLbl" class="text-slate-300">جمع ناخالص ماه جاری:</span><b id="mtGrossOut" class="text-slate-100">۰ تومان</b></div>
+            <div class="flex justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span id="mtDeductLbl" class="text-slate-300">کسورات غیرمشمول و بیمه این ماه:</span><b id="mtDeductOut" class="text-emerald-300">۰ تومان</b></div>
+            <div class="flex justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span id="mtTaxableLbl" class="text-slate-300">درآمد مشمول مالیات این ماه:</span><b id="mtTaxableOut" class="text-sky-300">۰ تومان</b></div>
+            <div class="flex justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">سهم مالیات مازاد عیدی:</span><b id="mtEydiTaxOut" class="text-amber-300">۰ تومان</b></div>
+            <div class="flex justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">بالاترین پله و نرخ مؤثر:</span><b id="mtRateOut" class="text-rose-300">زیر سقف معافیت</b></div>
+            <div id="mtOverpaidRow" class="hidden flex justify-between gap-2 p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35"><span class="text-emerald-200 font-bold">اضافه‌پرداخت محاسباتی (طلب از ماه‌های قبل):</span><b id="mtOverpaidOut" class="text-emerald-300 font-black">۰ تومان</b></div>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-            <div>
-              <label for="mtHousing" class="block text-[10.5px] font-bold text-slate-300 mb-1">حق مسکن (سقف ۳م)</label>
-              <input id="mtHousing" type="text" inputmode="numeric" value="" dir="rtl" placeholder="مثلاً 3,000,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
-            </div>
-            <div>
-              <label for="mtBon" class="block text-[10.5px] font-bold text-slate-300 mb-1">بن کارگری (سقف ۲.۲م)</label>
-              <input id="mtBon" type="text" inputmode="numeric" value="" dir="rtl" placeholder="مثلاً 2,200,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
-            </div>
-            <div>
-              <label for="mtChild" class="block text-[10.5px] font-bold text-slate-300 mb-1">حق اولاد</label>
-              <input id="mtChild" type="text" inputmode="numeric" value="" dir="rtl" placeholder="۱.۶۶ م هر فرزند" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
-            </div>
-            <div>
-              <label for="mtMarriage" class="block text-[10.5px] font-bold text-slate-300 mb-1">حق تأهل (مشمول پیش‌فرض)</label>
-              <input id="mtMarriage" type="text" inputmode="numeric" value="" dir="rtl" placeholder="۵۰۰ هزار تومان" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-purple-200 text-right placeholder:text-slate-500" />
-            </div>
-          </div>
-          <div class="text-[10px] text-slate-400">در صورت فعال بودن بخشنامه ۲۰۰/۱۴۰۵/۵۹، حق مسکن (تا ۳ م)، بن (تا ۲.۲ م) و حق اولاد از پایه مالیات خارج شده و فقط مازاد بر سقف مصوب مشمول می‌شود. حق تأهل در متن بخشنامه ۵۹ تصریح نشده و به‌صورت محافظه‌کارانه مشمول محاسبه می‌شود.</div>
-        </div>
 
-        <!-- Insurance, Supplementary Insurance, Eydi & Special Conditions -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div>
-            <label for="mtInsMode" class="block text-[11px] font-bold text-slate-200 mb-1">کسر حق بیمه سهم کارگر (۷٪)</label>
-            <select id="mtInsMode" onchange="onInsModeChange()" class="field-input field-select w-full h-10 px-2.5 rounded-xl text-[11px] font-bold text-emerald-200">
-              <option value="full7" selected>کسر کامل سهم ۷٪ کارگر (رأی ۱۴۱۵ دیوان عدالت)</option>
-              <option value="legacy2of7">کسر ۲/۷ سهم بیمه (سازگاری با نرم‌افزارهای قدیمی)</option>
-              <option value="manual">ورود دستی مبلغ بیمه قابل کسر</option>
-              <option value="none">بدون کسر بیمه (یا فاقد بیمه)</option>
-            </select>
-            <div id="mtManualInsWrap" class="hidden mt-2">
-              <input id="mtManualIns" type="text" inputmode="numeric" value="" dir="rtl" placeholder="مبلغ حق بیمه قابل کسر (تومان)" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-3 rounded-xl text-xs font-bold text-emerald-300 text-right" />
+          <!-- Premium Card Studio Controls (Theme + Format) -->
+          <div class="ht-card-bar">
+            <span>تم کارت عکس:</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-ct="auto" onclick="setCardThemeUI('auto')" class="ht-card-pill active">خودکار</button>
+              <button type="button" data-ct="dark" onclick="setCardThemeUI('dark')" class="ht-card-pill">تیره</button>
+              <button type="button" data-ct="light" onclick="setCardThemeUI('light')" class="ht-card-pill">روشن</button>
             </div>
           </div>
 
-          <div>
-            <label for="mtSuppIns" class="block text-[11px] font-bold text-slate-200 mb-1">بیمه تکمیلی درمان سهم کارمند (ماده ۱۳۷ — اختیاری)</label>
-            <input id="mtSuppIns" type="text" inputmode="numeric" value="" dir="rtl" placeholder="فقط در صورت پرداخت شخصی با مدرک معتبر" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-sky-300 text-right placeholder:text-slate-500" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="downloadTaxPng('post')" class="py-3 px-3 rounded-xl bg-gradient-to-l from-sky-400 to-emerald-400 text-[#050811] font-black text-xs transition">دانلود کارت گزارش 📸</button>
+            <button type="button" onclick="copyTaxReport()" class="py-3 px-3 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-slate-100 font-extrabold text-xs transition">کپی گزارش متنی 📋</button>
           </div>
         </div>
+      </section>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div>
-            <label for="mtEydiGross" class="block text-[11px] font-bold text-amber-300 mb-1">عیدی پرداختی در این ماه (اختیاری — معاف تا ۴۰ م)</label>
-            <input id="mtEydiGross" type="text" inputmode="numeric" value="" dir="rtl" placeholder="مبلغ ناخالص عیدی (تومان)" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-amber-300 text-right placeholder:text-slate-500" />
-            <div class="text-[10px] text-slate-400 mt-0.5">مازاد بر ۴۰ میلیون تومان روی پله مالیاتی حقوق اضافه می‌شود</div>
-          </div>
-
-          <div>
-            <label for="mtTaxRegime" class="block text-[11px] font-bold text-slate-200 mb-1">گروه مالیاتی و تخفیف‌های خاص</label>
-            <select id="mtTaxRegime" onchange="calcMaliat()" class="field-input field-select w-full h-10 px-2.5 rounded-xl text-[11px] font-bold text-white">
-              <option value="progressive" selected>عمومی (پلکانی بودجه ۱۴۰۵: ۰ تا ۳۰٪)</option>
-              <option value="flat10">اعضای هیئت علمی و قضات (نرخ مقطوع ۱۰٪)</option>
-            </select>
-            <label class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-slate-300 mt-2 cursor-pointer select-none">
-              <input id="mtDeprived50" type="checkbox" onchange="calcMaliat()" class="w-3.5 h-3.5 accent-sky-400 rounded" />
-              <span>تخفیف ۵۰٪ مناطق کمترتوسعه‌یافته (ماده ۹۲ — با احراز اشتغال واقعی)</span>
-            </label>
-          </div>
+      <!-- Bracket-by-Bracket Breakdown Table -->
+      <section class="kar-card rounded-3xl p-5 sm:p-6 space-y-3 text-right">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-black text-white">📊 جدول تفکیک پلکان به پلکان مالیات حقوق ۱۴۰۵</h2>
+          <span id="mtTableScopeTag" class="text-[11px] font-bold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2.5 py-1 rounded-full">مقیاس ۱ ماه (بخشنامه ۲۰۰/۱۰۰۵/ص)</span>
         </div>
-      </div>
-
-      <!-- RESULTS -->
-      <div class="lg:col-span-5 kar-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="text-center p-5 rounded-2xl bg-slate-950/90 border border-sky-400/40 space-y-1.5">
-          <div id="mtHeroLbl" class="text-xs font-bold text-sky-300">مالیات حقوق قابل پرداخت این ماه</div>
-          <div id="mtTaxOut" class="text-2xl sm:text-3xl font-black text-white">---</div>
-          <div id="mtTaxRialOut" class="text-[11px] font-bold text-slate-400 num-bidi"></div>
-          <div id="mtTaxWords" class="text-[11px] font-medium text-emerald-200/85 min-h-[16px]"></div>
+        <div class="overflow-x-auto rounded-2xl border border-white/10">
+          <table class="w-full text-[11.5px] sm:text-xs text-right border-collapse">
+            <caption class="sr-only">جدول تفکیک پلکان‌های مالیات حقوق سال ۱۴۰۵ به تومان و ریال</caption>
+            <thead class="bg-slate-950/90 text-sky-300 border-b border-white/10">
+              <tr>
+                <th class="p-2.5 font-extrabold">پله مالیاتی</th>
+                <th class="p-2.5 font-extrabold">بازه درآمد (تومان)</th>
+                <th class="p-2.5 font-extrabold">مبلغ مشمول در این پله</th>
+                <th class="p-2.5 font-extrabold">نرخ</th>
+                <th class="p-2.5 font-extrabold">مالیات این پله (تومان)</th>
+              </tr>
+            </thead>
+            <tbody id="mtBracketsBody" class="divide-y divide-white/10 bg-slate-950/40 text-slate-200"></tbody>
+          </table>
         </div>
-
-        <div class="space-y-2 text-xs">
-          <div class="flex justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">جمع ناخالص واردشده:</span><b id="mtGrossOut" class="text-slate-100">۰ تومان</b></div>
-          <div class="flex justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">کسورات غیرمشمول (مزایای بخشنامه ۵۹ + بیمه):</span><b id="mtDeductOut" class="text-emerald-300">۰ تومان</b></div>
-          <div class="flex justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">درآمد مشمول مالیات این دوره:</span><b id="mtTaxableOut" class="text-sky-300">۰ تومان</b></div>
-          <div class="flex justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">مالیات مازاد عیدی (بند ۱۰ ماده ۹۱):</span><b id="mtEydiTaxOut" class="text-amber-300">۰ تومان</b></div>
-          <div class="flex justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-white/5"><span class="text-slate-300">بالاترین پله و نرخ مؤثر مالیات:</span><b id="mtRateOut" class="text-rose-300">۰٪</b></div>
-          <div id="mtOverpaidRow" class="hidden flex justify-between gap-2 p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35"><span class="text-emerald-200 font-bold">اضافه‌پرداخت مالیاتی (طلب از ماه‌های قبل):</span><b id="mtOverpaidOut" class="text-emerald-300 font-black">۰ تومان</b></div>
+        <div class="text-[11px] text-slate-400 leading-relaxed">
+          برای مطالعه توضیحات کامل حقوقی، مستندات بخشنامه‌ها و مثال‌های عددی، <a href="../../guide/salary-tax-1405/" class="text-sky-300 underline font-bold">راهنمای کامل جدول مالیات حقوق ۱۴۰۵</a> را ببینید.
         </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="downloadTaxPng()" class="py-3 px-3 rounded-xl bg-gradient-to-l from-sky-400 to-emerald-400 text-[#050811] font-black text-xs transition">دانلود کارت گزارش 📸</button>
-          <button type="button" onclick="copyTaxReport()" class="py-3 px-3 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-slate-100 font-extrabold text-xs transition">کپی گزارش متنی 📋</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bracket-by-Bracket Breakdown Table -->
-    <section class="kar-card rounded-3xl p-5 sm:p-6 space-y-3 text-right">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm sm:text-base font-black text-white">📊 جدول تفکیک پلکان به پلکان مالیات حقوق ۱۴۰۵</h2>
-        <span id="mtTableScopeTag" class="text-[11px] font-bold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2.5 py-1 rounded-full">مقیاس ۱ ماه (بخشنامه ۲۰۰/۱۰۰۵/ص)</span>
-      </div>
-      <div class="overflow-x-auto rounded-2xl border border-white/10">
-        <table class="w-full text-[11.5px] sm:text-xs text-right border-collapse">
-          <caption class="sr-only">جدول تفکیک پلکان‌های مالیات حقوق سال ۱۴۰۵ به تومان و ریال</caption>
-          <thead class="bg-slate-950/90 text-sky-300 border-b border-white/10">
-            <tr>
-              <th class="p-2.5 font-extrabold">پله مالیاتی</th>
-              <th class="p-2.5 font-extrabold">بازه درآمد (تومان)</th>
-              <th class="p-2.5 font-extrabold">مبلغ مشمول در این پله</th>
-              <th class="p-2.5 font-extrabold">نرخ</th>
-              <th class="p-2.5 font-extrabold">مالیات این پله (تومان)</th>
-            </tr>
-          </thead>
-          <tbody id="mtBracketsBody" class="divide-y divide-white/10 bg-slate-950/40 text-slate-200"></tbody>
-        </table>
-      </div>
-      <div class="text-[11px] text-slate-400 leading-relaxed">
-        برای مطالعه توضیحات کامل حقوقی، مستندات بخشنامه‌ها و مثال‌های عددی، <a href="../../guide/salary-tax-1405/" class="text-sky-300 underline font-bold">راهنمای کامل جدول مالیات حقوق ۱۴۰۵</a> را ببینید.
-      </div>
-    </section>
+      </section>
+    </div>
 
     <footer class="pt-6 border-t border-white/10 space-y-4 text-center">
       <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
@@ -367,9 +421,10 @@
         <a href="../" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">فیش حقوقی ۱۴۰۵</a>
         <a href="../eydi/" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 transition">عیدی و سنوات ۱۴۰۵</a>
         <a href="../../guide/salary-tax-1405/" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-200 transition">راهنمای مالیات حقوق</a>
-        <a href="../../embed/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">ویجت برای سایت‌ها</a>
+        <a href="../../gold/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">طلا و سکه</a>
+        <a href="../../embed/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">ویجت رایگان سایت‌ها</a>
       </div>
-      <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/kar/maliat</bdi>) — محاسبه‌گر تخصصی مالیات حقوق ۱۴۰۵</div>
+      <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/kar/maliat</bdi>) • پشتیبانی: <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline"><bdi dir="ltr">@HesabTickBot</bdi></a></div>
     </footer>
   </main>
 
@@ -383,18 +438,64 @@
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
     function fmtTomanHtml(num) { return numSpan(fmtTomanRaw(num)); }
     function parseMoney(val) { const c = toEnDigits(val).replace(/[^\d]/g, ''); return c ? parseInt(c, 10) : 0; }
-    function handleMoneyInput(el, cb) { if (String(el.value || '').includes('-')) showToast('مبلغ نمی‌تواند منفی باشد'); const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; el.dir = el.value.length > 0 ? 'ltr' : 'rtl'; if (cb) cb(); }
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2400); }
+    function handleMoneyInput(el, cb) {
+      if (String(el.value || '').includes('-')) showToast('مبلغ نمی‌تواند منفی باشد');
+      const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14);
+      el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : '';
+      el.dir = el.value.length > 0 ? 'ltr' : 'rtl';
+      if (cb) cb();
+    }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2600); }
     function numToPersianWords(n) {
       n = Math.round(Math.abs(n || 0)); if (n === 0 || n >= 1e15) return '';
-      const ones = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'], teens = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'], tens = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'], hundreds = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نوزده'], scales = ['', 'هزار', 'میلیون', 'میلیارد', 'هزار میلیارد'];
-      hundreds[9] = 'نهصد';
+      const ones = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'],
+            teens = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'],
+            tens = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'],
+            hundreds = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'],
+            scales = ['', 'هزار', 'میلیون', 'میلیارد', 'هزار میلیارد'];
       const three = num => { const p = [], h = Math.floor(num / 100), rem = num % 100; if (h) p.push(hundreds[h]); if (rem >= 10 && rem < 20) p.push(teens[rem - 10]); else { const t = Math.floor(rem / 10), o = rem % 10; if (t) p.push(tens[t]); if (o) p.push(ones[o]); } return p.join(' و '); };
       const g = []; let idx = 0; while (n > 0) { const c = n % 1000; if (c > 0) { const txt = three(c); g.unshift(scales[idx] ? txt + ' ' + scales[idx] : txt); } n = Math.floor(n / 1000); idx++; }
       return g.join(' و ') + ' تومان';
     }
 
     let calcMode = 'monthly', lastTaxState = null;
+
+    function setCardThemeUI(t) {
+      if (window.HTCard && window.HTCard.setThemePref) window.HTCard.setThemePref(t);
+      else try { localStorage.setItem('ht-card-theme', t); } catch (e) {}
+      document.querySelectorAll('.ht-card-pill[data-ct]').forEach(b => b.classList.toggle('active', b.getAttribute('data-ct') === t));
+    }
+
+    function onYearChange() {
+      const yrVal = parseInt(document.getElementById('mtLawYear').value, 10) || 1405;
+      if (window.HT_LAW) window.HT_LAW.renderLawBadge(document.getElementById('mtLawBadge'), ['tax', 'taxCircular59', 'ssRuling'], yrVal);
+      calcMaliat();
+    }
+
+    function onMonthIdxChange() {
+      const m = parseInt(document.getElementById('mtMonthIdx').value, 10) || 1;
+      const pTax = document.getElementById('mtPrevTaxable'), pPaid = document.getElementById('mtPrevTaxPaid'), note = document.getElementById('mtCumMonthNote');
+      const isFirst = m === 1;
+      pTax.disabled = isFirst; pPaid.disabled = isFirst;
+      if (isFirst) { pTax.value = ''; pPaid.value = ''; }
+      if (note) {
+        if (m <= 7) {
+          note.classList.remove('hidden');
+          note.textContent = '⚠️ نکته بخشنامه ۲۰۰/۱۴۰۵/۵۹: تاریخ صدور این بخشنامه ۲۷ مهر ۱۴۰۵ است؛ برای ماه‌های فروردین تا مهر، کسر مسکن و بن را فقط در صورت اعمال واقعی در فیش کارفرما لحاظ کنید.';
+        } else { note.classList.add('hidden'); }
+      }
+      calcMaliat();
+    }
+
+    function onChildCountChange() {
+      const L = window.HT_LAW, cnt = parseInt(document.getElementById('mtChildCount').value, 10) || 0;
+      const el = document.getElementById('mtChild');
+      if (L && cnt > 0 && !el.value.trim()) {
+        const capT = L.rialToToman(cnt * L.years[1405].labor.childAllowanceFactor * L.years[1405].labor.dailyMinWageRial);
+        el.value = capT.toLocaleString('en-US'); el.dir = 'ltr';
+      } else if (cnt === 0) { el.value = ''; el.dir = 'rtl'; }
+      calcMaliat();
+    }
 
     function setTaxCalcMode(mode) {
       calcMode = mode === 'cumulative' ? 'cumulative' : 'monthly';
@@ -403,8 +504,9 @@
       document.getElementById('mtMode-monthly').setAttribute('aria-selected', calcMode === 'monthly' ? 'true' : 'false');
       document.getElementById('mtMode-cumulative').setAttribute('aria-selected', calcMode === 'cumulative' ? 'true' : 'false');
       document.getElementById('mtCumBox').classList.toggle('hidden', calcMode !== 'cumulative');
-      document.getElementById('mtHeroLbl').textContent = calcMode === 'cumulative' ? 'مالیات قابل پرداخت این ماه (تجمعی سال ۱۴۰۵)' : 'مالیات حقوق قابل پرداخت این ماه';
-      calcMaliat();
+      document.getElementById('mtHeroLbl').textContent = calcMode === 'cumulative' ? 'مانده مالیات قابل پرداخت این ماه (تجمعی)' : 'مالیات حقوق قابل پرداخت این ماه';
+      document.getElementById('mtTaxableLbl').textContent = calcMode === 'cumulative' ? 'جمع مشمول از ابتدای سال (شامل مازاد عیدی):' : 'درآمد مشمول مالیات این ماه:';
+      onMonthIdxChange();
     }
 
     function onInsModeChange() {
@@ -413,85 +515,125 @@
     }
 
     function resetTaxForm() {
-      ['mtBasePay','mtExtraPay','mtHousing','mtBon','mtChild','mtMarriage','mtManualIns','mtSuppIns','mtEydiGross','mtPrevTaxable','mtPrevTaxPaid'].forEach(id => {
+      ['mtBasePay','mtBonusPay','mtHousing','mtBon','mtChild','mtMarriage','mtManualIns','mtSuppIns','mtEydiGross','mtPrevTaxable','mtPrevTaxPaid'].forEach(id => {
         const el = document.getElementById(id); if (el) { el.value = ''; el.dir = 'rtl'; }
       });
+      document.getElementById('mtChildCount').value = '0';
+      document.getElementById('mtInsuredDays').value = '30';
+      document.getElementById('mtSuppConfirmed').checked = false;
+      document.getElementById('mtDeprived50').checked = false;
       calcMaliat();
     }
 
     function calcMaliat() {
       const L = window.HT_LAW;
       if (!L) return;
-      const cfg = L.years[1405];
+      const selectedYear = parseInt(document.getElementById('mtLawYear').value, 10) || 1405;
+      const yrState = L.resolveYear(selectedYear);
+
+      const blockedBox = document.getElementById('mtYearBlockedBox');
+      const activeArea = document.getElementById('mtActiveArea');
+      if (!yrState.allowed || !yrState.config) {
+        blockedBox.classList.remove('hidden');
+        activeArea.classList.add('hidden');
+        lastTaxState = null;
+        return;
+      }
+      blockedBox.classList.add('hidden');
+      activeArea.classList.remove('hidden');
+
+      const cfg = yrState.config;
+      const yearFa = toFaDigits(cfg.year);
       const baseT = parseMoney(document.getElementById('mtBasePay').value);
-      const extraT = parseMoney(document.getElementById('mtExtraPay').value);
+      const bonusT = parseMoney(document.getElementById('mtBonusPay').value);
       const housingT = parseMoney(document.getElementById('mtHousing').value);
       const bonT = parseMoney(document.getElementById('mtBon').value);
+      const childCount = parseInt(document.getElementById('mtChildCount').value, 10) || 0;
       const childT = parseMoney(document.getElementById('mtChild').value);
       const marriageT = parseMoney(document.getElementById('mtMarriage').value);
       const suppInsT = parseMoney(document.getElementById('mtSuppIns').value);
+      const suppConfirmed = document.getElementById('mtSuppConfirmed').checked;
       const eydiGrossT = parseMoney(document.getElementById('mtEydiGross').value);
       const applyCirc59 = document.getElementById('mtApplyCirc59').checked;
       const insMode = document.getElementById('mtInsMode').value;
+      const insuredDays = Math.max(0, Math.min(31, parseInt(toEnDigits(document.getElementById('mtInsuredDays').value) || '30', 10) || 0));
       const regime = document.getElementById('mtTaxRegime').value;
       const deprived50 = document.getElementById('mtDeprived50').checked;
       const periodMonths = calcMode === 'cumulative' ? (parseInt(document.getElementById('mtMonthIdx').value, 10) || 1) : 1;
-      const prevTaxableT = calcMode === 'cumulative' ? parseMoney(document.getElementById('mtPrevTaxable').value) : 0;
-      const prevTaxPaidT = calcMode === 'cumulative' ? parseMoney(document.getElementById('mtPrevTaxPaid').value) : 0;
+      const prevTaxableT = (calcMode === 'cumulative' && periodMonths > 1) ? parseMoney(document.getElementById('mtPrevTaxable').value) : 0;
+      const prevTaxPaidT = (calcMode === 'cumulative' && periodMonths > 1) ? parseMoney(document.getElementById('mtPrevTaxPaid').value) : 0;
 
       document.getElementById('mtBaseWords').textContent = baseT > 0 ? numToPersianWords(baseT) : '';
       document.getElementById('mtTableScopeTag').textContent = calcMode === 'cumulative'
-        ? `مقیاس تجمعی ${toFaDigits(periodMonths)} ماه اول سال ۱۴۰۵`
-        : 'مقیاس ۱ ماه (بخشنامه ۲۰۰/۱۰۰۵/ص)';
+        ? `مقیاس تجمعی ${toFaDigits(periodMonths)} ماه اول سال ${yearFa}`
+        : `مقیاس ۱ ماه (سال ${yearFa} • بخشنامه ۲۰۰/۱۰۰۵/ص)`;
 
-      const grossMonthT = baseT + extraT + housingT + bonT + childT + marriageT;
+      const grossMonthT = baseT + bonusT + housingT + bonT + childT + marriageT;
       if (grossMonthT <= 0 && eydiGrossT <= 0 && prevTaxableT <= 0) {
         document.getElementById('mtTaxOut').textContent = '---';
         document.getElementById('mtTaxRialOut').textContent = '';
         document.getElementById('mtTaxWords').textContent = '';
         ['mtGrossOut','mtDeductOut','mtTaxableOut','mtEydiTaxOut'].forEach(id => document.getElementById(id).textContent = '۰ تومان');
-        document.getElementById('mtRateOut').textContent = '۰٪';
+        document.getElementById('mtRateOut').textContent = 'زیر سقف معافیت';
         document.getElementById('mtOverpaidRow').classList.add('hidden');
-        renderEmptyBrackets(periodMonths);
+        renderEmptyBrackets(cfg, periodMonths);
         lastTaxState = null; return;
       }
 
-      // Compute Social Security 7% worker share in Rials (capped at 7 * dailyMinWage * 30; child allowance exempt from SS)
-      const insCapRial = cfg.labor.dailyMinWageRial * cfg.labor.ssCapMultiple * 30;
-      const insurableRial = Math.min(L.tomanToRial(baseT + extraT + housingT + bonT + marriageT), insCapRial);
+      // Social Security 7% worker share in Rials: ONLY on insurable pay (excludes non-recurring bonus & child allowance), capped at 7 * dailyMinWage * insuredDays
+      const insCapRial = cfg.labor.dailyMinWageRial * cfg.labor.ssCapMultiple * insuredDays;
+      const insurableRial = Math.min(L.tomanToRial(baseT + housingT + bonT + marriageT), insCapRial);
       const workerInsFullRial = Math.round(insurableRial * cfg.labor.ssEmployeeRate);
       let insDeductRial = 0;
       if (insMode === 'full7') insDeductRial = workerInsFullRial;
       else if (insMode === 'legacy2of7') insDeductRial = Math.round(workerInsFullRial * (2 / 7));
       else if (insMode === 'manual') insDeductRial = L.tomanToRial(parseMoney(document.getElementById('mtManualIns').value));
 
-      // Circular 200/1405/59 (from 1405/07/27): statutory caps of housing (3M), bon (2.2M), and child allowance excluded from taxable base
+      // Circular 200/1405/59: housing (3M cap), bon (2.2M cap), child allowance (n * 3 * dailyMinWage cap!)
+      const childCapRial = Math.max(childCount, childT > 0 ? 1 : 0) * cfg.labor.childAllowanceFactor * cfg.labor.dailyMinWageRial;
       const circ59ExemptRial = applyCirc59
         ? (Math.min(L.tomanToRial(housingT), cfg.labor.monthlyHousingRial) +
            Math.min(L.tomanToRial(bonT), cfg.labor.monthlyBonOfficialRial) +
-           L.tomanToRial(childT))
+           Math.min(L.tomanToRial(childT), childCapRial))
         : 0;
 
-      const suppInsRial = L.tomanToRial(suppInsT);
-      const totalDeductRial = circ59ExemptRial + insDeductRial + suppInsRial;
-      const currentTaxableRial = Math.max(0, L.tomanToRial(grossMonthT) - totalDeductRial);
-      const totalTaxableRial = L.tomanToRial(prevTaxableT) + currentTaxableRial;
+      // Art. 137 supplementary health insurance: ONLY deducted when user explicitly confirms personal documented payment
+      const suppInsRial = suppConfirmed ? L.tomanToRial(suppInsT) : 0;
+      const grossMonthRial = L.tomanToRial(grossMonthT);
+      const totalDeductRial = Math.min(grossMonthRial, circ59ExemptRial + insDeductRial + suppInsRial);
+      const currentTaxableRial = Math.max(0, grossMonthRial - totalDeductRial);
 
-      const taxOpts = { year: 1405, mode: regime, deprivedArea50: deprived50, periodMonths: periodMonths };
-      let salaryTaxDueRial = 0, overpaidRial = 0, taxRes = null;
+      // Eydi excess above 40M Toman (400M Rials)
+      const eydiGrossRial = L.tomanToRial(eydiGrossT);
+      const eydiExcessRial = Math.max(0, eydiGrossRial - cfg.salaryTax.eydiAnnualExemptRial);
+
+      const taxOpts = { year: cfg.year, mode: regime, deprivedArea50: deprived50, periodMonths: periodMonths };
+      let totalDueRial = 0, overpaidRial = 0, eydiTaxRial = 0, totalTaxableRial = 0, taxRes = null;
+
       if (calcMode === 'cumulative') {
-        const cum = L.calcCumulativeTaxRial(totalTaxableRial, periodMonths, L.tomanToRial(prevTaxPaidT), taxOpts);
-        salaryTaxDueRial = cum.dueNowRial;
-        overpaidRial = cum.overpaidRial;
-        taxRes = cum;
+        // P0-1 FIX: Include eydiExcessRial in ytdTaxableRial so cumulative YTD & tax are 100% consistent!
+        const ytdNoEydiRial = L.tomanToRial(prevTaxableT) + currentTaxableRial;
+        totalTaxableRial = ytdNoEydiRial + eydiExcessRial;
+        const cumAll = L.calcCumulativeTaxRial(totalTaxableRial, periodMonths, L.tomanToRial(prevTaxPaidT), taxOpts);
+        const cumNoEydi = L.calcTaxRial(ytdNoEydiRial, taxOpts);
+        if (cumAll.error || cumNoEydi.error) return;
+        eydiTaxRial = Math.max(0, cumAll.ytdTaxRial - cumNoEydi.taxRial);
+        totalDueRial = cumAll.dueNowRial;
+        overpaidRial = cumAll.overpaidRial;
+        taxRes = cumAll;
       } else {
-        taxRes = L.calcTaxRial(currentTaxableRial, taxOpts);
-        salaryTaxDueRial = taxRes.taxRial;
+        totalTaxableRial = currentTaxableRial + eydiExcessRial;
+        const salOnly = L.calcTaxRial(currentTaxableRial, taxOpts);
+        const salPlusEydi = L.calcTaxRial(totalTaxableRial, taxOpts);
+        if (salOnly.error || salPlusEydi.error) return;
+        eydiTaxRial = Math.max(0, salPlusEydi.taxRial - salOnly.taxRial);
+        totalDueRial = salPlusEydi.taxRial;
+        taxRes = salPlusEydi;
       }
 
-      const eydiRes = L.calcEydiTaxRial(L.tomanToRial(eydiGrossT), totalTaxableRial, taxOpts);
-      const totalDueRial = salaryTaxDueRial + eydiRes.taxRial;
       const totalDueToman = L.rialToToman(totalDueRial);
+      const salaryTaxToman = Math.max(0, totalDueToman - L.rialToToman(eydiTaxRial));
+      const effPct = totalTaxableRial > 0 ? ((calcMode === 'cumulative' ? taxRes.ytdTaxRial : totalDueRial) / totalTaxableRial) * 100 : 0;
 
       document.getElementById('mtTaxOut').innerHTML = `${fmtTomanHtml(totalDueToman)} تومان`;
       document.getElementById('mtTaxRialOut').textContent = `معادل دقیق ریالی: ${toFaDigits(totalDueRial.toLocaleString('en-US'))} ریال`;
@@ -499,8 +641,10 @@
       document.getElementById('mtGrossOut').innerHTML = `${fmtTomanHtml(grossMonthT)} تومان`;
       document.getElementById('mtDeductOut').innerHTML = `${fmtTomanHtml(L.rialToToman(totalDeductRial))} تومان`;
       document.getElementById('mtTaxableOut').innerHTML = `${fmtTomanHtml(L.rialToToman(totalTaxableRial))} تومان`;
-      document.getElementById('mtEydiTaxOut').innerHTML = `${fmtTomanHtml(L.rialToToman(eydiRes.taxRial))} تومان`;
-      document.getElementById('mtRateOut').textContent = `پله ${toFaDigits(taxRes.maxRate)}٪ (نرخ مؤثر: ${toFaDigits(taxRes.effectiveRatePct.toFixed(1))}٪)`;
+      document.getElementById('mtEydiTaxOut').innerHTML = `${fmtTomanHtml(L.rialToToman(eydiTaxRial))} تومان`;
+      document.getElementById('mtRateOut').textContent = taxRes.maxRate > 0
+        ? `پله ${toFaDigits(taxRes.maxRate)}٪ (نرخ مؤثر: ${toFaDigits(effPct.toFixed(1))}٪)`
+        : 'زیر سقف معافیت (۰٪)';
 
       const ovRow = document.getElementById('mtOverpaidRow');
       if (overpaidRial > 0) {
@@ -508,35 +652,38 @@
         document.getElementById('mtOverpaidOut').innerHTML = `${fmtTomanHtml(L.rialToToman(overpaidRial))} تومان`;
       } else ovRow.classList.add('hidden');
 
-      renderBracketsTable(taxRes.breakdown);
+      renderBracketsTable(taxRes.breakdown, taxRes.discountRial || 0, calcMode === 'cumulative' ? taxRes.ytdTaxRial : totalDueRial);
+
       lastTaxState = {
-        mode: calcMode, periodMonths, grossMonthT,
+        year: cfg.year, yearFa, mode: calcMode, periodMonths, grossMonthT,
         deductT: L.rialToToman(totalDeductRial),
+        taxableRial: totalTaxableRial,
         taxableT: L.rialToToman(totalTaxableRial),
-        salaryTaxT: L.rialToToman(salaryTaxDueRial),
-        eydiTaxT: L.rialToToman(eydiRes.taxRial),
+        salaryTaxT: salaryTaxToman,
+        eydiTaxT: L.rialToToman(eydiTaxRial),
         totalDueToman, totalDueRial,
-        maxRate: taxRes.maxRate, effPct: taxRes.effectiveRatePct
+        beforeDiscountRial: taxRes.beforeDiscountRial || totalDueRial,
+        discountRial: taxRes.discountRial || 0,
+        maxRate: taxRes.maxRate, effPct,
+        breakdown: taxRes.breakdown,
+        applyCirc59, insMode, deprived50
       };
     }
 
-    function renderEmptyBrackets(periodMonths) {
+    function renderEmptyBrackets(cfg, periodMonths) {
       const L = window.HT_LAW; if (!L) return;
-      const res = L.calcTaxRial(0, { year: 1405, periodMonths: periodMonths });
-      // Show reference 1405 brackets cleanly
       const scale = periodMonths / 12;
-      const rawB = L.years[1405].salaryTax.annualBracketsRial;
-      const rows = rawB.map(b => {
+      const rawB = cfg.salaryTax.annualBracketsRial;
+      document.getElementById('mtBracketsBody').innerHTML = rawB.map(b => {
         const fT = L.rialToToman(Math.round(b.from * scale));
         const tT = b.to === Infinity ? 'به بالا' : fmtTomanRaw(L.rialToToman(Math.round(b.to * scale)));
         return `<tr><td class="p-2.5 font-bold text-slate-200">${b.label}</td><td class="p-2.5 num-bidi">${fmtTomanRaw(fT)} تا ${tT}</td><td class="p-2.5 text-slate-400">۰</td><td class="p-2.5 font-bold text-sky-300">${toFaDigits(Math.round(b.rate*100))}٪</td><td class="p-2.5 text-slate-400">۰</td></tr>`;
       }).join('');
-      document.getElementById('mtBracketsBody').innerHTML = rows;
     }
 
-    function renderBracketsTable(breakdown) {
+    function renderBracketsTable(breakdown, discountRial, finalTaxRial) {
       const L = window.HT_LAW;
-      document.getElementById('mtBracketsBody').innerHTML = (breakdown || []).map(b => {
+      let html = (breakdown || []).map(b => {
         const fT = L.rialToToman(b.fromRial);
         const tT = b.toRial === Infinity ? 'به بالا' : fmtTomanRaw(L.rialToToman(b.toRial));
         const inT = L.rialToToman(b.inBracketRial);
@@ -544,58 +691,78 @@
         const activeCls = inT > 0 ? 'bg-sky-500/[0.06]' : 'opacity-65';
         return `<tr class="${activeCls}"><td class="p-2.5 font-bold text-white">${b.label}</td><td class="p-2.5 num-bidi">${fmtTomanRaw(fT)} تا ${tT}</td><td class="p-2.5 font-bold text-emerald-300">${fmtTomanHtml(inT)}</td><td class="p-2.5 font-black text-sky-300">${toFaDigits(Math.round(b.rate*100))}٪</td><td class="p-2.5 font-black ${txT>0?'text-rose-300':'text-slate-400'}">${fmtTomanHtml(txT)}</td></tr>`;
       }).join('');
+      if (discountRial > 0) {
+        html += `<tr class="bg-emerald-500/10"><td colspan="4" class="p-2.5 font-extrabold text-emerald-300">تخفیف ۵۰٪ مناطق کمترتوسعه‌یافته (ماده ۹۲)</td><td class="p-2.5 font-black text-emerald-300">−${fmtTomanHtml(L.rialToToman(discountRial))}</td></tr>`;
+        html += `<tr class="bg-sky-500/15"><td colspan="4" class="p-2.5 font-black text-white">جمع نهایی مالیات پس از تخفیف</td><td class="p-2.5 font-black text-sky-300">${fmtTomanHtml(L.rialToToman(finalTaxRial))}</td></tr>`;
+      }
+      document.getElementById('mtBracketsBody').innerHTML = html;
     }
 
     function copyTaxReport() {
       if (!lastTaxState) { showToast('ابتدا حقوق و مزایا را وارد کنید'); return; }
       const s = lastTaxState;
-      const txt = `🧾 گزارش محاسبه مالیات حقوق ۱۴۰۵ (حساب‌تیک)\n• روش: ${s.mode==='cumulative'?'تجمعی ' + toFaDigits(s.periodMonths) + ' ماهه':'ماهانه'}\n• جمع ناخالص: ${fmtTomanRaw(s.grossMonthT)} تومان\n• کسورات و معافیت مزایا: ${fmtTomanRaw(s.deductT)} تومان\n• پایه مشمول مالیات: ${fmtTomanRaw(s.taxableT)} تومان\n• مالیات حقوق: ${fmtTomanRaw(s.salaryTaxT)} تومان\n• مالیات مازاد عیدی: ${fmtTomanRaw(s.eydiTaxT)} تومان\n• جمع مالیات قابل پرداخت: ${fmtTomanRaw(s.totalDueToman)} تومان (${toFaDigits(s.totalDueRial.toLocaleString('en-US'))} ریال)\n• hesabtick.ir/kar/maliat`;
-      navigator.clipboard.writeText(txt).then(() => showToast('گزارش مالیات حقوق کپی شد 📋')).catch(() => {});
+      const txt = `🧾 گزارش محاسبه مالیات حقوق ${s.yearFa} (حساب‌تیک)\n• روش: ${s.mode==='cumulative'?'تجمعی ' + toFaDigits(s.periodMonths) + ' ماهه':'ماهانه'}\n• جمع ناخالص ماه: ${fmtTomanRaw(s.grossMonthT)} تومان\n• کسورات غیرمشمول و بیمه: ${fmtTomanRaw(s.deductT)} تومان\n• پایه مشمول مالیات: ${fmtTomanRaw(s.taxableT)} تومان\n• سهم مالیات مازاد عیدی: ${fmtTomanRaw(s.eydiTaxT)} تومان\n• مالیات قابل پرداخت: ${fmtTomanRaw(s.totalDueToman)} تومان (${toFaDigits(s.totalDueRial.toLocaleString('en-US'))} ریال)\n• hesabtick.ir/kar/maliat`;
+      if (window.htCopyText) window.htCopyText(txt, 'گزارش مالیات حقوق کپی شد');
+      else navigator.clipboard.writeText(txt).then(() => showToast('گزارش مالیات حقوق کپی شد')).catch(() => {});
     }
 
-    function drawRoundedRect(ctx, x, y, w, h, r) {
-      ctx.beginPath(); ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
-      ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
-      ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
-      ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
-    }
-
-    function downloadTaxPng() {
+    async function downloadTaxPng(fmt) {
       if (!lastTaxState) { showToast('ابتدا حقوق و مزایا را وارد کنید'); return; }
-      const s = lastTaxState, W = 1040, pad = 56, innerW = W - pad * 2, H = 720;
-      const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
-      ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, W, H);
-      let y = 48; ctx.direction = 'rtl'; ctx.textAlign = 'right';
-      ctx.fillStyle = '#38BDF8'; ctx.font = '800 20px Vazirmatn, Tahoma'; ctx.fillText('گزارش محاسبه مالیات حقوق ۱۴۰۵ • بخشنامه ۲۰۰/۱۰۰۵/ص', W - pad, y + 26);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 28px Vazirmatn, Tahoma'; ctx.fillText(s.mode==='cumulative'?`محاسبه تجمعی ${toFaDigits(s.periodMonths)} ماه اول سال ۱۴۰۵`:'محاسبه مالیات حقوق ماهانه ۱۴۰۵', W - pad, y + 72);
-      ctx.textAlign = 'left'; ctx.fillStyle = '#34D399'; ctx.font = '800 18px Vazirmatn, Tahoma'; ctx.fillText('hesabtick.ir/kar/maliat', pad, y + 36);
-      y += 116;
-
-      drawRoundedRect(ctx, pad, y, innerW, 166, 24); ctx.fillStyle = '#111827'; ctx.fill(); ctx.strokeStyle = 'rgba(56, 189, 248, 0.40)'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#BAE6FD'; ctx.font = '700 20px Vazirmatn, Tahoma'; ctx.fillText('مالیات قابل پرداخت', W / 2, y + 42);
-      ctx.fillStyle = '#FB7185'; ctx.font = '900 44px Vazirmatn, Tahoma'; ctx.fillText(fmtTomanRaw(s.totalDueToman) + ' تومان', W / 2, y + 100);
-      ctx.fillStyle = '#94A3B8'; ctx.font = '600 17px Vazirmatn, Tahoma'; ctx.fillText(`معادل ${toFaDigits(s.totalDueRial.toLocaleString('en-US'))} ریال • پله ${toFaDigits(s.maxRate)}٪ (مؤثر ${toFaDigits(s.effPct.toFixed(1))}٪)`, W / 2, y + 142);
-      y += 192;
-
-      const rows = [
-        ['جمع ناخالص واردشده', fmtTomanRaw(s.grossMonthT) + ' تومان', '#FFFFFF'],
-        ['کسورات غیرمشمول و حق بیمه', fmtTomanRaw(s.deductT) + ' تومان', '#34D399'],
-        ['پایه مشمول مالیات', fmtTomanRaw(s.taxableT) + ' تومان', '#38BDF8'],
-        ['مالیات مازاد عیدی', fmtTomanRaw(s.eydiTaxT) + ' تومان', '#FBBF24']
-      ];
-      rows.forEach(r => {
-        drawRoundedRect(ctx, pad, y, innerW, 54, 14); ctx.fillStyle = '#0F172A'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.2; ctx.stroke();
-        ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 18.5px Vazirmatn, Tahoma'; ctx.fillText(r[0], W - pad - 22, y + 34);
-        ctx.textAlign = 'left'; ctx.fillStyle = r[2]; ctx.font = '900 19px Vazirmatn, Tahoma'; ctx.fillText(r[1], pad + 22, y + 34);
-        y += 66;
-      });
-      const a = document.createElement('a'); a.download = 'hesabtick-maliat-1405.png'; a.href = c.toDataURL('image/png', 1.0); a.click();
-      showToast('کارت گزارش مالیات حقوق دانلود شد 📸');
+      if (!window.HTCard) { showToast('ماژول کارت در حال بارگذاری است؛ لحظه‌ای دیگر بزنید'); return; }
+      const s = lastTaxState, L = window.HT_LAW, T = x => L.rialToToman(x);
+      const spec = {
+        tool: 'maliat',
+        path: 'kar/maliat',
+        eyebrow: (s.mode === 'cumulative' ? `تجمعی ${toFaDigits(s.periodMonths)} ماهه` : 'محاسبه ماهانه') + ` • ارقام ${s.yearFa}`,
+        title: `مالیات حقوق سال ${s.yearFa}`,
+        subtitle: s.applyCirc59 ? 'با اعمال بخشنامه حدود متعارف مزایا (۲۰۰/۱۴۰۵/۵۹)' : 'محاسبه پلکانی طبق بخشنامه ۲۰۰/۱۰۰۵/ص',
+        hero: {
+          label: s.mode === 'cumulative' ? `مانده مالیات قابل پرداخت (تجمعی ${toFaDigits(s.periodMonths)} ماه)` : 'مالیات قابل پرداخت این ماه',
+          value: s.totalDueToman,
+          unit: 'تومان',
+          subParts: [
+            { t: 'معادل دقیق:', w: 600, s: 19, c: 'fg3', d: 'rtl' },
+            { t: HTCard.fmt.num(s.totalDueRial), w: 800, s: 20, c: 'fg2', d: 'ltr', gap: 8 },
+            { t: 'ریال', w: 600, s: 18, c: 'fg3', d: 'rtl', gap: 6 }
+          ],
+          ring: { frac: Math.min(1, s.effPct / 30), text: HTCard.fmt.pct(s.effPct, 1), label: 'نرخ مؤثر' }
+        },
+        kpis: [
+          { label: s.mode === 'cumulative' ? 'مشمول تجمعی' : 'درآمد مشمول', value: s.taxableT, unit: 'تومان', tone: 'accent' },
+          { label: 'بالاترین پله', value: s.maxRate > 0 ? HTCard.fmt.fa(s.maxRate) + '٪' : 'معاف', tone: s.maxRate >= 20 ? 'neg' : 'warn' },
+          { label: 'خالص پس از مالیات', value: Math.max(0, s.taxableT - s.totalDueToman), unit: 'تومان', tone: 'pos' }
+        ],
+        viz: {
+          type: 'ladder',
+          title: 'نردبان پله‌های مالیاتی',
+          brackets: (s.breakdown || []).map(b => ({
+            rate: b.rate, from: T(b.fromRial), to: isFinite(b.toRial) ? T(b.toRial) : Infinity,
+            inB: T(b.inBracketRial), tax: T(b.taxRial)
+          }))
+        },
+        rows: s.discountRial > 0 ? [{ label: 'تخفیف ۵۰٪ مناطق کمترتوسعه‌یافته (ماده ۹۲)', value: -T(s.discountRial), unit: 'تومان', tone: 'pos' }] : null,
+        disclaimer: `بر اساس ارقام قانونی سال ${s.yearFa}؛ جایگزین فیش رسمی نیست`
+      };
+      try {
+        const res = await HTCard.export(spec, { format: fmt || 'post', filename: `hesabtick-maliat-${s.year}.png` });
+        showToast(res === 'opened' ? 'تصویر باز شد؛ انگشتتان را نگه دارید و ذخیره کنید' : 'کارت گزارش مالیات حقوق ذخیره شد');
+      } catch (e) { showToast('خطا در ساخت تصویر کارت'); }
     }
 
-    if (window.HT_LAW) window.HT_LAW.renderLawBadge(document.getElementById('mtLawBadge'), ['tax', 'taxCircular59', 'ssRuling']);
-    calcMaliat();
+    (function initMaliat() {
+      const L = window.HT_LAW;
+      if (L) {
+        const curM = L.getCurrentJalaliMonth();
+        document.getElementById('mtMonthIdx').value = String(curM);
+        L.renderLawBadge(document.getElementById('mtLawBadge'), ['tax', 'taxCircular59', 'ssRuling'], 1405);
+      }
+      setCardThemeUI((function(){ try { return localStorage.getItem('ht-card-theme') || 'auto'; } catch(e){ return 'auto'; } })());
+      // Support prefill from /embed/ widget query params!
+      const p = new URLSearchParams(location.search);
+      const inc = parseMoney(p.get('income') || p.get('base') || '');
+      if (inc > 0) { const el = document.getElementById('mtBasePay'); el.value = inc.toLocaleString('en-US'); el.dir = 'ltr'; }
+      calcMaliat();
+    })();
   </script>
 </body>
 </html>

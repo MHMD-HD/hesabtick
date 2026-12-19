@@ -1592,3 +1592,80 @@ textarea {
   background-color: rgba(16, 185, 129, 0.06);
   box-shadow: inset 0 -1.5px 0 rgba(52, 211, 153, 0.75);
 }
+
+/* 9. v19.0 Unified Breadcrumbs, Card Studio Theme Switch & Utility Completeness */
+.ht-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #94A3B8;
+}
+.ht-crumbs a {
+  color: #CBD5E1;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.ht-crumbs a:hover { color: #34D399; }
+.ht-crumbs .ht-sep { opacity: 0.45; }
+.ht-crumbs [aria-current="page"] { color: #34D399; font-weight: 800; }
+html[data-theme="light"] .ht-crumbs { color: #64748B; }
+html[data-theme="light"] .ht-crumbs a { color: #334155; }
+html[data-theme="light"] .ht-crumbs a:hover,
+html[data-theme="light"] .ht-crumbs [aria-current="page"] { color: #047857; }
+
+.ht-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #94A3B8;
+}
+html[data-theme="light"] .ht-card-bar {
+  background: #F1F5F9;
+  border-color: rgba(15, 23, 42, 0.10);
+  color: #475569;
+}
+.ht-card-pill {
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #CBD5E1;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.ht-card-pill.active {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: rgba(52, 211, 153, 0.50);
+  color: #A7F3D0;
+}
+html[data-theme="light"] .ht-card-pill { color: #475569; }
+html[data-theme="light"] .ht-card-pill.active {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+}
+
+.opacity-65 { opacity: 0.65; }
+.max-w-6xl { max-width: 72rem; }
+.max-h-\[55dvh\] { max-height: 55dvh; }
+.text-\[13\.5px\] { font-size: 13.5px; }
+@media (min-width: 640px) {
+  .sm\:pt-\[12vh\] { padding-top: 12vh; }
+  .sm\:text-\[13\.5px\] { font-size: 13.5px; }
+}
+
+/* v19.0 Auto-Verified Missing Tailwind Utilities */
+@media (min-width: 640px) { .sm\:col-span-6 { grid-column: span 6 / span 6; } }
+@media (min-width: 768px) { .md\:hidden { display: none; } }
