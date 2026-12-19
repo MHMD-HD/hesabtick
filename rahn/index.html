@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'dark');r.style.colorScheme=e==='light'?'light only':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
+  <meta name="theme-color" content="#0B1324" />
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');r.style.colorScheme=e==='light'?'light':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>تبدیل رهن و اجاره و برآورد کمیسیون املاک آنلاین | حساب‌تیک</title>
   <meta name="description" content="تبدیل رهن کامل به اجاره ماهانه با نرخ توافقی دلخواه، کارت مقایسه ۵ حالته، برآورد کمیسیون مشاور املاک (قابل تنظیم بر اساس شهر) و مقایسه تمدید یا اسباب‌کشی." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/rahn/" />
-  <meta name="theme-color" content="#050811" />
 
   <!-- Icons & Core Foundation -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=16" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=16" />
-  <script defer src="/assets/hesabtick-core.js?v=16"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=17" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=17" />
+  <script defer src="/assets/hesabtick-core.js?v=17"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -482,11 +482,11 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label for="cmConvRate" class="block text-[11px] font-bold text-slate-300 mb-1.5">نرخ تبدیل رهن اتحادیه (٪)</label>
-                <div class="stepper-box"><button type="button" onclick="stepInput('cmConvRate', 0.5, 1, 6, true, calcCommission)" class="stepper-btn">+</button><input id="cmConvRate" type="text" inputmode="decimal" value="3" dir="ltr" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.]/g,''); calcCommission();" onkeydown="handleStepperKey(event, 'cmConvRate', 0.5, 1, 6, true, calcCommission)" class="stepper-input text-white" /><button type="button" onclick="stepInput('cmConvRate', -0.5, 1, 6, true, calcCommission)" class="stepper-btn">−</button></div>
+                <label for="cmDepPct" class="block text-[11px] font-bold text-emerald-300 mb-1.5">درصد کمیسیون ودیعه (تهران: ۰.۵٪)</label>
+                <div class="stepper-box"><button type="button" onclick="stepInput('cmDepPct', 0.1, 0, 5, true, calcCommission)" class="stepper-btn">+</button><input id="cmDepPct" type="text" inputmode="decimal" value="0.5" dir="ltr" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.]/g,''); calcCommission();" onkeydown="handleStepperKey(event, 'cmDepPct', 0.1, 0, 5, true, calcCommission)" class="stepper-input text-emerald-300" /><button type="button" onclick="stepInput('cmDepPct', -0.1, 0, 5, true, calcCommission)" class="stepper-btn">−</button></div>
               </div>
               <div>
-                <label for="cmRentPct" class="block text-[11px] font-bold text-amber-300 mb-1.5">سهم هر طرف از اجاره کل (٪)</label>
+                <label for="cmRentPct" class="block text-[11px] font-bold text-amber-300 mb-1.5">سهم هر طرف از ۱ ماه اجاره (٪)</label>
                 <div class="stepper-box"><button type="button" onclick="stepInput('cmRentPct', 5, 5, 100, false, calcCommission)" class="stepper-btn">+</button><input id="cmRentPct" type="text" inputmode="decimal" value="25" dir="ltr" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.]/g,''); calcCommission();" onkeydown="handleStepperKey(event, 'cmRentPct', 5, 5, 100, false, calcCommission)" class="stepper-input text-amber-300" /><button type="button" onclick="stepInput('cmRentPct', -5, 5, 100, false, calcCommission)" class="stepper-btn">−</button></div>
               </div>
               <div>
@@ -730,7 +730,7 @@
     }
 
     function calcConvert(updateSlider = true) {
-      const _rRaw = document.getElementById('cvRate').value.trim(); const _rNum = parseFloatSafe(_rRaw); const rate = _rRaw === '' ? 3 : Math.min(10, Math.max(0, Number.isFinite(_rNum) ? _rNum : 3));
+      const _rRaw = document.getElementById('cvRate').value.trim(); const _rNum = parseFloatSafe(_rRaw); const rate = _rRaw === '' ? 3 : Math.min(10, Math.max(0, Number.isFinite(_rNum) ? _rNum : 0));
       const dep = parseMoney(document.getElementById('cvDeposit').value);
       const rent = parseMoney(document.getElementById('cvRent').value);
 
@@ -741,6 +741,13 @@
       document.getElementById('cvDepositWords').textContent = numToPersianWords(dep);
       document.getElementById('cvRentWords').textContent = numToPersianWords(rent);
 
+      if (rate <= 0) {
+        document.getElementById('cvFullDepositOut').textContent = '---'; document.getElementById('cvFullRentOut').textContent = '---';
+        document.getElementById('cvNewDepOut').textContent = '---'; document.getElementById('cvNewRentOut').textContent = '---';
+        document.getElementById('cvDiffNote').textContent = '⚠️ نرخ تبدیل باید بزرگ‌تر از صفر باشد (مثلاً ۳٪).';
+        document.getElementById('cvMatrixBody').innerHTML = `<tr><td colspan="4" class="py-6 text-center text-amber-300">نرخ تبدیل نامعتبر است؛ عددی بزرگ‌تر از صفر وارد کنید.</td></tr>`;
+        lastConvState = null; return;
+      }
       if (dep <= 0 && rent <= 0) {
         document.getElementById('cvFullDepositOut').textContent = '---'; document.getElementById('cvFullRentOut').textContent = '---';
         document.getElementById('cvNewDepOut').textContent = '---'; document.getElementById('cvNewRentOut').textContent = '---';
@@ -856,26 +863,30 @@
     function calcCommission() {
       if (commType === 'rent') {
         const dep = parseMoney(document.getElementById('cmDeposit').value), rent = parseMoney(document.getElementById('cmRent').value);
-        const convRate = Math.max(0.5, parseFloatSafe(document.getElementById('cmConvRate').value) || 3);
-        const rentPct = Math.max(0, Math.min(100, Math.max(0, parseFloatSafe(document.getElementById('cmRentPct').value)))), vatPct = Math.max(0, parseFloatSafe(document.getElementById('cmVatPct').value));
-        const totalMonthlyRent = rent + dep * (convRate / 100);
-        if (totalMonthlyRent <= 0) { document.getElementById('cmEachTotalOut').textContent = '---'; document.getElementById('cmHeroSub').textContent = 'مبلغ رهن و اجاره را وارد کنید'; ['cmBaseVal', 'cmEachBaseOut', 'cmEachVatOut', 'cmBothTotalOut'].forEach(id => document.getElementById(id).textContent = '۰ تومان'); return; }
-        const eachBase = totalMonthlyRent * (rentPct / 100), eachVat = eachBase * (vatPct / 100), eachTotal = eachBase + eachVat;
-        document.getElementById('cmHeroLabel').textContent = 'سهم نهایی هر طرف (موجر و مستأجر جداگانه)';
+        const depPctRaw = document.getElementById('cmDepPct').value.trim();
+        const depPct = depPctRaw === '' ? 0 : Math.min(5, Math.max(0, parseFloatSafe(depPctRaw)));
+        const rentPctRaw = document.getElementById('cmRentPct').value.trim();
+        const rentPct = rentPctRaw === '' ? 0 : Math.min(100, Math.max(0, parseFloatSafe(rentPctRaw)));
+        const vatPct = Math.min(30, Math.max(0, parseFloatSafe(document.getElementById('cmVatPct').value)));
+        if (dep <= 0 && rent <= 0) { document.getElementById('cmEachTotalOut').textContent = '---'; document.getElementById('cmHeroSub').textContent = 'مبلغ رهن و اجاره را وارد کنید'; ['cmBaseVal', 'cmEachBaseOut', 'cmEachVatOut', 'cmBothTotalOut'].forEach(id => document.getElementById(id).textContent = '۰ تومان'); return; }
+        const depFee = dep * (depPct / 100);
+        const rentFee = rent * (rentPct / 100);
+        const eachBase = depFee + rentFee, eachVat = eachBase * (vatPct / 100), eachTotal = eachBase + eachVat;
+        document.getElementById('cmHeroLabel').textContent = 'برآورد سهم هر طرف (قابل تطبیق با نرخ‌نامه شهر شما)';
         document.getElementById('cmEachTotalOut').innerHTML = `${fmtTomanHtml(eachTotal)} تومان`;
-        document.getElementById('cmHeroSub').textContent = `${toFaDigits(rentPct)}٪ اجاره کل + ${toFaDigits(vatPct)}٪ ارزش افزوده`;
-        document.getElementById('cmBaseVal').innerHTML = `${fmtTomanHtml(totalMonthlyRent)} تومان`;
+        document.getElementById('cmHeroSub').textContent = `${toFaDigits(depPct)}٪ ودیعه + ${toFaDigits(rentPct)}٪ اجاره ماهانه + ${toFaDigits(vatPct)}٪ ارزش افزوده (عرف تهران — قابل ویرایش)`;
+        document.getElementById('cmBaseVal').innerHTML = `سهم ودیعه: ${fmtTomanHtml(depFee)} ت • سهم اجاره: ${fmtTomanHtml(rentFee)} ت`;
         document.getElementById('cmEachBaseOut').innerHTML = `${fmtTomanHtml(eachBase)} تومان`;
         document.getElementById('cmEachVatOut').innerHTML = `${fmtTomanHtml(eachVat)} تومان`;
         document.getElementById('cmBothTotalOut').innerHTML = `${fmtTomanHtml(eachTotal * 2)} تومان`;
       } else {
-        const price = parseMoney(document.getElementById('cmSalePrice').value), pct = Math.max(0, parseFloatSafe(document.getElementById('cmSalePct').value)), vatPct = Math.max(0, parseFloatSafe(document.getElementById('cmSaleVat').value));
+        const price = parseMoney(document.getElementById('cmSalePrice').value), pct = Math.min(10, Math.max(0, parseFloatSafe(document.getElementById('cmSalePct').value))), vatPct = Math.min(30, Math.max(0, parseFloatSafe(document.getElementById('cmSaleVat').value)));
         document.getElementById('cmSaleWords').textContent = numToPersianWords(price);
         if (price <= 0) { document.getElementById('cmEachTotalOut').textContent = '---'; document.getElementById('cmHeroSub').textContent = 'مبلغ کل خرید و فروش ملک را وارد کنید'; ['cmEachBaseOut', 'cmEachVatOut', 'cmBothTotalOut'].forEach(id => document.getElementById(id).textContent = '۰ تومان'); return; }
         const eachBase = price * (pct / 100), eachVat = eachBase * (vatPct / 100), eachTotal = eachBase + eachVat;
-        document.getElementById('cmHeroLabel').textContent = 'سهم نهایی هر طرف (خریدار و فروشنده جداگانه)';
+        document.getElementById('cmHeroLabel').textContent = 'برآورد سهم هر طرف (خریدار و فروشنده جداگانه)';
         document.getElementById('cmEachTotalOut').innerHTML = `${fmtTomanHtml(eachTotal)} تومان`;
-        document.getElementById('cmHeroSub').textContent = `${toFaDigits(pct)}٪ ارزش معامله + ${toFaDigits(vatPct)}٪ ارزش افزوده`;
+        document.getElementById('cmHeroSub').textContent = `${toFaDigits(pct)}٪ ارزش معامله + ${toFaDigits(vatPct)}٪ ارزش افزوده (عرف تهران؛ تعرفه رسمی برخی مناطق بر پایه ارزش معاملاتی است)`;
         document.getElementById('cmEachBaseOut').innerHTML = `${fmtTomanHtml(eachBase)} تومان`;
         document.getElementById('cmEachVatOut').innerHTML = `${fmtTomanHtml(eachVat)} تومان`;
         document.getElementById('cmBothTotalOut').innerHTML = `${fmtTomanHtml(eachTotal * 2)} تومان`;
@@ -894,7 +905,12 @@
         document.getElementById('rnAdviceBox').textContent = 'اعداد پارسال را وارد کنید تا دقیق ببینید خانه جدید حداقل چقدر باید ارزان‌تر باشد تا اسباب‌کشی به نفعتان شود.'; return;
       }
       const factor = 1 + incPct / 100, newDep = oldDep * factor, newRent = oldRent * factor;
-      const equivMonthly = newRent + newDep * 0.03, estCommTenant = equivMonthly * 0.25 * 1.10;
+      const convR = Math.max(0.1, parseFloatSafe((document.getElementById('cvRate') || {}).value || '3') || 3) / 100;
+      const depCommP = Math.max(0, parseFloatSafe((document.getElementById('cmDepPct') || {}).value || '0.5')) / 100;
+      const rentCommP = Math.max(0, parseFloatSafe((document.getElementById('cmRentPct') || {}).value || '25')) / 100;
+      const vatCommP = Math.max(0, parseFloatSafe((document.getElementById('cmVatPct') || {}).value || '10')) / 100;
+      const equivMonthly = newRent + newDep * convR;
+      const estCommTenant = (newDep * depCommP + newRent * rentCommP) * (1 + vatCommP);
       const totalMove = moveCost + estCommTenant, monthlyBreakEven = totalMove / 12;
 
       document.getElementById('rnNewTermsOut').innerHTML = `رهن ${fmtTomanHtml(newDep)} ت  +  اجاره ${fmtTomanHtml(newRent)} ت`;

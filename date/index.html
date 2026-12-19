@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'dark');r.style.colorScheme=e==='light'?'light only':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
+  <meta name="theme-color" content="#0B1324" />
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');r.style.colorScheme=e==='light'?'light':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>تقویم شمسی ۱۴۰۵، تبدیل تاریخ، محاسبه سن و سررسید چک | حساب‌تیک</title>
   <meta name="description" content="تقویم شمسی ۱۴۰۵ با تعطیلات رسمی، تبدیل تاریخ شمسی، میلادی و قمری، محاسبه سن دقیق با شکل ماه شب تولد، اختلاف دو تاریخ و نوشتن سررسید چک به حروف؛ رایگان و محلی." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/date/" />
-  <meta name="theme-color" content="#050811" />
 
   <!-- Icons & Core Foundation -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=16" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=16" />
-  <script defer src="/assets/hesabtick-core.js?v=16"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=17" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=17" />
+  <script defer src="/assets/hesabtick-core.js?v=17"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -441,7 +441,7 @@
 
               <div>
                 <label for="ageName" class="block text-xs font-bold text-slate-200 mb-1.5">نام شما (اختیاری — برای چاپ روی کارت شناسنامه تولد)</label>
-                <input id="ageName" type="text" maxlength="40" dir="rtl" value="" placeholder="مثلاً: آرش یا سارا" oninput="calcAge()" class="field-input w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-white placeholder:text-slate-500 placeholder:font-normal" />
+                <input id="ageName" type="text" maxlength="40" dir="rtl" value="" placeholder="نام شما (اختیاری)" oninput="calcAge()" class="field-input w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-white placeholder:text-slate-500 placeholder:font-normal" />
               </div>
 
               <div class="grid grid-cols-3 gap-2.5">
@@ -586,7 +586,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-right">
                 <div>
                   <label for="hfUserName" class="block text-[11px] font-bold text-slate-300 mb-1">نام صاحب فال (اختیاری):</label>
-                  <input id="hfUserName" type="text" maxlength="40" dir="rtl" value="" placeholder="مثلاً: سارا یا آرش" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-white placeholder:text-slate-500 placeholder:font-normal" />
+                  <input id="hfUserName" type="text" maxlength="40" dir="rtl" value="" placeholder="نام صاحب فال (اختیاری)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-white placeholder:text-slate-500 placeholder:font-normal" />
                 </div>
                 <div>
                   <label for="hfOccasion" class="block text-[11px] font-bold text-slate-300 mb-1">مناسبت روی کارت:</label>

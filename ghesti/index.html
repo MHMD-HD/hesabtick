@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'dark');r.style.colorScheme=e==='light'?'light only':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
+  <meta name="theme-color" content="#0B1324" />
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');r.style.colorScheme=e==='light'?'light':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>محاسبه قسط وام بانکی و سود واقعی خرید قسطی | حساب‌تیک</title>
   <meta name="description" content="محاسبه قسط ثابت وام بانکی (فرمول PMT) و وام قرض‌الحسنه ۴٪، کشف نرخ سود واقعی خرید اقساطی (دیجی‌پی، اسنپ‌پی، ازکی‌وام) و مقایسه مالی خرید نقدی با چکی." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/ghesti/" />
-  <meta name="theme-color" content="#050811" />
 
   <!-- Icons & Core Foundation -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=16" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=16" />
-  <script defer src="/assets/hesabtick-core.js?v=16"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=17" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=17" />
+  <script defer src="/assets/hesabtick-core.js?v=17"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -1105,22 +1105,23 @@
         firstMonthly = schedule[0].pay; const lastMonthly = schedule[schedule.length - 1].pay;
         document.getElementById('bHeroLabel').textContent = 'قسط ماهانه سال اول (قرض‌الحسنه نزولی)';
         document.getElementById('bHeroSub').innerHTML = `سال آخر کاهش می‌یابد به ${fmtTomanHtml(lastMonthly)} ت • اصل قسط ثابت: ${fmtTomanHtml(prinEach)} ت`;
-        document.getElementById('bTableNote').textContent = 'در وام قرض‌الحسنه، کارمزد سالانه هر سال روی مانده بدهی همان سال حساب شده و پلکانی کاهش می‌یابد.';
+        document.getElementById('bTableNote').textContent = 'در وام قرض‌الحسنه، این محاسبه بر مبنای روش تقریبی کارمزد سالانه روی مانده ابتدای هر سال است (ممکن است جدول برخی بانک‌ها جزئیات متفاوتی داشته باشد).';
       }
 
       const netReceived = Math.max(0, P - upfront - blocked), totalWithUpfront = totalRepay + upfront;
-      let effApr = R;
+      let effApr = NaN, effEar = NaN;
       if (netReceived > 0 && schedule.length > 0) {
         const cfs = [netReceived];
         for (let i = 0; i < schedule.length; i++) { let cf = -schedule[i].pay; if (i === schedule.length - 1 && blocked > 0) cf += blocked; cfs.push(cf); }
-        const _bIrr = solveMonthlyIRR(cfs); effApr = _bIrr === null ? NaN : _bIrr * 1200;
+        const _bIrr = solveMonthlyIRR(cfs);
+        if (_bIrr !== null) { effApr = _bIrr * 1200; effEar = (Math.pow(1 + _bIrr, 12) - 1) * 100; }
       }
       const latePenalty = (firstMonthly * lateDays * ((R + 6) / 100)) / 365;
       document.getElementById('bMonthlyOut').innerHTML = `${fmtTomanHtml(firstMonthly)} تومان`;
       document.getElementById('bNetReceived').innerHTML = `${fmtTomanHtml(netReceived)} تومان`;
       document.getElementById('bTotalInterest').innerHTML = `${fmtTomanHtml(totalInterest)} تومان`;
       document.getElementById('bTotalRepay').innerHTML = `${fmtTomanHtml(totalWithUpfront)} تومان`;
-      document.getElementById('bEffRate').textContent = fmtPctRaw(effApr, 1) + ' سالانه';
+      document.getElementById('bEffRate').textContent = Number.isFinite(effApr) ? `${fmtPctRaw(effApr, 1)} اسمی (مرکب: ${fmtPctRaw(effEar, 1)})` : 'نامشخص (کسورات ≥ مبلغ وام)';
       document.getElementById('bLateResult').innerHTML = `${fmtTomanHtml(latePenalty)} تومان`;
 
       const denom = Math.max(1, P + totalInterest + upfront), pctP = Math.round((P / denom) * 100);
@@ -1193,7 +1194,8 @@
       document.getElementById('pBarSub').style.width = ((totalUpfrontLeak / barSum) * 100).toFixed(1) + '%';
 
       const vBox = document.getElementById('pVerdictBox');
-      if (netPower <= 0) { vBox.className = 'p-3.5 rounded-2xl border bg-rose-500/15 border-rose-400/40 text-rose-200 text-xs leading-relaxed font-bold'; vBox.textContent = '⚠️ هزینه‌های اولیه از کل مبلغ وام بیشتر یا مساوی شده است!'; }
+      if (netPower <= 0 || cashAtT0 <= 0) { vBox.className = 'p-3.5 rounded-2xl border bg-rose-500/15 border-rose-400/40 text-rose-200 text-xs leading-relaxed font-bold'; vBox.textContent = '⚠️ هزینه‌های اولیه از کل مبلغ وام بیشتر یا مساوی شده است!'; }
+      else if (!Number.isFinite(realApr)) { vBox.className = 'p-3.5 rounded-2xl border bg-amber-500/15 border-amber-400/40 text-amber-100 text-xs leading-relaxed font-bold'; vBox.textContent = 'ℹ️ نرخ سود مؤثر برای این ترکیب ورودی قابل محاسبه نیست؛ ارقام قسط و هزینه‌ها را بررسی کنید.'; }
       else if (realApr <= bench - 3) { vBox.className = 'p-3.5 rounded-2xl border bg-emerald-500/15 border-emerald-400/40 text-emerald-200 text-xs leading-relaxed font-bold'; vBox.innerHTML = `✅ <b>به‌صرفه است!</b> نرخ سود واقعی (${fmtPctRaw(realApr, 1)}) از نرخ جایگزین شما (${toFaDigits(bench)}٪) کمتر است.`; }
       else if (realApr <= bench + 8) { vBox.className = 'p-3.5 rounded-2xl border bg-amber-500/15 border-amber-400/40 text-amber-100 text-xs leading-relaxed font-bold'; vBox.innerHTML = `⚖️ <b>لبِ مرز!</b> نرخ سود واقعی (${fmtPctRaw(realApr, 1)}) نزدیک نرخ جایگزین (${toFaDigits(bench)}٪) است.`; }
       else { vBox.className = 'p-3.5 rounded-2xl border bg-rose-500/15 border-rose-400/40 text-rose-200 text-xs leading-relaxed font-bold'; vBox.innerHTML = `⚠️ <b>هزینه واقعی بالاست!</b> با احتساب اشتراک، سود مؤثر شما ${fmtPctRaw(realApr, 1)} شده که از نرخ جایگزین (${toFaDigits(bench)}٪) بالاتر است.`; }
@@ -1304,7 +1306,9 @@
       }
 
       const totalInstPrice = downPay + monthlyAmt * n, diff = totalInstPrice - cashPrice;
-      let mIrr = 0, aIrr = 0; if (financed > 0) { const cfs = [financed]; for (let m = 1; m <= n; m++) cfs.push(-monthlyAmt); const _cIrr = solveMonthlyIRR(cfs); mIrr = _cIrr === null ? NaN : _cIrr; aIrr = _cIrr === null ? NaN : (Math.pow(1 + _cIrr, 12) - 1) * 100; }
+      let mIrr = NaN, aIrr = NaN;
+      if (financed > 0) { const cfs = [financed]; for (let m = 1; m <= n; m++) cfs.push(-monthlyAmt); const _cIrr = solveMonthlyIRR(cfs); mIrr = _cIrr === null ? NaN : _cIrr; aIrr = _cIrr === null ? NaN : (Math.pow(1 + _cIrr, 12) - 1) * 100; }
+      else if (diff === 0) { mIrr = 0; aIrr = 0; }
       const rAltMonthly = altReturn / 1200; let pvOfInst = downPay; for (let m = 1; m <= n; m++) pvOfInst += monthlyAmt / Math.pow(1 + rAltMonthly, m);
       const savingsByInst = cashPrice - pvOfInst;
 
@@ -1314,7 +1318,8 @@
       document.getElementById('cNpvOut').innerHTML = `${fmtTomanHtml(pvOfInst)} تومان`;
 
       const vc = document.getElementById('cVerdictCard'), vt = document.getElementById('cVerdictTitle'), vs = document.getElementById('cVerdictSub');
-      if (savingsByInst > cashPrice * 0.015) { vc.className = 'p-4 rounded-2xl border bg-emerald-500/15 border-emerald-400/40 text-center space-y-1'; vt.className = 'text-[16px] font-black text-emerald-300'; vt.textContent = '✅ خرید قسطی / چکی به‌صرفه‌تر است!'; vs.className = 'text-xs text-emerald-100 leading-relaxed'; vs.innerHTML = `با بازده ${toFaDigits(altReturn)}٪ پول شما، خرید قسطی حدود <b>${fmtTomanHtml(savingsByInst)} تومان</b> به نفع شما تمام می‌شود.`; }
+      if (financed <= 0 && monthlyAmt > 0) { vc.className = 'p-4 rounded-2xl border bg-rose-500/15 border-rose-400/40 text-center space-y-1'; vt.className = 'text-[16px] font-black text-rose-300'; vt.textContent = '⚠️ پیش‌پرداخت برابر قیمت نقدی است!'; vs.className = 'text-xs text-rose-100 leading-relaxed'; vs.innerHTML = `تمام مبلغ کالا در پیش‌پرداخت داده شده؛ بنابراین کل اقساط (${fmtTomanHtml(monthlyAmt * n)} تومان) اضافه‌پرداخت خالص است.`; }
+      else if (savingsByInst > cashPrice * 0.015) { vc.className = 'p-4 rounded-2xl border bg-emerald-500/15 border-emerald-400/40 text-center space-y-1'; vt.className = 'text-[16px] font-black text-emerald-300'; vt.textContent = '✅ خرید قسطی / چکی به‌صرفه‌تر است!'; vs.className = 'text-xs text-emerald-100 leading-relaxed'; vs.innerHTML = `با بازده ${toFaDigits(altReturn)}٪ پول شما، خرید قسطی حدود <b>${fmtTomanHtml(savingsByInst)} تومان</b> به نفع شما تمام می‌شود.`; }
       else if (savingsByInst < -cashPrice * 0.015) { vc.className = 'p-4 rounded-2xl border bg-rose-500/15 border-rose-400/40 text-center space-y-1'; vt.className = 'text-[16px] font-black text-rose-300'; vt.textContent = '💰 خرید نقدی به‌صرفه‌تر است!'; vs.className = 'text-xs text-rose-100 leading-relaxed'; vs.innerHTML = `حتی با بازده ${toFaDigits(altReturn)}٪، این شرایط قسطی حدود <b>${fmtTomanHtml(Math.abs(savingsByInst))} تومان</b> گران‌تر از خرید نقدی درمی‌آید.`; }
       else { vc.className = 'p-4 rounded-2xl border bg-amber-500/15 border-amber-400/40 text-center space-y-1'; vt.className = 'text-[16px] font-black text-amber-300'; vt.textContent = '⚖️ نقدی و قسطی تقریباً برابرند'; vs.className = 'text-xs text-amber-100 leading-relaxed'; vs.textContent = 'تفاوت اقتصادی خاصی ندارند؛ بر اساس راحتی جریان نقدینگی تصمیم بگیر.'; }
       const _cp2=document.getElementById('cPngBtn'); if(_cp2)_cp2.disabled=false;

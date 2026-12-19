@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'dark');r.style.colorScheme=e==='light'?'light only':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
+  <meta name="theme-color" content="#0B1324" />
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');r.style.colorScheme=e==='light'?'light':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>ساخت QR Code ایستا و دائمی با لوگو و بارکد فروشگاهی | کدتیک حساب‌تیک</title>
   <meta name="description" content="ساخت رایگان QR کد ایستا (لینک، وای‌فای، واتساپ، اینستاگرام و کارت ویزیت) با لوگوی دلخواه و بارکد فروشگاهی EAN-13 و Code 128 با خروجی PNG و SVG." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/qr/" />
-  <meta name="theme-color" content="#050811" />
 
   <!-- Icons & Foundation -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=16" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=16" />
-  <script defer src="/assets/hesabtick-core.js?v=16"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=17" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=17" />
+  <script defer src="/assets/hesabtick-core.js?v=17"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -329,7 +329,7 @@
             <!-- VCARD -->
             <div id="qrForm-vcard" class="hidden space-y-2.5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label for="vcName" class="block text-[11px] text-slate-300 mb-1">نام و نام خانوادگی <span class="text-rose-400">*</span></label><input id="vcName" type="text" dir="rtl" value="" placeholder="مثلاً: آرش کریمی" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
+                <div><label for="vcName" class="block text-[11px] text-slate-300 mb-1">نام و نام خانوادگی <span class="text-rose-400">*</span></label><input id="vcName" type="text" dir="rtl" value="" placeholder="نام و نام خانوادگی" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
                 <div><label for="vcOrg" class="block text-[11px] text-slate-300 mb-1">نام کسب‌وکار / سمت</label><input id="vcOrg" type="text" dir="rtl" value="" placeholder="مثلاً: مدیر فروش حساب‌تیک" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-white" /></div>
                 <div><label for="vcMobile" class="block text-[11px] text-slate-300 mb-1">شماره موبایل</label><input id="vcMobile" type="tel" inputmode="tel" maxlength="20" dir="ltr" value="" placeholder="09120000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-emerald-300" /></div>
                 <div><label for="vcTel" class="block text-[11px] text-slate-300 mb-1">تلفن ثابت (اختیاری)</label><input id="vcTel" type="tel" inputmode="tel" maxlength="20" dir="ltr" value="" placeholder="02188000000" oninput="renderQrStudio()" class="field-input w-full h-9 px-3 rounded-xl font-bold text-sky-300" /></div>

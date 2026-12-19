@@ -1,13 +1,13 @@
-/* HesabTick Lightweight Fast-Boot Service Worker — v26.0 */
-const CACHE_NAME = 'hesabtick-static-v26';
+/* HesabTick Lightweight Fast-Boot Service Worker — v27.0 */
+const CACHE_NAME = 'hesabtick-static-v27';
 const SHELL_ASSETS = [
   '/',
   '/favicon.svg',
   '/favicon.ico',
   '/site.webmanifest',
-  '/assets/hesabtick-tw.css?v=16',
-  '/assets/hesabtick-core.css?v=16',
-  '/assets/hesabtick-core.js?v=16',
+  '/assets/hesabtick-tw.css?v=17',
+  '/assets/hesabtick-core.css?v=17',
+  '/assets/hesabtick-core.js?v=17',
   '/assets/fonts/Vazirmatn-Variable.woff2'
 ];
 
@@ -81,14 +81,15 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname === '/sw.js') { event.respondWith(fetch(req, { cache: 'no-store' })); return; }
 
-  const cleanKey = url.origin + url.pathname;
+  const htmlKey = url.origin + url.pathname;
+  const assetKey = url.origin + url.pathname + url.search;
   const isImmutable = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico)$/i.test(url.pathname) || url.pathname === '/assets/hafez-495.json';
   if (isImmutable) {
     event.respondWith(
-      caches.match(cleanKey).then(cached => {
+      caches.match(assetKey).then(cached => {
         if (cached) return cached;
         return fetch(req).then(res => {
-          if (res && res.status === 200 && res.type === 'basic') caches.open(CACHE_NAME).then(c => c.put(cleanKey, res.clone()));
+          if (res && res.status === 200 && res.type === 'basic') caches.open(CACHE_NAME).then(c => c.put(assetKey, res.clone()));
           return res;
         });
       })
@@ -101,13 +102,13 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       caches.open(CACHE_NAME).then(async cache => {
         try {
-          const netRes = await fetchWithTimeout(req, 2200);
+          const netRes = await fetchWithTimeout(req, 3500);
           if (netRes) {
-            if (netRes.status === 200 && netRes.type === 'basic') cache.put(cleanKey, netRes.clone());
+            if (netRes.status === 200 && netRes.type === 'basic') cache.put(htmlKey, netRes.clone());
             if (netRes.status < 500) return netRes;
           }
         } catch (e) {}
-        const cached = await cache.match(cleanKey);
+        const cached = await cache.match(htmlKey);
         if (cached) return cached;
         return new Response(OFFLINE_HTML, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
       })
@@ -117,9 +118,9 @@ self.addEventListener('fetch', event => {
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async cache => {
-      const cached = await cache.match(cleanKey);
-      const netPromise = fetchWithTimeout(req, 3000).then(res => {
-        if (res && res.status === 200 && res.type === 'basic') cache.put(cleanKey, res.clone());
+      const cached = await cache.match(assetKey);
+      const netPromise = fetchWithTimeout(req, 3500).then(res => {
+        if (res && res.status === 200 && res.type === 'basic') cache.put(assetKey, res.clone());
         return res;
       }).catch(() => null);
       if (cached) {

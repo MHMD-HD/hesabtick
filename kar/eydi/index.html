@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="عیدی و سنوات ۱۴۰۵ حساب‌تیک" />
-  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'dark');r.style.colorScheme=e==='light'?'light only':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
+  <meta name="theme-color" content="#0B1324" />
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');r.style.colorScheme=e==='light'?'light':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>محاسبه عیدی و سنوات ۱۴۰۵ کارگران (حداقل، سقف ۹۰ روز و مالیات) | حساب‌تیک</title>
   <meta name="description" content="ماشین‌حساب آنلاین و رایگان عیدی و سنوات ۱۴۰۵ طبق مصوبه شورای عالی کار (حداقل عیدی ۳۳٬۲۵۱٬۱۰۰ و سقف ۴۹٬۸۷۶٬۶۵۰ تومان)، محاسبه کارکرد کمتر از یک سال، مالیات عیدی و دانلود کارت گزارش." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/kar/eydi/" />
-  <meta name="theme-color" content="#0B1324" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=16" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=16" />
-  <script defer src="/assets/hesabtick-core.js?v=16"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=17" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=17" />
+  <script defer src="/assets/hesabtick-core.js?v=17"></script>
 
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
@@ -254,7 +254,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label for="eyBase30" class="block text-xs font-bold text-slate-100 mb-1.5">آخرین حقوق پایه ماهانه ۳۰ روزه (تومان) <span class="text-rose-400">*</span></label>
-            <input id="eyBase30" type="text" inputmode="numeric" value="16,625,550" dir="ltr" autocomplete="off"
+            <input id="eyBase30" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off"
               placeholder="مثلاً 16,625,550"
               oninput="handleMoneyInput(this, calcAll)"
               class="field-input w-full h-11 px-3.5 rounded-xl text-sm font-black text-emerald-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-xs" />
@@ -275,9 +275,9 @@
           <div>
             <label for="eyDaysWorked" class="block text-xs font-bold text-slate-100 mb-1.5">تعداد روزهای کارکرد در سال ۱۴۰۵</label>
             <div class="stepper-box">
-              <button type="button" onclick="stepInput('eyDaysWorked', 15, 1, 366, calcAll)" class="stepper-btn">+</button>
+              <button type="button" onclick="stepInput('eyDaysWorked', 15, 0, 366, calcAll)" class="stepper-btn">+</button>
               <input id="eyDaysWorked" type="text" inputmode="numeric" value="365" dir="ltr" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,3); calcAll();" class="stepper-input text-sky-300" />
-              <button type="button" onclick="stepInput('eyDaysWorked', -15, 1, 366, calcAll)" class="stepper-btn">−</button>
+              <button type="button" onclick="stepInput('eyDaysWorked', -15, 0, 366, calcAll)" class="stepper-btn">−</button>
             </div>
             <div class="flex flex-wrap gap-1 mt-2">
               <button type="button" onclick="setDaysPreset(365)" class="px-2 py-1 rounded-lg bg-white/[0.05] hover:bg-sky-500/20 border border-white/10 text-[10px] font-bold text-sky-200">۱ سال (۳۶۵)</button>
@@ -296,6 +296,15 @@
           </div>
         </div>
 
+        <div>
+          <label for="eyOtherTaxable" class="block text-xs font-bold text-slate-200 mb-1.5">درآمد مشمول مالیات حقوق ماه پرداخت (تومان — اختیاری)</label>
+          <input id="eyOtherTaxable" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off"
+            placeholder="اگر حقوق اسفند دارید برای محاسبه دقیق پله مالیاتی مازاد عیدی وارد کنید..."
+            oninput="handleMoneyInput(this, calcAll)"
+            class="field-input w-full h-11 px-3.5 rounded-xl text-sm font-black text-sky-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-xs" />
+          <div class="text-[10px] text-slate-400 mt-1">معافیت مالیاتی عیدی ۱۴۰۵ برابر ۴۰ میلیون تومان (۱/۱۲ معافیت سالانه) است؛ مازاد آن به پله مالیاتی حقوق همان ماه اضافه می‌شود.</div>
+        </div>
+
         <!-- Collapsible Official Parameters (1405 Default + Editable Tax Exemption) -->
         <details class="rounded-2xl bg-slate-950/80 border border-white/10 p-3.5">
           <summary class="flex items-center justify-between gap-2 text-xs font-extrabold text-amber-300">
@@ -312,8 +321,8 @@
             </div>
             <div>
               <label for="cfgTaxFreeMonth" class="block text-[11px] font-bold text-slate-200 mb-1">معافیت ماهانه مالیات حقوق (تومان — اختیاری)</label>
-              <input id="cfgTaxFreeMonth" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off"
-                placeholder="مثلاً معافیت ماهانه بودجه ۱۴۰۵"
+              <input id="cfgTaxFreeMonth" type="text" inputmode="numeric" value="40,000,000" dir="ltr" autocomplete="off"
+                placeholder="۴۰٬۰۰۰٬۰۰۰ تومان (بودجه ۱۴۰۵)"
                 oninput="handleMoneyInput(this, calcAll)"
                 class="field-input w-full h-10 px-3 rounded-xl font-black text-amber-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-[11px]" />
               <div class="text-[10px] text-slate-400 mt-0.5">عیدی تا ۱/۱۲ معافیت سالانه معاف است (خالی = مالیات ۰)</div>
@@ -488,13 +497,20 @@
       const g = []; let idx = 0; while (n > 0) { const c = n % 1000; if (c > 0) { const txt = three(c); g.unshift(scales[idx] ? txt + ' ' + scales[idx] : txt); } n = Math.floor(n / 1000); idx++; }
       return g.join(' و ') + ' تومان';
     }
-    function calcProgressiveTax(taxable, freeMonthly) {
-      if (!freeMonthly || freeMonthly <= 0 || !taxable || taxable <= freeMonthly) return 0;
-      const E = freeMonthly;
-      const tiers = [{ width: E, rate: 0.10 }, { width: E * 0.5, rate: 0.15 }, { width: E * 0.5, rate: 0.20 }, { width: E * 0.5, rate: 0.25 }, { width: Infinity, rate: 0.30 }];
-      let rem = taxable - E, total = 0;
-      for (const t of tiers) { if (rem <= 0) break; const s = Math.min(rem, t.width); total += s * t.rate; rem -= s; }
-      return Math.round(total);
+    function calcEydiTaxSafe(grossEydi, eydiFree, otherTaxable) {
+      if (typeof window.htCalcEydiTax1405 === 'function') return window.htCalcEydiTax1405(grossEydi, eydiFree, otherTaxable, 'progressive');
+      const free = (eydiFree && eydiFree > 0) ? eydiFree : 40000000;
+      const excess = Math.max(0, grossEydi - free);
+      if (excess <= 0) return { tax: 0, isEstimate: false };
+      const calcT = amt => {
+        if (amt <= free) return 0;
+        const tiers = [{ width: 40000000, rate: 0.10 }, { width: 20000000, rate: 0.15 }, { width: 20000000, rate: 0.20 }, { width: 20000000, rate: 0.25 }, { width: Infinity, rate: 0.30 }];
+        let rem = amt - free, tot = 0;
+        for (const t of tiers) { if (rem <= 0) break; const s = Math.min(rem, t.width); tot += s * t.rate; rem -= s; }
+        return Math.round(tot);
+      };
+      if (otherTaxable > 0) return { tax: Math.max(0, calcT(otherTaxable + excess) - calcT(otherTaxable)), isEstimate: false };
+      return { tax: calcT(free + excess), isEstimate: true };
     }
 
     function setBasePreset(val) {
@@ -521,11 +537,12 @@
     function calcAll() {
       const base30 = parseMoney(document.getElementById('eyBase30').value);
       const san30 = parseMoney(document.getElementById('eySanavat30').value);
+      const otherTaxable = parseMoney((document.getElementById('eyOtherTaxable') || {}).value || '');
       const minDaily = parseMoney(document.getElementById('cfgMinDaily').value);
       const taxFree = parseMoney(document.getElementById('cfgTaxFreeMonth').value);
-      const daysWorked = Math.max(1, Math.min(366, parseInt(toEnDigits(document.getElementById('eyDaysWorked').value) || '365', 10) || 365));
+      const rawDaysStr = toEnDigits(document.getElementById('eyDaysWorked').value).trim();
+      const daysParsed = rawDaysStr === '' ? NaN : parseInt(rawDaysStr, 10);
       const yearDays = parseInt(document.getElementById('eyYearDays').value, 10) || 365;
-      const effDays = Math.min(daysWorked, yearDays);
       const snY = Math.max(0, parseInt(toEnDigits(document.getElementById('snYears').value) || '0', 10) || 0);
       const snM = Math.max(0, Math.min(11, parseInt(toEnDigits(document.getElementById('snMonths').value) || '0', 10) || 0));
       const snD = Math.max(0, Math.min(30, parseInt(toEnDigits(document.getElementById('snDays').value) || '0', 10) || 0));
@@ -535,10 +552,10 @@
       const maxCap90 = hasCap ? minDaily * 90 : 0;
       document.getElementById('eyMaxCapOut').innerHTML = hasCap ? `${fmtTomanHtml(maxCap90)} تومان` : 'وارد نشده';
 
-      if (base30 <= 0) {
+      if (base30 <= 0 || isNaN(daysParsed) || daysParsed < 0) {
         document.getElementById('eyNetOut').textContent = '---';
         document.getElementById('eyNetWords').textContent = '';
-        document.getElementById('eyCapBadge').textContent = 'حقوق پایه ماهانه را وارد کنید';
+        document.getElementById('eyCapBadge').textContent = 'حقوق پایه ماهانه و روزهای کارکرد را وارد کنید (یا یکی از دکمه‌های بالا را بزنید)';
         document.getElementById('eyRawFullOut').textContent = '۰ تومان';
         document.getElementById('eyGrossProOut').textContent = '۰ تومان';
         document.getElementById('eyTaxOut').textContent = '۰ تومان';
@@ -547,24 +564,30 @@
         lastCard = null; lastSummary = ''; return;
       }
 
+      const daysWorked = Math.max(0, Math.min(366, daysParsed));
+      const effDays = Math.min(daysWorked, yearDays);
       const monthlyFixed = base30 + san30;
       const fullRaw60 = monthlyFixed * 2;
       const cappedFull = hasCap ? Math.min(fullRaw60, maxCap90) : fullRaw60;
-      const grossPro = cappedFull * (effDays / yearDays);
-      const tax = calcProgressiveTax(grossPro, taxFree);
+      const grossPro = effDays === 0 ? 0 : cappedFull * (effDays / yearDays);
+      const taxInfo = calcEydiTaxSafe(grossPro, taxFree, otherTaxable);
+      const tax = taxInfo.tax;
       const netEydi = Math.max(0, grossPro - tax);
 
-      const sanavatTotal = (snY + (snM / 12) + (snD / 365)) * monthlyFixed;
+      const sanavatTotal = (snY + (snM / 12) + (snD / yearDays)) * monthlyFixed;
       const grandTotal = netEydi + sanavatTotal;
 
       document.getElementById('eyNetOut').innerHTML = `${fmtTomanHtml(netEydi)} تومان`;
       document.getElementById('eyNetWords').textContent = numToPersianWords(netEydi);
-      document.getElementById('eyCapBadge').textContent = !hasCap
-        ? 'ℹ️ برای اعمال سقف ۹۰ روزه، حداقل مزد روزانه را در تنظیمات وارد کنید'
-        : (fullRaw60 > maxCap90 ? '⚠️ سقف قانونی ۹۰ روز حداقل مزد ۱۴۰۵ اعمال شد' : '✅ مشمول فرمول کامل ۶۰ روز آخرین مزد');
+      document.getElementById('eyCapBadge').textContent = effDays === 0
+        ? 'کارکرد ۰ روز = عیدی ۰ تومان'
+        : (!hasCap ? 'ℹ️ برای اعمال سقف ۹۰ روزه، حداقل مزد روزانه را در تنظیمات وارد کنید'
+        : (fullRaw60 > maxCap90 ? `⚠️ سقف قانونی ۹۰ روزه اعمال شد (فرض کارکرد: ${toFaDigits(effDays)} روز)` : `✅ مشمول فرمول کامل ۶۰ روز (فرض کارکرد: ${toFaDigits(effDays)} روز)`));
       document.getElementById('eyRawFullOut').innerHTML = `${fmtTomanHtml(fullRaw60)} تومان`;
       document.getElementById('eyGrossProOut').innerHTML = `${fmtTomanHtml(grossPro)} تومان`;
-      document.getElementById('eyTaxOut').innerHTML = `${fmtTomanHtml(tax)} تومان`;
+      document.getElementById('eyTaxOut').innerHTML = tax > 0
+        ? `${fmtTomanHtml(tax)} تومان ${taxInfo.isEstimate ? '<span class="text-[10px] text-amber-300">(برآورد حداقلی)</span>' : ''}`
+        : '۰ تومان (در سقف معافیت ۴۰ م)';
       document.getElementById('snResultOut').innerHTML = `${fmtTomanHtml(sanavatTotal)} تومان`;
       document.getElementById('eyPlusSanOut').innerHTML = `${fmtTomanHtml(grandTotal)} تومان`;
 

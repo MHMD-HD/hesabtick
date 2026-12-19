@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حساب‌تیک" />
-  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e==='light'?'only light':'dark');r.style.colorScheme=e==='light'?'light only':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
+  <meta name="theme-color" content="#0B1324" />
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');r.style.colorScheme=e==='light'?'light':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
   <title>محاسبه حقوق ۱۴۰۵، اضافه‌کاری، عیدی و سنوات | حساب‌تیک</title>
   <meta name="description" content="محاسبه دقیق فیش حقوقی قانون کار ۱۴۰۵، اضافه‌کاری، شب‌کاری، حق بیمه ۷٪ و ۲۳٪، مالیات، عیدی پایان سال، سنوات و بازخرید مرخصی به‌صورت رایگان." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/kar/" />
-  <meta name="theme-color" content="#050811" />
 
   <!-- Icons & Core Foundation -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=16" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=16" />
-  <script defer src="/assets/hesabtick-core.js?v=16"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=17" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=17" />
+  <script defer src="/assets/hesabtick-core.js?v=17"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -232,7 +232,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               <div>
                 <label for="cfgMinDaily" class="block text-[11px] font-bold text-slate-100 mb-1">حداقل مزد روزانه مصوب (تومان)</label>
-                <input id="cfgMinDaily" type="text" inputmode="numeric" value="۵۵۴٬۱۸۵" dir="rtl" autocomplete="off"
+                <input id="cfgMinDaily" type="text" inputmode="numeric" value="554,185" dir="ltr" autocomplete="off"
                   placeholder="عدد بخشنامه سال جاری را بزنید"
                   oninput="handleMoneyInput(this, onConfigChange)"
                   class="field-input w-full h-9 px-3 rounded-xl font-black text-emerald-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-[11px]" />
@@ -240,23 +240,23 @@
               </div>
               <div>
                 <label for="cfgHousing" class="block text-[11px] font-bold text-slate-100 mb-1">حق مسکن ماهانه ۳۰ روزه (تومان)</label>
-                <input id="cfgHousing" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off"
+                <input id="cfgHousing" type="text" inputmode="numeric" value="3,000,000" dir="ltr" autocomplete="off"
                   placeholder="طبق بخشنامه سال جاری"
                   oninput="handleMoneyInput(this, onConfigChange)"
                   class="field-input w-full h-9 px-3 rounded-xl font-black text-sky-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-[11px]" />
-                <div class="text-[10px] text-slate-400 mt-0.5">کمک‌هزینه مسکن مصوب در ماه</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">مصوب هیئت وزیران (شماره ۹۲۳۴ — ۳ میلیون از فروردین ۱۴۰۵)</div>
               </div>
               <div>
                 <label for="cfgGrocery" class="block text-[11px] font-bold text-slate-100 mb-1">بن خواربار / کارگری ۳۰ روزه (تومان)</label>
-                <input id="cfgGrocery" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off"
+                <input id="cfgGrocery" type="text" inputmode="numeric" value="2,200,000" dir="ltr" autocomplete="off"
                   placeholder="طبق بخشنامه سال جاری"
                   oninput="handleMoneyInput(this, onConfigChange)"
                   class="field-input w-full h-9 px-3 rounded-xl font-black text-sky-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-[11px]" />
-                <div class="text-[10px] text-slate-400 mt-0.5">کمک‌هزینه اقلام مصرفی خانوار</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">فروردین تا آذر ۱۴۰۵: ۲.۲ م | مصوبه ۱۸ آذر برای دی به بعد: ۵.۲ م (در انتظار ابلاغ نهایی)</div>
               </div>
               <div>
                 <label for="cfgMarriage" class="block text-[11px] font-bold text-slate-100 mb-1">حق تأهل ماهانه ۳۰ روزه (تومان)</label>
-                <input id="cfgMarriage" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off"
+                <input id="cfgMarriage" type="text" inputmode="numeric" value="500,000" dir="ltr" autocomplete="off"
                   placeholder="فقط برای افراد متأهل"
                   oninput="handleMoneyInput(this, onConfigChange)"
                   class="field-input w-full h-9 px-3 rounded-xl font-black text-purple-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-[11px]" />
@@ -264,18 +264,18 @@
               </div>
               <div>
                 <label for="cfgTaxFreeMonth" class="block text-[11px] font-bold text-slate-100 mb-1">سقف معافیت مالیات ماهانه (تومان)</label>
-                <input id="cfgTaxFreeMonth" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off"
+                <input id="cfgTaxFreeMonth" type="text" inputmode="numeric" value="40,000,000" dir="ltr" autocomplete="off"
                   placeholder="طبق قانون بودجه سال جاری"
                   oninput="handleMoneyInput(this, onConfigChange)"
                   class="field-input w-full h-9 px-3 rounded-xl font-black text-amber-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-[11px]" />
-                <div class="text-[10px] text-slate-400 mt-0.5">خالی بماند مالیات ۰ حساب می‌شود (مازاد طبق نرخ مالیاتی زیر)</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">قانون بودجه ۱۴۰۵: ماهانه ۴۰ میلیون (۴۸۰ میلیون سالانه) • قابل ویرایش</div>
               </div>
               <div>
                 <label for="cfgTaxRateMode" class="block text-[11px] font-bold text-slate-100 mb-1">مدل محاسبه مالیات حقوق (پلکانی)</label>
                 <div class="flex gap-1.5">
                   <select id="cfgTaxRateMode" onchange="onConfigChange()" class="field-input field-select flex-1 h-9 px-2.5 rounded-xl font-bold text-amber-200 text-[11px]">
                     <option value="progressive" selected>پلکانی رسمی بودجه (۱۰٪، ۱۵٪، ۲۰٪، ۲۵٪، ۳۰٪)</option>
-                    <option value="flat10">نرخ ساده تک‌پله‌ای (۱۰٪ روی مازاد)</option>
+                    <option value="flat10">نرخ ثابت ۱۰٪ (صرفاً ویژه مشمولان خاص قانونی مانند هیئت علمی)</option>
                   </select>
                   <button type="button" onclick="applyMinWageToSalary()" title="کپی ۳۰×مزد روزانه به حقوق پایه" class="px-2.5 h-9 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-black text-[10.5px] shrink-0 transition">کپی به پایه ↓</button>
                 </div>
@@ -501,13 +501,18 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="eyDaysWorked" class="block text-xs font-bold text-slate-200 mb-1.5">تعداد روزهای کارکرد در این سال (۱ تا ۳۶۶)</label>
-              <div class="stepper-box"><button type="button" onclick="stepInput('eyDaysWorked', 15, 1, 366, false, calcEydi)" class="stepper-btn">+</button><input id="eyDaysWorked" type="text" inputmode="numeric" value="365" dir="ltr" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,3); calcEydi();" class="stepper-input text-sky-300" /><button type="button" onclick="stepInput('eyDaysWorked', -15, 1, 366, false, calcEydi)" class="stepper-btn">−</button></div>
+              <div class="stepper-box"><button type="button" onclick="stepInput('eyDaysWorked', 15, 0, 366, false, calcEydi)" class="stepper-btn">+</button><input id="eyDaysWorked" type="text" inputmode="numeric" value="365" dir="ltr" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,3); calcEydi();" class="stepper-input text-sky-300" /><button type="button" onclick="stepInput('eyDaysWorked', -15, 0, 366, false, calcEydi)" class="stepper-btn">−</button></div>
               <div class="text-[10px] text-slate-400 mt-1">برای یک سال کامل: ۳۶۵ روز</div>
             </div>
             <div>
               <label for="eyYearDays" class="block text-xs font-bold text-slate-200 mb-1.5">نوع سال (عادی یا کبیسه)</label>
               <select id="eyYearDays" onchange="calcEydi()" class="field-input field-select w-full h-[42px] px-3 rounded-xl text-xs font-bold text-white"><option value="365">سال عادی (۳۶۵ روزه)</option><option value="366">سال کبیسه (۳۶۶ روزه)</option></select>
             </div>
+          </div>
+          <div>
+            <label for="eyOtherTaxable" class="block text-xs font-bold text-slate-200 mb-1.5">درآمد مشمول مالیات حقوق ماه پرداخت (تومان — اختیاری)</label>
+            <input id="eyOtherTaxable" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off" placeholder="برای محاسبه دقیق پله مالیاتی مازاد عیدی روی حقوق اسفند..." oninput="handleMoneyInput(this, calcEydi)" class="field-input w-full h-11 px-3.5 rounded-xl text-sm font-black text-sky-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-xs" />
+            <div class="text-[10px] text-slate-400 mt-1">۴۰ میلیون تومان اول عیدی ۱۴۰۵ معاف است؛ مازاد آن به پله مالیاتی حقوق همان ماه/سال اضافه می‌شود.</div>
           </div>
         </div>
 
@@ -630,7 +635,7 @@
         <p><b>۱. نرخ ساعت عادی (ماده ۵۱ و ۵۹):</b> جمع «حقوق پایه + پایه سنوات + فوق‌العاده شغل» تقسیم بر <b>۲۲۰ ساعت</b>. مزایای رفاهی (مسکن، بن، حق اولاد و تأهل) در پایه اضافه‌کاری لحاظ نمی‌شوند. نرخ اضافه‌کاری ۱.۴ برابر ساعت عادی است.</p>
         <p><b>۲. جمعه‌کاری (ماده ۶۲) و شب‌کاری (ماده ۵۸):</b> جمعه‌کاری بدون روز تعطیل جایگزین در سقف ۴۴ ساعت هفته ضریب ۱.۴ دارد و اگر مازاد بر ۴۴ ساعت هفتگی باشد شامل ۴۰٪ جمعه‌کاری + ۴۰٪ اضافه‌کاری (ضریب ۱.۸) است. فوق‌العاده ۳۵٪ شب‌کاری (۲۲ تا ۶ صبح) ویژه کارگران غیرنوبتی است.</p>
         <p><b>مثال عددی سریع (آخرین بازبینی آذر ۱۴۰۵):</b> اگر حقوق پایه حکم ۱۵٬۰۰۰٬۰۰۰ تومان باشد، نرخ هر ساعت عادی حدود ۶۸٬۱۸۲ تومان و هر ساعت اضافه‌کاری (×۱.۴) حدود ۹۵٬۴۵۵ تومان می‌شود؛ با ۲۰ ساعت اضافه‌کاری حدود ۱٬۹۰۹٬۰۰۰ تومان به حقوق ناخالص اضافه شده و بیمه سهم کارگر (۷٪) و مالیات پلکانی روی مازاد سقف معافیت کسر می‌گردد. برای بررسی توان پرداخت قسط ماهانه با حقوق خالصتان، از <a href="../ghesti/" class="text-emerald-300 underline font-bold">ماشین‌حساب اقساط وام و خرید قسطی حساب‌تیک</a> استفاده کنید.</p>
-        <p><b>۳. بیمه و مالیات:</b> حق بیمه (۷٪ کارگر و ۲۳٪ کارفرما) از مزایای مشمول تا سقف ۷ برابر حداقل مزد روزانه کسر می‌شود (حق اولاد و حق مأموریت از بیمه معافند). در مالیات حقوق نیز طبق مقررات، <b>۲/۷ حق بیمه سهم کارگر</b>، <b>حق اولاد</b> و <b>حق مأموریت</b> از درآمد مشمول مالیات کسر می‌شوند.</p>
+        <p><b>۳. بیمه و مالیات:</b> حق بیمه (۷٪ کارگر و ۲۳٪ کارفرما) از مزایای مشمول تا سقف ۷ برابر حداقل مزد روزانه کسر می‌شود (حق اولاد و حق مأموریت از بیمه معافند). در مالیات حقوق ۱۴۰۵، <b>حق مأموریت</b> و (طبق دادنامه ۱۴۱۵ دیوان عدالت اداری) <b>سهم کامل ۷٪ بیمه کارگر</b> از پایه مشمول مالیات کسر می‌شوند؛ همچنین طبق قانون بودجه ۱۴۰۵ <b>حق اولاد</b> از بیمه معاف ولی مشمول مالیات حقوق است.</p>
       </article>
 
       <!-- GUIDE 2: EYDI ONLY -->
@@ -733,7 +738,7 @@
     }
 
     // ==================== STATUTORY CONFIG ====================
-    const CFG_KEY = 'hesabtick_kar_cfg_v3';
+    const CFG_KEY = 'hesabtick_kar_cfg_1405_v4';
     function loadCfg() {
       try {
         const saved = JSON.parse(localStorage.getItem(CFG_KEY));
@@ -770,31 +775,13 @@
       };
     }
 
-    // Marginal bracket-by-bracket progressive income tax (1405 Iranian Budget Law structure:
-    // 0% up to E | 10% on E..2E (width 1E) | 15% on 2E..2.5E (0.5E) | 20% on 2.5E..3E (0.5E) | 25% on 3E..3.5E (0.5E) | 30% above 3.5E)
     function calcProgressiveTax(taxableMonthly, freeMonthly, mode) {
-      if (!freeMonthly || freeMonthly <= 0 || !taxableMonthly || taxableMonthly <= freeMonthly) {
-        return { tax: 0, maxRate: 0 };
-      }
-      if (mode === 'flat10') {
-        return { tax: Math.round((taxableMonthly - freeMonthly) * 0.10), maxRate: 10 };
-      }
-      const E = freeMonthly;
-      const tiers = [
-        { width: E * 1.0, rate: 0.10 },
-        { width: E * 0.5, rate: 0.15 },
-        { width: E * 0.5, rate: 0.20 },
-        { width: E * 0.5, rate: 0.25 },
-        { width: Infinity, rate: 0.30 }
-      ];
-      let rem = taxableMonthly - E, totalTax = 0, topRate = 10;
-      for (const t of tiers) {
-        if (rem <= 0) break;
-        const slice = Math.min(rem, t.width);
-        totalTax += slice * t.rate;
-        topRate = Math.round(t.rate * 100);
-        rem -= slice;
-      }
+      if (!freeMonthly || freeMonthly <= 0 || !taxableMonthly || taxableMonthly <= freeMonthly) return { tax: 0, maxRate: 0 };
+      if (typeof window.htCalcTax1405 === 'function') return window.htCalcTax1405(taxableMonthly, freeMonthly, mode);
+      if (mode === 'flat10') return { tax: Math.round((taxableMonthly - freeMonthly) * 0.10), maxRate: 10 };
+      const tiers = [{ width: 40000000, rate: 0.10 }, { width: 20000000, rate: 0.15 }, { width: 20000000, rate: 0.20 }, { width: 20000000, rate: 0.25 }, { width: Infinity, rate: 0.30 }];
+      let rem = taxableMonthly - freeMonthly, totalTax = 0, topRate = 10;
+      for (const t of tiers) { if (rem <= 0) break; const s = Math.min(rem, t.width); totalTax += s * t.rate; topRate = Math.round(t.rate * 100); rem -= s; }
       return { tax: Math.round(totalTax), maxRate: topRate };
     }
     function applyMinWageToSalary() {
@@ -898,8 +885,8 @@
       const workerIns7 = insurableBase * 0.07;
       const employerIns23 = insurableBase * 0.23;
 
-      // Income Tax: Deduct Mission (Art. 91-6), Child Allowance, and 2/7 of worker's Social Security (Art. 137)!
-      const taxableBase = Math.max(0, grossTotal - mission - earnedChild - (workerIns7 * (2 / 7)));
+      // Income Tax (1405 Budget Law + Divan-e Edalat Ruling 1415): Mission exempt; Child Allowance is TAXABLE (insurance-exempt only); full 7% worker Social Security deducted
+      const taxableBase = Math.max(0, grossTotal - mission - workerIns7);
       const taxRes = calcProgressiveTax(taxableBase, cfg.taxFreeMonth, cfg.taxMode);
       const incomeTax = taxRes.tax;
 
@@ -917,7 +904,7 @@
         ...(jobBonus > 0 ? [{ label: 'فوق‌العاده شغل / جذب', tag: 'ماده ۳۶', val: jobBonus, type: '+' }] : []),
         ...(earnedHousing + earnedGrocery > 0 ? [{ label: 'حق مسکن و بن کارگری', tag: 'مزایای رفاهی', val: earnedHousing + earnedGrocery, type: '+' }] : []),
         ...(earnedMarriage > 0 ? [{ label: 'حق تأهل', tag: 'مصوبه شورا', val: earnedMarriage, type: '+' }] : []),
-        ...(children > 0 ? [{ label: earnedChild > 0 ? `حق اولاد (${toFaDigits(children)} فرزند — معاف)` : 'حق اولاد (حداقل مزد روزانه را بالا بزنید)', tag: 'ماده ۸۶', val: earnedChild, type: '+' }] : []),
+        ...(children > 0 ? [{ label: earnedChild > 0 ? `حق اولاد (${toFaDigits(children)} فرزند — معاف بیمه، مشمول مالیات ۱۴۰۵)` : 'حق اولاد (حداقل مزد روزانه را بالا بزنید)', tag: 'ماده ۸۶', val: earnedChild, type: '+' }] : []),
         ...(earnedShift > 0 ? [{ label: `فوق‌العاده نوبت‌کاری (${toFaDigits(shiftPct)}٪)`, tag: 'ماده ۵۶', val: earnedShift, type: '+' }] : []),
         ...(earnedOt > 0 ? [{ label: `اضافه‌کاری (${toFaDigits(otHrs)} ساعت × ۱.۴)`, tag: 'ماده ۵۹', val: earnedOt, type: '+' }] : []),
         ...(earnedNight > 0 ? [{ label: `شب‌کاری (${toFaDigits(nightHrs)} ساعت × ${toFaDigits(nightMult)})`, tag: 'ماده ۵۸', val: earnedNight, type: '+' }] : []),
@@ -954,32 +941,42 @@
     function calcEydi() {
       const cfg = getCfg();
       const base30 = parseMoney(document.getElementById('eyBase30').value), san30 = parseMoney(document.getElementById('eySanavat30').value);
-      const daysWorked = Math.max(1, Math.min(366, parseInt(toEnDigits(document.getElementById('eyDaysWorked').value) || '365', 10) || 365));
+      const otherTaxable = parseMoney((document.getElementById('eyOtherTaxable') || {}).value || '');
+      const rawDaysStr = toEnDigits(document.getElementById('eyDaysWorked').value).trim();
+      const daysParsed = rawDaysStr === '' ? NaN : parseInt(rawDaysStr, 10);
       const yearDays = parseInt(document.getElementById('eyYearDays').value, 10) || 365;
-      const effectiveDays = Math.min(daysWorked, yearDays);
       const pngBtn = document.getElementById('eyPngBtn');
 
-      if (base30 <= 0) {
-        document.getElementById('eyNetOut').textContent = '---'; document.getElementById('eyCapBadge').textContent = 'حقوق پایه ماهانه را وارد کنید';
+      if (base30 <= 0 || isNaN(daysParsed) || daysParsed < 0) {
+        document.getElementById('eyNetOut').textContent = '---'; document.getElementById('eyCapBadge').textContent = 'حقوق پایه ماهانه و تعداد روز کارکرد را وارد کنید';
         document.getElementById('eyRawFullOut').textContent = '۰ تومان';
         document.getElementById('eyMaxCapOut').innerHTML = cfg.minDaily > 0 ? `${fmtTomanHtml(cfg.minDaily * 90)} تومان` : 'وارد نشده';
         document.getElementById('eyGrossProOut').textContent = '۰ تومان'; document.getElementById('eyTaxOut').textContent = '۰ تومان';
         pngBtn.classList.add('hidden'); lastEydiCard = null; return;
       }
 
+      const daysWorked = Math.max(0, Math.min(366, daysParsed));
+      const effectiveDays = Math.min(daysWorked, yearDays);
       const fullRaw60 = (base30 + san30) * 2, hasCap = cfg.minDaily > 0, maxCap90 = hasCap ? (cfg.minDaily * 90) : fullRaw60;
       const cappedFull = hasCap ? Math.min(fullRaw60, maxCap90) : fullRaw60;
-      const grossPro = cappedFull * (effectiveDays / yearDays);
-      const eydiTaxRes = calcProgressiveTax(grossPro, cfg.taxFreeMonth, cfg.taxMode);
+      const grossPro = effectiveDays === 0 ? 0 : cappedFull * (effectiveDays / yearDays);
+      const eydiTaxRes = (typeof window.htCalcEydiTax1405 === 'function')
+        ? window.htCalcEydiTax1405(grossPro, cfg.taxFreeMonth, otherTaxable, cfg.taxMode)
+        : { tax: calcProgressiveTax(grossPro, cfg.taxFreeMonth, cfg.taxMode).tax, isEstimate: otherTaxable <= 0 };
       const tax = eydiTaxRes.tax;
       const netEydi = Math.max(0, grossPro - tax);
 
       document.getElementById('eyNetOut').innerHTML = `${fmtTomanHtml(netEydi)} تومان`;
-      document.getElementById('eyCapBadge').textContent = !hasCap ? 'ℹ️ برای اعمال سقف ۹۰ روزه، حداقل مزد روزانه را در کادر بالا وارد کنید' : (fullRaw60 > maxCap90 ? '⚠️ سقف قانونی ۹۰ روز حداقل مزد روی عیدی اعمال شد' : '✅ مشمول فرمول کامل ۶۰ روز آخرین مزد');
+      document.getElementById('eyCapBadge').textContent = effectiveDays === 0
+        ? 'کارکرد ۰ روز = عیدی ۰ تومان'
+        : (!hasCap ? 'ℹ️ برای اعمال سقف ۹۰ روزه، حداقل مزد روزانه را در کادر بالا وارد کنید'
+        : (fullRaw60 > maxCap90 ? '⚠️ سقف قانونی ۹۰ روز حداقل مزد ۱۴۰۵ روی عیدی اعمال شد' : '✅ مشمول فرمول کامل ۶۰ روز آخرین مزد'));
       document.getElementById('eyRawFullOut').innerHTML = `${fmtTomanHtml(fullRaw60)} تومان`;
       document.getElementById('eyMaxCapOut').innerHTML = hasCap ? `${fmtTomanHtml(maxCap90)} تومان` : 'حداقل مزد روزانه وارد نشده';
       document.getElementById('eyGrossProOut').innerHTML = `${fmtTomanHtml(grossPro)} تومان`;
-      document.getElementById('eyTaxOut').innerHTML = `${fmtTomanHtml(tax)} تومان`;
+      document.getElementById('eyTaxOut').innerHTML = tax > 0
+        ? `${fmtTomanHtml(tax)} تومان ${eydiTaxRes.isEstimate ? '<span class="text-[10px] text-amber-300">(برآورد حداقلی)</span>' : ''}`
+        : '۰ تومان (در سقف معافیت ۴۰ م)';
 
       lastEydiCard = {
         subtitle: 'گزارش محاسبه عیدی پایان سال (ماده واحده ۱۳۷۰)',
@@ -1028,7 +1025,7 @@
       lastSanavatCard = {
         subtitle: 'برگه محاسبه سنوات پایان خدمت و تسویه‌حساب (ماده ۲۴)',
         title: `سابقه ${toFaDigits(yrs)} سال و ${toFaDigits(mos)} ماه و ${toFaDigits(dys)} روز`,
-        heroLabel: 'جمع کل تسویه‌حساب (معاف از بیمه و مالیات)',
+        heroLabel: 'جمع کل تسویه‌حساب (سنوات معاف از بیمه و مالیات)',
         heroValue: fmtTomanRaw(grandTotal) + ' تومان',
         heroSub: `مبنای مزد ماهانه: ${fmtTomanRaw(monthlyFixed)} تومان`,
         rows: [

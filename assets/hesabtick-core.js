@@ -30,6 +30,50 @@
       .trim();
   };
 
+  // ==================== SHARED OFFICIAL 1405 IRANIAN TAX ENGINE ====================
+  // 1405 Budget Law fixed bracket widths above monthly exemption E (official E = 40,000,000 Toman):
+  // 0..E: 0% | +40M (40-80M): 10% | +20M (80-100M): 15% | +20M (100-120M): 20% | +20M (120-140M): 25% | >140M: 30%
+  window.htCalcTax1405 = function (taxableMonthly, freeMonthly, mode) {
+    var free = (typeof freeMonthly === 'number' && freeMonthly > 0) ? freeMonthly : 40000000;
+    if (!taxableMonthly || taxableMonthly <= free) return { tax: 0, maxRate: 0 };
+    if (mode === 'flat10') {
+      return { tax: Math.round((taxableMonthly - free) * 0.10), maxRate: 10 };
+    }
+    var tiers = [
+      { width: 40000000, rate: 0.10 },
+      { width: 20000000, rate: 0.15 },
+      { width: 20000000, rate: 0.20 },
+      { width: 20000000, rate: 0.25 },
+      { width: Infinity, rate: 0.30 }
+    ];
+    var rem = taxableMonthly - free, totalTax = 0, topRate = 10;
+    for (var i = 0; i < tiers.length; i++) {
+      if (rem <= 0) break;
+      var slice = Math.min(rem, tiers[i].width);
+      totalTax += slice * tiers[i].rate;
+      topRate = Math.round(tiers[i].rate * 100);
+      rem -= slice;
+    }
+    return { tax: Math.round(totalTax), maxRate: topRate };
+  };
+
+  // Marginal Eydi tax (Art. 91-10: 1/12 of annual exemption = 40M in 1405 is exempt; excess taxed on top of payment-month taxable salary)
+  window.htCalcEydiTax1405 = function (grossEydi, eydiFree, otherMonthlyTaxable, mode) {
+    var free = (typeof eydiFree === 'number' && eydiFree > 0) ? eydiFree : 40000000;
+    var excess = Math.max(0, (grossEydi || 0) - free);
+    if (excess <= 0) return { tax: 0, excess: 0, isEstimate: false };
+    var baseSalary = Math.max(0, Number(otherMonthlyTaxable) || 0);
+    if (baseSalary > 0) {
+      var tWith = window.htCalcTax1405(baseSalary + excess, free, mode).tax;
+      var tBase = window.htCalcTax1405(baseSalary, free, mode).tax;
+      return { tax: Math.max(0, tWith - tBase), excess: excess, isEstimate: false };
+    }
+    // Minimum estimate when user didn't enter payment-month salary
+    var minTax = window.htCalcTax1405(free + excess, free, mode).tax;
+    return { tax: minTax, excess: excess, isEstimate: true };
+  };
+
+
   // ==================== 0. iOS DETECTION + GLOBAL BULLETPROOF COPY & IMAGE SAVE ====================
   var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -421,11 +465,7 @@
     if (metaTheme && THEME_META[eff]) {
       metaTheme.setAttribute('content', THEME_META[eff].chromeColor);
     }
-    root.style.colorScheme = eff === 'light' ? 'light only' : 'dark';
-    var metaCs = document.querySelector('meta[name="color-scheme"]');
-    if (metaCs) {
-      metaCs.setAttribute('content', eff === 'light' ? 'only light' : 'dark');
-    }
+    root.style.colorScheme = eff === 'light' ? 'light' : 'dark';
 
     // Tell Service Worker the active theme so the NEXT page arrives pre-themed from byte 0 (ZERO flash!)
     syncThemeToSW(eff);
@@ -635,52 +675,42 @@
     }
   } catch (e) {}
 
-  // ==================== 5. UNIFIED SMOOTH PAGE TRANSITIONS ====================
-  function initGlobalTransitions() {
-    if (document.getElementById('pageCurtain')) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var curtain = document.createElement('div');
-    curtain.id = 'htGlobalCurtain';
-    curtain.setAttribute('aria-hidden', 'true');
-    curtain.innerHTML =
-      '<div class="ht-c-badge"><div class="ht-c-inner">' +
-      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none">' +
-      '<path d="M5 13l4 4L19 7" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '</svg></div></div><div class="ht-c-text">در حال انتقال...</div>';
-    document.body.appendChild(curtain);
-
-    document.addEventListener('click', function (e) {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      var a = e.target.closest && e.target.closest('a[href]');
-      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
-      var href = a.getAttribute('href') || '';
-      if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:|data:|blob:)/i.test(href)) return;
+  // ==================== 5. ZERO-LATENCY NAVIGATION + SAMSUNG FORCE-DARK DETECTOR ====================
+  function detectAndHandleSamsungForceDark() {
+    if (!IS_SAMSUNG) return;
+    try { if (localStorage.getItem('ht_samsung_fd_dismissed_v1') === '1') return; } catch (e) {}
+    var img = new Image();
+    img.onload = function () {
       try {
-        var dest = new URL(href, location.href);
-        if (dest.origin !== location.origin) return;
-        if (dest.pathname === location.pathname && dest.search === location.search) return;
-        e.preventDefault();
-        var lbl = (a.textContent || '').trim();
-        var tEl = curtain.querySelector('.ht-c-text');
-        if (tEl) tEl.textContent = (lbl && lbl.length < 36) ? ('ورود به ' + lbl + '...') : 'در حال انتقال...';
-        syncThemeToSW(resolveEffectiveTheme(getSessionPref()));
-        curtain.classList.add('active');
-        clearTimeout(window._htCurtainFailSafe);
-        window._htCurtainFailSafe = setTimeout(function () { curtain.classList.remove('active'); }, 3500);
-        setTimeout(function () { location.href = dest.href; }, 75);
-      } catch (err) {}
-    });
-
-    var hideCurtain = function () {
-      clearTimeout(window._htCurtainFailSafe);
-      curtain.classList.remove('active');
+        var c = document.createElement('canvas'); c.width = 4; c.height = 4;
+        var ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, 4, 4);
+        var red = ctx.getImageData(1, 1, 1, 1).data[0];
+        if (red < 250) {
+          document.documentElement.classList.add('ht-samsung-forcedark');
+          if (!document.getElementById('htSamsungNotice') && document.body) {
+            var bar = document.createElement('div');
+            bar.id = 'htSamsungNotice';
+            bar.setAttribute('role', 'status');
+            bar.innerHTML =
+              '<div class="ht-sn-inner">' +
+                '<span>🌙 <b>حالت تیره اجباری مرورگر سامسونگ</b> رنگ‌های سایت را تغییر داده است. برای نمایش رنگ‌های اصلی، از منوی <b>☰</b> مرورگر گزینه <b>Light mode</b> را بزنید یا سایت را با <b>Chrome</b> باز کنید. (کارت‌های عکس دانلودی کاملاً سالم ذخیره می‌شوند.)</span>' +
+                '<button type="button" class="ht-sn-close" aria-label="بستن اعلان">متوجه شدم ✕</button>' +
+              '</div>';
+            bar.querySelector('.ht-sn-close').addEventListener('click', function () {
+              bar.remove();
+              try { localStorage.setItem('ht_samsung_fd_dismissed_v1', '1'); } catch (e) {}
+            });
+            document.body.insertBefore(bar, document.body.firstChild);
+          }
+        }
+      } catch (e) {}
     };
-    window.addEventListener('pageshow', hideCurtain);
-    window.addEventListener('pagehide', hideCurtain);
-    document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') hideCurtain();
-    });
+    img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4" fill="#ffffff"/></svg>');
+  }
+
+  function initGlobalTransitions() {
+    detectAndHandleSamsungForceDark();
   }
 
   function onDomReady() {
