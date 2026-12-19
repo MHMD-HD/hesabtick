@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css" />
-  <script defer src="/assets/hesabtick-core.js"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=16" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=16" />
+  <script defer src="/assets/hesabtick-core.js?v=16"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -429,6 +429,30 @@
           <button type="button" onclick="copyBuySummary()" class="py-3 px-3 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-slate-100 text-xs font-extrabold transition">کپی متن خلاصه 📋</button>
         </div>
       </div>
+    </section>
+
+    <!-- LIVE DYNAMIC GOLD PRICE-BY-WEIGHT TABLE (SEO Rich Snippet + Quick Reference) -->
+    <section id="goldWeightTableWrap" class="gold-card rounded-3xl p-5 sm:p-6 space-y-3 text-right">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-black text-white">📊 جدول سریع قیمت خرید طلای ۱۸ عیار بر حسب وزن</h2>
+        <span id="goldTableRateTag" class="text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-400/25 px-2.5 py-1 rounded-full">بر مبنای نرخ نمونه ۱۰٬۰۰۰٬۰۰۰ تومان (با وارد کردن نرخ تابلو زنده می‌شود)</span>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-white/10">
+        <table class="w-full text-[11.5px] sm:text-xs text-right border-collapse">
+          <caption class="sr-only">جدول محاسبه قیمت خرید طلای ۱۸ عیار بر حسب وزن با سود ۷ درصد و مالیات قانونی ۱۰ درصد</caption>
+          <thead class="bg-slate-950/90 text-amber-300 border-b border-white/10">
+            <tr>
+              <th class="p-2.5 font-extrabold">وزن طلا</th>
+              <th class="p-2.5 font-extrabold">دست‌دوم (اجرت ۰٪)</th>
+              <th class="p-2.5 font-extrabold">اجرت ۷٪</th>
+              <th class="p-2.5 font-extrabold">اجرت ۱۲٪</th>
+              <th class="p-2.5 font-extrabold">اجرت ۱۸٪</th>
+            </tr>
+          </thead>
+          <tbody id="goldWeightTbody" class="divide-y divide-white/10 bg-slate-950/40 text-slate-200"></tbody>
+        </table>
+      </div>
+      <div class="text-[10.5px] text-slate-400">محاسبه هر ردیف شامل ۷٪ سود فروشنده و ۱۰٪ مالیات قانونی (فقط روی اجرت + سود) است.</div>
     </section>
 
     <!-- ==================== TAB 2: SELL GOLD ==================== -->
@@ -869,6 +893,8 @@
     };
     function switchTab(tab, updateHash = false) {
       if (!TAB_META[tab]) tab = 'buy';
+      const wtWrap = document.getElementById('goldWeightTableWrap');
+      if (wtWrap) wtWrap.classList.toggle('hidden', tab !== 'buy');
       ['buy', 'sell', 'coin', 'mazanneh'].forEach(t => {
         document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('tab-' + t).classList.toggle('active', t === tab);
@@ -967,18 +993,39 @@
         <div class="flex justify-between items-center gap-2 p-2.5 rounded-xl bg-slate-950/80 border border-white/10"><span class="text-slate-200">سود فروشنده (${fmtDecHtml(profitPct)}٪ روی طلا و اجرت):</span><span class="font-bold text-violet-200 shrink-0">${fmtTomanHtml(profitTotal)} تومان</span></div>
         <div class="flex justify-between items-center gap-2 p-2.5 rounded-xl bg-slate-950/80 border border-amber-400/25"><span class="text-amber-200">مالیات قانونی ${fmtDecHtml(vatPct)}٪ (فقط روی اجرت و سود):</span><span class="font-extrabold text-amber-300 shrink-0">${fmtTomanHtml(vatTotal)} تومان</span></div>`;
 
+      const sellBack740 = rawGold * (740 / 750);
+      const instantLoss = Math.max(0, finalPrice - sellBack740);
+      const instantLossPct = finalPrice > 0 ? (instantLoss / finalPrice) * 100 : 0;
+
       outExtra.classList.remove('hidden');
       outExtra.innerHTML = `
         <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10 text-center"><div class="text-[11px] text-slate-300">قیمت تمام‌شده هر گرم</div><div class="text-sm font-black text-white mt-1">${fmtTomanHtml(effectivePerGram)} تومان</div></div>
-        <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10 text-center"><div class="text-[11px] text-slate-300">جمع هزینه‌های جانبی (اجرت+سود+مالیات)</div><div class="text-sm font-black text-amber-300 mt-1">${fmtTomanHtml(overheadTotal)} تومان (${fmtDecHtml(overheadPct, 1)}٪)</div></div>`;
+        <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10 text-center"><div class="text-[11px] text-slate-300">جمع هزینه‌های جانبی (اجرت+سود+مالیات)</div><div class="text-sm font-black text-amber-300 mt-1">${fmtTomanHtml(overheadTotal)} تومان (${fmtDecHtml(overheadPct, 1)}٪)</div></div>
+        <div class="sm:col-span-2 p-3 rounded-2xl bg-rose-500/[0.07] border border-rose-400/25 flex flex-wrap items-center justify-between gap-2 text-right">
+          <span class="text-[11px] font-bold text-rose-200">📉 ضرر فروش فوری (اگر همین امروز به نرخ ۷۴۰ بفروشید):</span>
+          <b class="text-xs font-black text-rose-300">${fmtTomanHtml(instantLoss)} تومان (${fmtDecHtml(instantLossPct, 1)}٪ برنمی‌گردد)</b>
+        </div>`;
 
       if (quoted > 0) {
         outVerify.classList.remove('hidden');
         const diff = quoted - finalPrice, diffPct = (Math.abs(diff) / finalPrice) * 100;
-        if (diff > 50000) { outVerify.className = 'p-4 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div class="font-extrabold text-rose-300">نتیجه راستی‌آزمایی: بالاتر از فرمول قانونی</div><div>مبلغ اعلامی فروشنده ${fmtTomanHtml(diff)} تومان (${fmtDecHtml(diffPct, 1)}٪) بیشتر از محاسبه قانونی است. قبل از پرداخت جزئیات فاکتور را بررسی کنید.</div>`; }
-        else if (diff < -50000) { outVerify.className = 'p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div class="font-extrabold text-emerald-300">نتیجه راستی‌آزمایی: به‌صرفه‌تر از فرمول استاندارد</div><div>مبلغ اعلامی ${fmtTomanHtml(Math.abs(diff))} تومان (${fmtDecHtml(diffPct, 1)}٪) پایین‌تر از محاسبه فرمولی است. از اصالت فاکتور و عیار ۷۵۰ مطمئن شوید.</div>`; }
-        else { outVerify.className = 'p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-100 text-xs leading-relaxed text-right'; outVerify.innerHTML = `✅ <b>منطبق با فرمول قانونی:</b> قیمت اعلامی فروشنده با محاسبه استاندارد هم‌خوانی دارد.`; }
+        const pDec = profitPct / 100, vDec = vatPct / 100;
+        const impliedWagePct = (rawGold > 0 && (1 + vDec) > 0 && (1 + pDec) > 0)
+          ? ((((quoted / rawGold) - 1) / (1 + vDec)) - pDec) / (1 + pDec) * 100
+          : 0;
+        const illegalFullVatTotal = (rawGold + wageTotal + profitTotal) * (1 + vDec);
+        const likelyIllegalVat = diff > 50000 && Math.abs(quoted - illegalFullVatTotal) <= Math.max(150000, rawGold * 0.015);
+        const impliedLine = impliedWagePct >= 0
+          ? `<div class="pt-1 text-[11px] text-amber-200">🔍 <b>اجرت واقعی محاسبه‌شده در این فاکتور (با فرض سود ${fmtDecHtml(profitPct, 1)}٪ و مالیات ${fmtDecHtml(vatPct, 1)}٪):</b> حدود <b>${fmtDecHtml(impliedWagePct, 1)}٪</b></div>`
+          : '';
+        const vatWarnLine = likelyIllegalVat
+          ? `<div class="pt-1 text-[11px] font-extrabold text-amber-300">⚠️ هشدار: این عدد دقیقاً شبیه حالتی است که مالیات ${fmtDecHtml(vatPct, 1)}٪ به اشتباه روی اصل طلای خام هم حساب شده باشد!</div>`
+          : '';
+        if (diff > 50000) { outVerify.className = 'p-4 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div class="font-extrabold text-rose-300">نتیجه راستی‌آزمایی: بالاتر از فرمول قانونی</div><div>مبلغ اعلامی فروشنده ${fmtTomanHtml(diff)} تومان (${fmtDecHtml(diffPct, 1)}٪) بیشتر از محاسبه قانونی است. قبل از پرداخت جزئیات فاکتور را بررسی کنید.</div>${impliedLine}${vatWarnLine}`; }
+        else if (diff < -50000) { outVerify.className = 'p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div class="font-extrabold text-emerald-300">نتیجه راستی‌آزمایی: به‌صرفه‌تر از فرمول استاندارد</div><div>مبلغ اعلامی ${fmtTomanHtml(Math.abs(diff))} تومان (${fmtDecHtml(diffPct, 1)}٪) پایین‌تر از محاسبه فرمولی است. از اصالت فاکتور و عیار ۷۵۰ مطمئن شوید.</div>${impliedLine}`; }
+        else { outVerify.className = 'p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div>✅ <b>منطبق با فرمول قانونی:</b> قیمت اعلامی فروشنده با محاسبه استاندارد هم‌خوانی دارد.</div>${impliedLine}`; }
       } else outVerify.classList.add('hidden');
+      renderGoldWeightTable(price18);
 
       lastBuySummaryText = `محاسبه خرید طلا (حساب‌تیک)\n• قیمت روز ۱۸ عیار: ${fmtTomanRaw(price18)} تومان\n• وزن خالص: ${fmtDecRaw(netWeight, 3)} گرم\n• طلای خام: ${fmtTomanRaw(rawGold)} تومان\n• اجرت ساخت: ${fmtTomanRaw(wageTotal)} تومان\n• سود فروشنده (${fmtDecRaw(profitPct)}٪): ${fmtTomanRaw(profitTotal)} تومان\n• مالیات قانونی (${fmtDecRaw(vatPct)}٪): ${fmtTomanRaw(vatTotal)} تومان\n• جمع کل قانونی: ${fmtTomanRaw(finalPrice)} تومان`;
       lastBuyCard = {
@@ -1007,6 +1054,7 @@
       document.getElementById('sellPriceWords').textContent = price18 > 0 ? numToPersianWords(price18) : '';
       const outTotal = document.getElementById('sellTotalOut'), outWords = document.getElementById('sellTotalWords'), outBreak = document.getElementById('sellBreakdown'), pngBtn = document.getElementById('sellPngBtn');
 
+      renderGoldWeightTable(price18);
       if (price18 <= 0 || weight <= 0) {
         outTotal.textContent = 'قیمت روز و وزن را وارد کنید'; outWords.textContent = '';
         outBreak.innerHTML = `<div class="p-5 rounded-2xl bg-slate-950/70 border border-white/10 text-center text-slate-300 leading-relaxed">با وارد کردن قیمت روز طلای ۱۸ عیار و وزن، ارزش واقعی طلای شما و میزان کسر عیار ۷۴۰ محاسبه می‌شود.</div>`;
@@ -1195,7 +1243,34 @@
       showToast('کارت عکس محاسبه طلا دانلود شد 📸');
     }
 
+    function renderGoldWeightTable(livePrice) {
+      const tbody = document.getElementById('goldWeightTbody');
+      const tag = document.getElementById('goldTableRateTag');
+      if (!tbody) return;
+      const useLive = livePrice && livePrice > 0;
+      const rate = useLive ? livePrice : 10000000;
+      if (tag) {
+        tag.textContent = useLive
+          ? `محاسبه زنده بر مبنای هر گرم ${fmtTomanRaw(rate)} تومان`
+          : 'بر مبنای نرخ نمونه ۱۰٬۰۰۰٬۰۰۰ تومان (با وارد کردن نرخ تابلو زنده می‌شود)';
+      }
+      const weights = [1, 2, 3, 5, 10, 20];
+      const wages = [0, 7, 12, 18];
+      tbody.innerHTML = weights.map(w => {
+        const cols = wages.map(wg => {
+          const raw = rate * w;
+          const wage = raw * (wg / 100);
+          const profit = (raw + wage) * 0.07;
+          const vat = (wage + profit) * 0.10;
+          const total = raw + wage + profit + vat;
+          return `<td class="p-2.5 font-bold ${wg === 0 ? 'text-emerald-300' : 'text-slate-100'}">${fmtTomanHtml(total)}</td>`;
+        }).join('');
+        return `<tr><td class="p-2.5 font-black text-amber-300">${toFaDigits(w)} گرم</td>${cols}</tr>`;
+      }).join('');
+    }
+
     (function init() {
+      renderGoldWeightTable(0);
       calcCaratConvert();
       const params = new URLSearchParams(location.search);
       const qTab = (params.get('tab') || '').toLowerCase(), hTab = (location.hash || '').replace('#', '').toLowerCase();

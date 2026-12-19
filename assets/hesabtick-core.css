@@ -1555,3 +1555,18 @@ html.ht-samsung:not([data-theme="light"]) .hero-deck,
 html.ht-samsung:not([data-theme="light"]) [class*="-card"] {
   border-color: rgba(148, 163, 184, 0.32) !important;
 }
+
+/* Extra Samsung Internet Dark-Mode readability boost for amber/gold/indigo cards */
+html.ht-samsung:not([data-theme="light"]) [class~="text-amber-300"]:not(:hover),
+html.ht-samsung:not([data-theme="light"]) [class~="text-amber-200"]:not(:hover) {
+  color: #FDE68A !important;
+}
+html.ht-samsung:not([data-theme="light"]) [class~="text-rose-300"]:not(:hover),
+html.ht-samsung:not([data-theme="light"]) [class~="text-rose-200"]:not(:hover) {
+  color: #FECDD3 !important;
+}
+html.ht-samsung:not([data-theme="light"]) .field-input,
+html.ht-samsung:not([data-theme="light"]) .stepper-box {
+  border-color: rgba(148, 163, 184, 0.45) !important;
+  color: #FFFFFF !important;
+}
