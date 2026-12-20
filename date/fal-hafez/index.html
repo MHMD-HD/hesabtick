@@ -21,9 +21,9 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/hafez-495.json?v=1" as="fetch" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
-  <script defer src="/assets/hesabtick-core.js?v=20"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=21" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=21" />
+  <script defer src="/assets/hesabtick-core.js?v=21"></script>
 
   <!-- Open Graph & Twitter -->
   <meta property="og:locale" content="fa_IR" />
@@ -978,7 +978,7 @@
     (function initHafezPage() {
       loadHafezDiwan();
       try {
-        const forName = (new URLSearchParams(location.search).get('for') || '').trim().slice(0, 40);
+        const forName = (new URLSearchParams(window.__htInitQuery || location.search).get('for') || '').trim().slice(0, 40);
         if (forName) {
           document.getElementById('hfUserName').value = forName;
           const btn = document.getElementById('hfTakeBtn');

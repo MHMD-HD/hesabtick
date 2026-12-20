@@ -66,15 +66,11 @@
     var free = (typeof eydiFree === 'number' && eydiFree > 0) ? eydiFree : 40000000;
     var excess = Math.max(0, (grossEydi || 0) - free);
     if (excess <= 0) return { tax: 0, excess: 0, isEstimate: false };
-    var baseSalary = Math.max(0, Number(otherMonthlyTaxable) || 0);
-    if (baseSalary > 0) {
-      var tWith = window.htCalcTax1405(baseSalary + excess, free, mode).tax;
-      var tBase = window.htCalcTax1405(baseSalary, free, mode).tax;
-      return { tax: Math.max(0, tWith - tBase), excess: excess, isEstimate: false };
-    }
-    // Minimum estimate when user didn't enter payment-month salary
-    var minTax = window.htCalcTax1405(free + excess, free, mode).tax;
-    return { tax: minTax, excess: excess, isEstimate: true };
+    var isUnknown = (otherMonthlyTaxable === null || otherMonthlyTaxable === undefined || otherMonthlyTaxable === '');
+    var baseSalary = isUnknown ? free : Math.max(0, Number(otherMonthlyTaxable) || 0);
+    var tWith = window.htCalcTax1405(baseSalary + excess, free, mode).tax;
+    var tBase = window.htCalcTax1405(baseSalary, free, mode).tax;
+    return { tax: Math.max(0, tWith - tBase), excess: excess, isEstimate: isUnknown };
   };
 
 
@@ -129,9 +125,9 @@
           '<textarea id="htMcTextarea" class="ht-mc-ta" readonly></textarea>' +
           '<button id="htMcCopyBtn" type="button" class="ht-save-btn">📋 انتخاب و کپی متن</button>' +
         '</div>';
-      modal.addEventListener('click', function () { modal.classList.remove('open'); });
+      modal.addEventListener('click', function () { window.htCloseDialog(modal); });
       document.body.appendChild(modal);
-      document.getElementById('htMcCloseBtn').addEventListener('click', function () { modal.classList.remove('open'); });
+      document.getElementById('htMcCloseBtn').addEventListener('click', function () { window.htCloseDialog(modal); });
       document.getElementById('htMcCopyBtn').addEventListener('click', function () {
         var ta = document.getElementById('htMcTextarea');
         if (!ta) return;
@@ -141,7 +137,7 @@
         var ok = false;
         try { ok = document.execCommand('copy'); } catch (e) {}
         if (ok) {
-          modal.classList.remove('open');
+          window.htCloseDialog(modal);
           var t = document.getElementById('toast');
           if (t) {
             t.textContent = 'متن کپی شد 📋';
@@ -247,9 +243,9 @@
           '<p style="font-size:11.5px;opacity:0.85;line-height:1.7;margin:0;">در آیفون، دکمه پایین را بزنید و <b>Save Image</b> را انتخاب کنید؛ یا انگشتتان را روی عکس نگه دارید و <b>Save to Photos</b> بزنید.</p>' +
           '<button id="htSaveShareBtn" type="button" class="ht-save-btn">📥 ذخیره در گالری / اشتراک‌گذاری</button>' +
         '</div>';
-      modal.addEventListener('click', function () { modal.classList.remove('open'); });
+      modal.addEventListener('click', function () { window.htCloseDialog(modal); });
       document.body.appendChild(modal);
-      document.getElementById('htSaveCloseBtn').addEventListener('click', function () { modal.classList.remove('open'); });
+      document.getElementById('htSaveCloseBtn').addEventListener('click', function () { window.htCloseDialog(modal); });
     }
     var imgEl = document.getElementById('htSavePreviewImg');
     imgEl.src = imgSrc;
@@ -330,9 +326,9 @@
               '<a id="htSfDirectLink" target="_blank" rel="noopener noreferrer" class="ht-save-btn" style="display:block;text-decoration:none;text-align:center;">📥 باز کردن / ذخیره فایل</a>' +
               '<button id="htSfShareBtn" type="button" style="width:100%;padding:10px 14px;border-radius:14px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;font-size:12px;font-weight:800;cursor:pointer;">📤 اشتراک‌گذاری (Share)</button>' +
             '</div>';
-          modal.addEventListener('click', function () { modal.style.display = 'none'; });
+          modal.addEventListener('click', function () { window.htCloseDialog(modal); });
           document.body.appendChild(modal);
-          document.getElementById('htSfCloseBtn').addEventListener('click', function () { modal.style.display = 'none'; });
+          document.getElementById('htSfCloseBtn').addEventListener('click', function () { window.htCloseDialog(modal); });
         }
         document.getElementById('htSfName').textContent = fname || 'hesabtick-file';
         var linkEl = document.getElementById('htSfDirectLink');
@@ -352,7 +348,8 @@
           }
           linkEl.click();
         };
-        modal.style.display = 'flex'; if (window.htOpenDialog) window.htOpenDialog(modal, function(){ modal.style.display = 'none'; window.htCloseDialog(modal); });
+        modal._activeBlobUrl = fileBlobUrl;
+        modal.style.display = 'flex'; if (window.htOpenDialog) window.htOpenDialog(modal, function(){ window.htCloseDialog(modal); });
       }
 
       // Handle `blob:` downloads (PDF, JSON backups, SVG, Canvas blobs) cleanly on iOS PWA + prevent memory leaks!
@@ -963,11 +960,21 @@
     syncAriaSelectionStates();
   }
 
-  // ==================== 7. MICROSOFT CLARITY ANALYTICS (HASH-SAFE PRIVACY GUARD) ====================
+  // ==================== 7. MICROSOFT CLARITY ANALYTICS (HASH & QUERY PRIVACY GUARD) ====================
   var _hasSensitiveHash = /^#(view|backup)=/i.test(location.hash || '');
   if (_hasSensitiveHash) {
     window.__htInitHash = location.hash;
     try { if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  var _sensQ = /(?:^|[?&])(wage|base|days|income|dep|rent|rate|price|weight|wage|profit|for)=/i;
+  if (_sensQ.test(location.search || '')) {
+    window.__htInitQuery = location.search;
+    try {
+      var spClean = new URLSearchParams(location.search);
+      ['wage','base','days','income','dep','rent','rate','price','weight','profit','for'].forEach(function (k) { spClean.delete(k); });
+      var cleanQs = spClean.toString();
+      if (history.replaceState) history.replaceState(null, '', location.pathname + (cleanQs ? '?' + cleanQs : '') + location.hash);
+    } catch (e) {}
   }
   if (location.protocol === 'https:' && !_hasSensitiveHash) {
     (function (c, l, a, r, i, t, y) {

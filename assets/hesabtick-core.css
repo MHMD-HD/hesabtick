@@ -1684,3 +1684,33 @@ html[data-theme="light"] .ht-card-pill.active {
 .hover\:text-purple-300:hover { color: #D8B4FE; }
 .hover\:text-lime-300:hover { color: #BEF264; }
 .hover\:text-violet-300:hover { color: #C4B5FD; }
+
+/* 10. v19.2 Light-Mode Dark-Surface Protections & Missing Utility Completeness */
+html[data-theme="light"] #globalAlarmBanner,
+html[data-theme="light"] #globalAlarmBanner *,
+html[data-theme="light"] [class*="bg-black/80"] {
+  color: #FFFFFF !important;
+}
+html[data-theme="light"] [class*="bg-black/80"].text-sky-300 { color: #7DD3FC !important; }
+html[data-theme="light"] [class*="bg-black/80"].text-rose-300 { color: #FDA4AF !important; }
+
+.opacity-0 { opacity: 0; }
+.opacity-100 { opacity: 1; }
+.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.pb-14 { padding-bottom: 3.5rem; }
+.left-5 { left: 1.25rem; }
+.max-w-lg { max-width: 32rem; }
+.max-w-\[105px\] { max-width: 105px; }
+.bg-slate-950\/40 { background-color: rgba(2, 6, 23, 0.4); }
+.bg-rose-500\/\[0\.07\] { background-color: rgba(244, 63, 94, 0.07); }
+.bg-teal-400 { background-color: #2DD4BF; }
+.text-\[13px\] { font-size: 13px; }
+.text-emerald-200\/85 { color: rgba(167, 243, 208, 0.85); }
+.group:hover .group-hover\:text-sky-300 { color: #7DD3FC; }
+.hover\:bg-purple-500\/25:hover { background-color: rgba(168, 85, 247, 0.25); }
+.hover\:border-rose-400\/45:hover { border-color: rgba(251, 113, 133, 0.45); }
+@media (min-width: 640px) {
+  .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+}

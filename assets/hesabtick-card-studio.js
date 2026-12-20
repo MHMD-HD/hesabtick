@@ -266,7 +266,20 @@
   // hero: { label, value, unit, sub, subParts?, ring:{ frac, text, label } , chips:[{t,tone}] }
   function blockHero(ctx, spec, T, P) {
     var hero = spec.hero; if (!hero) return null;
-    var h = 250 + (hero.chips && hero.chips.length ? 58 : 0);
+    var chipRows = [];
+    if (hero.chips && hero.chips.length) {
+      var curRow = [], curW = 0, maxRowW = INNER - 80;
+      hero.chips.forEach(function (c) {
+        var col = toneColor(T, P, c.tone);
+        var parts = c.parts || [{ t: c.t, w: 700, s: 18, c: col }];
+        var cw = inlineWidth(ctx, parts) + 36;
+        if (curRow.length && curW + 12 + cw > maxRowW) { chipRows.push(curRow); curRow = []; curW = 0; }
+        curRow.push({ c: c, col: col, parts: parts, cw: cw });
+        curW += (curRow.length > 1 ? 12 : 0) + cw;
+      });
+      if (curRow.length) chipRows.push(curRow);
+    }
+    var h = 250 + (chipRows.length ? chipRows.length * 56 + 6 : 0);
     return { h: h + 28, draw: function (y) {
       glassPanel(ctx, PAD, y, INNER, h, 34, T, P, true);
       var hasRing = !!hero.ring, ringD = 178, textR = W - PAD - 40, textW = INNER - 80 - (hasRing ? ringD + 40 : 0);
@@ -286,15 +299,15 @@
         run(ctx, rt.t, cx, cy + 10, { w: 900, s: rt.s, c: T.fg, a: 'center', d: 'ltr' });
         run(ctx, hero.ring.label, cx, cy + 40, { w: 700, s: 17, c: T.fg3, a: 'center', d: 'rtl' });
       }
-      if (hero.chips && hero.chips.length) {
-        var cxr = W - PAD - 40, cyy = y + h - 74;
-        hero.chips.forEach(function (c) {
-          var col = toneColor(T, P, c.tone);
-          var parts = c.parts || [{ t: c.t, w: 700, s: 18, c: col }];
-          var cw = inlineWidth(ctx, parts) + 36;
-          pill(ctx, cxr - cw, cyy, cw, 44, rgba(col.indexOf('#') === 0 ? col : '#94A3B8', 0.12), rgba(col.indexOf('#') === 0 ? col : '#94A3B8', 0.4));
-          inline(ctx, parts, cxr - 18, cyy + 29, 'right');
-          cxr -= cw + 12;
+      if (chipRows.length) {
+        var startCy = y + 242;
+        chipRows.forEach(function (row, ri) {
+          var cxr = W - PAD - 40, cyy = startCy + ri * 56;
+          row.forEach(function (item) {
+            pill(ctx, cxr - item.cw, cyy, item.cw, 44, rgba(item.col.indexOf('#') === 0 ? item.col : '#94A3B8', 0.12), rgba(item.col.indexOf('#') === 0 ? item.col : '#94A3B8', 0.4));
+            inline(ctx, item.parts, cxr - 18, cyy + 29, 'right');
+            cxr -= item.cw + 12;
+          });
         });
       }
     } };
@@ -357,7 +370,7 @@
         rr(ctx, PAD + 32, ry, INNER - 64, 72, 36); ctx.fillStyle = rgba(col.indexOf('#') === 0 ? col : '#FB7185', 0.10); ctx.fill(); ctx.strokeStyle = rgba(col.indexOf('#') === 0 ? col : '#FB7185', 0.4); ctx.lineWidth = 1.4; ctx.stroke();
         ctx.beginPath(); ctx.arc(W - PAD - 70, ry + 36, 22, 0, 7); ctx.fillStyle = rgba(col.indexOf('#') === 0 ? col : '#FB7185', 0.18); ctx.fill();
         icon(ctx, rs.delta < 0 ? 'down' : 'up', W - PAD - 70, ry + 36, 24, col);
-        run(ctx, rs.label, W - PAD - 106, ry + 44, { w: 800, s: 21, c: T.fg, d: 'rtl' });
+        var rsL = fit(ctx, rs.label, 800, 21, 14, INNER - 480); run(ctx, rsL.t, W - PAD - 106, ry + 44, { w: 800, s: rsL.s, c: T.fg, d: 'rtl' });
         inline(ctx, [{ t: num(rs.value), w: 900, s: 24, c: T.fg, d: 'ltr' }, { t: 'تومان', w: 700, s: 16, c: T.fg3, d: 'rtl', gap: 6 },
           { t: (rs.delta < 0 ? '' : '+') + pct(rs.delta, 1), w: 900, s: 20, c: col, d: 'ltr', gap: 14 }], PAD + 56, ry + 45, 'left');
       }
@@ -426,7 +439,8 @@
       var g = ctx.createLinearGradient(cx - R, 0, cx + R, 0); g.addColorStop(0, toneColor(T, P, 'accent')); g.addColorStop(1, toneColor(T, P, 'accent2'));
       arc(0, full, g, th * 0.62, R, 'round');                                   // full-year entitlement (after cap)
       if (v.payable < full - 1) arc(0, v.payable, toneColor(T, P, 'accent2'), 10, R - th - 8, 'round'); // prorated payable (inner)
-      [[v.floor, 'کف ۶۰ روز'], [v.cap, 'سقف ۹۰ روز']].forEach(function (m) {
+      var angGap = Math.abs(A(v.cap) - A(v.floor));
+      (angGap < 0.34 ? [[v.cap, 'سقف ۹۰ روز']] : [[v.floor, 'کف ۶۰ روز'], [v.cap, 'سقف ۹۰ روز']]).forEach(function (m) {
         var a = A(m[0]), c = Math.cos(a), s2 = Math.sin(a);
         ctx.save(); ctx.beginPath(); ctx.moveTo(cx + c * (R - th / 2 - 2), cy + s2 * (R - th / 2 - 2)); ctx.lineTo(cx + c * (R + th / 2 + 8), cy + s2 * (R + th / 2 + 8));
         ctx.strokeStyle = T.fg2; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
@@ -456,7 +470,15 @@
 
   // ---------- VIZ 4: payslip earnings vs deductions balance
   function vizBalance(ctx, v, T, P) {
-    var h = 300 + (v.employer ? 112 : 0);
+    var bx0 = PAD + 32, bw0 = INNER - 64 - 150, right0 = bx0 + bw0 + 150;
+    var allLeg = (v.earnings || []).concat(v.deductions || []);
+    var legRows = 1, lx0 = right0;
+    allLeg.forEach(function (it) {
+      var w0 = measure(ctx, it.label, 700, 15) + 34;
+      if (lx0 - w0 < PAD + 32) { lx0 = right0; legRows++; }
+      lx0 -= w0 + 10;
+    });
+    var h = 258 + legRows * 36 + (v.employer ? 116 : 16);
     return { h: h + 24, draw: function (y) {
       vizFrame(ctx, y, h, v.title || 'ترازوی دریافتی‌ها و کسورات', T, P);
       var gross = v.earnings.reduce(function (a, e) { return a + e.value; }, 0) || 1;
@@ -481,9 +503,12 @@
       var dPal = [T.neg, rgba(T.neg.indexOf('#') === 0 ? T.neg : '#FB7185', 0.65), T.warn];
       drawBar(y + 70, v.earnings, ePal, 'دریافتی‌ها', gross, T.fg);
       var dEnd = drawBar(y + 160, v.deductions, dPal, 'کسورات', ded, T.neg);
-      // net remainder outline (dashed) on deductions row
-      ctx.save(); ctx.setLineDash([7, 6]); rr(ctx, bx + 2, y + 176, dEnd - bx - 6, 40, 12); ctx.strokeStyle = T.pos; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
-      if (dEnd - bx > 200) inline(ctx, [{ t: 'خالص', w: 800, s: 17, c: T.pos, d: 'rtl' }, { t: num(gross - ded), w: 900, s: 18, c: T.pos, d: 'ltr', gap: 8 }], bx + (dEnd - bx) / 2, y + 203, 'center');
+      // net remainder outline (dashed) on deductions row — clamped when deductions >= gross!
+      var safeDEnd = Math.max(bx, Math.min(bx + bw, dEnd));
+      if (safeDEnd - bx > 24) {
+        ctx.save(); ctx.setLineDash([7, 6]); rr(ctx, bx + 2, y + 176, safeDEnd - bx - 6, 40, 12); ctx.strokeStyle = T.pos; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+        if (safeDEnd - bx > 200 && gross > ded) inline(ctx, [{ t: 'خالص', w: 800, s: 17, c: T.pos, d: 'rtl' }, { t: num(gross - ded), w: 900, s: 18, c: T.pos, d: 'ltr', gap: 8 }], bx + (safeDEnd - bx) / 2, y + 203, 'center');
+      }
       // legend chips
       var lx = right, ly = y + 266;
       v.earnings.concat(v.deductions).forEach(function (it, i) {
@@ -529,7 +554,7 @@
         }
         var bar = function (xr, frac, col, val) {
           rr(ctx, xr - colW, yy + 44, colW, 14, 7); ctx.fillStyle = T.track; ctx.fill();
-          if (frac > 0) { rr(ctx, xr - Math.max(14, colW * frac), yy + 44, Math.max(14, colW * frac), 14, 7); ctx.fillStyle = col; ctx.fill(); }
+          frac = Math.max(0, Math.min(1, frac)); if (frac > 0) { var bwF = Math.min(colW, Math.max(14, colW * frac)); rr(ctx, xr - bwF, yy + 44, bwF, 14, 7); ctx.fillStyle = col; ctx.fill(); }
           inline(ctx, val > 0 ? [{ t: num(val), w: 800, s: 19, c: T.fg, d: 'ltr' }, { t: 'تومان', w: 600, s: 13, c: T.fg4, d: 'rtl', gap: 5 }] : [{ t: '—', w: 800, s: 19, c: T.fg4, d: 'ltr' }], xr, yy + 32, 'right');
         };
         bar(rightCol, v.fullDep ? r.dep / v.fullDep : 0, toneColor(T, P, 'accent'), r.dep);
@@ -549,7 +574,7 @@
       ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.strokeStyle = T.track; ctx.lineWidth = th; ctx.stroke();
       v.parts.forEach(function (p, i) {
         var sweep = p.value / total * Math.PI * 2, col = p.color || [toneColor(T, P, 'accent2'), toneColor(T, P, 'accent'), T.warn][i % 3];
-        ctx.beginPath(); ctx.arc(cx, cy, R, start + 0.025, start + sweep - 0.025); ctx.strokeStyle = col; ctx.lineWidth = th; ctx.stroke(); start += sweep;
+        if (sweep > 0.002) { var padA = sweep > 0.06 ? 0.024 : 0; ctx.beginPath(); ctx.arc(cx, cy, R, start + padA, start + sweep - padA); ctx.strokeStyle = col; ctx.lineWidth = th; ctx.stroke(); } start += sweep;
       });
       ctx.restore();
       run(ctx, v.center.value, cx, cy + 8, { w: 900, s: 36, c: T.fg, a: 'center', d: 'ltr' });
@@ -565,7 +590,7 @@
       // nominal vs real (optional)
       if (hasRates) {
         var rx = PAD + 400, rw = W - PAD - 44 - rx, ry = ly + v.parts.length * 46 + 14;
-        var maxR = Math.max(1, v.rates.nominal, v.rates.real) * 1.15;
+        var maxR = Math.max(1, v.rates.nominal, v.rates.real) * 1.32;
         [['نرخ اعلامی', v.rates.nominal, T.fg3], ['نرخ مؤثر واقعی (IRR)', v.rates.real, toneColor(T, P, 'accent')]].forEach(function (r, i) {
           var yy = ry + i * 62;
           run(ctx, r[0], rx + rw, yy + 4, { w: 700, s: 16, c: T.fg3, d: 'rtl' });

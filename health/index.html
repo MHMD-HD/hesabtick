@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
-  <script defer src="/assets/hesabtick-core.js?v=20"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=21" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=21" />
+  <script defer src="/assets/hesabtick-core.js?v=21"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -1462,10 +1462,10 @@
         const cm = CAT_META[m.cat];
         const barHtml = (ev.pct !== undefined) ? `
           <div dir="ltr" class="relative h-3 rounded-full bg-slate-900 overflow-hidden flex my-2 border border-white/15">
-            <div style="width:${Math.max(0, Math.min(92, (ev.rng[0]/m.maxScale)*100)).toFixed(1)}%" class="h-full bg-sky-500/50"></div>
-            <div style="width:${Math.max(4, Math.min(96 - (ev.rng[0]/m.maxScale)*100, ((ev.rng[1]-ev.rng[0])/m.maxScale)*100)).toFixed(1)}%" class="h-full bg-emerald-500/70"></div>
-            <div class="h-full flex-1 bg-rose-500/55"></div>
-            <div style="left:calc(${Math.max(2, Math.min(97, ev.pct)).toFixed(1)}% - 5px)" class="absolute top-0 bottom-0 w-2.5 bg-white ring-2 ring-slate-950 rounded-full"></div>
+            <div style="width:${Math.max(0, Math.min(92, (ev.rng[0]/m.maxScale)*100)).toFixed(1)}%" class="h-full" style="background:rgba(14,165,233,0.52)"></div>
+            <div style="width:${Math.max(4, Math.min(96 - (ev.rng[0]/m.maxScale)*100, ((ev.rng[1]-ev.rng[0])/m.maxScale)*100)).toFixed(1)}%" class="h-full" style="background:rgba(16,185,129,0.72)"></div>
+            <div class="h-full flex-1" style="background:rgba(244,63,94,0.58)"></div>
+            <div style="left:calc(${Math.max(2, Math.min(97, ev.pct)).toFixed(1)}% - 5px)" class="absolute top-0 bottom-0 w-2.5 bg-white ring-2 ring-white rounded-full"></div>
           </div>` : '';
 
         return `
@@ -1552,9 +1552,19 @@
       let h = parseFloat(toEnDigits(document.getElementById('fitHeight').value));
       if (Number.isFinite(h) && h > 0.5 && h < 2.8) h = Math.round(h * 100);
       const w = parseFloat(toEnDigits(document.getElementById('fitWeight').value));
-      if ((Number.isFinite(h) && (h < 50 || h > 250)) || (Number.isFinite(w) && (w < 10 || w > 350)) || age === 0) {
-        document.getElementById('fitBmiOut').textContent = 'مقدار نامعتبر';
-        document.getElementById('fitBmiCat').textContent = 'قد (۵۰ تا ۲۵۰ سانتی‌متر)، وزن (۱۰ تا ۳۵۰ کیلو) و سن معتبر وارد کنید';
+      if ((Number.isFinite(h) && h > 250) || (Number.isFinite(w) && w > 350) || (Number.isFinite(age) && (age <= 0 || age > 120))) {
+        const arc0 = document.getElementById('bmiGaugeArc');
+        if (arc0) arc0.style.strokeDashoffset = '320';
+        const gNum = document.getElementById('gaugeBmiNum'), gLbl = document.getElementById('gaugeBmiLabel');
+        if (gNum) gNum.textContent = '---';
+        if (gLbl) gLbl.textContent = 'مقدار نامعتبر';
+        const oVal = document.getElementById('outBmiVal'), oCat = document.getElementById('outBmiCat');
+        if (oVal) oVal.textContent = '---';
+        if (oCat) oCat.textContent = 'قد (۱۰۰ تا ۲۵۰)، وزن (۲۵ تا ۳۵۰) و سن معتبر وارد کنید';
+        ['outIdealW', 'outCalCut', 'outCalMain', 'outCalBulk', 'outWater', 'outHrZone', 'outBmrNote', 'outHrMax'].forEach(id => {
+          const el = document.getElementById(id); if (el) el.textContent = '---';
+        });
+        lastFitState = null;
         return;
       }
       const name = document.getElementById('fitName').value.trim();

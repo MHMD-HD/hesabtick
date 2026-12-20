@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
-  <script src="/assets/hesabtick-law-config.js?v=20"></script>
-  <script defer src="/assets/hesabtick-card-studio.js?v=20"></script>
-  <script defer src="/assets/hesabtick-core.js?v=20"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=21" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=21" />
+  <script src="/assets/hesabtick-law-config.js?v=21"></script>
+  <script defer src="/assets/hesabtick-card-studio.js?v=21"></script>
+  <script defer src="/assets/hesabtick-core.js?v=21"></script>
 
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
@@ -287,21 +287,18 @@
               </div>
               <div>
                 <label for="mtChildCount" class="block text-[10.5px] font-bold text-slate-300 mb-1">تعداد فرزند</label>
-                <select id="mtChildCount" onchange="onChildCountChange()" class="field-input field-select w-full h-9 px-2 rounded-xl text-xs font-bold text-white">
-                  <option value="0">۰ فرزند</option><option value="1">۱ فرزند</option><option value="2">۲ فرزند</option>
-                  <option value="3">۳ فرزند</option><option value="4">۴ فرزند</option><option value="5">۵+ فرزند</option>
-                </select>
+                <input id="mtChildCount" type="text" inputmode="numeric" value="0" dir="ltr" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,2); onChildCountChange();" class="field-input w-full h-9 px-2 rounded-xl text-xs font-black text-white text-center" />
               </div>
               <div>
                 <label for="mtChild" class="block text-[10.5px] font-bold text-slate-300 mb-1">مبلغ حق اولاد</label>
                 <input id="mtChild" type="text" inputmode="numeric" value="" dir="rtl" placeholder="۱.۶۶ م / فرزند" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
               </div>
               <div>
-                <label for="mtMarriage" class="block text-[10.5px] font-bold text-slate-300 mb-1">حق تأهل (مشمول)</label>
+                <label for="mtMarriage" class="block text-[10.5px] font-bold text-slate-300 mb-1">حق تأهل (سقف ۵۰۰هـ)</label>
                 <input id="mtMarriage" type="text" inputmode="numeric" value="" dir="rtl" placeholder="500,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-purple-200 text-right placeholder:text-slate-500" />
               </div>
             </div>
-            <div class="text-[10px] text-slate-400 leading-relaxed">طبق بخشنامه ۵۹ (۲۷ مهر ۱۴۰۵)، حق مسکن تا ۳ میلیون، بن تا ۲.۲ میلیون و حق اولاد تا سقف قانونی هر فرزند (۱٬۶۶۲٬۵۵۵ ت) غیرمشمول بوده و صرفاً مازاد آن مشمول مالیات است.</div>
+            <div class="text-[10px] text-slate-400 leading-relaxed">طبق بخشنامه ۲۰۰/۱۴۰۵/۵۹ (۲۷ مهر ۱۴۰۵)، حق مسکن تا ۳ میلیون، بن تا ۲.۲ میلیون، حق تأهل (عائله‌مندی) تا ۵۰۰ هزار و حق اولاد تا سقف قانونی هر فرزند (متناسب با روزهای بیمه) غیرمشمول بوده و صرفاً مازاد آن‌ها مشمول مالیات است.</div>
           </div>
 
           <!-- Insurance (with Insured Days!), Supplementary Insurance (documented toggle), Eydi & Special Regimes -->
@@ -589,11 +586,14 @@
       else if (insMode === 'legacy2of7') insDeductRial = Math.round(workerInsFullRial * (2 / 7));
       else if (insMode === 'manual') insDeductRial = L.tomanToRial(parseMoney(document.getElementById('mtManualIns').value));
 
-      // Circular 200/1405/59: housing (3M cap), bon (2.2M cap), child allowance (n * 3 * dailyMinWage cap!)
-      const childCapRial = Math.max(childCount, childT > 0 ? 1 : 0) * cfg.labor.childAllowanceFactor * cfg.labor.dailyMinWageRial;
+      // Circular 200/1405/59: housing (3M), bon (2.2M), marriage (500k), child allowance (n * 3 * dailyMinWage) — prorated by insuredDays/30!
+      const dayRatio30 = Math.min(1, Math.max(0, insuredDays / 30));
+      const childCntEff = Math.min(15, Math.max(childCount, childT > 0 ? 1 : 0));
+      const childCapRial = Math.round(childCntEff * cfg.labor.childAllowanceFactor * cfg.labor.dailyMinWageRial * dayRatio30);
       const circ59ExemptRial = applyCirc59
-        ? (Math.min(L.tomanToRial(housingT), cfg.labor.monthlyHousingRial) +
-           Math.min(L.tomanToRial(bonT), cfg.labor.monthlyBonOfficialRial) +
+        ? (Math.min(L.tomanToRial(housingT), Math.round(cfg.labor.monthlyHousingRial * dayRatio30)) +
+           Math.min(L.tomanToRial(bonT), Math.round(cfg.labor.monthlyBonOfficialRial * dayRatio30)) +
+           Math.min(L.tomanToRial(marriageT), Math.round(cfg.labor.monthlyMarriageRial * dayRatio30)) +
            Math.min(L.tomanToRial(childT), childCapRial))
         : 0;
 
@@ -661,7 +661,7 @@
         taxableT: L.rialToToman(totalTaxableRial),
         salaryTaxT: salaryTaxToman,
         eydiTaxT: L.rialToToman(eydiTaxRial),
-        totalDueToman, totalDueRial,
+        totalDueToman, totalDueRial, ytdTaxRial: calcMode === 'cumulative' ? taxRes.ytdTaxRial : totalDueRial,
         beforeDiscountRial: taxRes.beforeDiscountRial || totalDueRial,
         discountRial: taxRes.discountRial || 0,
         maxRate: taxRes.maxRate, effPct,
@@ -730,7 +730,7 @@
         kpis: [
           { label: s.mode === 'cumulative' ? 'مشمول تجمعی' : 'درآمد مشمول', value: s.taxableT, unit: 'تومان', tone: 'accent' },
           { label: 'بالاترین پله', value: s.maxRate > 0 ? HTCard.fmt.fa(s.maxRate) + '٪' : 'معاف', tone: s.maxRate >= 20 ? 'neg' : 'warn' },
-          { label: 'خالص پس از مالیات', value: Math.max(0, s.taxableT - s.totalDueToman), unit: 'تومان', tone: 'pos' }
+          { label: s.mode === 'cumulative' ? 'مشمول پس از مالیات تجمعی' : 'خالص از پایه مشمول', value: Math.max(0, s.taxableT - T(s.ytdTaxRial || s.totalDueRial)), unit: 'تومان', tone: 'pos' }
         ],
         viz: {
           type: 'ladder',
@@ -758,7 +758,7 @@
       }
       setCardThemeUI((function(){ try { return localStorage.getItem('ht-card-theme') || 'auto'; } catch(e){ return 'auto'; } })());
       // Support prefill from /embed/ widget query params!
-      const p = new URLSearchParams(location.search);
+      const p = new URLSearchParams(window.__htInitQuery || location.search);
       const inc = parseMoney(p.get('income') || p.get('base') || '');
       if (inc > 0) { const el = document.getElementById('mtBasePay'); el.value = inc.toLocaleString('en-US'); el.dir = 'ltr'; }
       calcMaliat();

@@ -20,10 +20,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
-  <script defer src="/assets/hesabtick-card-studio.js?v=20"></script>
-  <script defer src="/assets/hesabtick-core.js?v=20"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=21" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=21" />
+  <script defer src="/assets/hesabtick-card-studio.js?v=21"></script>
+  <script defer src="/assets/hesabtick-core.js?v=21"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -969,7 +969,7 @@
       const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase();
       const h = (location.hash || '').replace('#', '').toLowerCase();
       switchTab(TAB_TITLES[q] ? q : (TAB_TITLES[h] ? h : 'convert'), false);
-      const sp = new URLSearchParams(location.search);
+      const sp = new URLSearchParams(window.__htInitQuery || location.search);
       const qd = parseMoney(sp.get('dep') || ''), qr = parseMoney(sp.get('rent') || ''), qrt = sp.get('rate');
       if (qrt && parseFloatSafe(qrt) > 0) document.getElementById('cvRate').value = String(parseFloatSafe(qrt));
       if (qd > 0) { const el = document.getElementById('cvDeposit'); el.value = qd.toLocaleString('en-US'); el.dir = 'ltr'; }

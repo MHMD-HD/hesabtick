@@ -19,9 +19,9 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
-  <script defer src="/assets/hesabtick-core.js?v=20"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=21" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=21" />
+  <script defer src="/assets/hesabtick-core.js?v=21"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -2260,7 +2260,7 @@
       if (hol) { box.className = 'p-3.5 rounded-2xl border bg-rose-500/15 border-rose-400/45 text-rose-100 text-xs leading-relaxed space-y-2 text-right'; box.innerHTML = `<div>⚠️ <b>هشدار تعطیل رسمی!</b> مصادف با <b>«${hol}»</b> است.</div><button type="button" onclick="shiftChequeToNextWorkday(${Math.max(1, shift)})" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-black text-[11px]">انتقال به روز کاری بعدی (+${toFaDigits(Math.max(1, shift))} روز)</button>`; }
       else if (wd === 5) { box.className = 'p-3.5 rounded-2xl border bg-rose-500/15 border-rose-400/45 text-rose-100 text-xs leading-relaxed space-y-2 text-right'; box.innerHTML = `<div>⚠️ <b>هشدار آخر هفته!</b> سررسید افتاده روی روز <b>جمعه</b>.</div><button type="button" onclick="shiftChequeToNextWorkday(${Math.max(1, shift)})" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-black text-[11px]">انتقال به روز کاری بعدی (+${toFaDigits(Math.max(1, shift))} روز)</button>`; }
       else if (wd === 4) { box.className = 'p-3.5 rounded-2xl border bg-amber-500/15 border-amber-400/45 text-amber-100 text-xs leading-relaxed space-y-2 text-right'; box.innerHTML = `<div>ℹ️ <b>توجه:</b> این تاریخ روز <b>پنجشنبه</b> است.</div><button type="button" onclick="shiftChequeToNextWorkday(2)" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-[11px]">انتقال به شنبه (+۲ روز)</button>`; }
-      else { box.className = 'p-3.5 rounded-2xl border bg-emerald-500/15 border-emerald-400/40 text-emerald-100 text-xs leading-relaxed font-bold text-right'; box.textContent = `✅ عالی! روز «${FA_WEEKDAYS[wd]}» یک روز کاری عادی بانکی است.`; }
+      else { box.className = 'p-3.5 rounded-2xl border bg-emerald-500/15 border-emerald-400/40 text-emerald-100 text-xs leading-relaxed font-bold text-right'; box.textContent = `✅ روز «${FA_WEEKDAYS[wd]}» روز کاری عادی است.` + (tj.jy >= 1406 ? ' (⚠️ توجه: تعطیلات قمری سال ۱۴۰۶ هنوز نهایی نشده؛ پیش از ثبت چک تطبیق دهید)' : ''); }
     }
 
     function calcBetweenDates() {

@@ -18,9 +18,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
-  <script defer src="/assets/hesabtick-core.js?v=20"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=21" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=21" />
+  <script defer src="/assets/hesabtick-core.js?v=21"></script>
 
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
@@ -360,7 +360,7 @@
       if (sEn.includes('-')) showToast('مبلغ چک نمی‌تواند منفی باشد');
       if (sEn.includes('.') || sEn.includes('٫')) showToast('مبلغ چک باید عدد صحیح باشد (بخش اعشاری حذف شد)');
       const intPart = sEn.split(/[.٫]/)[0];
-      const raw = intPart.replace(/\D/g, '').slice(0, 13);
+      const raw = intPart.replace(/\D/g, '').slice(0, 14);
       el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : '';
       el.dir = el.value.length > 0 ? 'ltr' : 'rtl';
       calcChequeWords();

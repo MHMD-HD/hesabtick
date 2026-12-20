@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
-  <script defer src="/assets/hesabtick-core.js?v=20"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=21" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=21" />
+  <script defer src="/assets/hesabtick-core.js?v=21"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -733,6 +733,9 @@
     function fmtCountdownEn(diffMins) { const m = Math.max(0, Math.round(diffMins)), h = Math.floor(m / 60), rem = m % 60; return h === 0 ? `${rem}m` : `${h}h ${rem}m`; }
 
     const IRAN_HOLIDAYS_1405 = {
+      '1406-01-01': 'عید نوروز ۱۴۰۶', '1406-01-02': 'عید نوروز', '1406-01-03': 'عید نوروز', '1406-01-04': 'عید نوروز',
+      '1406-01-12': 'روز جمهوری اسلامی', '1406-01-13': 'روز طبیعت (سیزده‌بدر)',
+      '1406-03-14': 'رحلت امام خمینی (ره)', '1406-03-15': 'قیام ۱۵ خرداد', '1406-11-22': 'پیروزی انقلاب اسلامی', '1406-12-29': 'روز ملی شدن صنعت نفت',
       '1405-01-01': 'آغاز نوروز و عید سعید فطر', '1405-01-02': 'عید نوروز و تعطیل عید فطر', '1405-01-03': 'عید نوروز', '1405-01-04': 'عید نوروز',
       '1405-01-12': 'روز جمهوری اسلامی ایران', '1405-01-13': 'روز طبیعت (سیزده‌بدر)', '1405-01-25': 'شهادت امام جعفر صادق (ع)', '1405-03-06': 'عید سعید قربان',
       '1405-03-14': 'رحلت امام خمینی (ره) و عید غدیر', '1405-03-15': 'قیام ۱۵ خرداد', '1405-04-03': 'تاسوعای حسینی', '1405-04-04': 'عاشورای حسینی',
@@ -1218,7 +1221,8 @@
       { id: 'Asia/Shanghai', name: 'شانگهای', country: 'چین', flag: '🇨🇳' }, { id: 'America/Vancouver', name: 'ونکوور', country: 'کانادا', flag: '🇨🇦' }
     ];
     const CITIES_KEY = 'hesabtick_time_cities_v3';
-    let userCities = (() => { try { const a = JSON.parse(localStorage.getItem(CITIES_KEY)); if (Array.isArray(a) && a.length) return a; } catch (e) {} return ['Asia/Dubai', 'Europe/Istanbul', 'Europe/London', 'Europe/Berlin', 'America/New_York', 'Asia/Tokyo']; })();
+    const VALID_CITY_SET = new Set(ALL_CITIES.map(c => c.id));
+    let userCities = (() => { try { const a = JSON.parse(localStorage.getItem(CITIES_KEY)); if (Array.isArray(a)) { const clean = a.filter(id => typeof id === 'string' && VALID_CITY_SET.has(id)); if (clean.length) return clean; } } catch (e) {} return ['Asia/Dubai', 'Europe/Istanbul', 'Europe/London', 'Europe/Berlin', 'America/New_York', 'Asia/Tokyo']; })();
     let worldSliderOffsetMins = null;
 
     function populateCitySelect() { const sel = document.getElementById('addCitySelect'), avail = ALL_CITIES.filter(c => c.id !== 'Asia/Tehran' && !userCities.includes(c.id)); sel.innerHTML = !avail.length ? `<option value="">همه شهرها اضافه شده‌اند</option>` : avail.map(c => `<option value="${c.id}">${c.flag} ${c.name} (${c.country})</option>`).join(''); }
@@ -1280,8 +1284,8 @@
       ringingAutoStop = setTimeout(stopRingingAlarm, 60000);
     }
     function stopRingingAlarm() { clearInterval(ringingInterval); clearInterval(titleFlashInterval); clearTimeout(ringingAutoStop); document.title = TAB_SEO_TITLES[currentTab] || ORIG_TITLE; document.getElementById('globalAlarmBanner').classList.add('hidden'); }
-    function addCustomAlarm() { unlockAudio(); const t = document.getElementById('alarmTimeInput').value, lbl = document.getElementById('alarmLabelInput').value.trim() || 'آلارم تایم‌تیک'; if (!t) return; alarms.push({ id: 'al_' + Date.now(), time: t, label: lbl, enabled: true }); document.getElementById('alarmLabelInput').value = ''; saveAlarms(); renderAlarms(); showToast(`آلارم «${lbl}» ثبت شد 🔔`); }
-    function quickSetAlarm(hhmm, label) { unlockAudio(); if (!alarms.some(a => a.time === hhmm && a.label === label)) { alarms.push({ id: 'al_' + Date.now(), time: hhmm, label, enabled: true }); saveAlarms(); renderAlarms(); } showToast(`آلارم «${label}» (${toFaDigits(hhmm)}) فعال شد 🔔`); }
+    function addCustomAlarm() { unlockAudio(); const t = document.getElementById('alarmTimeInput').value, lbl = document.getElementById('alarmLabelInput').value.trim() || 'آلارم تایم‌تیک'; if (!t) return; alarms.push({ id: 'al_' + Date.now(), createdAt: Date.now(), time: t, label: lbl, enabled: true }); document.getElementById('alarmLabelInput').value = ''; saveAlarms(); renderAlarms(); showToast(`آلارم «${lbl}» ثبت شد 🔔`); }
+    function quickSetAlarm(hhmm, label) { unlockAudio(); if (!alarms.some(a => a.time === hhmm && a.label === label)) { alarms.push({ id: 'al_' + Date.now(), createdAt: Date.now(), time: hhmm, label, enabled: true }); saveAlarms(); renderAlarms(); } showToast(`آلارم «${label}» (${toFaDigits(hhmm)}) فعال شد 🔔`); }
     function quickSetForexAlarm(sessId, kind) { const info = cachedForexTimes[sessId]; if (!info) return; quickSetAlarm(kind === 'close' ? info.close : info.open, (kind === 'close' ? 'بسته شدن ' : 'باز شدن ') + info.name); }
     function toggleAlarmEnable(idx) { if (alarms[idx]) { alarms[idx].enabled = !alarms[idx].enabled; saveAlarms(); renderAlarms(); } }
     function removeAlarm(idx) { alarms.splice(idx, 1); saveAlarms(); renderAlarms(); }
@@ -1296,7 +1300,8 @@
         if (isNaN(ah) || isNaN(am)) continue;
         const alarmMins = ah * 60 + am;
         const diffMins = (nowMins - alarmMins + 1440) % 1440;
-        if (diffMins >= 0 && diffMins <= 2) {
+        const recentlyAdded = a.createdAt && (Date.now() - a.createdAt) < 150000;
+        if (diffMins === 0 || (!recentlyAdded && diffMins === 1)) {
           const key = `${a.id || a.label}__${t.year}-${t.month}-${t.day}-${a.time}`;
           if (triggeredAlarmKeys.has(key)) continue;
           triggeredAlarmKeys.add(key);
@@ -1310,12 +1315,22 @@
       if (firedNow.length) startRingingAlarm(firedNow.join('  •  '));
     }
 
-    let timerTotalSec = 1500, timerRemSec = 1500, timerRunning = false, timerInt = null;
-    function setTimerPreset(mins, lbl) { clearInterval(timerInt); timerRunning = false; timerTotalSec = mins * 60; timerRemSec = timerTotalSec; document.getElementById('timerModeLbl').textContent = lbl; document.getElementById('timerStartBtn').textContent = 'شروع تایمر ▶'; renderTimerDisplay(); }
+    let timerTotalSec = 1500, timerRemSec = 1500, timerRunning = false, timerInt = null, timerEndAtMs = 0;
+    function setTimerPreset(mins, lbl) { clearInterval(timerInt); timerRunning = false; timerEndAtMs = 0; timerTotalSec = mins * 60; timerRemSec = timerTotalSec; document.getElementById('timerModeLbl').textContent = lbl; document.getElementById('timerStartBtn').textContent = 'شروع تایمر ▶'; renderTimerDisplay(); }
     function applyCustomTimerMin() { const m = parseInt(toEnDigits(document.getElementById('customMinInput').value).replace(/\D/g, ''), 10); if (!m || m < 1 || m > 600) { showToast('عددی بین ۱ تا ۶۰۰ دقیقه وارد کنید'); return; } setTimerPreset(m, `شمارش معکوس ${toFaDigits(m)} دقیقه‌ای`); }
     function renderTimerDisplay() { document.getElementById('timerDisplay').textContent = `${pad2(Math.floor(timerRemSec / 60))}:${pad2(timerRemSec % 60)}`; }
-    function toggleTimer() { unlockAudio(); if (timerRunning) { clearInterval(timerInt); timerRunning = false; document.getElementById('timerStartBtn').textContent = 'ادامه ▶'; } else { if (timerRemSec <= 0) timerRemSec = timerTotalSec; timerRunning = true; document.getElementById('timerStartBtn').textContent = 'توقف ⏸'; timerInt = setInterval(() => { timerRemSec--; renderTimerDisplay(); if (timerRemSec <= 0) { clearInterval(timerInt); timerRunning = false; document.getElementById('timerStartBtn').textContent = 'شروع مجدد ▶'; startRingingAlarm(document.getElementById('timerModeLbl').textContent + ' تمام شد!'); } }, 1000); } }
-    function resetTimer() { clearInterval(timerInt); timerRunning = false; timerRemSec = timerTotalSec; document.getElementById('timerStartBtn').textContent = 'شروع تایمر ▶'; renderTimerDisplay(); }
+    function tickTimerAccurate() {
+      if (!timerRunning) return;
+      timerRemSec = Math.max(0, Math.ceil((timerEndAtMs - Date.now()) / 1000));
+      renderTimerDisplay();
+      if (timerRemSec <= 0) {
+        clearInterval(timerInt); timerRunning = false; timerEndAtMs = 0;
+        document.getElementById('timerStartBtn').textContent = 'شروع مجدد ▶';
+        startRingingAlarm(document.getElementById('timerModeLbl').textContent + ' تمام شد!');
+      }
+    }
+    function toggleTimer() { unlockAudio(); if (timerRunning) { tickTimerAccurate(); clearInterval(timerInt); timerRunning = false; document.getElementById('timerStartBtn').textContent = 'ادامه ▶'; } else { if (timerRemSec <= 0) timerRemSec = timerTotalSec; timerEndAtMs = Date.now() + timerRemSec * 1000; timerRunning = true; document.getElementById('timerStartBtn').textContent = 'توقف ⏸'; timerInt = setInterval(tickTimerAccurate, 500); } }
+    function resetTimer() { clearInterval(timerInt); timerRunning = false; timerEndAtMs = 0; timerRemSec = timerTotalSec; document.getElementById('timerStartBtn').textContent = 'شروع تایمر ▶'; renderTimerDisplay(); }
 
     let swElapsedMs = 0, swLastStart = 0, swRunning = false, swRaf = null, swLaps = [];
     function fmtSw(ms) { return `${pad2(Math.floor(ms / 60000))}:${pad2(Math.floor((ms % 60000) / 1000))}.<span class="text-2xl text-slate-400">${pad2(Math.floor((ms % 1000) / 10))}</span>`; }

@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
-  <script defer src="/assets/hesabtick-core.js?v=20"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=21" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=21" />
+  <script defer src="/assets/hesabtick-core.js?v=21"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -829,7 +829,7 @@
             ${inv.items.length > 1 ? `<button type="button" onclick="removeItemRow(${idx})" title="حذف ردیف" class="w-7 h-7 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-bold shrink-0">✕</button>` : ''}
           </div>
           <div class="grid grid-cols-12 gap-2 items-center">
-            <div class="col-span-3"><input type="text" inputmode="decimal" dir="ltr" value="${esc(it.qty)}" placeholder="تعداد" oninput="inv.items[${idx}].qty=toEnDigits(this.value).replace(/٫/g,'.').replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1'); updateRowTotalBadge(${idx}); scheduleLivePreview(); scheduleDraftSave();" class="field-input w-full px-2 py-1.5 rounded-lg text-xs font-bold text-white text-center" /></div>
+            <div class="col-span-3"><input type="text" inputmode="decimal" dir="ltr" value="${esc(it.qty)}" placeholder="تعداد" oninput="onItemQtyInput(${idx}, this)" class="field-input w-full px-2 py-1.5 rounded-lg text-xs font-bold text-white text-center" /></div>
             <div class="col-span-3"><select onchange="onItemUnitSelect(${idx}, this.value)" class="field-input field-select w-full px-2 py-1.5 rounded-lg text-[11px] font-bold text-slate-200">${UNITS.map(u => `<option value="${u}" ${unitSelVal === u ? 'selected' : ''}>${u}</option>`).join('')}<option value="__custom__" ${isCustom ? 'selected' : ''}>✏️ دلخواه...</option></select></div>
             <div class="col-span-6"><input type="text" inputmode="numeric" dir="${it.price > 0 ? 'ltr' : 'rtl'}" value="${it.price > 0 ? Math.round(it.price).toLocaleString('en-US') : ''}" placeholder="قیمت واحد (تومان)" oninput="handleMoneyInput(this, () => { inv.items[${idx}].price = parseMoney(this.value); updateRowTotalBadge(${idx}); scheduleLivePreview(); scheduleDraftSave(); })" class="field-input w-full px-2.5 py-1.5 rounded-lg text-xs font-black text-emerald-300 text-right placeholder:text-slate-500 placeholder:font-normal" /></div>
           </div>
@@ -837,6 +837,14 @@
           <div class="flex justify-end text-[11px] text-slate-400">جمع ردیف: <b id="rowTot_${idx}" class="text-slate-100 mr-1">${fmtTomanHtml(rowAmt)} تومان</b></div>
         </div>`;
       }).join('');
+    }
+    function onItemQtyInput(idx, el) {
+      const clean = toEnDigits(el.value).replace(/٫/g, '.').replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+      el.value = clean;
+      if (inv.items[idx]) inv.items[idx].qty = clean;
+      updateRowTotalBadge(idx);
+      scheduleLivePreview();
+      scheduleDraftSave();
     }
     function updateRowTotalBadge(idx) { const it = inv.items[idx], el = document.getElementById('rowTot_' + idx); if (el && it) el.innerHTML = `${fmtTomanHtml(Math.round(parseQty(it.qty) * (it.price || 0)))} تومان`; }
     function addItemRow() { inv.items.push({ title: '', qty: '1', unit: 'عدد', price: 0 }); renderItemsUI(); renderLivePreview(); }
@@ -876,8 +884,9 @@
     function onDiscountTypeChange() { const el = document.getElementById('invDiscount'); el.value = ''; el.dir = 'rtl'; inv.discountVal = 0; onInvChange(); }
     function sendFactorAmountToWords() {
       const calc = calcTotals(inv);
-      if (!calc.grandTotal || calc.grandTotal <= 0) { showToast('ابتدا مبلغ اقلام فاکتور را وارد کنید'); return; }
-      if (window.htSend) window.htSend('/bank/number-to-words/', { source: 'factor', amount: Math.round(calc.grandTotal), unit: 'toman', docNum: inv.docNum });
+      const amtToSend = calc.payable > 0 ? calc.payable : calc.grandTotal;
+      if (!amtToSend || amtToSend <= 0) { showToast('ابتدا مبلغ اقلام فاکتور را وارد کنید'); return; }
+      if (window.htSend) window.htSend('/bank/number-to-words/', { source: 'factor', amount: Math.round(amtToSend), unit: 'toman', docNum: inv.docNum });
     }
 
     function onInvChange() {

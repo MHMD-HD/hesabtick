@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
-  <script defer src="/assets/hesabtick-core.js?v=20"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=21" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=21" />
+  <script defer src="/assets/hesabtick-core.js?v=21"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -970,12 +970,14 @@
         distributeEqual(total, valid.length > 0 ? valid : members.map(m => m.id), shares, localCursor);
       }
       else if (exp.splitMode === 'exact') {
+        const hasPool = Array.isArray(exp.participants) && exp.participants.length > 0;
+        const poolSet = hasPool ? new Set(exp.participants) : null;
         let fixedSum = 0; const restIds = [], fixedIds = [];
         members.forEach(m => {
           const entry = exp.exact && exp.exact[m.id];
           if (entry && entry.amount > 0) { const v = Math.round(entry.amount); shares[m.id] = v; fixedSum += v; fixedIds.push(m.id); }
           else if (entry && entry.explicitZero) { shares[m.id] = 0; }
-          else restIds.push(m.id);
+          else if (!poolSet || poolSet.has(m.id)) restIds.push(m.id);
         });
         const remaining = total - fixedSum;
         if (remaining > 0 && restIds.length > 0) distributeEqual(remaining, restIds, shares, localCursor);
@@ -996,7 +998,7 @@
       return trip.expenses.some(exp => {
         if (exp.payerId === memberId || exp.splitMode === 'all') return true;
         if (exp.splitMode === 'selected' && Array.isArray(exp.participants) && exp.participants.includes(memberId)) return true;
-        if (exp.splitMode === 'exact') { const sh = computeExpenseShares(exp, trip.members); if ((sh[memberId] || 0) > 0 || (exp.exact && exp.exact[memberId])) return true; }
+        if (exp.splitMode === 'exact') { const sh = computeExpenseShares(exp, trip.members); if ((sh[memberId] || 0) > 0 || (exp.exact && exp.exact[memberId] && exp.exact[memberId].amount > 0)) return true; }
         return false;
       });
     }

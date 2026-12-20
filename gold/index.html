@@ -20,11 +20,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
-  <script src="/assets/hesabtick-law-config.js?v=20"></script>
-  <script defer src="/assets/hesabtick-card-studio.js?v=20"></script>
-  <script defer src="/assets/hesabtick-core.js?v=20"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=21" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=21" />
+  <script src="/assets/hesabtick-law-config.js?v=21"></script>
+  <script defer src="/assets/hesabtick-card-studio.js?v=21"></script>
+  <script defer src="/assets/hesabtick-core.js?v=21"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -406,12 +406,14 @@
               <div id="segRaw" class="bar-seg h-full bg-amber-400" style="width:0%"></div>
               <div id="segWage" class="bar-seg h-full bg-cyan-400" style="width:0%"></div>
               <div id="segProfit" class="bar-seg h-full bg-violet-400" style="width:0%"></div>
+              <div id="segComm" class="bar-seg h-full bg-teal-400" style="width:0%"></div>
               <div id="segVat" class="bar-seg h-full bg-rose-400" style="width:0%"></div>
             </div>
             <div class="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-300">
               <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>طلای خام</span>
               <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>اجرت ساخت</span>
               <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-400"></span>سود فروشنده</span>
+              <span id="legComm" class="hidden inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-teal-400"></span>حق‌العمل</span>
               <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>مالیات قانونی</span>
             </div>
           </div>
@@ -985,9 +987,12 @@
 
       if (finalPrice > 0) {
         visualWrap.classList.remove('hidden');
-        const pRaw = (rawGold / finalPrice) * 100, pWage = (wageTotal / finalPrice) * 100, pProf = (profitTotal / finalPrice) * 100, pVat = Math.max(0, 100 - pRaw - pWage - pProf);
+        const pRaw = (rawGold / finalPrice) * 100, pWage = (wageTotal / finalPrice) * 100, pProf = (profitTotal / finalPrice) * 100, pComm = (commissionTotal / finalPrice) * 100, pVat = Math.max(0, 100 - pRaw - pWage - pProf - pComm);
         document.getElementById('segRaw').style.width = pRaw.toFixed(2) + '%'; document.getElementById('segWage').style.width = pWage.toFixed(2) + '%';
-        document.getElementById('segProfit').style.width = pProf.toFixed(2) + '%'; document.getElementById('segVat').style.width = pVat.toFixed(2) + '%';
+        document.getElementById('segProfit').style.width = pProf.toFixed(2) + '%';
+        const segC = document.getElementById('segComm'); if (segC) segC.style.width = pComm.toFixed(2) + '%';
+        const legC = document.getElementById('legComm'); if (legC) legC.classList.toggle('hidden', commissionTotal <= 0);
+        document.getElementById('segVat').style.width = pVat.toFixed(2) + '%';
         document.getElementById('buyVisualSummary').innerHTML = `${fmtDecHtml(pRaw, 1)}٪ طلای خالص`;
       }
 
@@ -1043,7 +1048,7 @@
         else { outVerify.className = 'p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div>✅ <b>منطبق با فرمول قانونی:</b> قیمت اعلامی فروشنده با محاسبه استاندارد هم‌خوانی دارد.</div>${impliedLine}`; }
       } else outVerify.classList.add('hidden');
 
-      lastBuySummaryText = `محاسبه خرید طلا (حساب‌تیک)\n• قیمت روز ۱۸ عیار: ${fmtTomanRaw(price18)} تومان\n• وزن خالص: ${fmtDecRaw(netWeight, 3)} گرم\n• طلای خام: ${fmtTomanRaw(rawGold)} تومان\n• اجرت ساخت: ${fmtTomanRaw(wageTotal)} تومان\n• سود فروشنده (${fmtDecRaw(profitPct)}٪): ${fmtTomanRaw(profitTotal)} تومان\n• مالیات قانونی (${fmtDecRaw(vatPct)}٪): ${fmtTomanRaw(vatTotal)} تومان\n• جمع کل قانونی: ${fmtTomanRaw(finalPrice)} تومان`;
+      lastBuySummaryText = `محاسبه خرید طلا (حساب‌تیک)\n• قیمت روز ۱۸ عیار: ${fmtTomanRaw(price18)} تومان\n• وزن خالص: ${fmtDecRaw(netWeight, 3)} گرم\n• طلای خام: ${fmtTomanRaw(rawGold)} تومان\n• اجرت ساخت: ${fmtTomanRaw(wageTotal)} تومان\n• سود فروشنده (${fmtDecRaw(profitPct)}٪): ${fmtTomanRaw(profitTotal)} تومان${commissionTotal > 0 ? `\n• حق‌العمل: ${fmtTomanRaw(commissionTotal)} تومان` : ''}\n• مالیات قانونی (${fmtDecRaw(vatPct)}٪): ${fmtTomanRaw(vatTotal)} تومان\n• جمع کل قانونی: ${fmtTomanRaw(finalPrice)} تومان`;
       lastBuyCard = {
         mainVal: finalPrice,
         buyMode, price18, netWeight, rawGold, wageTotal, wageRaw, wageType, profitTotal, profitPct, commissionTotal, vatTotal, vatPct, finalPrice, effectivePerGram, overheadTotal, overheadPct,
@@ -1339,7 +1344,7 @@
 
     (function init() {
       calcCaratConvert();
-      const params = new URLSearchParams(location.search);
+      const params = new URLSearchParams(window.__htInitQuery || location.search);
       const qTab = (params.get('tab') || '').toLowerCase(), hTab = (location.hash || '').replace('#', '').toLowerCase();
       switchTab(TAB_META[qTab] ? qTab : (TAB_META[hTab] ? hTab : 'buy'), false);
       const qp = parseMoney(params.get('price') || ''), qw = parseDecimal(params.get('weight') || '');
