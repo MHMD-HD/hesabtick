@@ -62,13 +62,15 @@
     .w-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; font-size:10.5px; color:var(--muted); padding-top:4px; border-top:1px solid var(--bdr); }
     .w-foot a { color:var(--acc); font-weight:800; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
     .w-foot a:hover { text-decoration:underline; }
+    .w-top-brand { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:900; color:var(--acc); text-decoration:none; padding:2px 7px; border-radius:99px; background:var(--panel); border:1px solid var(--bdr); white-space:nowrap; }
+    .w-top-brand:hover { opacity:0.85; }
   </style>
 </head>
 <body>
   <div id="htEmbedRoot">
     <div class="w-stack">
       
-    <div class="w-head"><div class="w-brand"><span class="w-dot"></span><h1 class="w-title">تبدیل رهن و اجاره</h1></div><span class="w-pill">نرخ توافقی دلخواه</span></div>
+    <div class="w-head"><div class="w-brand"><span class="w-dot"></span><h1 class="w-title">تبدیل رهن و اجاره</h1></div><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="w-pill">نرخ توافقی دلخواه</span><a class="w-top-brand" href="https://hesabtick.ir/rahn/?utm_source=embed&utm_medium=widget_top&utm_campaign=rahn" target="_blank" rel="noopener noreferrer nofollow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.2 4.2L19 7.2"/></svg><span>حساب‌تیک</span></a></div></div>
     <div class="w-grid w-grid-2">
       <div class="w-field"><label for="rDep">رهن / ودیعه فعلی (تومان)</label><input id="rDep" type="text" inputmode="numeric" placeholder="مبلغ رهن" oninput="_inpM(this,calcR)" /></div>
       <div class="w-field"><label for="rRent">اجاره ماهانه فعلی (تومان)</label><input id="rRent" type="text" inputmode="numeric" placeholder="مبلغ اجاره" oninput="_inpM(this,calcR)" /></div>

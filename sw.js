@@ -1,15 +1,15 @@
-/* HesabTick Lightweight Fast-Boot Service Worker — v30.0 */
-const CACHE_NAME = 'hesabtick-static-v30';
+/* HesabTick Lightweight Fast-Boot Service Worker — v31.0 */
+const CACHE_NAME = 'hesabtick-static-v31';
 const SHELL_ASSETS = [
   '/',
   '/favicon.svg',
   '/favicon.ico',
   '/site.webmanifest',
-  '/assets/hesabtick-tw.css?v=19',
-  '/assets/hesabtick-core.css?v=19',
-  '/assets/hesabtick-core.js?v=19',
-  '/assets/hesabtick-law-config.js?v=19',
-  '/assets/hesabtick-card-studio.js?v=19',
+  '/assets/hesabtick-tw.css?v=20',
+  '/assets/hesabtick-core.css?v=20',
+  '/assets/hesabtick-core.js?v=20',
+  '/assets/hesabtick-law-config.js?v=20',
+  '/assets/hesabtick-card-studio.js?v=20',
   '/assets/fonts/Vazirmatn-Variable.woff2'
 ];
 

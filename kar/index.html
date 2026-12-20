@@ -20,11 +20,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=19" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=19" />
-  <script src="/assets/hesabtick-law-config.js?v=19"></script>
-  <script defer src="/assets/hesabtick-card-studio.js?v=19"></script>
-  <script defer src="/assets/hesabtick-core.js?v=19"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=20" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=20" />
+  <script src="/assets/hesabtick-law-config.js?v=20"></script>
+  <script defer src="/assets/hesabtick-card-studio.js?v=20"></script>
+  <script defer src="/assets/hesabtick-core.js?v=20"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -736,8 +736,8 @@
     function fmtTomanHtml(num) { return numSpan(fmtTomanRaw(num)); }
     function parseMoney(val) { const c = toEnDigits(val).replace(/[^\d]/g, ''); return c ? parseInt(c, 10) : 0; }
     function parseFloatSafe(val) { const n = parseFloat(toEnDigits(val).replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; }
-    function handleMoneyInput(el, cb) { if (String(el.value || '').includes('-')) showToast('مبلغ نمی‌تواند منفی باشد'); const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; el.dir = el.value.length > 0 ? 'ltr' : 'rtl'; if (cb) cb(); }
-    function stepInput(id, delta, minV, maxV, allowDec, cb) { const el = document.getElementById(id); if (!el) return; const cur = allowDec ? parseFloatSafe(el.value) : (parseInt(toEnDigits(el.value) || '0', 10) || 0); let next = Math.max(minV, Math.min(maxV, cur + delta)); el.value = allowDec ? String(Math.round(next * 100) / 100) : String(Math.round(next)); if (cb) cb(); }
+    function handleMoneyInput(el, cb) { if (String(el.value || '').includes('-')) showToast('مبلغ نمی‌تواند منفی باشد'); const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; el.dir = el.value.length > 0 ? 'ltr' : 'rtl'; if (cb) { if (el._htRaf) cancelAnimationFrame(el._htRaf); el._htRaf = requestAnimationFrame(() => { el._htRaf = 0; cb(); }); } }
+    function stepInput(id, delta, minV, maxV, allowDec, cb) { const el = document.getElementById(id); if (!el) return; const cur = allowDec ? parseFloatSafe(el.value) : (parseInt(toEnDigits(el.value) || '0', 10) || 0); let next = Math.max(minV, Math.min(maxV, cur + delta)); el.value = allowDec ? String(Math.round(next * 100) / 100) : String(Math.round(next)); if (cb) { if (el._htRaf) cancelAnimationFrame(el._htRaf); el._htRaf = requestAnimationFrame(() => { el._htRaf = 0; cb(); }); } }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2600); }
     function numToPersianWords(n) {
       n = Math.round(Math.abs(n || 0)); if (n === 0 || n >= 1e15) return '';

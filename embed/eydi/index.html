@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, follow" />
   <title>ویجت محاسبه عیدی ۱۴۰۵ | حساب‌تیک</title>
-  <script src="/assets/hesabtick-law-config.js?v=19"></script>
+  <script src="/assets/hesabtick-law-config.js?v=20"></script>
   <style>
     @font-face { font-family:'Vazirmatn'; src:url('/assets/fonts/Vazirmatn-Variable.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
     :root {
@@ -62,13 +62,15 @@
     .w-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; font-size:10.5px; color:var(--muted); padding-top:4px; border-top:1px solid var(--bdr); }
     .w-foot a { color:var(--acc); font-weight:800; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
     .w-foot a:hover { text-decoration:underline; }
+    .w-top-brand { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:900; color:var(--acc); text-decoration:none; padding:2px 7px; border-radius:99px; background:var(--panel); border:1px solid var(--bdr); white-space:nowrap; }
+    .w-top-brand:hover { opacity:0.85; }
   </style>
 </head>
 <body>
   <div id="htEmbedRoot">
     <div class="w-stack">
       
-    <div class="w-head"><div class="w-brand"><span class="w-dot"></span><h1 class="w-title">محاسبه‌گر عیدی ۱۴۰۵</h1></div><span id="wCapTag" class="w-pill">سقف ۹۰ روزه: ۴۹٬۸۷۶٬۶۵۰ ت</span></div>
+    <div class="w-head"><div class="w-brand"><span class="w-dot"></span><h1 class="w-title">محاسبه‌گر عیدی ۱۴۰۵</h1></div><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span id="wCapTag" class="w-pill">سقف ۹۰ روزه: ۴۹٬۸۷۶٬۶۵۰ ت</span><a class="w-top-brand" href="https://hesabtick.ir/kar/eydi/?utm_source=embed&utm_medium=widget_top&utm_campaign=eydi" target="_blank" rel="noopener noreferrer nofollow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.2 4.2L19 7.2"/></svg><span>حساب‌تیک</span></a></div></div>
     <div class="w-grid w-grid-2">
       <div class="w-field"><label for="wBase">حقوق پایه ماهانه ۳۰ روزه (تومان)</label><input id="wBase" type="text" inputmode="numeric" placeholder="مثلاً 16,625,550" oninput="_inpM(this,calcW)" /></div>
       <div class="w-field"><label for="wDays">روزهای کارکرد در سال (۰ تا ۳۶۵)</label><input id="wDays" type="text" inputmode="numeric" value="365" dir="ltr" oninput="this.value=_toEnInt(this.value).slice(0,3);calcW()" /></div>
