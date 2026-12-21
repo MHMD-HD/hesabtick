@@ -1738,13 +1738,15 @@ html[data-theme="light"] .ht-sample-img {
 }
 .ht-sample-img {
   width: 100%;
-  max-width: 420px;
-  aspect-ratio: 4 / 3;
   height: auto;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   margin-left: auto;
   margin-right: auto;
+}
+.max-w-\[330px\] { max-width: 330px; }
+@media (min-width: 640px) {
+  .sm\:gap-8 { gap: 2rem; }
 }
 .list-decimal { list-style-type: decimal; }
 .border-indigo-400\/35 { border-color: rgba(129, 140, 248, 0.35); }
