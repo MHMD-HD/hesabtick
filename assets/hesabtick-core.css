@@ -1714,3 +1714,11 @@ html[data-theme="light"] [class*="bg-black/80"].text-rose-300 { color: #FDA4AF !
   .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
   .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
 }
+
+/* 11. v19.3 Sample Card Showcase Responsive & Theme Polish */
+.max-w-\[420px\] { max-width: 420px; }
+.ht-sample-img { background-color: #060B17; }
+html[data-theme="light"] .ht-sample-img {
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.28) !important;
+}
