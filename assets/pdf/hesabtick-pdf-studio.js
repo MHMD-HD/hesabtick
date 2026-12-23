@@ -40,11 +40,17 @@
 
   function loadScriptTag(src) {
     return new Promise(function (resolve, reject) {
+      var done = false;
       var s = document.createElement('script');
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true; s.remove();
+        reject(new Error('Failed to load ' + src + ' (timeout)'));
+      }, 15000);
       s.src = src;
       s.async = true;
-      s.onload = function () { resolve(src); };
-      s.onerror = function () { s.remove(); reject(new Error('Failed to load ' + src)); };
+      s.onload = function () { if (done) return; done = true; clearTimeout(timer); resolve(src); };
+      s.onerror = function () { if (done) return; done = true; clearTimeout(timer); s.remove(); reject(new Error('Failed to load ' + src)); };
       document.head.appendChild(s);
     });
   }
@@ -115,7 +121,8 @@
 
   function openPdfJsDoc(uint8) {
     return loadPdfJs().then(function (lib) {
-      var opts = { data: new Uint8Array(uint8), isEvalSupported: false };
+      var safeCopy = new Uint8Array(uint8).slice();
+      var opts = { data: safeCopy, isEvalSupported: false };
       if (lib._htDisableWorker) opts.disableWorker = true;
       return lib.getDocument(opts).promise;
     });
@@ -367,6 +374,45 @@
     return base;
   }
 
+
+  // ==================== ROTATION & CROPBOX-AWARE VISUAL OVERLAY HELPER ====================
+  function getVisualPageBox(pg) {
+    var box = (typeof pg.getCropBox === 'function') ? pg.getCropBox() : pg.getMediaBox();
+    var rot = ((pg.getRotation ? pg.getRotation().angle : 0) % 360 + 360) % 360;
+    var swapped = (rot === 90 || rot === 270);
+    return {
+      cx: box.x || 0, cy: box.y || 0,
+      rawW: box.width, rawH: box.height,
+      rot: rot,
+      visW: swapped ? box.height : box.width,
+      visH: swapped ? box.width : box.height
+    };
+  }
+
+  function drawImageVisual(PDFLib, pg, img, vx, vy, vw, vh, opacity) {
+    var b = getVisualPageBox(pg);
+    var R = b.rot;
+    var blVx = vx, blVy = vy + vh;
+    var x, y;
+    if (R === 90) {
+      x = b.cx + blVy;
+      y = b.cy + blVx;
+    } else if (R === 180) {
+      x = b.cx + (b.rawW - blVx);
+      y = b.cy + blVy;
+    } else if (R === 270) {
+      x = b.cx + (b.rawW - blVy);
+      y = b.cy + (b.rawH - blVx);
+    } else {
+      x = b.cx + blVx;
+      y = b.cy + (b.rawH - blVy);
+    }
+    var opts = { x: x, y: y, width: vw, height: vh };
+    if (typeof opacity === 'number') opts.opacity = opacity;
+    if (R) opts.rotate = PDFLib.degrees(R);
+    pg.drawImage(img, opts);
+  }
+
   root.HTPdf = {
     version: '1.0.0',
     toEnDigits: toEnDigits,
@@ -387,6 +433,8 @@
     buildPdfFromJpegs: buildPdfFromJpegs,
     downloadBlob: downloadBlob,
     renderGoldenResult: renderGoldenResult,
-    sanitizeFilename: sanitizeFilename
+    sanitizeFilename: sanitizeFilename,
+    getVisualPageBox: getVisualPageBox,
+    drawImageVisual: drawImageVisual
   };
 })(window);

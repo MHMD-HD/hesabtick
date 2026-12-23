@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=26" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=26" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=26" />
-  <script defer src="/assets/hesabtick-core.js?v=26"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=26"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=27" />
+  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=27"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
@@ -215,7 +215,7 @@
   </main>
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold shadow-2xl"></div>
   <script>
-    var rotBuf = null, rotName = '', rotDocJs = null, rotAngles = [];
+    var rotBuf = null, rotName = '', rotDocJs = null, rotAngles = [], rotObs = null;
 
     async function loadRotBuffer(name, buffer) {
       HTPdf.showToast('در حال بارگذاری صفحات...');
@@ -285,7 +285,8 @@
       }).join('');
 
       if (rotDocJs) {
-        var obs = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+        if (rotObs) { try { rotObs.disconnect(); } catch (e) {} rotObs = null; }
+        var obs = ('IntersectionObserver' in window) ? (rotObs = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
             if (en.isIntersecting) {
               var cv = en.target; obs.unobserve(cv);
@@ -293,7 +294,7 @@
               if (pn) HTPdf.queueThumbRender(rotDocJs, pn, cv, 220);
             }
           });
-        }, { rootMargin: '120px' }) : null;
+        }, { rootMargin: '120px' })) : null;
         rotAngles.forEach(function (_, idx) {
           var cv = document.getElementById('rotCv_' + idx);
           if (!cv) return;

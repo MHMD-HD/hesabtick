@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="رزومه‌ساز حساب‌تیک" />
   <meta name="theme-color" content="#0B1324" />
   <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');r.style.colorScheme=e==='light'?'light':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
-  <title>رزومه‌ساز آنلاین رایگان و بدون واترمارک (فارسی و انگلیسی + دانلود PDF) | حساب‌تیک</title>
+  <title>رزومه‌ساز آنلاین رایگان و بدون واترمارک (فارسی و انگلیسی) | حساب‌تیک</title>
   <meta name="description" content="ساخت رزومه کاری حرفه‌ای به زبان فارسی و انگلیسی با ۳ قالب استاندارد و ATS-Friendly، پیش‌نمایش زنده A4 و دانلود رایگان PDF بدون واترمارک و بدون ثبت‌نام." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hesabtick.ir/resume/" />
@@ -18,10 +18,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=26" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=26" />
-  <link rel="stylesheet" href="/assets/resume/hesabtick-resume.css?v=26" />
-  <script defer src="/assets/hesabtick-core.js?v=26"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
+  <link rel="stylesheet" href="/assets/resume/hesabtick-resume.css?v=27" />
+  <script defer src="/assets/hesabtick-core.js?v=27"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
@@ -32,6 +32,8 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="رزومه‌ساز آنلاین رایگان و بدون واترمارک (فارسی و انگلیسی) | حساب‌تیک" />
+  <meta name="twitter:description" content="ساخت رزومه کاری حرفه‌ای به زبان فارسی و انگلیسی با ۳ قالب استاندارد و ATS-Friendly، پیش‌نمایش زنده A4 و دانلود رایگان PDF بدون واترمارک." />
   <meta name="twitter:image" content="https://hesabtick.ir/og-image.png?v=3" />
   <script type="application/ld+json">
 {
@@ -728,7 +730,7 @@
       var tpl = cv.tpl || 'modern';
       if (tpl === 'modern') {
         var sideContacts = contacts.length ? ('<div><div class="cv-side-sec-title">' + L.contact + '</div><div class="cv-contact-list">' + contacts.map(function (c) {
-          return '<div class="cv-contact-row"><span>' + c.ico + '</span><span' + (c.ltr ? ' dir="ltr"' : '') + '>' + esc(c.v) + '</span></div>';
+          return '<div class="cv-contact-row"><span>' + c.ico + '</span><bdi' + (c.ltr ? ' dir="ltr"' : '') + '>' + esc(c.v) + '</bdi></div>';
         }).join('') + '</div></div>') : '';
         var sideSkills = skillItems.length ? ('<div><div class="cv-side-sec-title">' + L.skills + '</div>' + skillItems.map(function (s) {
           var pct = Math.max(20, Math.min(100, (Number(s.level) || 4) * 20));
@@ -843,8 +845,22 @@
       r.onload = function () {
         try {
           var parsed = JSON.parse(r.result);
-          if (!parsed || typeof parsed !== 'object') throw new Error('bad');
-          cv = parsed;
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('bad');
+          cv = {
+            tpl: ['modern','classic','minimal'].indexOf(parsed.tpl) !== -1 ? parsed.tpl : 'modern',
+            lang: parsed.lang === 'en' ? 'en' : 'fa',
+            accent: ACCENTS[parsed.accent] ? parsed.accent : 'emerald',
+            photo: typeof parsed.photo === 'string' && parsed.photo.indexOf('data:image/') === 0 ? parsed.photo : '',
+            name: String(parsed.name || ''), role: String(parsed.role || ''),
+            phone: String(parsed.phone || ''), email: String(parsed.email || ''),
+            city: String(parsed.city || ''), link: String(parsed.link || ''),
+            meta: String(parsed.meta || ''), summary: String(parsed.summary || ''),
+            exp: Array.isArray(parsed.exp) ? parsed.exp : [],
+            edu: Array.isArray(parsed.edu) ? parsed.edu : [],
+            skills: Array.isArray(parsed.skills) ? parsed.skills : [],
+            langs: Array.isArray(parsed.langs) ? parsed.langs : [],
+            projects: Array.isArray(parsed.projects) ? parsed.projects : []
+          };
           syncStaticInputs(); renderEditorLists(); renderPreview(); scheduleSave();
           showToast('فایل بکاپ رزومه بازیابی شد ✓');
         } catch (e) {

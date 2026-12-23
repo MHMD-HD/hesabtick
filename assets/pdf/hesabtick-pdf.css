@@ -457,3 +457,6 @@ html[data-theme="light"] .pdf-stage-wrap {
 .shadow-violet-500\/20 { --tw-shadow-color: rgba(139, 92, 246, 0.20); }
 .shadow-teal-500\/20 { --tw-shadow-color: rgba(20, 184, 166, 0.20); }
 .shadow-indigo-500\/20 { --tw-shadow-color: rgba(99, 102, 241, 0.20); }
+
+html[data-theme="light"] .text-teal-100 { color: #0F766E !important; }
+html[data-theme="light"] .text-indigo-100 { color: #3730A3 !important; }

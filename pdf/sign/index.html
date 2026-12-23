@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=26" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=26" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=26" />
-  <script defer src="/assets/hesabtick-core.js?v=26"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=26"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=27" />
+  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=27"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
@@ -344,12 +344,15 @@
     var ovX = 0.62, ovY = 0.78, ovW = 0.30, ovOpac = 0.95; // normalized top-left ratios on stage
     var dragState = null;
 
-    function initSignPad() {
+    function initSignPad(forceReset) {
       var c = document.getElementById('signPadCanvas');
       if (!c) return;
-      var dpr = Math.min(window.devicePixelRatio || 2, 3);
+      if (c._htPadInit && !forceReset) return;
       var rect = c.getBoundingClientRect();
-      c.width = Math.max(300, Math.round((rect.width || 320) * dpr));
+      if (!rect.width) return;
+      c._htPadInit = true;
+      var dpr = Math.min(window.devicePixelRatio || 2, 3);
+      c.width = Math.max(300, Math.round(rect.width * dpr));
       c.height = Math.round(170 * dpr);
       var ctx = c.getContext('2d');
       ctx.scale(dpr, dpr);
@@ -547,26 +550,36 @@
       box.classList.remove('hidden');
     }
 
+    var _justDragged = false;
     function setupStageDrag() {
       var stage = document.getElementById('signStage');
       var box = document.getElementById('signOverlayBox');
       box.onpointerdown = function (e) {
         e.preventDefault(); e.stopPropagation();
-        box.setPointerCapture(e.pointerId);
+        try { box.setPointerCapture(e.pointerId); } catch (ex) {}
         var r = stage.getBoundingClientRect();
-        dragState = { startX: e.clientX, startY: e.clientY, origX: ovX, origY: ovY, w: r.width, h: r.height };
+        dragState = { startX: e.clientX, startY: e.clientY, origX: ovX, origY: ovY, w: r.width, h: r.height, moved: false };
       };
       box.onpointermove = function (e) {
         if (!dragState) return;
         e.preventDefault();
-        ovX = dragState.origX + (e.clientX - dragState.startX) / Math.max(1, dragState.w);
-        ovY = dragState.origY + (e.clientY - dragState.startY) / Math.max(1, dragState.h);
+        var dx = e.clientX - dragState.startX, dy = e.clientY - dragState.startY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragState.moved = true;
+        ovX = dragState.origX + dx / Math.max(1, dragState.w);
+        ovY = dragState.origY + dy / Math.max(1, dragState.h);
         updateOverlayStyle();
       };
-      box.onpointerup = function () { dragState = null; };
-      box.onpointercancel = function () { dragState = null; };
+      var endDrag = function () {
+        if (dragState && dragState.moved) {
+          _justDragged = true;
+          setTimeout(function () { _justDragged = false; }, 120);
+        }
+        dragState = null;
+      };
+      box.onpointerup = endDrag;
+      box.onpointercancel = endDrag;
       stage.onclick = function (e) {
-        if (!overlayDataUrl || e.target === box) return;
+        if (!overlayDataUrl || _justDragged || box.contains(e.target)) return;
         var r = stage.getBoundingClientRect();
         var boxH = (ovW * r.width) / Math.max(0.2, overlayRatio);
         ovX = ((e.clientX - r.left) / Math.max(1, r.width)) - ovW / 2;
@@ -646,12 +659,12 @@
 
         targets.forEach(function (idx) {
           var pg = pages[idx];
-          var sz = pg.getSize();
-          var drawW = ovW * sz.width;
+          var vb = HTPdf.getVisualPageBox(pg);
+          var drawW = ovW * vb.visW;
           var drawH = drawW / Math.max(0.2, overlayRatio);
-          var x = ovX * sz.width;
-          var y = sz.height - (ovY * sz.height) - drawH;
-          pg.drawImage(pngImg, { x: x, y: y, width: drawW, height: drawH, opacity: ovOpac });
+          var vx = ovX * vb.visW;
+          var vy = ovY * vb.visH;
+          HTPdf.drawImageVisual(PDFLib, pg, pngImg, vx, vy, drawW, drawH, ovOpac);
         });
 
         doc.setProducer('HesabTick.ir');
