@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PDF حساب‌تیک" />
+  <meta name="theme-color" content="#0B1324" />
+  <script>(function(){try{var s=localStorage.getItem('hesabtick_theme_v5')||sessionStorage.getItem('hesabtick_session_theme_v4');var e=(s==='dark'||s==='light'||s==='glass')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;if(/SamsungBrowser/i.test(navigator.userAgent))r.classList.add('ht-samsung');r.setAttribute('data-theme',e);if(e==='light')r.classList.remove('dark');else r.classList.add('dark');r.style.colorScheme=e==='light'?'light':'dark';var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',e==='light'?'#F4F7FC':'#0B1324');}catch(x){}})();</script>
+  <title>جداسازی، حذف و چرخش صفحات PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک</title>
+  <meta name="description" content="حذف صفحات اضافه PDF، استخراج صفحات دلخواه، مرتب‌سازی و چرخش ۹۰ درجه تک‌تک صفحات با پیش‌نمایش زنده در مرورگر؛ رایگان و بدون واترمارک." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hesabtick.ir/pdf/split/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=26" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=26" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=26" />
+  <script defer src="/assets/hesabtick-core.js?v=26"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=26"></script>
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="حساب‌تیک" />
+  <meta property="og:title" content="جداسازی، حذف و چرخش صفحات PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک" />
+  <meta property="og:description" content="حذف صفحات اضافه PDF، استخراج صفحات دلخواه، مرتب‌سازی و چرخش ۹۰ درجه تک‌تک صفحات با پیش‌نمایش زنده در مرورگر؛ رایگان و بدون واترمارک." />
+  <meta property="og:url" content="https://hesabtick.ir/pdf/split/" />
+  <meta property="og:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="جداسازی، حذف و چرخش صفحات PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="جداسازی، حذف و چرخش صفحات PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک" />
+  <meta name="twitter:description" content="حذف صفحات اضافه PDF، استخراج صفحات دلخواه، مرتب‌سازی و چرخش ۹۰ درجه تک‌تک صفحات با پیش‌نمایش زنده در مرورگر؛ رایگان و بدون واترمارک." />
+  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "dateModified": "2026-12-23",
+      "image": "https://hesabtick.ir/assets/og/media.png?v=3",
+      "name": "جداسازی، حذف و چرخش صفحات PDF آنلاین | حساب‌تیک",
+      "url": "https://hesabtick.ir/pdf/split/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "inLanguage": "fa",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IRR"
+      },
+      "description": "ابزار آنلاین رایگان و بدون آپلود برای جداسازی صفحات PDF، حذف صفحات اضافه، تغییر ترتیب و چرخش ۹۰ درجه صفحات با پیش‌نمایش زنده."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "حساب‌تیک",
+          "item": "https://hesabtick.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ابزارهای PDF",
+          "item": "https://hesabtick.ir/pdf/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "جداسازی و چیدمان PDF",
+          "item": "https://hesabtick.ir/pdf/split/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "چطور فقط چند صفحه خاص (مثلاً صفحه ۲ تا ۵) را از یک PDF جدا کنم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "فایل را انتخاب کنید، در کادر بازه بنویسید «۲-۵» (یا روی پیش‌نمایش همان صفحات کلیک کنید) و دکمه ساخت و دانلود PDF جدید را بزنید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا می‌توانم فقط یک صفحه کج داخل PDF را ۹۰ درجه بچرخانم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ زیر پیش‌نمایش هر صفحه دکمه چرخش ↻ قرار دارد که فقط همان صفحه را بدون تغییر بقیه صفحات می‌چرخاند."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="ht-pdf-body selection:bg-rose-500/30 selection:text-rose-100">
+  <header class="sticky top-0 z-40 glass-bar border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../../" class="inline-flex items-center gap-2 group shrink-0" title="صفحه اصلی حساب‌تیک">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-500 p-[1.5px] shadow-md shadow-emerald-500/20">
+            <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <span class="text-sm font-black text-white group-hover:text-emerald-300 transition">حساب‌تیک</span>
+        </a>
+        <span class="text-slate-500 text-xs">/</span>
+        <a href="../" class="text-xs font-bold text-slate-300 hover:text-rose-300 transition shrink-0">ابزارهای PDF</a><span class="text-slate-500 text-xs">/</span><span class="text-xs font-extrabold text-rose-300 truncate">جداسازی، حذف و چرخش</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0" data-ht-slot="controls">
+        <a href="../../" class="text-[11px] font-bold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1.5 rounded-lg transition">همه ابزارها</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-5 sm:pt-7 pb-16 space-y-6">
+    <!-- Dedicated PDF Mini-Site Navigation (8 Complete Tools) -->
+    <nav aria-label="منوی مینی‌سایت PDF حساب‌تیک" class="pdf-subnav">
+        <a href="../" class="">📑 همه ابزارها</a>
+        <a href="../merge/" class="">🔗 ادغام</a>
+        <a href="../split/" class="active">✂️ جداسازی و حذف</a>
+        <a href="../compress/" class="">🗜️ کاهش حجم</a>
+        <a href="../sign/" class="">✍️ امضا و واترمارک</a>
+        <a href="../image-to-pdf/" class="">🖼️ عکس به PDF</a>
+        <a href="../pdf-to-image/" class="">📸 PDF به عکس</a>
+        <a href="../page-numbers/" class="">🔢 شماره‌گذاری</a>
+        <a href="../rotate/" class="">🔄 چرخش</a>
+    </nav>
+    <section class="pdf-card rounded-3xl p-5 sm:p-6 space-y-5 text-right">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-sky-300">✂️ پیش‌نمایش تمام صفحات • بدون افت کیفیت • ۱۰۰٪ محلی</div>
+          <h1 class="text-xl sm:text-2xl font-black text-white">جداسازی، حذف، چرخش و چیدمان صفحات PDF</h1>
+        </div>
+        <div id="splitStatsChip" class="hidden px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/35 text-xs font-extrabold text-sky-200"></div>
+      </div>
+
+      <!-- Drop Zone -->
+      <div id="splitDropZone" class="pdf-dropzone" onclick="document.getElementById('splitInput').click()">
+        <input id="splitInput" type="file" accept="application/pdf,.pdf" class="hidden" onchange="loadSplitFile(this.files[0]); this.value='';" />
+        <div class="space-y-1.5">
+          <div class="text-3xl">✂️</div>
+          <div class="text-sm font-black text-white">فایل PDF خود را انتخاب کنید یا اینجا رها کنید</div>
+          <p class="text-[11.5px] text-slate-300">پس از باز شدن، می‌توانید صفحات را انتخاب، حذف، جابه‌جا یا ۹۰ درجه بچرخانید</p>
+        </div>
+      </div>
+
+      <!-- Workspace -->
+      <div id="splitWorkspace" class="hidden space-y-4">
+        <!-- Toolbar -->
+        <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-white/10 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="selectSplitSet('all')" class="px-2.5 py-1.5 rounded-lg bg-white/[0.07] hover:bg-white/15 font-bold text-slate-200 transition">انتخاب همه</button>
+              <button type="button" onclick="selectSplitSet('none')" class="px-2.5 py-1.5 rounded-lg bg-white/[0.07] hover:bg-white/15 font-bold text-slate-200 transition">لغو همه</button>
+              <button type="button" onclick="selectSplitSet('odd')" class="px-2.5 py-1.5 rounded-lg bg-white/[0.07] hover:bg-white/15 font-bold text-slate-200 transition">صفحات فرد</button>
+              <button type="button" onclick="selectSplitSet('even')" class="px-2.5 py-1.5 rounded-lg bg-white/[0.07] hover:bg-white/15 font-bold text-slate-200 transition">صفحات زوج</button>
+              <button type="button" onclick="rotateAllSelected(90)" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 font-bold text-sky-200 transition">↻ چرخش انتخاب‌شده‌ها</button>
+            </div>
+            <button type="button" onclick="resetSplitTool()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-[11px] transition">تغییر فایل</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+            <div class="sm:col-span-8 flex items-center gap-2">
+              <input id="splitRangeInput" type="text" dir="auto" placeholder="انتخاب سریع با بازه؛ مثلاً: ۱-۳، ۵، ۸-۱۰" onkeydown="if(event.key==='Enter'){event.preventDefault();applySplitRange();}" class="field-input flex-1 h-10 px-3 rounded-xl text-xs font-bold text-white placeholder:text-slate-500" />
+              <button type="button" onclick="applySplitRange()" class="h-10 px-3.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-black text-xs shrink-0 transition">اعمال بازه</button>
+            </div>
+            <div class="sm:col-span-4 text-[11px] font-bold text-emerald-300 text-left" id="splitSelCountLbl">---</div>
+          </div>
+        </div>
+
+        <!-- Page Thumbnail Grid -->
+        <div id="splitPagesGrid" class="pdf-page-grid"></div>
+
+        <!-- Export Controls -->
+        <div class="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-5">
+            <label for="splitOutName" class="block text-[11px] font-bold text-slate-300 mb-1">نام فایل خروجی:</label>
+            <input id="splitOutName" type="text" dir="auto" value="hesabtick-edited.pdf" class="field-input w-full h-11 px-3.5 rounded-xl text-xs font-bold text-white" />
+          </div>
+          <div class="sm:col-span-4">
+            <label for="splitExportMode" class="block text-[11px] font-bold text-slate-300 mb-1">نوع خروجی:</label>
+            <select id="splitExportMode" class="field-input field-select w-full h-11 px-3 rounded-xl text-xs font-bold text-white">
+              <option value="single">ذخیره صفحات تیک‌خورده در یک PDF</option>
+              <option value="separate">دانلود هر صفحه تیک‌خورده در PDF جداگانه</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <button id="splitRunBtn" type="button" onclick="runSplitExport()" class="w-full h-11 px-4 rounded-xl bg-gradient-to-l from-sky-400 to-emerald-400 hover:opacity-95 text-slate-950 font-black text-xs shadow-lg shadow-sky-500/20 transition">
+              ✂️ ساخت و دانلود
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="splitResultBox" class="hidden"></div>
+    </section>
+
+    <article class="pdf-card rounded-3xl p-5 sm:p-7 space-y-3 text-xs sm:text-[13px] text-slate-300 leading-7 text-right">
+      <h2 class="text-base sm:text-lg font-black text-white">حذف صفحات اضافه، جداسازی و چرخش PDF در چند ثانیه</h2>
+      <p>روی هر صفحه که کلیک کنید تیک سبز آن روشن یا خاموش می‌شود؛ بنابراین می‌توانید فقط صفحات تیک‌خورده را در یک PDF جدید ذخیره کنید یا صفحات اضافی را خط بزنید. همچنین با دکمه‌های زیر هر صفحه می‌توانید ترتیب صفحات را عوض کنید یا صفحات اسکن‌شده کج را ۹۰ درجه بچرخانید و در صورت نیاز خروجی را مستقیم برای <a href="../compress/" class="text-emerald-300 underline font-bold">کاهش حجم PDF</a> بفرستید.</p>
+    </article>
+
+    <section class="pdf-card rounded-3xl p-5 sm:p-7 space-y-3 text-right">
+      <h2 class="text-base sm:text-lg font-black text-white pb-1">سوالات متداول جداسازی و چیدمان PDF</h2>
+      <details class="rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+        <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+          <span>چطور فقط چند صفحه خاص (مثلاً صفحه ۲ تا ۵) را از یک PDF جدا کنم؟</span>
+          <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
+        </summary>
+        <p class="text-xs text-slate-300 mt-3 leading-7">فایل را انتخاب کنید، در کادر بازه بنویسید «۲-۵» (یا روی پیش‌نمایش همان صفحات کلیک کنید) و دکمه ساخت و دانلود PDF جدید را بزنید.</p>
+      </details>
+      <details class="rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+        <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white">
+          <span>آیا می‌توانم فقط یک صفحه کج داخل PDF را ۹۰ درجه بچرخانم؟</span>
+          <span class="faq-arrow text-sky-400 text-lg leading-none">⌄</span>
+        </summary>
+        <p class="text-xs text-slate-300 mt-3 leading-7">بله؛ زیر پیش‌نمایش هر صفحه دکمه چرخش ↻ قرار دارد که فقط همان صفحه را بدون تغییر بقیه صفحات می‌چرخاند.</p>
+      </details>
+    </section>
+
+    <footer class="pt-6 border-t border-white/10 space-y-4 text-center">
+      <div class="space-y-2.5">
+        <div class="text-xs font-bold text-slate-400">۸ ابزار رایگان PDF و سایر سرویس‌های حساب‌تیک</div>
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+          <a href="../../pdf/" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 font-bold transition">هاب PDF</a>
+          <a href="../../pdf/merge/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">ادغام PDF</a>
+          <a href="../../pdf/split/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">جداسازی و حذف</a>
+          <a href="../../pdf/compress/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">کاهش حجم</a>
+          <a href="../../pdf/sign/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">امضا و واترمارک</a>
+          <a href="../../pdf/image-to-pdf/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">عکس به PDF</a>
+          <a href="../../pdf/pdf-to-image/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">PDF به عکس</a>
+          <a href="../../pdf/page-numbers/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">شماره‌گذاری فارسی</a>
+          <a href="../../pdf/rotate/" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">چرخش PDF</a>
+          <a href="../../resume/" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 font-bold transition">رزومه‌ساز رایگان</a>
+          <a href="../../" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition">صفحه اصلی</a>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+        <a href="https://t.me/HesabTickBot" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">🤖 پشتیبانی و پیشنهاد ابزار در تلگرام (<bdi dir="ltr">@HesabTickBot</bdi>)</a>
+        <span class="text-slate-600">•</span>
+        <a href="mailto:info@hesabtick.ir" dir="ltr" class="num-bidi text-emerald-300 hover:underline">info@hesabtick.ir</a>
+      </div>
+      <div class="text-[11px] text-slate-400">حساب‌تیک (<bdi dir="ltr" class="num-bidi">hesabtick.ir/pdf/split</bdi>) — پردازش ۱۰۰٪ محلی در مرورگر، بدون آپلود و بدون واترمارک</div>
+    </footer>
+  </main>
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold shadow-2xl"></div>
+  <script>
+    var splitFileBuffer = null, splitFileName = '', splitPdfJsDoc = null, splitPages = [];
+
+    async function loadSplitBuffer(name, buffer) {
+      HTPdf.showToast('در حال بارگذاری صفحات PDF...');
+      try {
+        var PDFLib = await HTPdf.loadPdfLib();
+        var doc = await PDFLib.PDFDocument.load(buffer, { ignoreEncryption: false });
+        var count = doc.getPageCount();
+        splitFileBuffer = buffer;
+        splitFileName = name || 'document.pdf';
+        splitPages = [];
+        for (var i = 1; i <= count; i++) {
+          splitPages.push({ origNum: i, selected: true, rot: 0 });
+        }
+        document.getElementById('splitOutName').value = splitFileName.replace(/\.pdf$/i, '') + '-edited.pdf';
+        document.getElementById('splitDropZone').classList.add('hidden');
+        document.getElementById('splitWorkspace').classList.remove('hidden');
+        document.getElementById('splitResultBox').classList.add('hidden');
+        var chip = document.getElementById('splitStatsChip');
+        chip.textContent = HTPdf.toFaDigits(count) + ' صفحه • ' + HTPdf.fmtBytes(buffer.byteLength);
+        chip.classList.remove('hidden');
+        splitPdfJsDoc = await HTPdf.openPdfJsDoc(buffer).catch(function () { return null; });
+        renderSplitGrid();
+      } catch (err) {
+        HTPdf.showToast(HTPdf.classifyPdfError(err), true);
+      }
+    }
+
+    async function loadSplitFile(file) {
+      if (!file) return;
+      if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
+        HTPdf.showToast('لطفاً یک فایل PDF معتبر انتخاب کنید.', true);
+        return;
+      }
+      await loadSplitBuffer(file.name, await file.arrayBuffer());
+    }
+
+    function resetSplitTool() {
+      splitFileBuffer = null; splitPdfJsDoc = null; splitPages = [];
+      document.getElementById('splitWorkspace').classList.add('hidden');
+      document.getElementById('splitDropZone').classList.remove('hidden');
+      document.getElementById('splitStatsChip').classList.add('hidden');
+      document.getElementById('splitResultBox').classList.add('hidden');
+    }
+
+    function updateSplitSelCount() {
+      var cnt = splitPages.filter(function (p) { return p.selected; }).length;
+      document.getElementById('splitSelCountLbl').textContent = HTPdf.toFaDigits(cnt) + ' از ' + HTPdf.toFaDigits(splitPages.length) + ' صفحه انتخاب شده';
+    }
+
+    function toggleSplitPage(idx) {
+      if (!splitPages[idx]) return;
+      splitPages[idx].selected = !splitPages[idx].selected;
+      var tile = document.getElementById('spTile_' + idx);
+      if (tile) {
+        tile.classList.toggle('selected', splitPages[idx].selected);
+        tile.classList.toggle('excluded', !splitPages[idx].selected);
+        var b = tile.querySelector('.pdf-sel-badge');
+        if (b) b.textContent = splitPages[idx].selected ? '✓' : '✕';
+      }
+      updateSplitSelCount();
+    }
+
+    function rotateSplitPage(idx, deg) {
+      if (!splitPages[idx]) return;
+      splitPages[idx].rot = (splitPages[idx].rot + deg + 360) % 360;
+      var cv = document.getElementById('spCv_' + idx);
+      if (cv) cv.style.transform = 'rotate(' + splitPages[idx].rot + 'deg)';
+    }
+
+    function rotateAllSelected(deg) {
+      splitPages.forEach(function (p, idx) {
+        if (p.selected) rotateSplitPage(idx, deg);
+      });
+    }
+
+    function moveSplitPage(idx, dir) {
+      var t = idx + dir;
+      if (t < 0 || t >= splitPages.length) return;
+      var tmp = splitPages[idx];
+      splitPages[idx] = splitPages[t];
+      splitPages[t] = tmp;
+      renderSplitGrid();
+    }
+
+    function selectSplitSet(mode) {
+      splitPages.forEach(function (p, i) {
+        if (mode === 'all') p.selected = true;
+        else if (mode === 'none') p.selected = false;
+        else if (mode === 'odd') p.selected = ((i + 1) % 2 === 1);
+        else if (mode === 'even') p.selected = ((i + 1) % 2 === 0);
+      });
+      renderSplitGrid();
+    }
+
+    function applySplitRange() {
+      var raw = document.getElementById('splitRangeInput').value;
+      var res = HTPdf.parsePageRange(raw, splitPages.length);
+      if (res.error) { HTPdf.showToast(res.error, true); return; }
+      if (!res.pages.length) return;
+      var chosen = new Set(res.pages);
+      splitPages.forEach(function (p, i) { p.selected = chosen.has(i + 1); });
+      renderSplitGrid();
+      HTPdf.showToast(HTPdf.toFaDigits(res.pages.length) + ' صفحه طبق بازه انتخاب شد ✓');
+    }
+
+    function renderSplitGrid() {
+      var grid = document.getElementById('splitPagesGrid');
+      updateSplitSelCount();
+      grid.innerHTML = splitPages.map(function (p, idx) {
+        return '<div id="spTile_' + idx + '" class="pdf-page-tile ' + (p.selected ? 'selected' : 'excluded') + '">' +
+          '<div class="pdf-thumb-stage" onclick="toggleSplitPage(' + idx + ')">' +
+            '<canvas id="spCv_' + idx + '" style="transform:rotate(' + p.rot + 'deg)"></canvas>' +
+            '<span class="pdf-page-badge">ص ' + HTPdf.toFaDigits(p.origNum) + '</span>' +
+            '<span class="pdf-sel-badge">' + (p.selected ? '✓' : '✕') + '</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-1">' +
+            '<button type="button" onclick="moveSplitPage(' + idx + ',-1)" ' + (idx === 0 ? 'disabled' : '') + ' title="جابه‌جایی به راست" aria-label="جابه‌جایی صفحه به قبل" class="py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-black text-slate-200">→</button>' +
+            '<button type="button" onclick="rotateSplitPage(' + idx + ',90)" title="چرخش ۹۰ درجه" aria-label="چرخش ۹۰ درجه صفحه" class="py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-[11px] font-black text-sky-300">↻</button>' +
+            '<button type="button" onclick="moveSplitPage(' + idx + ',1)" ' + (idx === splitPages.length - 1 ? 'disabled' : '') + ' title="جابه‌جایی به چپ" aria-label="جابه‌جایی صفحه به بعد" class="py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-black text-slate-200">←</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      if (splitPdfJsDoc) {
+        // Lazy observe thumbnails so even 60-page PDFs stay fast on mobile!
+        var useObs = 'IntersectionObserver' in window;
+        var obs = useObs ? new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              var cv = en.target;
+              obs.unobserve(cv);
+              var pNum = parseInt(cv.getAttribute('data-pnum'), 10);
+              if (pNum) HTPdf.queueThumbRender(splitPdfJsDoc, pNum, cv, 220);
+            }
+          });
+        }, { rootMargin: '120px' }) : null;
+
+        splitPages.forEach(function (p, idx) {
+          var cv = document.getElementById('spCv_' + idx);
+          if (!cv) return;
+          cv.setAttribute('data-pnum', String(p.origNum));
+          if (obs) obs.observe(cv);
+          else HTPdf.queueThumbRender(splitPdfJsDoc, p.origNum, cv, 220);
+        });
+      }
+    }
+
+    async function runSplitExport() {
+      var chosen = splitPages.filter(function (p) { return p.selected; });
+      if (!chosen.length) { HTPdf.showToast('حداقل یک صفحه باید انتخاب شده باشد.', true); return; }
+      var mode = document.getElementById('splitExportMode').value;
+      if (mode === 'separate' && chosen.length > 12) {
+        HTPdf.showToast('برای خروجی جداگانه همزمان حداکثر ۱۲ صفحه انتخاب کنید (یا حالت یک PDF را بزنید).', true);
+        return;
+      }
+      var btn = document.getElementById('splitRunBtn');
+      btn.disabled = true; btn.textContent = 'در حال ساخت...';
+      try {
+        var PDFLib = await HTPdf.loadPdfLib();
+        var srcDoc = await PDFLib.PDFDocument.load(splitFileBuffer, { ignoreEncryption: false });
+        var outName = HTPdf.sanitizeFilename(document.getElementById('splitOutName').value, 'hesabtick-edited.pdf');
+
+        if (mode === 'single') {
+          var outDoc = await PDFLib.PDFDocument.create();
+          outDoc.setProducer('HesabTick.ir');
+          outDoc.setCreator('https://hesabtick.ir/pdf/split/');
+          var indices = chosen.map(function (p) { return p.origNum - 1; });
+          var copied = await outDoc.copyPages(srcDoc, indices);
+          copied.forEach(function (pg, i) {
+            if (chosen[i].rot) {
+              var curAng = pg.getRotation().angle || 0;
+              pg.setRotation(PDFLib.degrees((curAng + chosen[i].rot) % 360));
+            }
+            outDoc.addPage(pg);
+          });
+          var bytes = await outDoc.save({ useObjectStreams: true });
+          var blob = new Blob([bytes], { type: 'application/pdf' });
+          HTPdf.downloadBlob(blob, outName);
+          HTPdf.showToast('فایل PDF جدید ساخته و دانلود شد ✓');
+          HTPdf.renderGoldenResult(document.getElementById('splitResultBox'), {
+            title: 'فایل PDF جدید با ' + HTPdf.toFaDigits(chosen.length) + ' صفحه آماده شد!',
+            summary: 'حجم نهایی: ' + HTPdf.fmtBytes(blob.size) + ' • با حفظ ۱۰۰٪ کیفیت اصلی',
+            blob: blob,
+            filename: outName,
+            nextAction: { label: '🗜️ کاهش حجم همین فایل ←', url: '../compress/' }
+          });
+        } else {
+          for (var k = 0; k < chosen.length; k++) {
+            var singleDoc = await PDFLib.PDFDocument.create();
+            var cPage = (await singleDoc.copyPages(srcDoc, [chosen[k].origNum - 1]))[0];
+            if (chosen[k].rot) {
+              var ca = cPage.getRotation().angle || 0;
+              cPage.setRotation(PDFLib.degrees((ca + chosen[k].rot) % 360));
+            }
+            singleDoc.addPage(cPage);
+            var sBytes = await singleDoc.save({ useObjectStreams: true });
+            HTPdf.downloadBlob(new Blob([sBytes], { type: 'application/pdf' }), outName.replace(/\.pdf$/i, '') + '-p' + chosen[k].origNum + '.pdf');
+            await new Promise(function (r) { setTimeout(r, 220); });
+          }
+          HTPdf.showToast(HTPdf.toFaDigits(chosen.length) + ' فایل PDF جداگانه دانلود شد ✓');
+        }
+      } catch (err) {
+        HTPdf.showToast(HTPdf.classifyPdfError(err), true);
+      } finally {
+        btn.disabled = false; btn.textContent = '✂️ ساخت و دانلود';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var dz = document.getElementById('splitDropZone');
+      ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('drag-over'); }); });
+      ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('drag-over'); }); });
+      dz.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadSplitFile(e.dataTransfer.files[0]); });
+      HTPdf.handoffPop().then(function (data) {
+        if (data && data.files && data.files[0]) loadSplitBuffer(data.files[0].name, data.files[0].buffer);
+      });
+    });
+  </script>
+</body>
+</html>

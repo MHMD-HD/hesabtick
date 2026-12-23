@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var TOOL_IDS = ['gold', 'rahn', 'ghesti', 'bank', 'time', 'date', 'dong', 'factor', 'kar', 'health', 'qr', 'media'];
+  var TOOL_IDS = ['gold', 'rahn', 'ghesti', 'bank', 'time', 'date', 'dong', 'factor', 'kar', 'health', 'qr', 'media', 'pdf', 'resume'];
   var RECENT_KEY = 'hesabtick_recent_tools_v1';
   var SESSION_THEME_KEY = 'hesabtick_session_theme_v4';
   var LOCAL_THEME_KEY = 'hesabtick_theme_v5';
@@ -746,7 +746,7 @@
   // ==================== 6B. PRIVACY MASKING FOR MICROSOFT CLARITY (ALL TOOL PAGES!) ====================
   function applyClarityPrivacyMasks() {
     var seg = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
-    var toolRoutes = ['gold', 'rahn', 'ghesti', 'bank', 'time', 'date', 'dong', 'factor', 'kar', 'health', 'qr', 'media'];
+    var toolRoutes = ['gold', 'rahn', 'ghesti', 'bank', 'time', 'date', 'dong', 'factor', 'kar', 'health', 'qr', 'media', 'pdf', 'resume'];
     if (toolRoutes.indexOf(seg) !== -1) {
       document.body.setAttribute('data-clarity-mask', 'true');
       var hdr = document.querySelector('header');
