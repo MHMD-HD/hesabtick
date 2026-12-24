@@ -18,9 +18,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
@@ -338,7 +338,7 @@
 
   <script>
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.'); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2400); }
     function copyText(txt, msg) {

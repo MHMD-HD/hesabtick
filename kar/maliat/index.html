@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script src="/assets/hesabtick-law-config.js?v=27"></script>
-  <script defer src="/assets/hesabtick-card-studio.js?v=27"></script>
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script src="/assets/hesabtick-law-config.js?v=29"></script>
+  <script defer src="/assets/hesabtick-card-studio.js?v=29"></script>
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
@@ -231,7 +231,7 @@
           <!-- Cumulative Controls (shown only in cumulative mode) -->
           <div id="mtCumBox" class="hidden p-3.5 rounded-2xl bg-sky-500/[0.08] border border-sky-400/30 space-y-3">
             <div class="text-xs font-extrabold text-sky-300">📊 اطلاعات تجمعی سال (تا پایان ماه جاری)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
               <div>
                 <label for="mtMonthIdx" class="block text-[11px] font-bold text-slate-200 mb-1">ماه چندم سال؟ (۱ تا ۱۲)</label>
                 <select id="mtMonthIdx" onchange="onMonthIdxChange()" class="field-input field-select w-full h-10 px-2.5 rounded-xl text-xs font-bold text-white">
@@ -254,7 +254,7 @@
           </div>
 
           <!-- Core Taxable Pay (Split Insurable Recurring vs Non-Insurable Non-Recurring Bonus!) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
             <div>
               <label for="mtBasePay" class="block text-xs font-bold text-slate-100 mb-1.5">حقوق پایه و مزایای مستمر مشمول بیمه (تومان) <span class="text-rose-400">*</span></label>
               <input id="mtBasePay" type="text" inputmode="numeric" value="" dir="rtl" autocomplete="off" placeholder="پایه + سنوات ماهانه + فوق‌العاده شغل + اضافه‌کار" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-11 px-3.5 rounded-xl text-sm font-black text-emerald-300 text-right placeholder:text-slate-500 placeholder:font-normal placeholder:text-xs" />
@@ -276,26 +276,28 @@
                 <span>اعمال بخشنامه ۲۰۰/۱۴۰۵/۵۹ (غیرمشمول تا سقف مصوب از ۲۷ مهر ۱۴۰۵)</span>
               </label>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end text-xs">
               <div>
-                <label for="mtHousing" class="block text-[10.5px] font-bold text-slate-300 mb-1">حق مسکن (سقف ۳م)</label>
-                <input id="mtHousing" type="text" inputmode="numeric" value="" dir="rtl" placeholder="3,000,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
+                <label for="mtHousing" class="block text-[11px] font-bold text-slate-200 mb-1">حق مسکن <span class="text-slate-400 font-normal">(سقف ۳م)</span></label>
+                <input id="mtHousing" type="text" inputmode="numeric" value="" dir="rtl" placeholder="3,000,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
               </div>
               <div>
-                <label for="mtBon" class="block text-[10.5px] font-bold text-slate-300 mb-1">بن کارگری (سقف ۲.۲م)</label>
-                <input id="mtBon" type="text" inputmode="numeric" value="" dir="rtl" placeholder="2,200,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
+                <label for="mtBon" class="block text-[11px] font-bold text-slate-200 mb-1">بن کارگری <span class="text-slate-400 font-normal">(سقف ۲.۲م)</span></label>
+                <input id="mtBon" type="text" inputmode="numeric" value="" dir="rtl" placeholder="2,200,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
               </div>
               <div>
-                <label for="mtChildCount" class="block text-[10.5px] font-bold text-slate-300 mb-1">تعداد فرزند</label>
-                <input id="mtChildCount" type="text" inputmode="numeric" value="0" dir="ltr" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,2); onChildCountChange();" class="field-input w-full h-9 px-2 rounded-xl text-xs font-black text-white text-center" />
+                <label for="mtMarriage" class="block text-[11px] font-bold text-slate-200 mb-1">حق تأهل <span class="text-slate-400 font-normal">(سقف ۵۰۰هـ)</span></label>
+                <input id="mtMarriage" type="text" inputmode="numeric" value="" dir="rtl" placeholder="500,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-purple-200 text-right placeholder:text-slate-500" />
               </div>
-              <div>
-                <label for="mtChild" class="block text-[10.5px] font-bold text-slate-300 mb-1">مبلغ حق اولاد</label>
-                <input id="mtChild" type="text" inputmode="numeric" value="" dir="rtl" placeholder="۱.۶۶ م / فرزند" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
+            </div>
+            <div class="grid grid-cols-12 gap-2.5 items-end text-xs">
+              <div class="col-span-5 sm:col-span-4">
+                <label for="mtChildCount" class="block text-[11px] font-bold text-slate-200 mb-1">تعداد فرزند</label>
+                <input id="mtChildCount" type="text" inputmode="numeric" value="0" dir="ltr" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,2); onChildCountChange();" class="field-input w-full h-10 px-3 rounded-xl text-xs font-black text-white text-center" />
               </div>
-              <div>
-                <label for="mtMarriage" class="block text-[10.5px] font-bold text-slate-300 mb-1">حق تأهل (سقف ۵۰۰هـ)</label>
-                <input id="mtMarriage" type="text" inputmode="numeric" value="" dir="rtl" placeholder="500,000" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-9 px-2.5 rounded-xl text-xs font-bold text-purple-200 text-right placeholder:text-slate-500" />
+              <div class="col-span-7 sm:col-span-8">
+                <label for="mtChild" class="block text-[11px] font-bold text-slate-200 mb-1">مبلغ کل حق اولاد <span class="text-slate-400 font-normal">(۱٫۶۶ م به ازای هر فرزند)</span></label>
+                <input id="mtChild" data-auto-fill="1" onchange="this.dataset.autoFill='0'" type="text" inputmode="numeric" value="" dir="rtl" placeholder="محاسبه خودکار با تعداد فرزند" oninput="handleMoneyInput(this, calcMaliat)" class="field-input w-full h-10 px-3 rounded-xl text-xs font-bold text-white text-right placeholder:text-slate-500" />
               </div>
             </div>
             <div class="text-[10px] text-slate-400 leading-relaxed">طبق بخشنامه ۲۰۰/۱۴۰۵/۵۹ (۲۷ مهر ۱۴۰۵)، حق مسکن تا ۳ میلیون، بن تا ۲.۲ میلیون، حق تأهل (عائله‌مندی) تا ۵۰۰ هزار و حق اولاد تا سقف قانونی هر فرزند (متناسب با روزهای بیمه) غیرمشمول بوده و صرفاً مازاد آن‌ها مشمول مالیات است.</div>
@@ -430,7 +432,7 @@
 
   <script>
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫\/]/g, '.').replace(/[٬،]/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(t) { return `<bdi dir="ltr" class="num-bidi">${t}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
@@ -488,10 +490,11 @@
     function onChildCountChange() {
       const L = window.HT_LAW, cnt = parseInt(document.getElementById('mtChildCount').value, 10) || 0;
       const el = document.getElementById('mtChild');
-      if (L && cnt > 0 && !el.value.trim()) {
+      const isAuto = !el.value.trim() || el.dataset.autoFill === '1';
+      if (L && cnt > 0 && isAuto) {
         const capT = L.rialToToman(cnt * L.years[1405].labor.childAllowanceFactor * L.years[1405].labor.dailyMinWageRial);
-        el.value = capT.toLocaleString('en-US'); el.dir = 'ltr';
-      } else if (cnt === 0) { el.value = ''; el.dir = 'rtl'; }
+        el.value = capT.toLocaleString('en-US'); el.dir = 'ltr'; el.dataset.autoFill = '1';
+      } else if (cnt === 0) { el.value = ''; el.dir = 'rtl'; el.dataset.autoFill = '1'; }
       calcMaliat();
     }
 

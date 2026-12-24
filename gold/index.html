@@ -20,11 +20,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script src="/assets/hesabtick-law-config.js?v=27"></script>
-  <script defer src="/assets/hesabtick-card-studio.js?v=27"></script>
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script src="/assets/hesabtick-law-config.js?v=29"></script>
+  <script defer src="/assets/hesabtick-card-studio.js?v=29"></script>
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -866,7 +866,7 @@
   <script>
     // ==================== UTILITIES & BIDI-SAFE FORMATTING ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،\/]/g, '.').replace(/٬/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(text) { return `<bdi dir="ltr" class="num-bidi">${text}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
@@ -947,7 +947,7 @@
       const commEl = document.getElementById('buyCommission');
       const commissionTotal = commEl ? parseMoney(commEl.value) : 0;
       const wageType = document.getElementById('buyWageType').value;
-      const wageRaw = wageType === 'percent' ? parseDecimal(document.getElementById('buyWageVal').value) : parseMoney(document.getElementById('buyWageVal').value);
+      const wageRaw = wageType === 'percent' ? Math.min(100, Math.max(0, parseDecimal(document.getElementById('buyWageVal').value))) : parseMoney(document.getElementById('buyWageVal').value);
       const quoted = parseMoney(document.getElementById('buyQuotedPrice').value);
 
       document.getElementById('buyPriceWords').textContent = price18 > 0 ? numToPersianWords(price18) : '';
@@ -967,17 +967,17 @@
         outExtra.classList.add('hidden'); outVerify.classList.add('hidden'); visualWrap.classList.add('hidden'); actRow.classList.add('hidden'); lastBuyCard = null; return;
       }
 
-      const rawGold = netWeight * price18;
+      const rawGold = Math.round(netWeight * price18);
       let wageTotal = 0;
       if (buyMode === 'new') {
-        if (wageType === 'percent') wageTotal = rawGold * (wageRaw / 100);
-        else if (wageType === 'perGram') wageTotal = netWeight * wageRaw;
-        else wageTotal = wageRaw;
+        if (wageType === 'percent') wageTotal = Math.round(rawGold * (wageRaw / 100));
+        else if (wageType === 'perGram') wageTotal = Math.round(netWeight * wageRaw);
+        else wageTotal = Math.round(wageRaw);
       }
-      const profitTotal = (rawGold + wageTotal) * (profitPct / 100);
-      const vatTotal = (wageTotal + profitTotal + commissionTotal) * (vatPct / 100);
-      const finalPrice = Math.round(rawGold + wageTotal + profitTotal + commissionTotal + vatTotal);
-      const overheadTotal = Math.round(wageTotal + profitTotal + commissionTotal + vatTotal);
+      const profitTotal = Math.round((rawGold + wageTotal) * (profitPct / 100));
+      const vatTotal = Math.round((wageTotal + profitTotal + commissionTotal) * (vatPct / 100));
+      const finalPrice = rawGold + wageTotal + profitTotal + commissionTotal + vatTotal;
+      const overheadTotal = wageTotal + profitTotal + commissionTotal + vatTotal;
       const overheadPct = rawGold > 0 ? (overheadTotal / rawGold) * 100 : 0;
       const effectivePerGram = finalPrice / netWeight;
 
@@ -1043,8 +1043,8 @@
         const vatWarnLine = likelyIllegalVat
           ? `<div class="pt-1 text-[11px] font-extrabold text-amber-300">⚠️ هشدار: این عدد دقیقاً شبیه حالتی است که مالیات ${fmtDecHtml(vatPct, 1)}٪ به اشتباه روی اصل طلای خام هم حساب شده باشد!</div>`
           : '';
-        if (diff > 50000) { outVerify.className = 'p-4 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div class="font-extrabold text-rose-300">نتیجه راستی‌آزمایی: بالاتر از فرمول قانونی</div><div>مبلغ اعلامی فروشنده ${fmtTomanHtml(diff)} تومان (${fmtDecHtml(diffPct, 1)}٪) بیشتر از محاسبه قانونی است. قبل از پرداخت جزئیات فاکتور را بررسی کنید.</div>${impliedLine}${vatWarnLine}`; }
-        else if (diff < -50000) { outVerify.className = 'p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div class="font-extrabold text-emerald-300">نتیجه راستی‌آزمایی: به‌صرفه‌تر از فرمول استاندارد</div><div>مبلغ اعلامی ${fmtTomanHtml(Math.abs(diff))} تومان (${fmtDecHtml(diffPct, 1)}٪) پایین‌تر از محاسبه فرمولی است. از اصالت فاکتور و عیار ۷۵۰ مطمئن شوید.</div>${impliedLine}`; }
+        const _tol = Math.max(50000, finalPrice * 0.005); if (diff > _tol) { outVerify.className = 'p-4 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div class="font-extrabold text-rose-300">نتیجه راستی‌آزمایی: بالاتر از فرمول قانونی</div><div>مبلغ اعلامی فروشنده ${fmtTomanHtml(diff)} تومان (${fmtDecHtml(diffPct, 1)}٪) بیشتر از محاسبه قانونی است. قبل از پرداخت جزئیات فاکتور را بررسی کنید.</div>${impliedLine}${vatWarnLine}`; }
+        else if (diff < -_tol) { outVerify.className = 'p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div class="font-extrabold text-emerald-300">نتیجه راستی‌آزمایی: به‌صرفه‌تر از فرمول استاندارد</div><div>مبلغ اعلامی ${fmtTomanHtml(Math.abs(diff))} تومان (${fmtDecHtml(diffPct, 1)}٪) پایین‌تر از محاسبه فرمولی است. از اصالت فاکتور و عیار ۷۵۰ مطمئن شوید.</div>${impliedLine}`; }
         else { outVerify.className = 'p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-100 text-xs leading-relaxed space-y-1 text-right'; outVerify.innerHTML = `<div>✅ <b>منطبق با فرمول قانونی:</b> قیمت اعلامی فروشنده با محاسبه استاندارد هم‌خوانی دارد.</div>${impliedLine}`; }
       } else outVerify.classList.add('hidden');
 
@@ -1068,7 +1068,7 @@
       };
       actRow.classList.remove('hidden');
     }
-    function copyBuySummary() { if (lastBuySummaryText) navigator.clipboard.writeText(lastBuySummaryText).then(() => showToast('خلاصه محاسبه کپی شد ✓')).catch(() => {}); }
+    function copyBuySummary() { if (!lastBuySummaryText) return; if (window.htCopyText) { window.htCopyText(lastBuySummaryText, 'خلاصه محاسبه کپی شد ✓'); } else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(lastBuySummaryText).then(() => showToast('خلاصه محاسبه کپی شد ✓')).catch(() => showToast('کپی ناموفق بود')); } }
 
     // ==================== TAB 2: SELL GOLD ====================
     function onSellBasisChange() { document.getElementById('sellCustomPctBox').classList.toggle('hidden', document.getElementById('sellBuybackBasis').value !== 'custom'); calcSell(); }
@@ -1105,7 +1105,7 @@
         heroSub: `نرخ خالص هر گرم: ${fmtTomanRaw(receive / weight)} تومان  •  ${basisPlain}`,
         heroColor: '#34D399',
         rows: [
-          ['ارزش خالص تابلو (عیار ۷۵۰)', fmtTomanRaw(pureValue) + ' تومان', '#FFFFFF'],
+          [ownCarat === 750 ? 'ارزش خالص تابلو (عیار ۷۵۰)' : `ارزش معادل ۱۸ عیار (${fmtDecRaw(eq18, 3)} گرم)`, fmtTomanRaw(pureValue) + ' تومان', '#FFFFFF'],
           [basisPlain, (deduction > 0 ? '− ' : '') + fmtTomanRaw(deduction) + ' تومان', '#FB7185'],
           ['خالص دریافتی نهایی', fmtTomanRaw(receive) + ' تومان', '#34D399']
         ]
@@ -1249,8 +1249,8 @@
         let verdict = null;
         if (s.quoted > 0) {
           const diff = s.quoted - s.finalPrice, dPct = Math.abs(diff) / Math.max(1, s.finalPrice) * 100;
-          if (Math.abs(diff) <= 50000 || dPct < 0.5) verdict = { tone: 'pos', text: 'فاکتور فروشنده با فرمول قانونی می‌خواند', sub: `اختلاف کمتر از ۰٫۵٪ نسبت به محاسبه حساب‌تیک` };
-          else if (diff > 50000) verdict = { tone: 'warn', text: `فاکتور ${HTCard.fmt.num(diff)} تومان بالاتر از فرمول قانونی است`, sub: `اختلاف +${HTCard.fmt.pct(dPct, 1)} — جزئیات اجرت و مالیات فاکتور را بررسی کنید` };
+          const _tol = Math.max(50000, s.finalPrice * 0.005); if (Math.abs(diff) <= _tol) verdict = { tone: 'pos', text: 'فاکتور فروشنده با فرمول قانونی می‌خواند', sub: `اختلاف کمتر از ۰٫۵٪ نسبت به محاسبه حساب‌تیک` };
+          else if (diff > _tol) verdict = { tone: 'warn', text: `فاکتور ${HTCard.fmt.num(diff)} تومان بالاتر از فرمول قانونی است`, sub: `اختلاف +${HTCard.fmt.pct(dPct, 1)} — جزئیات اجرت و مالیات فاکتور را بررسی کنید` };
           else verdict = { tone: 'pos', text: `فاکتور ${HTCard.fmt.num(Math.abs(diff))} تومان به‌صرفه‌تر از فرمول است`, sub: `اصالت عیار ۷۵۰ و وزن خالص فاکتور را بررسی کنید` };
         }
         spec = {
@@ -1274,7 +1274,7 @@
           subtitle: s.basisPlain,
           hero: { label: 'مبلغ خالص دریافتی شما', value: s.receive, unit: 'تومان', sub: `نرخ خالص خرید هر گرم: ${HTCard.fmt.num(s.receive / Math.max(0.001, s.weight))} تومان` },
           rows: [
-            { label: 'ارزش خالص تابلو (عیار ۷۵۰)', value: Math.round(s.pureValue), unit: 'تومان', tone: 'fg' },
+            { label: s.ownCarat === 750 ? 'ارزش خالص تابلو (عیار ۷۵۰)' : 'ارزش خالص معادل ۱۸ عیار', value: Math.round(s.pureValue), unit: 'تومان', tone: 'fg' },
             { label: s.basisPlain, value: -Math.round(s.deduction), unit: 'تومان', tone: 'neg' },
             { label: 'خالص دریافتی نهایی', value: Math.round(s.receive), unit: 'تومان', tone: 'pos' }
           ],
@@ -1311,8 +1311,8 @@
     function scheduleGoldWeightTable(livePrice, profitPct, vatPct) {
       const wrap = document.getElementById('goldWeightTableWrap');
       if (!wrap) return;
-      if (!livePrice || livePrice <= 0) { wrap.classList.add('hidden'); return; }
       clearTimeout(_wtTimer);
+      if (!livePrice || livePrice <= 0) { wrap.classList.add('hidden'); return; }
       _wtTimer = setTimeout(() => renderGoldWeightTable(livePrice, profitPct, vatPct), 140);
     }
     function renderGoldWeightTable(livePrice, profitPct, vatPct) {
@@ -1321,7 +1321,8 @@
       const tag = document.getElementById('goldTableRateTag');
       const foot = document.getElementById('goldTableFootNote');
       if (!wrap || !tbody) return;
-      if (!livePrice || livePrice <= 0) { wrap.classList.add('hidden'); tbody.innerHTML = ''; return; }
+      const buyPanel = document.getElementById('panel-buy');
+      if (!livePrice || livePrice <= 0 || (buyPanel && buyPanel.classList.contains('hidden'))) { wrap.classList.add('hidden'); tbody.innerHTML = ''; return; }
       wrap.classList.remove('hidden');
       const pDec = (typeof profitPct === 'number' ? profitPct : 7) / 100;
       const vDec = (typeof vatPct === 'number' ? vatPct : 10) / 100;
@@ -1346,11 +1347,11 @@
       calcCaratConvert();
       const params = new URLSearchParams(window.__htInitQuery || location.search);
       const qTab = (params.get('tab') || '').toLowerCase(), hTab = (location.hash || '').replace('#', '').toLowerCase();
-      switchTab(TAB_META[qTab] ? qTab : (TAB_META[hTab] ? hTab : 'buy'), false);
+      switchTab(Object.prototype.hasOwnProperty.call(TAB_META, qTab) ? qTab : (Object.prototype.hasOwnProperty.call(TAB_META, hTab) ? hTab : 'buy'), false);
       const qp = parseMoney(params.get('price') || ''), qw = parseDecimal(params.get('weight') || '');
       const qwg = params.get('wage'), qpr = params.get('profit');
-      if (qp > 0) { const el = document.getElementById('buyPrice18'); el.value = qp.toLocaleString('en-US'); syncInputDir(el); }
-      if (qw > 0) { const el = document.getElementById('buyWeight'); el.value = String(qw); syncInputDir(el); }
+      if (qp > 0) { const _qp = Math.min(99999999999999, qp); const el = document.getElementById('buyPrice18'); el.value = _qp.toLocaleString('en-US'); syncInputDir(el); }
+      if (qw > 0) { const el = document.getElementById('buyWeight'); el.value = qw.toFixed(3).replace(/\.?0+$/, ''); syncInputDir(el); }
       if (qwg !== null && qwg !== '') { const el = document.getElementById('buyWageVal'); el.value = String(parseDecimal(qwg)); syncInputDir(el); }
       if (qpr !== null && qpr !== '') { const el = document.getElementById('buyProfitPct'); el.value = String(parseDecimal(qpr)); }
       if (qp > 0 || qw > 0) calcBuy();

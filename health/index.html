@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -252,7 +252,7 @@
               </div>
               <div class="lg:col-span-2">
                 <label for="labAge" class="block font-bold text-slate-200 mb-1">سن (سال) <span class="text-rose-400">*</span></label>
-                <input id="labAge" type="text" inputmode="numeric" value="" dir="ltr" placeholder="مثلاً 32" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,3);" class="field-input w-full h-10 rounded-xl text-center font-black text-amber-300 placeholder:text-slate-600 placeholder:font-normal" />
+                <input id="labAge" type="text" inputmode="numeric" value="" dir="ltr" placeholder="مثلاً 32" oninput="this.value=toEnDigits(this.value).replace(/\D/g,'').slice(0,3); onLabAgeChange();" class="field-input w-full h-10 rounded-xl text-center font-black text-amber-300 placeholder:text-slate-600 placeholder:font-normal" />
               </div>
               <div class="lg:col-span-3">
                 <label for="labPatientName" class="block font-bold text-slate-200 mb-1">نام (اختیاری برای گزارش)</label>
@@ -262,15 +262,33 @@
                 <label for="labPurposeSel" class="block font-bold text-emerald-300 mb-1">دسته‌بندی یا علت آزمایش (انتخاب سریع تست‌ها):</label>
                 <select id="labPurposeSel" onchange="applyLabPurpose(this.value)" class="field-input field-select w-full h-10 px-3 rounded-xl font-bold text-white">
                   <option value="routine">🩸 چکاپ کامل عمومی (قند، چربی، کبد، کلیه، خون، تیروئید، ویتامین D)</option>
-                  <option value="hairLoss">💇‍♀️ ریزش مو، خستگی و ضعف (فریتین، هموگلوبین، ویتامین D، B12، روی، TSH)</option>
-                  <option value="liver">🫀 کبد چرب و صفرا (ALT, AST, ALP, Bilirubin, TG)</option>
-                  <option value="lipids">❤️ چربی خون و سلامت قلب (Cholesterol, LDL, HDL, TG)</option>
-                  <option value="diabetes">🍬 قند خون و دیابت (FBS, HbA1c)</option>
-                  <option value="kidney">💧 کلیه، اوره و نقرس (Urea, BUN, Creatinine, Uric Acid)</option>
-                  <option value="thyroid">🦋 غده تیروئید (TSH, Free T4)</option>
-                  <option value="rheumatism">🦴 التهاب و مفاصل (CRP, ESR, Calcium, Vit D, Uric Acid)</option>
+                  <option value="cbc">🔬 شمارش کامل خون و کم‌خونی (CBC, Hb, RBC, MCV, RDW, WBC, PLT, Ferritin)</option>
+                  <option value="hairLoss">💇‍♀️ ریزش مو، خستگی و ضعف (فریتین، آهن، هموگلوبین، ویتامین D، B12، فولات، روی، TSH)</option>
+                  <option value="liver">🫀 کبد چرب و صفرا (ALT, AST, ALP, GGT, Bilirubin, Albumin, TG)</option>
+                  <option value="lipids">❤️ چربی خون و سلامت قلب (Cholesterol, LDL, HDL, TG, hs-CRP)</option>
+                  <option value="diabetes">🍬 قند خون، دیابت و مقاومت انسولین (FBS, HbA1c, Insulin, TG)</option>
+                  <option value="kidney">💧 کلیه، الکترولیت و نقرس (Urea, BUN, Creatinine, Uric Acid, Na, K)</option>
+                  <option value="thyroid">🦋 غده تیروئید کامل (TSH, Free T4, Free T3, Anti-TPO)</option>
+                  <option value="rheumatism">🦴 التهاب، استخوان و مفاصل (CRP, ESR, Calcium, Albumin, Mg, Vit D, Uric Acid)</option>
+                  <option id="optMaleProstate" value="prostate">🩺 چکاپ تخصصی آقایان (PSA, FBS, Lipids, Cr, Hb, Vit D)</option>
                   <option id="optPregnancy" value="pregnancy">🤰 تست تیتر بارداری (Beta-hCG عددی — ویژه خانم‌ها)</option>
                 </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="flex flex-wrap items-center gap-3">
+                <label id="labPregWrap" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-fuchsia-500/10 border border-fuchsia-400/30 text-fuchsia-200 font-bold cursor-pointer">
+                  <input id="labPregnant" type="checkbox" onchange="renderEntryRows()" class="accent-fuchsia-400 w-3.5 h-3.5" />
+                  <span>🤰 در حال حاضر باردار هستم (تعدیل هشدارهای بارداری)</span>
+                </label>
+                <span id="labPedNotice" class="hidden px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 font-bold">
+                  ⚠️ بازه‌های مرجع این بخش ویژه بزرگسالان (۱۸ سال به بالا) است؛ برای کودکان فقط با پزشک اطفال تفسیر کنید.
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="labPrevBadge" class="hidden text-[10.5px] font-bold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2.5 py-1 rounded-lg"></span>
+                <button type="button" onclick="saveCurrentLabAsBaseline()" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-emerald-500/20 border border-white/10 text-[10.5px] font-bold text-slate-300 hover:text-emerald-200 transition">💾 ذخیره به عنوان چکاپ قبلی</button>
               </div>
             </div>
 
@@ -278,7 +296,7 @@
               <div class="flex items-center gap-2.5 px-3.5 h-11 rounded-2xl bg-slate-950/95 border border-white/15 focus-within:border-emerald-400 transition">
                 <svg class="text-slate-400 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <input id="labSearchInput" type="text" dir="rtl" autocomplete="off"
-                  placeholder="جست‌وجوی شاخص دیگر برای افزودن به لیست... (مثلاً: قند، کبد، ALT، اوره، کراتینین، روی، CRP، پلاکت)"
+                  placeholder="جست‌وجو بین ۴۲ شاخص آزمایشگاهی... (مثلاً: قند، انسولین، GGT، آهن، فولات، پتاسیم، سدیم، PSA، Anti-TPO، MCV)"
                   oninput="renderLabSearchDropdown()"
                   onfocus="renderLabSearchDropdown()"
                   class="w-full bg-transparent text-xs font-bold text-white placeholder:text-slate-500 outline-none" />
@@ -292,7 +310,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
               <div class="text-right">
                 <h3 class="text-[15px] font-black text-white">مقادیر روی برگه آزمایش را وارد کنید (<span id="entryCountBadge">۰</span> مورد)</h3>
-                <p class="text-[11px] text-slate-400">فقط اعدادی را که روی برگه شما چاپ شده بنویسید (موارد دیگر را خالی بگذارید).</p>
+                <p class="text-[11px] text-slate-400">فقط اعدادی را که روی برگه شما چاپ شده بنویسید. واحد هر آزمایش را می‌توانید دقیقاً مطابق برگه تغییر دهید یا با دکمه «بازه برگه» محدوده کیت آزمایشگاه خودتان را وارد کنید.</p>
               </div>
               <button type="button" onclick="clearAllLabEntries()" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-rose-500/20 border border-white/10 text-[11px] font-bold text-slate-300 hover:text-rose-200 transition">پاک کردن اعداد</button>
             </div>
@@ -858,7 +876,7 @@
   <script>
     // ==================== UTILITIES & CANVAS MULTILINE WRAPPER ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => AR_DIGITS.indexOf(d)).replace(/[٫،\/]/g, '.'); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function pad2(n) { return String(Math.floor(Math.abs(n))).padStart(2, '0'); }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
@@ -889,7 +907,7 @@
     };
     let currentTab = 'labs';
     function switchTab(tab, updateHash = false) {
-      if (!TAB_TITLES[tab]) tab = 'labs';
+      if (!Object.prototype.hasOwnProperty.call(TAB_TITLES, tab)) tab = 'labs';
       currentTab = tab;
       ['labs', 'body', 'growth', 'sleep', 'breath'].forEach(k => {
         document.getElementById('panel-' + k).classList.toggle('hidden', k !== tab);
@@ -917,293 +935,125 @@
     };
 
     const LAB_DB = [
-      {
-        id: 'fbs', cat: 'glucose', code: 'FBS', fa: 'قند خون ناشتا', unit: 'mg/dL', kw: 'قند خون ناشتا دیابت قندم پایینه بالاست glucose sugar',
-        male: [70, 99], female: [70, 99], maxScale: 260, lowUrgent: 54, highBorder: 125, highUrgent: 250,
-        plain: 'قند خون بعد از ۸ تا ۱۲ ساعت ناشتایی (زیر ۱۰۰ نرمال، ۱۰۰ تا ۱۲۵ پیش‌دیابت).',
-        related: 'HbA1c (قند سه‌ماهه) و تری‌گلیسیرید.',
-        lowUrgentNote: 'عدد زیر ۵۴ افت شدید قند خون است. در صورت هوشیاری و علائمی مثل لرزش یا عرق سرد، قانون ۱۵-۱۵ (۱۵ گرم قند ساده مثل نصف لیوان آبمیوه و چک مجدد ۱۵ دقیقه بعد) و مراجعه فوری پزشکی لازم است.',
-        lowMildNote: 'افت خفیف قند ناشتا (۵۴ تا ۶۹)؛ اغلب به‌خاطر ناشتایی طولانی یا ورزش سنگین رخ می‌دهد. مصرف میان‌وعده متعادل و بررسی با پزشک توصیه می‌شود.',
-        borderNote: 'محدوده پیش‌دیابت (۱۰۰ تا ۱۲۵)؛ با کاهش قند ساده و نوشابه، ۱۵ دقیقه پیاده‌روی بعد از وعده‌های اصلی و کنترل وزن به‌خوبی برگشت‌پذیر است.',
-        highNote: 'بالاتر از محدوده نرمال؛ پزشک معمولاً آزمایش HbA1c و تکرار قند ناشتا را درخواست می‌کند.',
-        highUrgentNote: 'قند بالای ۲۵۰ نیازمند بررسی سریع‌تر پزشکی است؛ در صورت تشنگی شدید یا تهوع فوراً مراجعه کنید.'
-      },
-      {
-        id: 'hba1c', cat: 'glucose', code: 'HbA1c', fa: 'میانگین قند خون ۳ ماهه', unit: '%', kw: 'قند سه ماهه هموگلوبین دیابت a1c',
-        male: [4.0, 5.6], female: [4.0, 5.6], maxScale: 11, lowUrgent: 3.5, highBorder: 6.4, highUrgent: 9.0,
-        plain: 'میانگین قند خون ۲ تا ۳ ماه گذشته (زیر ۵.۷٪ نرمال و ۵.۷ تا ۶.۴٪ پیش‌دیابت).',
-        related: 'قند ناشتا (FBS) و آزمایش کم‌خونی (CBC).',
-        lowMildNote: 'پایین بودن آن گاهی به‌خاطر افت مکرر قند یا کم‌خونی است؛ با پزشک مرور شود.',
-        borderNote: 'محدوده پیش‌دیابت (۵.۷ تا ۶.۴٪)؛ بهترین زمان برای اصلاح تغذیه و تحرک روزانه.',
-        highNote: 'نشان‌دهنده میانگین قند بالاتر از حد نرمال در ماه‌های اخیر است؛ مراجعه به متخصص داخلی یا غدد توصیه می‌شود.',
-        highUrgentNote: 'میانگین قند سه‌ماهه در سطح بالاست و نیاز به پیگیری منظم و سریع‌تر با پزشک دارد.'
-      },
-      {
-        id: 'alt', cat: 'liver', code: 'ALT (SGPT)', fa: 'آنزیم اصلی کبد', unit: 'U/L', kw: 'کبد چرب انزیم کبدی sgpt alt',
-        male: [7, 41], female: [7, 33], maxScale: 180, highBorder: 85, highUrgent: 220,
-        plain: 'حساس‌ترین آنزیم سلول کبدی؛ بالا رفتن خفیف آن اغلب به کبد چرب یا اضافه‌وزن مربوط است.',
-        related: 'AST، ALP، بیلی‌روبین، تری‌گلیسیرید و سونوگرافی کبد.',
-        lowMildNote: 'پایین بودن ALT کاملاً طبیعی و بی‌خطر است.',
-        borderNote: 'افزایش خفیف آنزیم کبدی اغلب به کبد چرب یا اضافه‌وزن مربوط است. کاهش تدریجی وزن، حذف نوشابه و شیرینی و ۱۵۰ دقیقه پیاده‌روی تند هفتگی مؤثرترین اقدام علمی است.',
-        highNote: 'افزایش قابل توجه آنزیم کبدی نیازمند بررسی توسط پزشک داخلی یا گوارش (معمولاً همراه سونوگرافی) است.',
-        highUrgentNote: 'عدد بالای ۲۲۰ نیازمند بررسی سریع‌تر پزشکی است؛ در صورت زردی چشم یا درد بالای شکم فوراً مراجعه کنید.'
-      },
-      {
-        id: 'ast', cat: 'liver', code: 'AST (SGOT)', fa: 'آنزیم کبدی و عضلانی', unit: 'U/L', kw: 'کبد انزیم عضله sgot ast',
-        male: [8, 40], female: [8, 32], maxScale: 180, highBorder: 85, highUrgent: 220,
-        plain: 'آنزیمی مشترک بین کبد و عضلات (تمرین بدنسازی سنگین قبل از آزمایش می‌تواند موقتاً آن را بالا ببرد).',
-        related: 'ALT (SGPT)، ALP و در ورزشکاران CPK.',
-        lowMildNote: 'پایین بودن AST طبیعی است.',
-        borderNote: 'افزایش خفیف آن معمولاً همراه با کبد چرب یا فعالیت شدید عضلانی پیش از آزمایش دیده می‌شود.',
-        highNote: 'نیاز به بررسی همراه با ALT و سایر شاخص‌های کبدی توسط پزشک دارد.',
-        highUrgentNote: 'افزایش چشمگیر AST نیازمند ارزیابی سریع‌تر پزشکی است.'
-      },
-      {
-        id: 'alp', cat: 'liver', code: 'ALP', fa: 'آلکالن فسفاتاز', unit: 'U/L', kw: 'صفرا استخوان الکالن فسفاتاز alp',
-        male: [44, 147], female: [44, 147], maxScale: 340, highBorder: 230, highUrgent: 420,
-        plain: 'مرتبط با مجاری صفراوی و استخوان‌سازی (در کودکان در حال رشد و بارداری به‌طور طبیعی بالاتر است).',
-        related: 'GGT، بیلی‌روبین، ویتامین D و کلسیم.',
-        lowMildNote: 'گاهی با کمبود روی یا منیزیم دیده می‌شود؛ با پزشک مرور شود.',
-        borderNote: 'در بزرگسالان غیرباردار، کمبود ویتامین D یا مسائل مجاری صفراوی می‌تواند آن را کمی بالا ببرد.',
-        highNote: 'نیاز به بررسی تکمیلی GGT، کبد و وضعیت استخوانی توسط پزشک دارد.'
-      },
-      {
-        id: 'bili', cat: 'liver', code: 'Bilirubin Total', fa: 'بیلی‌روبین کل', unit: 'mg/dL', kw: 'بیلی روبین زردی کبد صفرا ژیلبرت',
-        male: [0.1, 1.2], female: [0.1, 1.2], maxScale: 4, highBorder: 2.2, highUrgent: 3.5,
-        plain: 'رنگدانه صفراوی حاصل از تجزیه گلبول‌های قرمز.',
-        related: 'Bilirubin Direct، ALT، AST و CBC.',
-        lowMildNote: 'پایین بودن بیلی‌روبین کاملاً طبیعی است.',
-        borderNote: 'افزایش خفیف (۱.۳ تا ۲.۲) وقتی آنزیم‌های کبد نرمال باشند اغلب «سندرم ژیلبرت» (ژنتیکی و بی‌خطر در گرسنگی) است که پزشک تأیید می‌کند.',
-        highNote: 'نیاز به بررسی نوع مستقیم و غیرمستقیم توسط پزشک دارد؛ در صورت زردی چشم سریعاً مراجعه کنید.'
-      },
-      {
-        id: 'chol', cat: 'lipid', code: 'Cholesterol', fa: 'کلسترول کل خون', unit: 'mg/dL', kw: 'کلسترول چربی خون قلب',
-        male: [100, 200], female: [100, 200], maxScale: 320, highBorder: 239, highUrgent: 300,
-        plain: 'مجموع کلسترول خوب (HDL) و بد (LDL). همیشه باید کنار LDL و HDL بررسی شود.',
-        related: 'LDL، HDL و تری‌گلیسیرید (TG).',
-        lowMildNote: 'معمولاً به‌خاطر تغذیه کم‌چرب یا ژنتیک است.',
-        borderNote: 'محدوده مرزی (۲۰۰ تا ۲۳۹)؛ افزایش فیبر محلول (جو دوسر، حبوبات، سیب، سبزیجات) و جایگزینی روغن زیتون به جای چربی جامد بسیار کمک‌کننده است.',
-        highNote: 'بالای ۲۴۰ نیازمند ارزیابی LDL و ریسک قلبی توسط پزشک داخلی یا قلب است.'
-      },
-      {
-        id: 'ldl', cat: 'lipid', code: 'LDL-C', fa: 'کلسترول بد', unit: 'mg/dL', kw: 'کلسترول بد چربی قلب رگ ldl',
-        male: [0, 100], female: [0, 100], maxScale: 230, highBorder: 129, highUrgent: 190,
-        plain: 'مهم‌ترین شاخص چربی در سلامت عروق؛ زیر ۱۰۰ مطلوب است.',
-        related: 'HDL، کلسترول کل، فشار خون و HbA1c.',
-        lowMildNote: 'پایین بودن LDL برای سلامت قلب و عروق بسیار مطلوب است.',
-        borderNote: 'محدوده مرزی (۱۰۰ تا ۱۲۹)؛ کاهش فست‌فود و چربی اشباع و افزایش فیبر و پیاده‌روی معمولاً آن را کنترل می‌کند.',
-        highNote: 'بالای ۱۳۰ نیازمند بررسی با پزشک (با توجه به سن و سابقه خانوادگی) است.',
-        highUrgentNote: 'LDL بالای ۱۹۰ نیازمند ارزیابی تخصصی توسط پزشک است.'
-      },
-      {
-        id: 'hdl', cat: 'lipid', code: 'HDL-C', fa: 'کلسترول خوب', unit: 'mg/dL', kw: 'کلسترول خوب چربی قلب hdl',
-        male: [40, 90], female: [50, 95], maxScale: 120,
-        plain: 'کلسترول محافظ عروق؛ بالاتر بودن آن در محدوده استاندارد نشانه محافظت بهتر قلبی است.',
-        related: 'LDL و تری‌گلیسیرید.',
-        lowMildNote: 'پایین بودن HDL اغلب با کم‌تحرکی، دخانیات یا اضافه‌وزن شکمی دیده می‌شود. ورزش هوازی منظم، ترک دخانیات و مصرف روغن زیتون و ماهی آن را افزایش می‌دهد.',
-        highNote: 'سطح بالای HDL معمولاً نشانه مثبت قلبی است.'
-      },
-      {
-        id: 'tg', cat: 'lipid', code: 'Triglycerides (TG)', fa: 'تری‌گلیسیرید ناشتا', unit: 'mg/dL', kw: 'تری گلیسیرید چربی خون ناشتا tg',
-        male: [35, 150], female: [35, 150], maxScale: 520, highBorder: 199, highUrgent: 500,
-        plain: 'چربی حاصل از قندها، شیرینی، نان و برنج اضافه (نیازمند ۱۲ ساعت ناشتایی دقیق).',
-        related: 'FBS، HDL و آنزیم کبد (ALT).',
-        lowMildNote: 'تری‌گلیسیرید پایین معمولاً نشانه خوبی است.',
-        borderNote: 'محدوده مرزی (۱۵۰ تا ۱۹۹)؛ حذف نوشابه و شیرینی و کم کردن نان و برنج اضافه به‌سرعت آن را کاهش می‌دهد.',
-        highNote: 'بین ۲۰۰ تا ۴۹۹ نیازمند اصلاح جدی قندهای ساده و مشورت با پزشک است.',
-        highUrgentNote: 'تری‌گلیسیرید بالای ۵۰۰ می‌تواند خطر التهاب پانکراس ایجاد کند و نیازمند مراجعه سریع‌تر به پزشک است.'
-      },
-      {
-        id: 'urea', cat: 'kidney', code: 'Urea', fa: 'اوره خون', unit: 'mg/dL', kw: 'اوره کلیه urea',
-        male: [15, 45], female: [15, 45], maxScale: 100, highBorder: 58, highUrgent: 85,
-        plain: 'ماده دفعی سوخت‌وساز پروتئین (اگر روی برگه‌ات BUN نوشته شده، BUN را انتخاب کن).',
-        related: 'کراتینین (Creatinine) و آزمایش ادرار.',
-        lowMildNote: 'مصرف کم پروتئین، آب زیاد یا بارداری می‌تواند اوره را کمی پایین بیاورد و معمولاً بی‌خطر است.',
-        borderNote: 'افزایش خفیف اوره (۴۶ تا ۵۸) وقتی کراتینین نرمال باشد، اغلب به‌خاطر کم‌آبی بدن یا مصرف پروتئین زیاد است. نوشیدن آب کافی توصیه می‌شود.',
-        highNote: 'افزایش اوره به‌ویژه همراه با افزایش کراتینین باید توسط پزشک داخلی یا کلیه بررسی شود.',
-        highUrgentNote: 'اوره بالای ۸۵ نیازمند بررسی سریع‌تر پزشکی است.'
-      },
-      {
-        id: 'bun', cat: 'kidney', code: 'BUN', fa: 'نیتروژن اوره خون', unit: 'mg/dL', kw: 'بی یو ان اوره کلیه bun',
-        male: [7, 20], female: [7, 20], maxScale: 55, highBorder: 27, highUrgent: 42,
-        plain: 'بخش نیتروژنی اوره (حدوداً نصف Urea).',
-        related: 'کراتینین (Creatinine) و آزمایش ادرار.',
-        lowMildNote: 'دریافت کم پروتئین یا بارداری می‌تواند باعث افت خفیف آن شود.',
-        borderNote: 'بالا رفتن خفیف BUN کنار کراتینین نرمال اغلب نشانه کم‌آبی بدن است.',
-        highNote: 'نیاز به بررسی همزمان کراتینین و فشار خون توسط پزشک دارد.',
-        highUrgentNote: 'عدد بالای ۴۲ نیازمند مراجعه سریع‌تر به پزشک است.'
-      },
-      {
-        id: 'cr', cat: 'kidney', code: 'Creatinine (Cr)', fa: 'کراتینین کلیه', unit: 'mg/dL', kw: 'کراتینین کلیه cr',
-        male: [0.74, 1.35], female: [0.59, 1.04], maxScale: 3.0, highBorder: 1.6, highUrgent: 2.5,
-        plain: 'شاخص اصلی قدرت تصفیه کلیه‌ها (در آقایان سقف طبیعی کمی بالاتر از خانم‌هاست).',
-        related: 'Urea/BUN، فشار خون و آزمایش ادرار.',
-        lowMildNote: 'توده عضلانی کم یا بارداری کراتینین را کمتر نشان می‌دهد و معمولاً نگران‌کننده نیست.',
-        borderNote: 'افزایش خفیف ممکن است ناشی از کم‌آبی، توده عضلانی بالا، مکمل کراتین یا مسکن‌های ضدالتهاب باشد. با پزشک مرور کنید.',
-        highNote: 'نیازمند بررسی eGFR، فشار خون و آزمایش ادرار توسط پزشک داخلی یا نفرولوژی است.',
-        highUrgentNote: 'کراتینین بالای ۲.۵ نیازمند پیگیری سریع و تخصصی توسط پزشک است.'
-      },
-      {
-        id: 'ua', cat: 'kidney', code: 'Uric Acid', fa: 'اسید اوریک', unit: 'mg/dL', kw: 'اسید اوریک نقرس سنگ کلیه uric acid',
-        male: [3.4, 7.0], female: [2.4, 6.0], maxScale: 12, highBorder: 8.2, highUrgent: 10.5,
-        plain: 'حاصل تجزیه پورین‌ها؛ در آقایان بازه مرجع کمی بالاتر از خانم‌هاست.',
-        related: 'کراتینین و آزمایش ادرار.',
-        lowMildNote: 'اسید اوریک پایین معمولاً مشکل بالینی خاصی ایجاد نمی‌کند.',
-        borderNote: 'نوشیدن ۸ تا ۱۰ لیوان آب، کاهش نوشیدنی‌های شیرین و محدود کردن جگر و گوشت قرمز زیاد بسیار مؤثر است.',
-        highNote: 'در صورت سابقه سنگ کلیه یا درد و ورم مفاصل (به‌ویژه شست پا) به پزشک مراجعه کنید.'
-      },
-      {
-        id: 'tsh', cat: 'thyroid', code: 'TSH', fa: 'هورمون تیروئید', unit: 'mIU/L', kw: 'تیروئید کم کار پرکار tsh ریزش مو خستگی',
-        male: [0.4, 4.0], female: [0.4, 4.0], maxScale: 14, lowUrgent: 0.1, highBorder: 6.5, highUrgent: 12.0,
-        plain: 'شاخص غربالگری تیروئید: بالا رفتنش معمولاً نشانه کم‌کاری و پایین آمدنش نشانه پرکاری است.',
-        related: 'Free T4 و Anti-TPO.',
-        lowUrgentNote: 'TSH زیر ۰.۱ می‌تواند نشانه پرکاری تیروئید یا دوز بالای داروی تیروئید باشد؛ به فوق‌تخصص غدد مراجعه کنید.',
-        lowMildNote: 'کمی پایین‌تر از نرمال (۰.۱ تا ۰.۳۹) نیازمند بررسی Free T4 توسط پزشک است.',
-        borderNote: 'عدد ۴ تا ۶.۵ کم‌کاری خفیف (تحت‌بالینی) است که پزشک معمولاً تکرار آزمایش و بررسی Free T4 را توصیه می‌کند.',
-        highNote: 'احتمال کم‌کاری تیروئید مطرح است که با نظر پزشک غدد یا داخلی به‌راحتی کنترل می‌شود.',
-        highUrgentNote: 'TSH بالای ۱۲ نیازمند تنظیم درمان توسط پزشک غدد یا داخلی است.'
-      },
-      {
-        id: 'ft4', cat: 'thyroid', code: 'Free T4', fa: 'هورمون آزاد تیروئید', unit: 'ng/dL', kw: 'تیروئید تیروکسین free t4',
-        male: [0.8, 1.8], female: [0.8, 1.8], maxScale: 3.6,
-        plain: 'هورمون فعال تیروئید که همیشه کنار TSH تفسیر می‌شود.',
-        related: 'TSH و Anti-TPO.',
-        lowMildNote: 'افت آن همراه با TSH بالا به نفع کم‌کاری تیروئید است؛ با پزشک غدد مشورت کنید.',
-        highNote: 'افزایش آن همراه با TSH پایین به نفع پرکاری تیروئید است؛ توسط فوق‌تخصص غدد بررسی شود.'
-      },
-      {
-        id: 'hb', cat: 'blood', code: 'Hemoglobin (Hb)', fa: 'هموگلوبین خون', unit: 'g/dL', kw: 'کم خونی غلظت خون هموگلوبین hb cbc',
-        male: [13.5, 17.5], female: [12.0, 15.5], maxScale: 21, lowUrgent: 8.5, highUrgent: 19.5,
-        plain: 'شاخص اصلی کم‌خونی یا غلظت خون (در خانم‌ها و آقایان بازه مرجع متفاوت است).',
-        related: 'MCV، فریتین (ذخیره آهن)، ویتامین B12 و اسیدفولیک.',
-        lowUrgentNote: 'هموگلوبین زیر ۸.۵ کم‌خونی قابل توجه است و نیازمند بررسی سریع پزشک می‌باشد.',
-        lowMildNote: 'کم‌خونی خفیف تا متوسط (شایع‌ترین علت: فقر آهن یا مینور تالاسمی). قبل از مصرف قرص آهن، فریتین و MCV را با پزشک چک کنید و چای را بلافاصله بعد از غذا نخورید.',
-        highNote: 'بالا بودن هموگلوبین گاهی به‌خاطر کم‌آبی یا سیگار است؛ پیش از اهدای خون یا حجامت خودسرانه علت را با پزشک بررسی کنید.',
-        highUrgentNote: 'غلظت خون بالای ۱۹.۵ نیازمند ارزیابی تخصصی توسط پزشک داخلی یا هماتولوژی است.'
-      },
-      {
-        id: 'ferr', cat: 'blood', code: 'Ferritin', fa: 'فریتین (ذخیره آهن)', unit: 'ng/mL', kw: 'ذخیره اهن فریتین ریزش مو خستگی کم خونی',
-        male: [30, 300], female: [15, 150], maxScale: 450, highUrgent: 500,
-        plain: 'شاخص ذخایر آهن بدن؛ پایین بودن آن ممکن است با کاهش ذخایر آهن و علائمی مانند خستگی همراه باشد و تفسیر نهایی به شرایط فرد و بازه مرجع آزمایشگاه بستگی دارد.',
-        related: 'هموگلوبین (Hb)، MCV و CRP.',
-        lowMildNote: 'تخلیه ذخایر آهن؛ برای دوز دقیق مکمل آهن با پزشک مشورت کنید و منابع ویتامین C را همراه غذا مصرف نمایید.',
-        highNote: 'فریتین در التهاب‌ها و کبد چرب هم بالا می‌رود؛ از مصرف خودسرانه آهن بپرهیزید و با پزشک بررسی کنید.'
-      },
-      {
-        id: 'vitd', cat: 'blood', code: 'Vitamin D (25-OH)', fa: 'ویتامین D', unit: 'ng/mL', kw: 'ویتامین دی d استخوان ریزش مو خستگی',
-        male: [30, 100], female: [30, 100], maxScale: 165, lowUrgent: 12, highBorder: 125, highUrgent: 150,
-        plain: 'زیر ۲۰ کمبود، ۲۰ تا ۲۹ ناکافی، ۳۰ تا ۱۰۰ بازه مرجع استاندارد و بالای ۱۵۰ خطر مسمومیت دارد.',
-        related: 'کلسیم (Ca)، فسفر و PTH.',
-        lowUrgentNote: 'کمبود شدید ویتامین D (زیر ۱۲) بسیار شایع است؛ با تجویز پزشک دوره درمانی آن را شروع کنید.',
-        lowMildNote: 'کمبود خفیف یا سطح ناکافی (۱۲ تا ۲۹)؛ برای تنظیم دوز پرل یا قطره با پزشک مشورت کنید.',
-        borderNote: 'عدد ۱۰۰ تا ۱۲۵ کمی بالاتر از سقف مرجع است (مسمومیت حاد نیست)؛ مصرف مکمل‌های ویتامین D را فعلاً متوقف کرده و با پزشک مرور کنید.',
-        highNote: 'عدد ۱۲۵ تا ۱۵۰ بالاتر از محدوده مطلوب است؛ مکمل ویتامین D را قطع کرده و با پزشک مشورت کنید.',
-        highUrgentNote: 'ویتامین D بالای ۱۵۰ می‌تواند باعث مسمومیت و بالا رفتن کلسیم شود؛ مکمل‌ها را فوراً قطع کرده و به پزشک مراجعه کنید.'
-      },
-      {
-        id: 'b12', cat: 'blood', code: 'Vitamin B12', fa: 'ویتامین B12', unit: 'pg/mL', kw: 'ویتامین ب12 b12 گزگز اعصاب حافظه خستگی ریزش مو',
-        male: [200, 900], female: [200, 900], maxScale: 1250, lowUrgent: 150,
-        plain: 'ضروری برای اعصاب، تمرکز و خون‌سازی.',
-        related: 'CBC (به‌ویژه MCV) و اسیدفولیک.',
-        lowUrgentNote: 'کمبود واضح B12 می‌تواند باعث گزگز دست و پا یا خستگی شدید شود؛ برای مکمل مناسب با پزشک مشورت کنید.',
-        lowMildNote: 'پایین‌تر از مرز مطلوب؛ مصرف منابع حیوانی (تخم‌مرغ، لبنیات، گوشت، ماهی) و مشورت با پزشک توصیه می‌شود.',
-        highNote: 'اغلب به‌خاطر مصرف اخیر مولتی‌ویتامین یا آمپول نوروبیون است و معمولاً بی‌خطر است.'
-      },
-      {
-        id: 'zinc', cat: 'blood', code: 'Zinc (Zn)', fa: 'روی (زینک)', unit: 'µg/dL', kw: 'روی زینک ریزش مو ناخن پوست zinc',
-        male: [70, 120], female: [70, 120], maxScale: 170,
-        plain: 'عنصر کلیدی برای سلامت مو، پوست، ناخن و سیستم ایمنی.',
-        related: 'فریتین، ویتامین D و TSH.',
-        lowMildNote: 'کمبود روی می‌تواند در ریزش مو نقش داشته باشد؛ مصرف منابع غذایی (گوشت، مغزها، حبوبات) و مکمل با نظر پزشک مفید است.',
-        highNote: 'معمولاً به‌خاطر مصرف طولانی مکمل زینک است؛ زیاده‌روی در آن می‌تواند جذب مس را کم کند.'
-      },
-      {
-        id: 'ca', cat: 'blood', code: 'Calcium (Ca)', fa: 'کلسیم خون', unit: 'mg/dL', kw: 'کلسیم استخوان گرفتگی عضله ca calcium',
-        male: [8.6, 10.2], female: [8.6, 10.2], maxScale: 13.5, lowUrgent: 7.5, highUrgent: 11.5,
-        plain: 'ضروری برای استخوان، عضلات و ضربان قلب (پزشک آن را همراه آلبومین تفسیر می‌کند).',
-        related: 'آلبومین، ویتامین D، فسفر و PTH.',
-        lowUrgentNote: 'کلسیم زیر ۷.۵ نیازمند بررسی سریع پزشکی است (به‌ویژه با گزگز انگشتان یا گرفتگی عضله).',
-        lowMildNote: 'افت خفیف کلسیم اغلب به کمبود ویتامین D یا آلبومین پایین مربوط است؛ لبنیات کم‌چرب، بادام و سبزیجات برگ سبز + بررسی ویتامین D توصیه می‌شود.',
-        highNote: 'نیاز به بررسی PTH و ویتامین D توسط پزشک دارد؛ از مکمل کلسیم خودداری کنید.',
-        highUrgentNote: 'کلسیم بالای ۱۱.۵ نیازمند مراجعه سریع‌تر به پزشک است.'
-      },
-      {
-        id: 'wbc', cat: 'blood', code: 'WBC', fa: 'گلبول سفید', unit: '×10³/µL', kw: 'گلبول سفید عفونت ایمنی wbc cbc',
-        male: [4.0, 10.5], female: [4.0, 10.5], maxScale: 20, lowUrgent: 2.5, highUrgent: 18.0,
-        plain: 'سربازان سیستم ایمنی بدن.',
-        related: 'نوتروفیل و لنفوسیت، CRP و ESR.',
-        lowUrgentNote: 'افت واضح گلبول سفید (زیر ۲.۵) به‌ویژه با تب نیازمند بررسی سریع پزشک است.',
-        lowMildNote: 'کاهش خفیف بعد از عفونت‌های ویروسی ساده شایع است؛ با پزشک مرور کنید.',
-        highNote: 'افزایش آن اغلب نشانه واکنش طبیعی بدن به عفونت، التهاب، سیگار یا استرس است.',
-        highUrgentNote: 'WBC بالای ۱۸ نیازمند ارزیابی سریع‌تر توسط پزشک است.'
-      },
-      {
-        id: 'plt', cat: 'blood', code: 'Platelets (PLT)', fa: 'پلاکت خون', unit: '×10³/µL', kw: 'پلاکت انعقاد خونریزی plt cbc',
-        male: [150, 450], female: [150, 450], maxScale: 650, lowUrgent: 80, highUrgent: 600,
-        plain: 'سلول‌های انعقاد خون.',
-        related: 'CBC کامل و لام خون محیطی.',
-        lowUrgentNote: 'پلاکت زیر ۸۰ (به‌ویژه با کبودی بی‌دلیل یا خونریزی لثه) نیازمند بررسی فوری پزشک است.',
-        lowMildNote: 'افت خفیف پلاکت گاهی بعد از ویروس‌ها یا تجمع کاذب در لوله آزمایش دیده می‌شود؛ با پزشک بررسی کنید.',
-        highNote: 'افزایش خفیف پلاکت اغلب واکنشی (مثلاً به کمبود آهن یا التهاب) است.',
-        highUrgentNote: 'پلاکت بالای ۶۰۰ نیازمند بررسی تخصصی هماتولوژی یا داخلی است.'
-      },
-      {
-        id: 'mcv', cat: 'blood', code: 'MCV', fa: 'حجم گلبول قرمز', unit: 'fL', kw: 'حجم گلبول قرمز کم خونی تالاسمی mcv cbc',
-        male: [80, 100], female: [80, 100], maxScale: 120,
-        plain: 'اندازه گلبول‌های قرمز برای تشخیص نوع کم‌خونی.',
-        related: 'هموگلوبین، فریتین و B12.',
-        lowMildNote: 'گلبول‌های قرمز کوچک‌تر از معمول؛ شایع‌ترین علت‌ها در ایران «فقر آهن» یا «مینور تالاسمی» هستند.',
-        highNote: 'گلبول‌های قرمز بزرگ‌تر از معمول؛ اغلب با کمبود B12، اسیدفولیک یا کم‌کاری تیروئید مرتبط است.'
-      },
-      {
-        id: 'crp', cat: 'inflam', code: 'CRP', fa: 'شاخص التهاب حاد', unit: 'mg/L', kw: 'التهاب عفونت روماتیسم درد مفصل crp',
-        male: [0, 6], female: [0, 6], maxScale: 40, highBorder: 15, highUrgent: 50,
-        plain: 'حساس‌ترین شاخص وجود التهاب یا عفونت فعال در بدن (توجه: اگر واحد کیت mg/dL است سقف نرمالش ۰.۶ است).',
-        related: 'ESR، WBC و در دردهای مفصلی RF / Anti-CCP.',
-        lowMildNote: 'عدد پایین CRP نشانه نبود التهاب فعال و کاملاً مطلوب است.',
-        borderNote: 'افزایش خفیف آن می‌تواند حتی بعد از یک سرماخوردگی ساده یا عفونت دندان دیده شود.',
-        highNote: 'نشان‌دهنده وجود التهاب یا عفونت در بدن است و باید همراه با علائم توسط پزشک بررسی شود.',
-        highUrgentNote: 'افزایش شدید CRP نیازمند ارزیابی سریع پزشکی است.'
-      },
-      {
-        id: 'esr', cat: 'inflam', code: 'ESR (1hr)', fa: 'سرعت رسوب خون', unit: 'mm/hr', kw: 'رسوب خون التهاب روماتیسم esr',
-        male: [0, 15], female: [0, 20], maxScale: 60, highBorder: 35, highUrgent: 70,
-        plain: 'شاخص عمومی التهاب (با افزایش سن و در بارداری کمی بالاتر می‌رود).',
-        related: 'CRP، CBC و آزمایش‌های روماتیسمی.',
-        lowMildNote: 'نرمال و مطلوب است.',
-        borderNote: 'افزایش خفیف ESR حتی در کم‌خونی یا عفونت‌های خفیف هم دیده می‌شود.',
-        highNote: 'نیازمند بررسی همراه با CRP و شرح‌حال توسط پزشک داخلی یا روماتولوژی است.'
-      },
-      // FEMALE-ONLY QUANTITATIVE BETA-HCG TITER (Gives real gestational week estimate!)
-      {
-        id: 'bhcg', cat: 'pregnancy', femaleOnly: true, code: 'Beta-hCG', fa: 'تیتر هورمون بارداری (ویژه خانم‌ها)', unit: 'mIU/mL', kw: 'تست بارداری حاملگی بتا هفته بارداری beta hcg',
-        male: [0, 5], female: [0, 5], maxScale: 10000,
-        plain: 'آزمایش دقیق عددی هورمون بارداری (ویژه خانم‌ها)؛ زیر ۵ معمولاً منفی، ۵ تا ۲۵ محدوده مشکوک (نیازمند تکرار ۴۸ ساعته) و بالای ۲۵ مثبت در نظر گرفته می‌شود.',
-        related: 'تکرار تیتر Beta-hCG پس از ۴۸ ساعت (بررسی روند دو برابر شدن) و سونوگرافی با نظر متخصص زنان.'
-      }
+      { id: 'fbs', cat: 'glucose', code: 'FBS', fa: 'قند خون ناشتا', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'mmol/L', factor: 18.018 }], kw: 'قند خون ناشتا دیابت قندم پایینه بالاست glucose sugar fbs', male: [70, 99], female: [70, 99], maxScale: 260, lowUrgent: 54, highBorder: 125, highUrgent: 250, plain: 'قند خون بعد از ۸ تا ۱۲ ساعت ناشتایی (زیر ۱۰۰ نرمال، ۱۰۰ تا ۱۲۵ پیش‌دیابت).', related: 'HbA1c (قند سه‌ماهه)، انسولین ناشتا و تری‌گلیسیرید.', lowUrgentNote: 'عدد زیر ۵۴ افت شدید قند خون است. در صورت هوشیاری و علائمی مثل لرزش یا عرق سرد، قانون ۱۵-۱۵ (۱۵ گرم قند ساده و چک مجدد ۱۵ دقیقه بعد) و مراجعه فوری پزشکی لازم است.', lowMildNote: 'افت خفیف قند ناشتا (۵۴ تا ۶۹)؛ اغلب به‌خاطر ناشتایی طولانی یا ورزش سنگین رخ می‌دهد. مصرف میان‌وعده متعادل و بررسی با پزشک توصیه می‌شود.', borderNote: 'محدوده پیش‌دیابت (۱۰۰ تا ۱۲۵)؛ با کاهش قند ساده و نوشابه، ۱۵ دقیقه پیاده‌روی بعد از وعده‌های اصلی و کنترل وزن به‌خوبی برگشت‌پذیر است.', highNote: 'بالاتر از محدوده نرمال؛ پزشک معمولاً آزمایش HbA1c و تکرار قند ناشتا را درخواست می‌کند.', highUrgentNote: 'قند بالای ۲۵۰ نیازمند بررسی سریع‌تر پزشکی است؛ در صورت تشنگی شدید یا تهوع فوراً مراجعه کنید.' },
+      { id: 'hba1c', cat: 'glucose', code: 'HbA1c', fa: 'میانگین قند خون ۳ ماهه', unit: '%', kw: 'قند سه ماهه هموگلوبین دیابت a1c', male: [4.0, 5.6], female: [4.0, 5.6], maxScale: 11, lowUrgent: 3.5, highBorder: 6.4, highUrgent: 9.0, plain: 'میانگین قند خون ۲ تا ۳ ماه گذشته (زیر ۵.۷٪ نرمال و ۵.۷ تا ۶.۴٪ پیش‌دیابت).', related: 'قند ناشتا (FBS) و آزمایش کم‌خونی (CBC).', lowMildNote: 'پایین بودن آن گاهی به‌خاطر افت مکرر قند یا کم‌خونی است؛ با پزشک مرور شود.', borderNote: 'محدوده پیش‌دیابت (۵.۷ تا ۶.۴٪)؛ بهترین زمان برای اصلاح تغذیه و تحرک روزانه.', highNote: 'نشان‌دهنده میانگین قند بالاتر از حد نرمال در ماه‌های اخیر است؛ مراجعه به متخصص داخلی یا غدد توصیه می‌شود.', highUrgentNote: 'میانگین قند سه‌ماهه در سطح بالاست و نیاز به پیگیری منظم و سریع‌تر با پزشک دارد.' },
+      { id: 'ins', cat: 'glucose', code: 'Fasting Insulin', fa: 'انسولین ناشتا', unit: 'µIU/mL', units: [{ label: 'µIU/mL', factor: 1 }, { label: 'pmol/L', factor: 1 / 6.945 }], kw: 'انسولین ناشتا مقاومت انسولین homa ir چاقی شکمی تخمدان پلی کیستیک', male: [2.6, 24.9], female: [2.6, 24.9], maxScale: 45, highBorder: 28, highUrgent: 50, plain: 'هورمون تنظیم قند خون؛ کنار FBS برای محاسبه شاخص مقاومت به انسولین (HOMA-IR) به کار می‌رود.', related: 'FBS، HbA1c و تری‌گلیسیرید.', lowMildNote: 'انسولین ناشتا خیلی پایین کنار قند بالا نیازمند بررسی پزشک غدد است؛ اما کنار قند نرمال می‌تواند در افراد کم‌وزن یا ورزشکار دیده شود.', highNote: 'انسولین ناشتا بالا نشانه مقاومت به انسولین است که با ورزش مقاومتی، کاهش کربوهیدرات ساده و کنترل وزن بهبود می‌یابد.' },
+      { id: 'alt', cat: 'liver', code: 'ALT (SGPT)', fa: 'آنزیم اصلی کبد', unit: 'U/L', kw: 'کبد چرب انزیم کبدی sgpt alt', male: [0, 41], female: [0, 33], maxScale: 180, lowOk: true, highBorder: 85, highUrgent: 220, plain: 'حساس‌ترین آنزیم سلول کبدی؛ بالا رفتن خفیف آن اغلب به کبد چرب یا اضافه‌وزن مربوط است.', related: 'AST، ALP، GGT، بیلی‌روبین، تری‌گلیسیرید و سونوگرافی کبد.', lowMildNote: 'پایین بودن ALT کاملاً طبیعی و بی‌خطر است.', borderNote: 'افزایش خفیف آنزیم کبدی اغلب به کبد چرب یا اضافه‌وزن مربوط است. کاهش تدریجی وزن، حذف نوشابه و شیرینی و ۱۵۰ دقیقه پیاده‌روی تند هفتگی مؤثرترین اقدام علمی است.', highNote: 'افزایش قابل توجه آنزیم کبدی نیازمند بررسی توسط پزشک داخلی یا گوارش (معمولاً همراه سونوگرافی) است.', highUrgentNote: 'عدد بالای ۲۲۰ نیازمند بررسی سریع‌تر پزشکی است؛ در صورت زردی چشم یا درد بالای شکم فوراً مراجعه کنید.' },
+      { id: 'ast', cat: 'liver', code: 'AST (SGOT)', fa: 'آنزیم کبدی و عضلانی', unit: 'U/L', kw: 'کبد انزیم عضله sgot ast', male: [0, 40], female: [0, 32], maxScale: 180, lowOk: true, highBorder: 85, highUrgent: 220, plain: 'آنزیمی مشترک بین کبد و عضلات (تمرین بدنسازی سنگین قبل از آزمایش می‌تواند موقتاً آن را بالا ببرد).', related: 'ALT (SGPT)، ALP و در ورزشکاران CPK.', lowMildNote: 'پایین بودن AST کاملاً طبیعی است.', borderNote: 'افزایش خفیف آن معمولاً همراه با کبد چرب یا فعالیت شدید عضلانی پیش از آزمایش دیده می‌شود.', highNote: 'نیاز به بررسی همراه با ALT و سایر شاخص‌های کبدی توسط پزشک دارد.', highUrgentNote: 'افزایش چشمگیر AST نیازمند ارزیابی سریع‌تر پزشکی است.' },
+      { id: 'alp', cat: 'liver', code: 'ALP', fa: 'آلکالن فسفاتاز', unit: 'U/L', kw: 'صفرا استخوان الکالن فسفاتاز alp پارس ازمون', male: [44, 147], female: [44, 147], maxScale: 380, highBorder: 230, highUrgent: 450, plain: 'مرتبط با مجاری صفراوی و استخوان‌سازی (توجه: سقف برخی کیت‌های ایرانی مثل پارس‌آزمون تا ۳۰۶ است؛ حتماً بازه چاپی برگه خودتان را وارد کنید).', related: 'GGT، بیلی‌روبین، ویتامین D و کلسیم.', lowMildNote: 'کمی پایین بودن ALP گاهی با کمبود روی یا منیزیم دیده می‌شود؛ در صورت تکرار با پزشک مرور شود.', borderNote: 'ابتدا بازه مرجع کیت آزمایشگاه خودتان را چک کنید (در برخی کیت‌های ایران تا ۳۰۶ نرمال است). در بزرگسالان غیرباردار، کمبود ویتامین D یا مسائل صفراوی می‌تواند آن را بالا ببرد.', highNote: 'نیاز به بررسی تکمیلی GGT، کبد و وضعیت استخوانی توسط پزشک دارد.' },
+      { id: 'ggt', cat: 'liver', code: 'GGT', fa: 'گاما گلوتامیل ترانسفراز', unit: 'U/L', kw: 'کبد صفرا الکل مجاری صفراوی ggt', male: [0, 55], female: [0, 38], maxScale: 180, lowOk: true, highBorder: 95, highUrgent: 220, plain: 'شاخص حساس مجاری صفراوی؛ برای تشخیص منشأ کبدی یا استخوانیِ بالا بودن ALP بسیار کاربردی است.', related: 'ALP، ALT، AST و بیلی‌روبین.', lowMildNote: 'پایین بودن GGT طبیعی و مطلوب است.', borderNote: 'افزایش خفیف GGT ممکن است با کبد چرب، مصرف برخی داروها یا مسائل صفراوی مرتبط باشد.', highNote: 'افزایش قابل توجه GGT نیازمند بررسی کبد و مجاری صفراوی توسط پزشک داخلی یا گوارش است.' },
+      { id: 'bili', cat: 'liver', code: 'Bilirubin Total', fa: 'بیلی‌روبین کل', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'µmol/L', factor: 1 / 17.1 }], kw: 'بیلی روبین زردی کبد صفرا ژیلبرت bilirubin total', male: [0, 1.2], female: [0, 1.2], maxScale: 4, lowOk: true, highBorder: 2.2, highUrgent: 3.5, plain: 'رنگدانه صفراوی حاصل از تجزیه گلبول‌های قرمز.', related: 'Bilirubin Direct، ALT، AST و CBC.', lowMildNote: 'پایین بودن بیلی‌روبین کاملاً طبیعی است.', borderNote: 'افزایش خفیف (۱.۳ تا ۲.۲) وقتی آنزیم‌های کبد نرمال باشند اغلب «سندرم ژیلبرت» (ژنتیکی و بی‌خطر در گرسنگی) است که پزشک تأیید می‌کند.', highNote: 'نیاز به بررسی نوع مستقیم و غیرمستقیم توسط پزشک دارد؛ در صورت زردی چشم سریعاً مراجعه کنید.' },
+      { id: 'bili_d', cat: 'liver', code: 'Bilirubin Direct', fa: 'بیلی‌روبین مستقیم', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'µmol/L', factor: 1 / 17.1 }], kw: 'بیلی روبین مستقیم صفرا زردی کبد direct bilirubin', male: [0, 0.3], female: [0, 0.3], maxScale: 2.0, lowOk: true, highBorder: 0.6, highUrgent: 1.5, plain: 'بخش محلول در آب بیلی‌روبین که پس از پردازش در کبد از طریق صفرا دفع می‌شود.', related: 'Bilirubin Total، ALP، GGT و سونوگرافی.', lowMildNote: 'پایین بودن بیلی‌روبین مستقیم کاملاً نرمال است.', highNote: 'افزایش بیلی‌روبین مستقیم معمولاً به مسائل کبدی یا انسداد مجاری صفراوی مربوط است و نیازمند بررسی پزشک است.' },
+      { id: 'alb', cat: 'liver', code: 'Albumin', fa: 'آلبومین خون', unit: 'g/dL', units: [{ label: 'g/dL', factor: 1 }, { label: 'g/L', factor: 0.1 }], kw: 'آلبومین پروتئین کبد کلیه تغذیه کلسیم اصلاح شده albumin', male: [3.5, 5.2], female: [3.5, 5.2], maxScale: 6.5, lowUrgent: 2.8, highBorder: 5.5, plain: 'پروتئین اصلی ساخته شده در کبد؛ برای تفسیر دقیق «کلسیم اصلاح‌شده» و وضعیت تغذیه و کبد ضروری است.', related: 'کلسیم (Ca)، پروتئین کل، ALT و آزمایش ادرار.', lowMildNote: 'آلبومین پایین می‌تواند در التهاب مزمن، کمبود پروتئین، مشکلات کبدی یا دفع پروتئین کلیوی دیده شود؛ کلسیم کل هم کنار آن اصلاح می‌شود.', highNote: 'بالا بودن خفیف آلبومین معمولاً به‌خاطر کم‌آبی بدن در زمان خون‌گیری است.' },
+      { id: 'chol', cat: 'lipid', code: 'Cholesterol', fa: 'کلسترول کل خون', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'mmol/L', factor: 38.67 }], kw: 'کلسترول چربی خون قلب cholesterol', male: [100, 200], female: [100, 200], maxScale: 320, lowOk: true, highBorder: 239, highUrgent: 300, plain: 'مجموع کلسترول خوب (HDL) و بد (LDL). همیشه باید کنار LDL، HDL و Non-HDL بررسی شود.', related: 'LDL، HDL و تری‌گلیسیرید (TG).', lowMildNote: 'کلسترول پایین معمولاً نشانه تغذیه کم‌چرب یا ژنتیک است و عموماً نگران‌کننده نیست.', borderNote: 'محدوده مرزی (۲۰۰ تا ۲۳۹)؛ افزایش فیبر محلول (جو دوسر، حبوبات، سیب، سبزیجات) و جایگزینی روغن زیتون به جای چربی جامد بسیار کمک‌کننده است.', highNote: 'بالای ۲۴۰ نیازمند ارزیابی LDL و ریسک قلبی توسط پزشک داخلی یا قلب است.' },
+      { id: 'ldl', cat: 'lipid', code: 'LDL-C', fa: 'کلسترول بد', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'mmol/L', factor: 38.67 }], kw: 'کلسترول بد چربی قلب رگ ldl', male: [0, 100], female: [0, 100], maxScale: 230, lowOk: true, highBorder: 129, highUrgent: 190, plain: 'مهم‌ترین شاخص چربی در سلامت عروق؛ زیر ۱۰۰ مطلوب است (در بیماران دیابتی یا قلبی هدف پزشک حتی پایین‌تر است).', related: 'HDL، کلسترول کل، فشار خون و HbA1c.', lowMildNote: 'پایین بودن LDL برای سلامت قلب و عروق بسیار مطلوب است.', borderNote: 'محدوده مرزی (۱۰۰ تا ۱۲۹)؛ کاهش فست‌فود و چربی اشباع و افزایش فیبر و پیاده‌روی معمولاً آن را کنترل می‌کند.', highNote: 'بالای ۱۳۰ نیازمند بررسی با پزشک (با توجه به سن و سابقه خانوادگی) است.', highUrgentNote: 'LDL بالای ۱۹۰ نیازمند ارزیابی تخصصی توسط پزشک است.' },
+      { id: 'hdl', cat: 'lipid', code: 'HDL-C', fa: 'کلسترول خوب', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'mmol/L', factor: 38.67 }], kw: 'کلسترول خوب چربی قلب hdl', male: [40, 90], female: [50, 95], maxScale: 120, highOk: true, plain: 'کلسترول محافظ عروق؛ بالاتر بودن آن (به‌ویژه بالای ۶۰) معمولاً نشانه محافظت بهتر قلبی است.', related: 'LDL و تری‌گلیسیرید.', lowMildNote: 'پایین بودن HDL اغلب با کم‌تحرکی، دخانیات یا اضافه‌وزن شکمی دیده می‌شود. ورزش هوازی منظم، ترک دخانیات و مصرف روغن زیتون و ماهی آن را افزایش می‌دهد.', highNote: 'سطح بالای HDL به‌طور معمول نشانه مثبت و محافظ برای سلامت قلب است.' },
+      { id: 'tg', cat: 'lipid', code: 'Triglycerides (TG)', fa: 'تری‌گلیسیرید ناشتا', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'mmol/L', factor: 88.57 }], kw: 'تری گلیسیرید چربی خون ناشتا tg', male: [0, 150], female: [0, 150], maxScale: 520, lowOk: true, highBorder: 199, highUrgent: 500, plain: 'چربی حاصل از قندها، شیرینی، نان و برنج اضافه (نیازمند ۱۲ ساعت ناشتایی دقیق).', related: 'FBS، HDL و آنزیم کبد (ALT).', lowMildNote: 'تری‌گلیسیرید پایین کاملاً مطلوب است.', borderNote: 'محدوده مرزی (۱۵۰ تا ۱۹۹)؛ حذف نوشابه و شیرینی و کم کردن نان و برنج اضافه به‌سرعت آن را کاهش می‌دهد.', highNote: 'بین ۲۰۰ تا ۴۹۹ نیازمند اصلاح جدی قندهای ساده و مشورت با پزشک است.', highUrgentNote: 'تری‌گلیسیرید بالای ۵۰۰ می‌تواند خطر التهاب پانکراس ایجاد کند و نیازمند مراجعه سریع‌تر به پزشک است.' },
+      { id: 'urea', cat: 'kidney', code: 'Urea', fa: 'اوره خون', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'mmol/L', factor: 6.006 }], kw: 'اوره کلیه urea', male: [15, 45], female: [15, 45], maxScale: 100, highBorder: 58, highUrgent: 85, plain: 'ماده دفعی سوخت‌وساز پروتئین (اگر روی برگه‌ات BUN نوشته شده، BUN را انتخاب کن؛ Urea ≈ BUN × 2.14).', related: 'کراتینین (Creatinine) و آزمایش ادرار.', lowMildNote: 'مصرف کم پروتئین، آب زیاد یا بارداری می‌تواند اوره را کمی پایین بیاورد و معمولاً بی‌خطر است.', borderNote: 'افزایش خفیف اوره (۴۶ تا ۵۸) وقتی کراتینین نرمال باشد، اغلب به‌خاطر کم‌آبی بدن یا مصرف پروتئین زیاد است. نوشیدن آب کافی توصیه می‌شود.', highNote: 'افزایش اوره به‌ویژه همراه با افزایش کراتینین باید توسط پزشک داخلی یا کلیه بررسی شود.', highUrgentNote: 'اوره بالای ۸۵ نیازمند بررسی سریع‌تر پزشکی است.' },
+      { id: 'bun', cat: 'kidney', code: 'BUN', fa: 'نیتروژن اوره خون', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'mmol/L', factor: 2.801 }], kw: 'بی یو ان اوره کلیه bun', male: [7, 20], female: [7, 20], maxScale: 55, highBorder: 27, highUrgent: 42, plain: 'بخش نیتروژنی اوره (حدوداً نصف Urea).', related: 'کراتینین (Creatinine) و آزمایش ادرار.', lowMildNote: 'دریافت کم پروتئین یا بارداری می‌تواند باعث افت خفیف آن شود.', borderNote: 'بالا رفتن خفیف BUN کنار کراتینین نرمال اغلب نشانه کم‌آبی بدن است.', highNote: 'نیاز به بررسی همزمان کراتینین و فشار خون توسط پزشک دارد.', highUrgentNote: 'عدد بالای ۴۲ نیازمند مراجعه سریع‌تر به پزشک است.' },
+      { id: 'cr', cat: 'kidney', code: 'Creatinine (Cr)', fa: 'کراتینین کلیه', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'µmol/L', factor: 1 / 88.4 }], kw: 'کراتینین کلیه cr egfr', male: [0.74, 1.35], female: [0.59, 1.04], maxScale: 3.0, highBorder: 1.6, highUrgent: 2.5, plain: 'شاخص اصلی قدرت تصفیه کلیه‌ها (بر اساس آن eGFR به‌صورت خودکار محاسبه می‌شود).', related: 'eGFR، Urea/BUN، فشار خون و آزمایش ادرار.', lowMildNote: 'توده عضلانی کم یا بارداری کراتینین را کمتر نشان می‌دهد و معمولاً نگران‌کننده نیست.', borderNote: 'افزایش خفیف ممکن است ناشی از کم‌آبی، توده عضلانی بالا، مکمل کراتین یا مسکن‌های ضدالتهاب باشد. با پزشک مرور کنید.', highNote: 'نیازمند بررسی eGFR، فشار خون و آزمایش ادرار توسط پزشک داخلی یا نفرولوژی است.', highUrgentNote: 'کراتینین بالای ۲.۵ نیازمند پیگیری سریع و تخصصی توسط پزشک است.' },
+      { id: 'ua', cat: 'kidney', code: 'Uric Acid', fa: 'اسید اوریک', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'µmol/L', factor: 1 / 59.48 }], kw: 'اسید اوریک نقرس سنگ کلیه uric acid', male: [3.4, 7.0], female: [2.4, 6.0], maxScale: 12, lowOk: true, highBorder: 8.2, highUrgent: 10.5, plain: 'حاصل تجزیه پورین‌ها؛ در آقایان بازه مرجع کمی بالاتر از خانم‌هاست.', related: 'کراتینین و آزمایش ادرار.', lowMildNote: 'اسید اوریک پایین معمولاً مشکل بالینی خاصی ایجاد نمی‌کند.', borderNote: 'نوشیدن ۸ تا ۱۰ لیوان آب، کاهش نوشیدنی‌های شیرین و محدود کردن جگر و گوشت قرمز زیاد بسیار مؤثر است.', highNote: 'در صورت سابقه سنگ کلیه یا درد و ورم مفاصل (به‌ویژه شست پا) به پزشک مراجعه کنید.' },
+      { id: 'na', cat: 'kidney', code: 'Sodium (Na)', fa: 'سدیم خون', unit: 'mEq/L', kw: 'سدیم الکترولیت نمک کلیه فشار خون na sodium', male: [136, 145], female: [136, 145], maxScale: 165, lowUrgent: 130, highUrgent: 150, plain: 'الکترولیت حیاتی تنظیم آب بدن، فشار خون و عملکرد اعصاب (واحد mEq/L و mmol/L یکسان است).', related: 'پتاسیم (K)، کراتینین و فشار خون.', lowUrgentNote: 'سدیم زیر ۱۳۰ (به‌ویژه با سرگیجه، تهوع یا گیجی) نیازمند بررسی سریع پزشک است.', lowMildNote: 'افت خفیف سدیم گاهی با مصرف برخی داروها یا نوشیدن آب بیش از حد دیده می‌شود؛ با پزشک مرور کنید.', highNote: 'بالا بودن سدیم اغلب نشانه کم‌آبی بدن است؛ در صورت عدد بالای ۱۵۰ سریعاً به پزشک مراجعه کنید.' },
+      { id: 'k', cat: 'kidney', code: 'Potassium (K)', fa: 'پتاسیم خون', unit: 'mEq/L', kw: 'پتاسیم الکترولیت قلب کلیه گرفتگی عضله k potassium', male: [3.5, 5.1], female: [3.5, 5.1], maxScale: 7.5, lowUrgent: 3.0, highUrgent: 6.0, plain: 'الکترولیت حیاتی برای ریتم قلب و عملکرد عضلات (واحد mEq/L و mmol/L یکسان است).', related: 'سدیم (Na)، کراتینین و منیزیم.', lowUrgentNote: 'پتاسیم زیر ۳.۰ (به‌ویژه با ضعف عضلانی یا تپش قلب) نیازمند مراجعه فوری پزشکی است.', lowMildNote: 'افت خفیف پتاسیم می‌تواند با اسهال، تعریق شدید یا برخی داروهای ادرارآور رخ دهد؛ با پزشک مشورت کنید.', highNote: 'پتاسیم بالا ممکن است واقعی یا به‌خاطر همولیز نمونه خون هنگام خون‌گیری باشد؛ تکرار و بررسی سریع با پزشک لازم است.', highUrgentNote: 'پتاسیم بالای ۶.۰ وضعیت حساس قلبی محسوب می‌شود و نیازمند ارزیابی فوری پزشکی است.' },
+      { id: 'mg', cat: 'kidney', code: 'Magnesium (Mg)', fa: 'منیزیم خون', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'mmol/L', factor: 2.431 }], kw: 'منیزیم گرفتگی عضله خستگی خواب اعصاب mg magnesium', male: [1.7, 2.4], female: [1.7, 2.4], maxScale: 4.0, lowUrgent: 1.3, highUrgent: 3.5, plain: 'ماده معدنی مهم برای آرامش عضلات، اعصاب و ضربان قلب.', related: 'کلسیم، پتاسیم و ویتامین D.', lowMildNote: 'افت منیزیم می‌تواند با گرفتگی عضلانی یا خستگی همراه باشد؛ مغزها، سبزیجات سبز و مشورت با پزشک مفید است.', highNote: 'افزایش منیزیم معمولاً ناشی از مصرف زیاد مکمل یا کاهش عملکرد کلیه است.' },
+      { id: 'tsh', cat: 'thyroid', code: 'TSH', fa: 'هورمون تیروئید', unit: 'mIU/L', kw: 'تیروئید کم کار پرکار tsh ریزش مو خستگی', male: [0.4, 4.0], female: [0.4, 4.0], maxScale: 14, lowUrgent: 0.1, highBorder: 6.5, highUrgent: 12.0, plain: 'شاخص غربالگری تیروئید: بالا رفتنش معمولاً نشانه کم‌کاری و پایین آمدنش نشانه پرکاری است (در بارداری سقف مجاز پایین‌تر است).', related: 'Free T4، Free T3 و Anti-TPO.', lowUrgentNote: 'TSH زیر ۰.۱ می‌تواند نشانه پرکاری تیروئید یا دوز بالای داروی تیروئید باشد؛ به فوق‌تخصص غدد مراجعه کنید.', lowMildNote: 'کمی پایین‌تر از نرمال (۰.۱ تا ۰.۳۹) نیازمند بررسی Free T4 توسط پزشک است.', borderNote: 'عدد ۴ تا ۶.۵ کم‌کاری خفیف (تحت‌بالینی) است که پزشک معمولاً تکرار آزمایش و بررسی Free T4 و Anti-TPO را توصیه می‌کند.', highNote: 'احتمال کم‌کاری تیروئید مطرح است که با نظر پزشک غدد یا داخلی به‌راحتی کنترل می‌شود.', highUrgentNote: 'TSH بالای ۱۲ نیازمند تنظیم درمان توسط پزشک غدد یا داخلی است.' },
+      { id: 'ft4', cat: 'thyroid', code: 'Free T4', fa: 'هورمون آزاد تیروئید', unit: 'ng/dL', units: [{ label: 'ng/dL', factor: 1 }, { label: 'pmol/L', factor: 1 / 12.87 }], kw: 'تیروئید تیروکسین free t4 ft4', male: [0.8, 1.8], female: [0.8, 1.8], maxScale: 3.6, plain: 'هورمون فعال تیروئید که همیشه کنار TSH تفسیر می‌شود (توجه به واحد ng/dL در مقابل pmol/L ضروری است).', related: 'TSH، Free T3 و Anti-TPO.', lowMildNote: 'افت آن همراه با TSH بالا به نفع کم‌کاری تیروئید است؛ با پزشک غدد مشورت کنید.', highNote: 'افزایش آن همراه با TSH پایین به نفع پرکاری تیروئید است؛ توسط فوق‌تخصص غدد بررسی شود.' },
+      { id: 'ft3', cat: 'thyroid', code: 'Free T3', fa: 'تری‌یدوتیرونین آزاد', unit: 'pg/mL', units: [{ label: 'pg/mL', factor: 1 }, { label: 'pmol/L', factor: 1 / 1.536 }], kw: 'تیروئید پرکاری free t3 ft3', male: [2.0, 4.4], female: [2.0, 4.4], maxScale: 8.5, plain: 'فعال‌ترین فرم هورمون تیروئید؛ به‌خصوص در بررسی پرکاری تیروئید اهمیت دارد.', related: 'TSH و Free T4.', lowMildNote: 'کاهش آن ممکن است در کم‌کاری تیروئید یا بیماری‌های غیرتیروئیدی دیده شود.', highNote: 'بالا بودن آن به نفع پرکاری تیروئید است؛ با فوق‌تخصص غدد مشورت کنید.' },
+      { id: 'atpo', cat: 'thyroid', code: 'Anti-TPO', fa: 'آنتی‌بادی تیروئید (هاشیموتو)', unit: 'IU/mL', kw: 'هاشیموتو خودایمنی تیروئید آنتی تی پی او anti tpo', male: [0, 35], female: [0, 35], maxScale: 150, lowOk: true, highBorder: 60, highUrgent: 300, plain: 'آنتی‌بادی ضد تیروئید؛ بالا بودن آن معمولاً نشانه تیروئیدیت خودایمنی (هاشیموتو) است.', related: 'TSH، Free T4 و سونوگرافی تیروئید.', lowMildNote: 'منفی و کاملاً نرمال است.', highNote: 'مثبت بودن Anti-TPO نشانه زمینه خودایمنی (هاشیموتو) است؛ حتی اگر TSH فعلاً نرمال باشد، پایش دوره‌ای با پزشک غدد توصیه می‌شود.' },
+      { id: 'hb', cat: 'blood', code: 'Hemoglobin (Hb)', fa: 'هموگلوبین خون', unit: 'g/dL', units: [{ label: 'g/dL', factor: 1 }, { label: 'g/L', factor: 0.1 }], kw: 'کم خونی غلظت خون هموگلوبین hb hgb cbc', male: [13.5, 17.5], female: [12.0, 15.5], maxScale: 21, lowUrgent: 8.0, highUrgent: 19.5, plain: 'شاخص اصلی کم‌خونی یا غلظت خون (در خانم‌ها و آقایان و همچنین بارداری بازه مرجع متفاوت است).', related: 'RBC، HCT، MCV، RDW، فریتین و ویتامین B12.', lowUrgentNote: 'هموگلوبین زیر ۸ کم‌خونی قابل توجه است و نیازمند بررسی سریع پزشک می‌باشد.', lowMildNote: 'کم‌خونی خفیف تا متوسط (شایع‌ترین علت: فقر آهن یا مینور تالاسمی). قبل از مصرف قرص آهن، فریتین و MCV را با پزشک چک کنید.', highNote: 'بالا بودن هموگلوبین گاهی به‌خاطر کم‌آبی یا سیگار است؛ پیش از اهدای خون علت را با پزشک بررسی کنید.', highUrgentNote: 'غلظت خون بالای ۱۹.۵ نیازمند ارزیابی تخصصی توسط پزشک داخلی یا هماتولوژی است.' },
+      { id: 'rbc', cat: 'blood', code: 'RBC', fa: 'شمارش گلبول قرمز', unit: '×10⁶/µL', kw: 'گلبول قرمز کم خونی تالاسمی rbc cbc', male: [4.5, 5.9], female: [4.0, 5.2], maxScale: 7.5, lowUrgent: 3.2, highUrgent: 6.8, plain: 'تعداد گلبول‌های قرمز خون؛ کنار MCV برای محاسبه شاخص منتزر (افتراق فقر آهن از مینور تالاسمی) به کار می‌رود.', related: 'Hb، HCT، MCV و فریتین.', lowMildNote: 'افت RBC نشانه کم‌خونی است و باید کنار MCV و فریتین بررسی شود.', highNote: 'RBC بالا کنار MCV پایین یکی از نشانه‌های کلاسیک مینور تالاسمی در ایران است؛ با پزشک چک کنید.' },
+      { id: 'hct', cat: 'blood', code: 'Hematocrit (HCT)', fa: 'هماتوکریت (درصد حجم خون)', unit: '%', kw: 'هماتوکریت غلظت خون کم خونی hct cbc', male: [41, 53], female: [36, 46], maxScale: 62, lowUrgent: 26, highUrgent: 56, plain: 'درصد حجمی از خون که توسط گلبول‌های قرمز اشغال شده است (معمولاً حدود ۳ برابر هموگلوبین).', related: 'Hb و RBC.', lowMildNote: 'پایین بودن هماتوکریت همسو با کم‌خونی است.', highNote: 'هماتوکریت بالا نشانه غلظت خون یا کم‌آبی است؛ نوشیدن آب کافی و بررسی پزشک توصیه می‌شود.' },
+      { id: 'mcv', cat: 'blood', code: 'MCV', fa: 'حجم متوسط گلبول قرمز', unit: 'fL', kw: 'حجم گلبول قرمز کم خونی تالاسمی mcv cbc', male: [80, 100], female: [80, 100], maxScale: 120, plain: 'اندازه گلبول‌های قرمز برای تشخیص نوع کم‌خونی.', related: 'RBC، هموگلوبین، RDW، فریتین و B12.', lowMildNote: 'گلبول‌های قرمز کوچک‌تر از معمول (میکروسیتیک)؛ شایع‌ترین علت‌ها در ایران «فقر آهن» یا «مینور تالاسمی» هستند.', highNote: 'گلبول‌های قرمز بزرگ‌تر از معمول (ماکروسیتیک)؛ اغلب با کمبود B12، اسیدفولیک یا کم‌کاری تیروئید مرتبط است.' },
+      { id: 'mch', cat: 'blood', code: 'MCH', fa: 'میانگین هموگلوبین هر گلبول', unit: 'pg', kw: 'ام سی اچ کم خونی cbc mch', male: [27, 33], female: [27, 33], maxScale: 42, plain: 'مقدار متوسط هموگلوبین در هر گلبول قرمز؛ معمولاً هم‌جهت با MCV تغییر می‌کند.', related: 'MCV، MCHC و فریتین.', lowMildNote: 'افت MCH همراه با MCV پایین در فقر آهن و مینور تالاسمی دیده می‌شود.', highNote: 'بالا بودن MCH اغلب همراه MCV بالا در کمبود B12 یا فولات دیده می‌شود.' },
+      { id: 'mchc', cat: 'blood', code: 'MCHC', fa: 'غلظت هموگلوبین گلبول قرمز', unit: 'g/dL', kw: 'ام سی اچ سی کم خونی cbc mchc', male: [32, 36], female: [32, 36], maxScale: 42, plain: 'میزان رنگ‌دانه‌دار بودن گلبول‌های قرمز.', related: 'Hb، MCV و MCH.', lowMildNote: 'کم‌رنگ شدن گلبول‌ها (هیپوکرومی) که اغلب در کمبود آهن دیده می‌شود.', highNote: 'افزایش خفیف آن گاهی خطای آزمایشگاهی یا ویژگی خاص گلبول‌هاست؛ با پزشک چک کنید.' },
+      { id: 'rdw', cat: 'blood', code: 'RDW-CV', fa: 'تنوع اندازه گلبول‌های قرمز', unit: '%', kw: 'ار دی دبلیو فقر اهن تالاسمی cbc rdw', male: [11.5, 14.5], female: [11.5, 14.5], maxScale: 24, lowOk: true, highBorder: 16.5, plain: 'میزان ناهمسانی اندازه گلبول‌های قرمز؛ در فقر آهن معمولاً بالاست ولی در مینور تالاسمی اغلب نرمال می‌ماند.', related: 'MCV، RBC و فریتین.', lowMildNote: 'کاملاً نرمال است.', highNote: 'افزایش RDW یعنی اندازه گلبول‌ها ناهمگون است؛ بسیار رایج در مراحل اولیه کمبود آهن، B12 یا فولات.' },
+      { id: 'wbc', cat: 'blood', code: 'WBC', fa: 'گلبول سفید', unit: '×10³/µL', units: [{ label: '×10³/µL', factor: 1 }, { label: '/µL (مثلاً 7500)', factor: 0.001 }], kw: 'گلبول سفید عفونت ایمنی wbc cbc', male: [4.0, 10.5], female: [4.0, 10.5], maxScale: 20, lowUrgent: 2.5, highUrgent: 18.0, plain: 'سربازان سیستم ایمنی بدن (اگر روی برگه‌ات عدد چهاررقمی مثل 7500 نوشته، واحد را روی /µL بگذار!).', related: 'نوتروفیل و لنفوسیت، CRP و ESR.', lowUrgentNote: 'افت واضح گلبول سفید (زیر ۲.۵) به‌ویژه با تب نیازمند بررسی سریع پزشک است.', lowMildNote: 'کاهش خفیف بعد از عفونت‌های ویروسی ساده شایع است؛ با پزشک مرور کنید.', highNote: 'افزایش آن اغلب نشانه واکنش طبیعی بدن به عفونت، التهاب، سیگار یا استرس است.', highUrgentNote: 'WBC بالای ۱۸ نیازمند ارزیابی سریع‌تر توسط پزشک است.' },
+      { id: 'neut', cat: 'blood', code: 'Neutrophils', fa: 'نوتروفیل (درصد)', unit: '%', kw: 'نوتروفیل عفونت باکتری cbc neut pmn', male: [40, 75], female: [40, 75], maxScale: 100, plain: 'درصد اصلی‌ترین گلبول‌های سفید مدافع در برابر عفونت‌های باکتریایی (کنار WBC برای محاسبه ANC به کار می‌رود).', related: 'WBC و لنفوسیت.', lowMildNote: 'کاهش درصد نوتروفیل اغلب با عفونت‌های ویروسی دیده می‌شود؛ عدد مطلق (ANC) اهمیت بیشتری از درصد دارد.', highNote: 'افزایش نوتروفیل معمولاً در عفونت‌های باکتریایی، التهاب یا استرس فیزیکی رخ می‌دهد.' },
+      { id: 'lymph', cat: 'blood', code: 'Lymphocytes', fa: 'لنفوسیت (درصد)', unit: '%', kw: 'لنفوسیت عفونت ویروس سرماخوردگی cbc lymph', male: [20, 45], female: [20, 45], maxScale: 100, plain: 'درصد گلبول‌های سفید مرتبط با ایمنی ویروسی و آنتی‌بادی‌ها.', related: 'WBC و نوتروفیل.', lowMildNote: 'کاهش نسبی آن اغلب فقط به علت بالا رفتن درصد نوتروفیل‌هاست.', highNote: 'افزایش لنفوسیت‌ها به‌طور شایع در عفونت‌های ویروسی (مثل سرماخوردگی) دیده می‌شود.' },
+      { id: 'plt', cat: 'blood', code: 'Platelets (PLT)', fa: 'پلاکت خون', unit: '×10³/µL', units: [{ label: '×10³/µL', factor: 1 }, { label: '/µL (مثلاً 250000)', factor: 0.001 }], kw: 'پلاکت انعقاد خونریزی plt cbc', male: [150, 450], female: [150, 450], maxScale: 650, lowUrgent: 80, highUrgent: 600, plain: 'سلول‌های انعقاد خون (اگر عدد شش‌رقمی مثل 250000 نوشته، واحد را روی /µL بگذار!).', related: 'CBC کامل و لام خون محیطی.', lowUrgentNote: 'پلاکت زیر ۸۰ (به‌ویژه با کبودی بی‌دلیل یا خونریزی لثه) نیازمند بررسی فوری پزشک است.', lowMildNote: 'افت خفیف پلاکت گاهی بعد از ویروس‌ها یا تجمع کاذب در لوله آزمایش دیده می‌شود؛ با پزشک بررسی کنید.', highNote: 'افزایش خفیف پلاکت اغلب واکنشی (مثلاً به کمبود آهن یا التهاب) است.', highUrgentNote: 'پلاکت بالای ۶۰۰ نیازمند بررسی تخصصی هماتولوژی یا داخلی است.' },
+      { id: 'ferr', cat: 'blood', code: 'Ferritin', fa: 'فریتین (ذخیره آهن)', unit: 'ng/mL', kw: 'ذخیره اهن فریتین ریزش مو خستگی کم خونی', male: [30, 300], female: [15, 150], maxScale: 450, highUrgent: 500, plain: 'مهم‌ترین شاخص ذخایر آهن بدن؛ پایین بودن آن می‌تواند حتی با هموگلوبین نرمال باعث ریزش مو و خستگی شود.', related: 'آهن سرم، TIBC، هموگلوبین (Hb)، MCV و CRP.', lowMildNote: 'تخلیه ذخایر آهن؛ برای دوز دقیق مکمل آهن با پزشک مشورت کنید و منابع ویتامین C را همراه غذا مصرف نمایید.', highNote: 'فریتین در التهاب‌ها و کبد چرب هم بالا می‌رود؛ از مصرف خودسرانه آهن بپرهیزید و با پزشک بررسی کنید.' },
+      { id: 'iron', cat: 'blood', code: 'Serum Iron (Fe)', fa: 'آهن خون', unit: 'µg/dL', units: [{ label: 'µg/dL', factor: 1 }, { label: 'µmol/L', factor: 5.585 }], kw: 'اهن سرم فقر اهن ریزش مو iron fe', male: [60, 170], female: [50, 150], maxScale: 240, plain: 'مقدار آهن در گردش خون (نوسان روزانه دارد و همیشه کنار فریتین و TIBC تفسیر می‌شود).', related: 'TIBC، فریتین و CBC.', lowMildNote: 'آهن پایین همراه با فریتین پایین و TIBC بالا نشانه کلاسیک فقر آهن است.', highNote: 'معمولاً به‌خاطر مصرف اخیر قرص آهن قبل از آزمایش است؛ در غیر این صورت با پزشک چک شود.' },
+      { id: 'tibc', cat: 'blood', code: 'TIBC', fa: 'ظرفیت کل اتصال آهن', unit: 'µg/dL', kw: 'ظرفیت اهن فقر اهن tibc transferrin', male: [250, 420], female: [250, 420], maxScale: 560, plain: 'ظرفیت حمل آهن در خون؛ در فقر آهن بدن برای جذب بیشتر، TIBC را بالا می‌برد.', related: 'آهن خون (Fe) و فریتین.', lowMildNote: 'افت TIBC گاهی در التهاب مزمن یا بالا بودن ذخیره آهن دیده می‌شود.', highNote: 'افزایش TIBC کنار آهن یا فریتین پایین، کمبود آهن را تأیید می‌کند.' },
+      { id: 'vitd', cat: 'blood', code: 'Vitamin D (25-OH)', fa: 'ویتامین D', unit: 'ng/mL', units: [{ label: 'ng/mL', factor: 1 }, { label: 'nmol/L', factor: 1 / 2.496 }], kw: 'ویتامین دی d استخوان ریزش مو خستگی', male: [30, 100], female: [30, 100], maxScale: 165, lowUrgent: 12, highBorder: 125, highUrgent: 150, plain: 'زیر ۲۰ کمبود، ۲۰ تا ۲۹ ناکافی، ۳۰ تا ۱۰۰ بازه مرجع استاندارد و بالای ۱۵۰ خطر مسمومیت دارد.', related: 'کلسیم (Ca)، فسفر و PTH.', lowUrgentNote: 'کمبود شدید ویتامین D (زیر ۱۲) بسیار شایع است؛ با تجویز پزشک دوره درمانی آن را شروع کنید.', lowMildNote: 'کمبود خفیف یا سطح ناکافی (۱۲ تا ۲۹)؛ برای تنظیم دوز پرل یا قطره با پزشک مشورت کنید.', borderNote: 'عدد ۱۰۰ تا ۱۲۵ کمی بالاتر از سقف مرجع است (مسمومیت حاد نیست)؛ مصرف مکمل‌های ویتامین D را فعلاً متوقف کرده و با پزشک مرور کنید.', highNote: 'عدد ۱۲۵ تا ۱۵۰ بالاتر از محدوده مطلوب است؛ مکمل ویتامین D را قطع کرده و با پزشک مشورت کنید.', highUrgentNote: 'ویتامین D بالای ۱۵۰ می‌تواند باعث مسمومیت و بالا رفتن کلسیم شود؛ مکمل‌ها را فوراً قطع کرده و به پزشک مراجعه کنید.' },
+      { id: 'b12', cat: 'blood', code: 'Vitamin B12', fa: 'ویتامین B12', unit: 'pg/mL', units: [{ label: 'pg/mL', factor: 1 }, { label: 'pmol/L', factor: 1.355 }], kw: 'ویتامین ب12 b12 گزگز اعصاب حافظه خستگی ریزش مو', male: [200, 900], female: [200, 900], maxScale: 1250, lowUrgent: 150, plain: 'ضروری برای اعصاب، تمرکز و خون‌سازی.', related: 'CBC (به‌ویژه MCV) و اسیدفولیک.', lowUrgentNote: 'کمبود واضح B12 می‌تواند باعث گزگز دست و پا یا خستگی شدید شود؛ برای مکمل مناسب با پزشک مشورت کنید.', lowMildNote: 'پایین‌تر از مرز مطلوب؛ مصرف منابع حیوانی (تخم‌مرغ، لبنیات، گوشت، ماهی) و مشورت با پزشک توصیه می‌شود.', highNote: 'اغلب به‌خاطر مصرف اخیر مولتی‌ویتامین یا آمپول نوروبیون است و معمولاً بی‌خطر است.' },
+      { id: 'folate', cat: 'blood', code: 'Folic Acid (Folate)', fa: 'اسید فولیک (ویتامین B9)', unit: 'ng/mL', units: [{ label: 'ng/mL', factor: 1 }, { label: 'nmol/L', factor: 1 / 2.266 }], kw: 'فولیک اسید فولات کم خونی بارداری ریزش مو folate b9', male: [3.1, 20], female: [3.1, 20], maxScale: 30, lowUrgent: 2.0, highOk: true, plain: 'ضروری برای خون‌سازی، تقسیم سلولی و پیشگیری از کم‌خونی مگالوبلاستیک (بسیار حیاتی پیش و حین بارداری).', related: 'ویتامین B12 و MCV.', lowMildNote: 'کمبود فولات باعث خستگی و بالا رفتن MCV می‌شود؛ سبزیجات برگ سبز، حبوبات و مکمل با نظر پزشک مؤثر است.', highNote: 'معمولاً به‌خاطر مصرف مکمل اسیدفولیک است و نگران‌کننده نیست.' },
+      { id: 'zinc', cat: 'blood', code: 'Zinc (Zn)', fa: 'روی (زینک)', unit: 'µg/dL', units: [{ label: 'µg/dL', factor: 1 }, { label: 'µmol/L', factor: 6.538 }], kw: 'روی زینک ریزش مو ناخن پوست zinc', male: [70, 120], female: [70, 120], maxScale: 170, plain: 'عنصر کلیدی برای سلامت مو، پوست، ناخن و سیستم ایمنی.', related: 'فریتین، ویتامین D و TSH.', lowMildNote: 'کمبود روی می‌تواند در ریزش مو نقش داشته باشد؛ مصرف منابع غذایی (گوشت، مغزها، حبوبات) و مکمل با نظر پزشک مفید است.', highNote: 'معمولاً به‌خاطر مصرف طولانی مکمل زینک است؛ زیاده‌روی در آن می‌تواند جذب مس را کم کند.' },
+      { id: 'ca', cat: 'blood', code: 'Calcium (Ca)', fa: 'کلسیم خون', unit: 'mg/dL', units: [{ label: 'mg/dL', factor: 1 }, { label: 'mmol/L', factor: 4.008 }], kw: 'کلسیم استخوان گرفتگی عضله ca calcium', male: [8.6, 10.2], female: [8.6, 10.2], maxScale: 13.5, lowUrgent: 7.5, highUrgent: 11.5, plain: 'ضروری برای استخوان، عضلات و ضربان قلب (اگر آلبومین هم وارد کنید، کلسیم اصلاح‌شده خودکار محاسبه می‌شود).', related: 'آلبومین، ویتامین D، فسفر و PTH.', lowUrgentNote: 'کلسیم زیر ۷.۵ نیازمند بررسی سریع پزشکی است (به‌ویژه با گزگز انگشتان یا گرفتگی عضله).', lowMildNote: 'افت خفیف کلسیم اغلب به کمبود ویتامین D یا آلبومین پایین مربوط است؛ لبنیات کم‌چرب و بررسی ویتامین D توصیه می‌شود.', highNote: 'نیاز به بررسی PTH و ویتامین D توسط پزشک دارد؛ از مکمل کلسیم خودداری کنید.', highUrgentNote: 'کلسیم بالای ۱۱.۵ نیازمند مراجعه سریع‌تر به پزشک است.' },
+      { id: 'crp', cat: 'inflam', code: 'CRP', fa: 'شاخص التهاب حاد', unit: 'mg/L', units: [{ label: 'mg/L', factor: 1 }, { label: 'mg/dL', factor: 10 }], kw: 'التهاب عفونت روماتیسم درد مفصل crp', male: [0, 6], female: [0, 6], maxScale: 40, lowOk: true, highBorder: 15, highUrgent: 50, plain: 'حساس‌ترین شاخص وجود التهاب یا عفونت فعال (اگر واحد برگه mg/dL است حتماً از منو تغییر دهید).', related: 'ESR، WBC و در دردهای مفصلی RF / Anti-CCP.', lowMildNote: 'عدد پایین CRP نشانه نبود التهاب فعال و کاملاً مطلوب است.', borderNote: 'افزایش خفیف آن می‌تواند حتی بعد از یک سرماخوردگی ساده یا عفونت دندان دیده شود.', highNote: 'نشان‌دهنده وجود التهاب یا عفونت در بدن است و باید همراه با علائم توسط پزشک بررسی شود.', highUrgentNote: 'افزایش شدید CRP نیازمند ارزیابی سریع پزشکی است.' },
+      { id: 'hscrp', cat: 'inflam', code: 'hs-CRP', fa: 'CRP فوق‌حساس (ریسک قلبی)', unit: 'mg/L', kw: 'التهاب قلبی عروقی ریسک قلب hs crp hscrp', male: [0, 1.0], female: [0, 1.0], maxScale: 10, lowOk: true, highBorder: 3.0, highUrgent: 10.0, plain: 'نسخه فوق‌حساس CRP برای ارزیابی ریسک التهابی قلبی-عروقی: زیر ۱ کم‌خطر، ۱ تا ۳ متوسط، بالای ۳ پرخطر.', related: 'LDL، HDL و فشار خون.', lowMildNote: 'ریسک التهابی قلبی پایین و کاملاً مطلوب است.', borderNote: 'ریسک التهابی متوسط (۱ تا ۳)؛ اصلاح سبک زندگی و کنترل چربی و وزن کمک‌کننده است.', highNote: 'عدد بالای ۳ (در نبود سرماخوردگی یا عفونت حاد) نیازمند ارزیابی ریسک قلبی توسط پزشک است.' },
+      { id: 'esr', cat: 'inflam', code: 'ESR (1hr)', fa: 'سرعت رسوب خون', unit: 'mm/hr', kw: 'رسوب خون التهاب روماتیسم esr', male: [0, 15], female: [0, 20], maxScale: 70, lowOk: true, ageAdjustedEsr: true, highBorder: 35, highUrgent: 75, plain: 'شاخص عمومی التهاب (سقف نرمال با فرمول استاندارد سنی وسترگرن متناسب با سن و جنسیت شما تنظیم می‌شود).', related: 'CRP، CBC و آزمایش‌های روماتیسمی.', lowMildNote: 'نرمال و مطلوب است.', borderNote: 'افزایش خفیف ESR حتی در کم‌خونی یا عفونت‌های خفیف هم دیده می‌شود.', highNote: 'نیازمند بررسی همراه با CRP و شرح‌حال توسط پزشک داخلی یا روماتولوژی است.' },
+      { id: 'psa', cat: 'kidney', maleOnly: true, code: 'PSA Total', fa: 'آنتی‌ژن اختصاصی پروستات (ویژه آقایان)', unit: 'ng/mL', kw: 'پروستات اقایان مردان ادرار psa', male: [0, 4.0], female: [0, 4.0], maxScale: 12, lowOk: true, highBorder: 4.5, highUrgent: 10.0, plain: 'شاخص سلامت پروستات ویژه آقایان (به‌طور طبیعی با افزایش سن کمی بالاتر می‌رود؛ التهاب یا دوچرخه‌سواری قبل از آزمایش هم آن را موقتاً بالا می‌برد).', related: 'Free PSA، سونوگرافی و ویزیت ارولوژیست.', lowMildNote: 'در محدوده مطلوب قرار دارد.', borderNote: 'افزایش خفیف می‌تواند ناشی از بزرگی خوش‌خیم یا التهاب پروستات باشد؛ ویزیت ارولوژیست توصیه می‌شود.', highNote: 'عدد بالای ۴ نیازمند بررسی تخصصی (Free/Total PSA و معاینه) توسط متخصص ارولوژی است.' },
+      { id: 'bhcg', cat: 'pregnancy', femaleOnly: true, code: 'Beta-hCG', fa: 'تیتر هورمون بارداری (ویژه خانم‌ها)', unit: 'mIU/mL', kw: 'تست بارداری حاملگی بتا هفته بارداری beta hcg', male: [0, 5], female: [0, 5], maxScale: 10000, plain: 'آزمایش دقیق عددی هورمون بارداری (ویژه خانم‌ها)؛ زیر ۵ منفی، ۵ تا ۲۵ محدوده مشکوک (نیازمند تکرار ۴۸ ساعته) و بالای ۲۵ مثبت است.', related: 'تکرار تیتر Beta-hCG پس از ۴۸ ساعت (بررسی روند دو برابر شدن) و سونوگرافی با نظر متخصص زنان.' }
     ];
 
     const PURPOSE_BUNDLES = {
       routine:    ['fbs', 'chol', 'ldl', 'hdl', 'tg', 'alt', 'ast', 'urea', 'cr', 'hb', 'vitd', 'tsh'],
-      hairLoss:   ['ferr', 'hb', 'vitd', 'b12', 'zinc', 'tsh'],
-      liver:      ['alt', 'ast', 'alp', 'bili', 'tg'],
-      lipids:     ['chol', 'ldl', 'hdl', 'tg', 'fbs'],
-      diabetes:   ['fbs', 'hba1c', 'tg'],
-      kidney:     ['urea', 'bun', 'cr', 'ua'],
-      thyroid:    ['tsh', 'ft4'],
-      rheumatism: ['crp', 'esr', 'ca', 'vitd', 'ua'],
+      cbc:        ['hb', 'rbc', 'hct', 'mcv', 'mch', 'rdw', 'wbc', 'neut', 'lymph', 'plt', 'ferr'],
+      hairLoss:   ['ferr', 'iron', 'hb', 'vitd', 'b12', 'folate', 'zinc', 'tsh'],
+      liver:      ['alt', 'ast', 'alp', 'ggt', 'bili', 'bili_d', 'alb', 'tg'],
+      lipids:     ['chol', 'ldl', 'hdl', 'tg', 'hscrp', 'fbs'],
+      diabetes:   ['fbs', 'hba1c', 'ins', 'tg'],
+      kidney:     ['urea', 'bun', 'cr', 'ua', 'na', 'k'],
+      thyroid:    ['tsh', 'ft4', 'ft3', 'atpo'],
+      rheumatism: ['crp', 'esr', 'ca', 'alb', 'mg', 'vitd', 'ua'],
+      prostate:   ['psa', 'fbs', 'chol', 'ldl', 'cr', 'hb', 'vitd'],
       pregnancy:  ['bhcg']
     };
 
-    let labItems = PURPOSE_BUNDLES.routine.map(id => ({ id, value: '', dir: null }));
+    const PREV_LAB_KEY = 'hesabtick_health_prev_lab_v1';
+    let prevLabSnapshot = null;
+    try { prevLabSnapshot = JSON.parse(localStorage.getItem(PREV_LAB_KEY) || 'null'); } catch (e) { prevLabSnapshot = null; }
+
+    function makeEmptyItem(id) { return { id, value: '', dir: null, unitIdx: 0, customMin: '', customMax: '', showRef: false }; }
+    let labItems = PURPOSE_BUNDLES.routine.map(id => makeEmptyItem(id));
     function getLabMeta(id) { return LAB_DB.find(x => x.id === id); }
+
+    function updatePrevBadge() {
+      const b = document.getElementById('labPrevBadge');
+      if (!b) return;
+      if (prevLabSnapshot && prevLabSnapshot.values && Object.keys(prevLabSnapshot.values).length) {
+        b.textContent = `📊 چکاپ قبلی ذخیره است (${prevLabSnapshot.dateStr || ''}) — مقایسه خودکار فعال`;
+        b.classList.remove('hidden');
+      } else { b.classList.add('hidden'); }
+    }
+
+    function saveCurrentLabAsBaseline() {
+      const vals = {};
+      labItems.forEach(it => {
+        const m = getLabMeta(it.id); if (!m) return;
+        const v = parseFloat(it.value);
+        if (!isNaN(v)) {
+          const factor = (m.units && m.units[it.unitIdx]) ? m.units[it.unitIdx].factor : 1;
+          vals[it.id] = Number((v * factor).toFixed(3));
+        }
+      });
+      if (!Object.keys(vals).length) { showToast('ابتدا حداقل یک عدد آزمایش وارد کنید تا به عنوان چکاپ قبلی ذخیره شود'); return; }
+      let dateStr = '';
+      try { dateStr = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) {}
+      prevLabSnapshot = { dateStr, values: vals };
+      try { localStorage.setItem(PREV_LAB_KEY, JSON.stringify(prevLabSnapshot)); } catch (e) {}
+      updatePrevBadge();
+      showToast('چکاپ فعلی ذخیره شد ✓ دفعه بعد روند تغییرات (↑/↓) در گزارش نمایش داده می‌شود');
+    }
+
+    function onLabAgeChange() {
+      const age = parseInt(document.getElementById('labAge').value, 10);
+      const ped = document.getElementById('labPedNotice');
+      if (ped) ped.classList.toggle('hidden', !(age > 0 && age < 18));
+      renderEntryRows();
+    }
 
     function onLabSexChange() {
       const sex = document.getElementById('labSex').value;
       const optPreg = document.getElementById('optPregnancy');
+      const optPros = document.getElementById('optMaleProstate');
+      const pregWrap = document.getElementById('labPregWrap');
       if (optPreg) optPreg.disabled = (sex === 'male');
-
-      // STRICT SEX SAFETY: Automatically remove female-only tests if user switches to Male!
+      if (optPros) optPros.disabled = (sex === 'female');
+      if (pregWrap) {
+        pregWrap.classList.toggle('hidden', sex !== 'female');
+        if (sex !== 'female') document.getElementById('labPregnant').checked = false;
+      }
       if (sex === 'male') {
         const hadFemaleOnly = labItems.some(x => getLabMeta(x.id)?.femaleOnly);
         if (hadFemaleOnly) {
@@ -1215,6 +1065,17 @@
           }
           showToast('تست‌های اختصاصی خانم‌ها از لیست آقا حذف شدند ✓');
         }
+      } else if (sex === 'female') {
+        const hadMaleOnly = labItems.some(x => getLabMeta(x.id)?.maleOnly);
+        if (hadMaleOnly) {
+          labItems = labItems.filter(x => !getLabMeta(x.id)?.maleOnly);
+          if (document.getElementById('labPurposeSel').value === 'prostate') {
+            document.getElementById('labPurposeSel').value = 'routine';
+            applyLabPurpose('routine');
+            return;
+          }
+          showToast('تست‌های اختصاصی آقایان از لیست خانم حذف شدند ✓');
+        }
       }
       renderEntryRows();
     }
@@ -1222,28 +1083,25 @@
     function applyLabPurpose(key) {
       const sex = document.getElementById('labSex').value;
       if (key === 'pregnancy') {
-        if (sex === 'male') {
-          showToast('تست بارداری فقط ویژه خانم‌ها است!');
-          document.getElementById('labPurposeSel').value = 'routine';
-          key = 'routine';
-        } else if (sex === '') {
-          document.getElementById('labSex').value = 'female';
-        }
+        if (sex === 'male') { showToast('تست بارداری فقط ویژه خانم‌ها است!'); document.getElementById('labPurposeSel').value = 'routine'; key = 'routine'; }
+        else if (sex === '') { document.getElementById('labSex').value = 'female'; onLabSexChange(); }
+      } else if (key === 'prostate') {
+        if (sex === 'female') { showToast('آزمایش PSA فقط ویژه آقایان است!'); document.getElementById('labPurposeSel').value = 'routine'; key = 'routine'; }
+        else if (sex === '') { document.getElementById('labSex').value = 'male'; onLabSexChange(); }
       }
       const ids = PURPOSE_BUNDLES[key] || PURPOSE_BUNDLES.routine;
       const oldMap = {}; labItems.forEach(x => { oldMap[x.id] = x; });
-      labItems = ids.map(id => oldMap[id] || { id, value: '', dir: null });
+      labItems = ids.map(id => oldMap[id] || makeEmptyItem(id));
       renderEntryRows();
     }
 
     function addLabMarkerToEntry(id, focus = true) {
       const meta = getLabMeta(id);
       if (!meta) return;
-      if (meta.femaleOnly && document.getElementById('labSex').value === 'male') {
-        showToast('این آزمایش فقط اختصاصی خانم‌ها است');
-        return;
-      }
-      if (!labItems.some(x => x.id === id)) labItems.unshift({ id, value: '', dir: null });
+      const sex = document.getElementById('labSex').value;
+      if (meta.femaleOnly && sex === 'male') { showToast('این آزمایش فقط اختصاصی خانم‌ها است'); return; }
+      if (meta.maleOnly && sex === 'female') { showToast('این آزمایش فقط اختصاصی آقایان است'); return; }
+      if (!labItems.some(x => x.id === id)) labItems.unshift(makeEmptyItem(id));
       closeLabSearch();
       renderEntryRows();
       if (focus) {
@@ -1255,15 +1113,41 @@
     }
 
     function removeLabEntry(id) { labItems = labItems.filter(x => x.id !== id); renderEntryRows(); }
-    function clearAllLabEntries() { labItems.forEach(x => { x.value = ''; x.dir = null; }); renderEntryRows(); showToast('اعداد واردشده پاک شدند'); }
+    function clearAllLabEntries() { labItems.forEach(x => { x.value = ''; x.dir = null; x.customMin = ''; x.customMax = ''; }); renderEntryRows(); showToast('اعداد واردشده پاک شدند'); }
 
     function onEntryNumInput(id, raw) {
-      const clean = toEnDigits(raw).replace(/[^0-9.]/g, '');
+      const clean = toEnDigits(raw).replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
       const it = labItems.find(x => x.id === id);
       if (it) { it.value = clean; if (clean !== '') it.dir = null; }
       const bH = document.getElementById('entBtnH-' + id), bL = document.getElementById('entBtnL-' + id);
       if (bH) bH.className = 'px-2 py-1.5 rounded-lg text-[10.5px] font-bold bg-white/[0.05] text-slate-400 hover:text-white transition';
       if (bL) bL.className = 'px-2 py-1.5 rounded-lg text-[10.5px] font-bold bg-white/[0.05] text-slate-400 hover:text-white transition';
+      const hintEl = document.getElementById('entUnitHint-' + id);
+      if (hintEl) {
+        const num = parseFloat(clean);
+        hintEl.classList.toggle('hidden', !((id === 'wbc' && it.unitIdx === 0 && num > 80) || (id === 'plt' && it.unitIdx === 0 && num > 2500)));
+      }
+    }
+
+    function onEntryUnitChange(id, idx) {
+      const it = labItems.find(x => x.id === id);
+      if (!it) return;
+      it.unitIdx = parseInt(idx, 10) || 0;
+      renderEntryRows();
+    }
+
+    function toggleCustomRef(id) {
+      const it = labItems.find(x => x.id === id);
+      if (!it) return;
+      it.showRef = !it.showRef;
+      renderEntryRows();
+    }
+
+    function onCustomRefInput(id, which, raw) {
+      const it = labItems.find(x => x.id === id);
+      if (!it) return;
+      const clean = toEnDigits(raw).replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+      if (which === 'min') it.customMin = clean; else it.customMax = clean;
     }
 
     function toggleEntryDir(id, d) {
@@ -1285,11 +1169,11 @@
       const q = normFa(document.getElementById('labSearchInput').value);
       const box = document.getElementById('labSearchResults');
       document.getElementById('labSearchClear').classList.toggle('hidden', q.length === 0);
-      const pool = LAB_DB.filter(m => !(m.femaleOnly && sex === 'male'));
-      const list = q.length === 0 ? pool.slice(0, 8) : pool.filter(m => normFa(`${m.code} ${m.fa} ${m.kw} ${CAT_META[m.cat].name}`).includes(q));
+      const pool = LAB_DB.filter(m => !(m.femaleOnly && sex === 'male') && !(m.maleOnly && sex === 'female'));
+      const list = q.length === 0 ? pool.slice(0, 12) : pool.filter(m => normFa(`${m.code} ${m.fa} ${m.kw} ${CAT_META[m.cat].name}`).includes(q));
       box.innerHTML = !list.length
         ? `<div class="p-3 text-xs text-slate-400 text-center">موردی پیدا نشد.</div>`
-        : list.slice(0, 10).map(m => {
+        : list.slice(0, 12).map(m => {
             const exists = labItems.some(x => x.id === m.id);
             return `<button type="button" onclick="addLabMarkerToEntry('${m.id}', true)" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/[0.06] flex items-center justify-between gap-2 transition">
               <div class="flex items-center gap-2 min-w-0"><span>${CAT_META[m.cat].icon}</span><div class="min-w-0"><div class="text-xs font-black text-white truncate"><bdi dir="ltr">${m.code}</bdi> — ${m.fa}</div><div class="text-[10.5px] text-slate-400">${CAT_META[m.cat].name}</div></div></div>
@@ -1304,8 +1188,24 @@
       if (inp && box && !inp.contains(e.target) && !box.contains(e.target)) box.classList.add('hidden');
     });
 
+    function getEffectiveRefRange(m, sex, age, isPregnant) {
+      let base = sex === 'female' ? [...m.female] : [...m.male];
+      if (m.ageAdjustedEsr && age >= 18) {
+        const esrMax = Math.round(sex === 'female' ? (age + 10) / 2 : age / 2);
+        base = [0, Math.max(15, esrMax)];
+      }
+      if (isPregnant && sex === 'female') {
+        if (m.id === 'hb') base = [10.5, 14.5];
+        else if (m.id === 'tsh') base = [0.1, 3.0];
+      }
+      return base;
+    }
+
     function renderEntryRows() {
       const sex = document.getElementById('labSex').value;
+      const age = parseInt(document.getElementById('labAge').value, 10) || 30;
+      const isPregnant = Boolean(document.getElementById('labPregnant')?.checked && sex === 'female');
+      updatePrevBadge();
       document.getElementById('entryCountBadge').textContent = toFaDigits(labItems.length);
       const wrap = document.getElementById('cleanEntryList');
       if (!labItems.length) {
@@ -1316,50 +1216,84 @@
       wrap.innerHTML = labItems.map(it => {
         const m = getLabMeta(it.id); if (!m) return '';
         const cm = CAT_META[m.cat];
+        const effRng = getEffectiveRefRange(m, sex || 'male', age, isPregnant);
+        const uObj = (m.units && m.units[it.unitIdx]) ? m.units[it.unitIdx] : { label: m.unit, factor: 1 };
+        const dispMin = +(effRng[0] / uObj.factor).toFixed(2);
+        const dispMax = +(effRng[1] / uObj.factor).toFixed(2);
         const refTxt = m.id === 'bhcg'
           ? 'غیرباردار: زیر ۵'
-          : (sex === 'female' ? `${m.female[0]}–${m.female[1]}` : (sex === 'male' ? `${m.male[0]}–${m.male[1]}` : (m.male[0] === m.female[0] && m.male[1] === m.female[1] ? `${m.male[0]}–${m.male[1]}` : `آقا ${m.male[0]}–${m.male[1]} | خانم ${m.female[0]}–${m.female[1]}`)));
+          : (sex ? `${dispMin}–${dispMax}` : (m.male[0] === m.female[0] && m.male[1] === m.female[1] ? `${dispMin}–${dispMax}` : `آقا ${m.male[0]}–${m.male[1]} | خانم ${m.female[0]}–${m.female[1]}`));
+        const hasCustomRef = it.customMin !== '' || it.customMax !== '';
+        const unitControl = m.units
+          ? `<select onchange="onEntryUnitChange('${m.id}', this.value)" aria-label="واحد ${m.code}" class="field-input field-select h-9 px-2 rounded-xl text-[10.5px] font-bold text-sky-200 max-w-[118px]">${m.units.map((u, idx) => `<option value="${idx}" ${idx === it.unitIdx ? 'selected' : ''}>${u.label}</option>`).join('')}</select>`
+          : `<span class="text-[10.5px] font-bold text-slate-400 w-14 text-right"><bdi dir="ltr">${m.unit}</bdi></span>`;
+        const showHint = ((m.id === 'wbc' && it.unitIdx === 0 && parseFloat(it.value) > 80) || (m.id === 'plt' && it.unitIdx === 0 && parseFloat(it.value) > 2500));
+
         return `
-          <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 text-right min-w-0">
-              <span class="text-base shrink-0">${cm.icon}</span>
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-black text-white"><bdi dir="ltr" class="num-bidi">${m.code}</bdi> — <span class="text-slate-200 font-bold">${m.fa}</span></div>
-                <div class="text-[10.5px] text-slate-400">مرجع: <b class="text-emerald-300"><bdi dir="ltr" class="num-bidi">${refTxt} ${m.unit}</bdi></b></div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 text-right min-w-0">
+                <span class="text-base shrink-0">${cm.icon}</span>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-black text-white"><bdi dir="ltr" class="num-bidi">${m.code}</bdi> — <span class="text-slate-200 font-bold">${m.fa}</span></div>
+                  <div class="text-[10.5px] text-slate-400">مرجع: <b class="text-emerald-300"><bdi dir="ltr" class="num-bidi">${refTxt} ${uObj.label}</bdi></b>${hasCustomRef ? ' <span class="text-amber-300 font-extrabold">(بازه اختصاصی برگه شما فعال)</span>' : ''}</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <input id="entIn-${m.id}" type="text" inputmode="decimal" dir="ltr" value="${esc(it.value)}" placeholder="عدد برگه"
+                  oninput="this.value=toEnDigits(this.value).replace(/[^0-9.]/g,'').replace(/(\\..*)\\./g,'$1'); onEntryNumInput('${m.id}', this.value);"
+                  class="field-input w-24 h-9 px-2.5 rounded-xl text-center text-sm font-black text-amber-300 placeholder:text-slate-600 placeholder:font-normal placeholder:text-[11px]" />
+                ${unitControl}
+                ${m.id !== 'bhcg' ? `
+                  <button type="button" onclick="toggleCustomRef('${m.id}')" class="px-2 py-1.5 rounded-lg text-[10px] font-bold transition ${hasCustomRef || it.showRef ? 'bg-amber-500/20 text-amber-200 border border-amber-400/40' : 'bg-white/[0.04] text-slate-400 hover:text-white'}" title="وارد کردن بازه مرجع چاپ‌شده روی برگه آزمایشگاه خودتان">بازه برگه</button>
+                  <button id="entBtnH-${m.id}" type="button" onclick="toggleEntryDir('${m.id}','high')" class="px-2 py-1.5 rounded-lg text-[10.5px] font-bold transition ${it.dir === 'high' ? 'bg-rose-500/30 text-rose-100 border border-rose-400' : 'bg-white/[0.05] text-slate-400 hover:text-white'}">↑ بالاست</button>
+                  <button id="entBtnL-${m.id}" type="button" onclick="toggleEntryDir('${m.id}','low')" class="px-2 py-1.5 rounded-lg text-[10.5px] font-bold transition ${it.dir === 'low' ? 'bg-sky-500/30 text-sky-100 border border-sky-400' : 'bg-white/[0.05] text-slate-400 hover:text-white'}">↓ پایینه</button>
+                ` : ''}
+                <button type="button" onclick="removeLabEntry('${m.id}')" class="w-7 h-7 rounded-lg text-slate-500 hover:text-rose-300 font-black text-xs">✕</button>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <input id="entIn-${m.id}" type="text" inputmode="decimal" dir="ltr" value="${it.value}" placeholder="عدد برگه"
-                oninput="this.value=toEnDigits(this.value).replace(/[^0-9.]/g,''); onEntryNumInput('${m.id}', this.value);"
-                class="field-input w-24 h-9 px-2.5 rounded-xl text-center text-sm font-black text-amber-300 placeholder:text-slate-600 placeholder:font-normal placeholder:text-[11px]" />
-              <span class="text-[10.5px] font-bold text-slate-400 w-12 text-right"><bdi dir="ltr">${m.unit}</bdi></span>
-              ${m.id !== 'bhcg' ? `
-                <button id="entBtnH-${m.id}" type="button" onclick="toggleEntryDir('${m.id}','high')" class="px-2 py-1.5 rounded-lg text-[10.5px] font-bold transition ${it.dir === 'high' ? 'bg-rose-500/30 text-rose-100 border border-rose-400' : 'bg-white/[0.05] text-slate-400 hover:text-white'}">↑ بالاست</button>
-                <button id="entBtnL-${m.id}" type="button" onclick="toggleEntryDir('${m.id}','low')" class="px-2 py-1.5 rounded-lg text-[10.5px] font-bold transition ${it.dir === 'low' ? 'bg-sky-500/30 text-sky-100 border border-sky-400' : 'bg-white/[0.05] text-slate-400 hover:text-white'}">↓ پایینه</button>
-              ` : ''}
-              <button type="button" onclick="removeLabEntry('${m.id}')" class="w-7 h-7 rounded-lg text-slate-500 hover:text-rose-300 font-black text-xs">✕</button>
+            <div id="entUnitHint-${m.id}" class="${showHint ? '' : 'hidden'} px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-[11px] text-amber-200 flex flex-wrap items-center justify-between gap-2">
+              <span>⚠️ این عدد شبیه واحد <b>/µL</b> است! برای تفسیر دقیق، واحد را روی <b>/µL</b> تغییر دهید.</span>
+              <button type="button" onclick="onEntryUnitChange('${m.id}', 1)" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[10.5px]">تغییر واحد به /µL ✓</button>
             </div>
+            ${it.showRef ? `
+              <div class="pt-2 border-t border-white/10 flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
+                <span class="font-bold text-amber-300">بازه مرجع کیت برگه شما (${uObj.label}):</span>
+                <input type="text" inputmode="decimal" dir="ltr" value="${esc(it.customMin)}" placeholder="حداقل" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.]/g,''); onCustomRefInput('${m.id}','min',this.value);" class="field-input w-20 h-8 rounded-lg text-center font-bold text-white" />
+                <span>تا</span>
+                <input type="text" inputmode="decimal" dir="ltr" value="${esc(it.customMax)}" placeholder="حداکثر" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.]/g,''); onCustomRefInput('${m.id}','max',this.value);" class="field-input w-20 h-8 rounded-lg text-center font-bold text-white" />
+                <span class="text-[10px] text-slate-400">(خالی بگذارید = بازه استاندارد)</span>
+              </div>
+            ` : ''}
           </div>`;
       }).join('');
     }
 
-    function evaluateClinicalItem(m, it, sex) {
-      const rng = sex === 'female' ? m.female : m.male;
-      const rngTxt = m.id === 'bhcg' ? '< 5 mIU/mL' : `${rng[0]} – ${rng[1]} ${m.unit}`;
+    function evaluateClinicalItem(m, it, sex, age, isPregnant) {
+      const uObj = (m.units && m.units[it.unitIdx]) ? m.units[it.unitIdx] : { label: m.unit, factor: 1 };
+      let rng = getEffectiveRefRange(m, sex, age, isPregnant);
+      let isCustomRef = false;
+      const cMin = parseFloat(it.customMin), cMax = parseFloat(it.customMax);
+      if (!isNaN(cMin) && !isNaN(cMax) && cMax > cMin) {
+        rng = [+(cMin * uObj.factor).toFixed(3), +(cMax * uObj.factor).toFixed(3)];
+        isCustomRef = true;
+      }
+      const dispRngMin = +(rng[0] / uObj.factor).toFixed(2);
+      const dispRngMax = +(rng[1] / uObj.factor).toFixed(2);
+      const rngTxt = m.id === 'bhcg' ? '< 5 mIU/mL' : `${dispRngMin} – ${dispRngMax} ${uObj.label}${isCustomRef ? ' (برگه شما)' : ''}`;
       const hasNum = it.value !== '' && !isNaN(parseFloat(it.value));
-      if (!hasNum && !it.dir) return { status: 'empty', rng, rngTxt };
+      if (!hasNum && !it.dir) return { status: 'empty', rng, rngTxt, uObj, isCustomRef };
 
-      // Special intelligent quantitative Beta-hCG gestational week analyzer (Female Only!)
       if (m.id === 'bhcg' && hasNum) {
         const v = parseFloat(it.value);
-        if (v < 5) return { status: 'normal', sevColor: '#047857', label: 'منفی (غیرباردار)', badgeCls: 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300', note: 'تیتر زیر ۵ معمولاً به معنای منفی بودن بارداری است. اگر پریودتان با تأخیر همراه شده، تکرار آزمایش پس از ۳ تا ۵ روز با نظر پزشک توصیه می‌شود.', abnormal: false, urgent: false, rng, rngTxt, num: v };
-        if (v < 25) return { status: 'border', sevColor: '#D97706', label: 'مشکوک / نیازمند تکرار ۴۸ ساعته', badgeCls: 'bg-amber-500/20 border-amber-400/45 text-amber-200', note: 'مقادیر بین ۵ تا ۲۵ در محدوده مرزی قرار دارند. تکرار آزمایش دقیقاً ۴۸ ساعت بعد در همان آزمایشگاه برای بررسی روند افزایشی ضروری است.', abnormal: true, urgent: false, rng, rngTxt, num: v };
+        if (v < 5) return { status: 'normal', sevColor: '#047857', label: 'منفی (غیرباردار)', badgeCls: 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300', note: 'تیتر زیر ۵ معمولاً به معنای منفی بودن بارداری است. اگر پریودتان با تأخیر همراه شده، تکرار آزمایش پس از ۳ تا ۵ روز با نظر پزشک توصیه می‌شود.', abnormal: false, urgent: false, isPositivePreg: false, rng, rngTxt, num: v, rawNum: v, uObj };
+        if (v < 25) return { status: 'border', sevColor: '#D97706', label: 'مشکوک / تکرار ۴۸ ساعته', badgeCls: 'bg-amber-500/20 border-amber-400/45 text-amber-200', note: 'مقادیر بین ۵ تا ۲۵ در محدوده مرزی قرار دارند. تکرار آزمایش دقیقاً ۴۸ ساعت بعد در همان آزمایشگاه برای بررسی روند افزایشی ضروری است.', abnormal: true, urgent: false, isPositivePreg: false, rng, rngTxt, num: v, rawNum: v, uObj };
         let wk = 'حدود هفته ۳ تا ۴ بارداری';
         if (v >= 100 && v < 1000) wk = 'حدود هفته ۴ تا ۵ بارداری';
         else if (v >= 1000 && v < 10000) wk = 'حدود هفته ۵ تا ۶ بارداری';
         else if (v >= 10000 && v < 50000) wk = 'حدود هفته ۶ تا ۷ بارداری';
         else if (v >= 50000) wk = 'حدود هفته ۷ تا ۱۲ بارداری';
-        return { status: 'border', sevColor: '#0284C7', label: `مثبت (${wk})`, badgeCls: 'bg-sky-500/20 border-sky-400/45 text-sky-200', note: `تیتر بالای ۲۵ نشان‌دهنده مثبت بودن تست بارداری است (تخمین تقریبی: ${wk}). به دلیل گسترده بودن بازه طبیعی بتا در افراد مختلف، تعیین دقیق سن بارداری فقط با سونوگرافی و نظر متخصص زنان انجام می‌شود.`, abnormal: true, urgent: false, rng, rngTxt, num: v };
+        return { status: 'positive_preg', sevColor: '#0284C7', label: `مثبت (${wk})`, badgeCls: 'bg-sky-500/20 border-sky-400/45 text-sky-200', note: `تیتر بالای ۲۵ نشان‌دهنده مثبت بودن تست بارداری است (تخمین تقریبی: ${wk}). تعیین دقیق سن و سلامت بارداری فقط با سونوگرافی و ویزیت متخصص زنان انجام می‌شود.`, abnormal: false, urgent: false, isPositivePreg: true, rng, rngTxt, num: v, rawNum: v, uObj };
       }
 
       if (!hasNum && it.dir) {
@@ -1369,47 +1303,110 @@
           label: isH ? 'حالت بالاتر از محدوده ↑' : 'حالت پایین‌تر از محدوده ↓',
           badgeCls: isH ? 'bg-rose-500/20 border-rose-400/40 text-rose-200' : 'bg-sky-500/20 border-sky-400/40 text-sky-200',
           note: isH ? (m.borderNote || m.highNote || m.highUrgentNote) : (m.lowMildNote || m.lowUrgentNote),
-          abnormal: true, urgent: false, rng, rngTxt
+          abnormal: true, urgent: false, rng, rngTxt, uObj, isCustomRef
         };
       }
 
-      const num = parseFloat(it.value);
-      const pct = Math.max(2, Math.min(98, (num / m.maxScale) * 100));
+      const rawNum = parseFloat(it.value);
+      const num = +(rawNum * uObj.factor).toFixed(4);
+      const scaleMax = Math.max(m.maxScale, rng[1] * 1.45);
+      const pct = Math.max(2, Math.min(98, (num / scaleMax) * 100));
 
-      if (m.lowUrgent !== undefined && num < m.lowUrgent) {
-        return { status: 'low_urgent', sevColor: '#BE123C', label: 'افت قابل توجه (پیگیری سریع)', badgeCls: 'bg-rose-600/30 border-rose-400 text-rose-100', note: m.lowUrgentNote || m.lowMildNote, abnormal: true, urgent: true, rng, rngTxt, num, pct };
+      let prevDelta = null;
+      if (prevLabSnapshot && prevLabSnapshot.values && prevLabSnapshot.values[m.id] !== undefined) {
+        const pv = prevLabSnapshot.values[m.id];
+        const diff = +(num - pv).toFixed(2);
+        const pctCh = pv > 0 ? Math.round(((num - pv) / pv) * 100) : 0;
+        prevDelta = { prevCanonical: pv, prevDisp: +(pv / uObj.factor).toFixed(2), diff, pctCh };
+      }
+
+      if (!isCustomRef && m.lowUrgent !== undefined && num < m.lowUrgent) {
+        return { status: 'low_urgent', sevColor: '#BE123C', label: 'افت قابل توجه (پیگیری سریع)', badgeCls: 'bg-rose-600/30 border-rose-400 text-rose-100', note: m.lowUrgentNote || m.lowMildNote, abnormal: true, urgent: true, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
       }
       if (num < rng[0]) {
-        return { status: 'low', sevColor: '#0284C7', label: 'پایین‌تر از بازه مرجع', badgeCls: 'bg-sky-500/20 border-sky-400/45 text-sky-200', note: m.lowMildNote || m.lowUrgentNote, abnormal: true, urgent: false, rng, rngTxt, num, pct };
+        if (m.lowOk) return { status: 'normal', sevColor: '#047857', label: 'مطلوب / نرمال', badgeCls: 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300', note: m.lowMildNote || 'پایین بودن این شاخص معمولاً مطلوب و بی‌خطر است.', abnormal: false, urgent: false, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
+        return { status: 'low', sevColor: '#0284C7', label: 'پایین‌تر از بازه مرجع', badgeCls: 'bg-sky-500/20 border-sky-400/45 text-sky-200', note: m.lowMildNote || m.lowUrgentNote, abnormal: true, urgent: false, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
       }
       if (num <= rng[1]) {
-        return { status: 'normal', sevColor: '#047857', label: 'نرمال (در محدوده مرجع)', badgeCls: 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300', note: 'در بازه مرجع استاندارد بزرگسالان قرار دارد.', abnormal: false, urgent: false, rng, rngTxt, num, pct };
+        return { status: 'normal', sevColor: '#047857', label: 'نرمال (در محدوده مرجع)', badgeCls: 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300', note: isCustomRef ? 'در بازه مرجع کیت آزمایشگاه شما قرار دارد.' : 'در بازه مرجع استاندارد بزرگسالان قرار دارد.', abnormal: false, urgent: false, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
       }
-      if (m.highUrgent !== undefined && num >= m.highUrgent) {
-        return { status: 'high_urgent', sevColor: '#BE123C', label: 'افزایش قابل توجه (پیگیری سریع)', badgeCls: 'bg-rose-600/30 border-rose-400 text-rose-100', note: m.highUrgentNote || m.highNote, abnormal: true, urgent: true, rng, rngTxt, num, pct };
+      if (m.highOk) return { status: 'normal', sevColor: '#047857', label: 'مطلوب / محافظ', badgeCls: 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300', note: m.highNote || 'بالا بودن این شاخص معمولاً نشانه مثبتی است.', abnormal: false, urgent: false, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
+      if (!isCustomRef && m.highUrgent !== undefined && num >= m.highUrgent) {
+        return { status: 'high_urgent', sevColor: '#BE123C', label: 'افزایش قابل توجه (پیگیری سریع)', badgeCls: 'bg-rose-600/30 border-rose-400 text-rose-100', note: m.highUrgentNote || m.highNote, abnormal: true, urgent: true, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
       }
-      if (m.highBorder !== undefined && num <= m.highBorder) {
-        return { status: 'border', sevColor: '#D97706', label: 'لب مرز / افزایش خفیف', badgeCls: 'bg-amber-500/20 border-amber-400/45 text-amber-200', note: m.borderNote || m.highNote, abnormal: true, urgent: false, rng, rngTxt, num, pct };
+      if (!isCustomRef && m.highBorder !== undefined && num <= m.highBorder) {
+        return { status: 'border', sevColor: '#D97706', label: 'لب مرز / افزایش خفیف', badgeCls: 'bg-amber-500/20 border-amber-400/45 text-amber-200', note: m.borderNote || m.highNote, abnormal: true, urgent: false, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
       }
-      return { status: 'high', sevColor: '#BE123C', label: 'بالاتر از بازه مرجع', badgeCls: 'bg-rose-500/20 border-rose-400/45 text-rose-200', note: m.highNote || m.borderNote || m.highUrgentNote, abnormal: true, urgent: false, rng, rngTxt, num, pct };
+      return { status: 'high', sevColor: '#BE123C', label: 'بالاتر از بازه مرجع', badgeCls: 'bg-rose-500/20 border-rose-400/45 text-rose-200', note: m.highNote || m.borderNote || m.highUrgentNote, abnormal: true, urgent: false, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
+    }
+
+    function computeClinicalDerivedIndices(mapNum, sex, age) {
+      const derived = [];
+      if (mapNum.cr > 0 && age >= 18) {
+        const kappa = sex === 'female' ? 0.7 : 0.9;
+        const alpha = sex === 'female' ? -0.241 : -0.302;
+        const scrK = mapNum.cr / kappa;
+        const egfr = Math.round(142 * Math.pow(Math.min(scrK, 1), alpha) * Math.pow(Math.max(scrK, 1), -1.2) * Math.pow(0.9938, age) * (sex === 'female' ? 1.012 : 1));
+        const st = egfr >= 90 ? 'نرمال (G1)' : (egfr >= 60 ? 'کاهش بسیار خفیف (G2)' : (egfr >= 45 ? 'کاهش خفیف تا متوسط (G3a) — بررسی پزشک' : 'افت قابل توجه (نیاز به بررسی نفرولوژی)'));
+        derived.push({ title: 'eGFR (قدرت تصفیه کلیه — CKD-EPI 2021)', val: `${egfr} mL/min`, status: st, ok: egfr >= 60 });
+      }
+      if (mapNum.fbs > 0 && mapNum.ins > 0) {
+        const homa = +((mapNum.fbs * mapNum.ins) / 405).toFixed(2);
+        const st = homa < 1.9 ? 'حساسیت نرمال به انسولین' : (homa < 2.9 ? 'مقاومت خفیف به انسولین' : 'مقاومت واضح به انسولین');
+        derived.push({ title: 'HOMA-IR (شاخص مقاومت به انسولین)', val: String(homa), status: st, ok: homa < 2.0 });
+      }
+      if (mapNum.chol > 0 && mapNum.hdl > 0 && mapNum.chol > mapNum.hdl) {
+        const nonHdl = Math.round(mapNum.chol - mapNum.hdl);
+        derived.push({ title: 'Non-HDL کلسترول', val: `${nonHdl} mg/dL`, status: nonHdl < 130 ? 'مطلوب (< 130)' : (nonHdl < 160 ? 'مرزی (۱۳۰–۱۵۹)' : 'بالا (نیاز به کنترل)'), ok: nonHdl < 130 });
+      }
+      if (mapNum.tg > 0 && mapNum.hdl > 0) {
+        const r = +(mapNum.tg / mapNum.hdl).toFixed(2);
+        derived.push({ title: 'نسبت TG / HDL', val: String(r), status: r < 2.0 ? 'مطلوب قلبی' : (r < 3.5 ? 'متوسط' : 'بالا (همسو با مقاومت انسولین)'), ok: r < 2.5 });
+      }
+      if (mapNum.mcv > 0 && mapNum.rbc > 0 && mapNum.mcv < 82) {
+        const mi = +(mapNum.mcv / mapNum.rbc).toFixed(1);
+        const st = mi < 13 ? 'زیر ۱۳ ← بیشتر به نفع مینور تالاسمی (تأیید با فریتین/الکتروفورز)' : 'بالای ۱۳ ← بیشتر به نفع کم‌خونی فقر آهن';
+        derived.push({ title: 'شاخص منتزر (MCV ÷ RBC)', val: String(mi), status: st, ok: false });
+      }
+      if (mapNum.wbc > 0 && mapNum.neut > 0) {
+        const anc = Math.round(mapNum.wbc * 1000 * (mapNum.neut / 100));
+        derived.push({ title: 'ANC (تعداد مطلق نوتروفیل)', val: `${anc.toLocaleString('en-US')} /µL`, status: anc >= 1500 ? 'نرمال (≥ 1500)' : 'نوتروپنی — بررسی پزشک', ok: anc >= 1500 });
+      }
+      if (mapNum.ca > 0 && mapNum.alb > 0 && mapNum.alb < 4.0) {
+        const corrCa = +(mapNum.ca + 0.8 * (4.0 - mapNum.alb)).toFixed(2);
+        derived.push({ title: 'کلسیم اصلاح‌شده با آلبومین', val: `${corrCa} mg/dL`, status: (corrCa >= 8.6 && corrCa <= 10.2) ? 'نرمال واقعی' : 'خارج از بازه پس از اصلاح', ok: corrCa >= 8.6 && corrCa <= 10.2 });
+      }
+      if (mapNum.iron > 0 && mapNum.tibc > 0) {
+        const tsat = Math.round((mapNum.iron / mapNum.tibc) * 100);
+        derived.push({ title: 'درصد اشباع ترانسفرین (TSAT)', val: `${tsat}%`, status: tsat < 20 ? 'پایین (< ۲۰٪ — به نفع فقر آهن)' : (tsat <= 45 ? 'نرمال (۲۰–۴۵٪)' : 'بالا (> ۴۵٪)'), ok: tsat >= 20 && tsat <= 45 });
+      }
+      return derived;
     }
 
     let lastLabReportPayload = null;
     function submitLabReport() {
       const sex = document.getElementById('labSex').value;
-      const age = document.getElementById('labAge').value.trim();
+      const ageRaw = document.getElementById('labAge').value.trim();
+      const age = parseInt(ageRaw, 10);
       const name = document.getElementById('labPatientName').value.trim();
+      const isPregnant = Boolean(document.getElementById('labPregnant')?.checked && sex === 'female');
 
       if (!sex) { showToast('لطفاً ابتدا جنسیت (آقا یا خانم) را انتخاب کنید'); document.getElementById('labSex').focus(); return; }
-      if (!age) { showToast('لطفاً سن خود را وارد کنید'); document.getElementById('labAge').focus(); return; }
+      if (!ageRaw || isNaN(age) || age < 1 || age > 120) { showToast('لطفاً سن معتبر (۱ تا ۱۲۰ سال) وارد کنید'); document.getElementById('labAge').focus(); return; }
+      if (age < 18) {
+        showToast('بازه‌های مرجع این بخش فقط ویژه بزرگسالان (۱۸ سال به بالا) است — تفسیر آزمایش کودکان باید فقط توسط پزشک اطفال انجام شود.');
+        document.getElementById('labPedNotice')?.classList.remove('hidden');
+        return;
+      }
 
-      const evaluated = [], unentered = [];
+      const evaluated = [], unentered = [], mapNum = {};
       labItems.forEach(it => {
         const m = getLabMeta(it.id); if (!m) return;
-        if (m.femaleOnly && sex === 'male') return; // Double clinical safeguard!
-        const ev = evaluateClinicalItem(m, it, sex);
+        if (m.femaleOnly && sex === 'male') return;
+        if (m.maleOnly && sex === 'female') return;
+        const ev = evaluateClinicalItem(m, it, sex, age, isPregnant);
         if (ev.status === 'empty') unentered.push(m);
-        else evaluated.push({ m, it, ev });
+        else { evaluated.push({ m, it, ev }); if (ev.num !== undefined) mapNum[m.id] = ev.num; }
       });
 
       if (!evaluated.length) { showToast('حداقل یک عدد از برگه وارد کنید یا ↑ بالاست / ↓ پایینه را بزنید'); return; }
@@ -1420,28 +1417,52 @@
 
       const abnormals = evaluated.filter(x => x.ev.abnormal);
       const normals = evaluated.filter(x => !x.ev.abnormal);
+      const posPregs = evaluated.filter(x => x.ev.isPositivePreg);
       const docs = new Set(abnormals.map(x => CAT_META[x.m.cat].doc));
+      const derived = computeClinicalDerivedIndices(mapNum, sex, age);
 
       const mapEv = {}; evaluated.forEach(x => { mapEv[x.m.id] = x.ev; });
+      const isHighSt = st => st === 'border' || st === 'high' || st === 'high_urgent';
       const insights = [];
-      if ((mapEv.urea?.status === 'border' || mapEv.urea?.status === 'high') && mapEv.cr?.status === 'normal') {
-        insights.push('اوره کمی بالاست اما کراتینین نرمال است؛ این الگو اغلب به کم‌آبی بدن یا مصرف پروتئین بالا مربوط است تا افت عملکرد کلیه.');
+      if ((isHighSt(mapEv.urea?.status) || isHighSt(mapEv.bun?.status)) && mapEv.cr?.status === 'normal') {
+        insights.push('اوره یا BUN کمی بالاست اما کراتینین نرمال است؛ این الگو اغلب به کم‌آبی بدن یا مصرف پروتئین بالا مربوط است تا افت عملکرد کلیه.');
       }
-      if ((mapEv.alt?.abnormal || mapEv.ast?.abnormal) && (mapEv.tg?.abnormal || mapEv.fbs?.abnormal)) {
+      if ((isHighSt(mapEv.alt?.status) || isHighSt(mapEv.ast?.status)) && (isHighSt(mapEv.tg?.status) || isHighSt(mapEv.fbs?.status))) {
         insights.push('همزمانی افزایش آنزیم کبدی با تری‌گلیسیرید یا قند ناشتا اغلب به کبد چرب و مقاومت به انسولین اشاره دارد؛ پیاده‌روی منظم، کاهش قند ساده و وزن بسیار کمک‌کننده است.');
       }
       if (mapEv.hb?.status?.startsWith('low') && mapEv.mcv?.status === 'low') {
-        insights.push('افت هموگلوبین همراه با MCV پایین نیازمند بررسی فریتین برای تشخیص کم‌خونی فقر آهن از مینور تالاسمی است.');
+        insights.push('افت هموگلوبین همراه با MCV پایین نیازمند بررسی فریتین (و در صورت نیاز الکتروفورز هموگلوبین) برای افتراق کم‌خونی فقر آهن از مینور تالاسمی است.');
+      }
+      if (isHighSt(mapEv.alp?.status) && mapEv.ggt?.status === 'normal') {
+        insights.push('بالا بودن ALP همراه با GGT نرمال معمولاً به منشأ غیرکبدی (استخوانی یا کمبود ویتامین D یا بازه کیت متفاوت) اشاره دارد.');
+      }
+      if (isPregnant) {
+        insights.push('🤰 توجه بارداری: در بارداری مقادیر ALP، ESR، چربی‌ها و گاهی WBC به‌طور طبیعی بالاتر و هموگلوبین، اوره و کراتینین کمی پایین‌ترند؛ همچنین سقف مجاز TSH در بارداری پایین‌تر است. تفسیر نهایی حتماً با متخصص زنان انجام شود.');
       }
 
-      const headlineWho = `${name ? esc(name) + ' • ' : ''}${sex === 'female' ? 'خانم' : 'آقا'} ${toFaDigits(age)} ساله`;
+      const headlineWho = `${name ? esc(name) + ' • ' : ''}${sex === 'female' ? 'خانم' : 'آقا'} ${toFaDigits(age)} ساله${isPregnant ? ' • باردار' : ''}`;
       let plainSummary = '';
-      if (abnormals.length === 0) {
-        plainSummary = `تمام ${toFaDigits(evaluated.length)} شاخص بررسی‌شده در بازه مرجع استاندارد قرار دارند و مورد غیرطبیعی دیده نشد. همچنان در چکاپ بعدی نتیجه را با پزشک خود مرور کنید.`;
+      if (abnormals.length === 0 && posPregs.length > 0) {
+        plainSummary = `تیتر Beta-hCG مثبت گزارش شده (${posPregs[0].ev.label}) و سایر شاخص‌های بررسی‌شده در محدوده مرجع قرار دارند. برای پیگیری بارداری به متخصص زنان مراجعه کنید.`;
+      } else if (abnormals.length === 0) {
+        plainSummary = `تمام ${toFaDigits(evaluated.length)} شاخص بررسی‌شده در بازه مرجع قرار دارند و مورد غیرطبیعی دیده نشد. همچنان در چکاپ بعدی نتیجه را با پزشک خود مرور کنید.`;
       } else {
         const abNames = abnormals.map(x => `${x.m.fa} (${x.m.code})`).join('، ');
         plainSummary = `از میان ${toFaDigits(evaluated.length)} شاخص بررسی‌شده، ${toFaDigits(normals.length)} مورد نرمال و ${toFaDigits(abnormals.length)} مورد (${abNames}) نیازمند توجه است. مرور برگه آزمایش با ${Array.from(docs).join(' یا ')} توصیه می‌شود.`;
       }
+
+      const derivedHtml = derived.length ? `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+          ${derived.map(d => `
+            <div class="p-3 rounded-2xl bg-slate-950/85 border ${d.ok ? 'border-emerald-400/25' : 'border-amber-400/35'} flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[11px] font-black text-white">${d.title}</div>
+                <div class="text-[10.5px] ${d.ok ? 'text-emerald-300' : 'text-amber-200'} mt-0.5">${d.status}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-white/[0.06] text-xs font-black text-sky-200 shrink-0"><bdi dir="ltr">${d.val}</bdi></span>
+            </div>
+          `).join('')}
+        </div>` : '';
 
       document.getElementById('reportExecutiveBox').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
@@ -1450,23 +1471,31 @@
             <h2 class="text-lg sm:text-xl font-black text-white mt-0.5">${headlineWho}</h2>
           </div>
           <span class="px-3 py-1 rounded-full text-xs font-black ${abnormals.length === 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-200'}">
-            ${abnormals.length === 0 ? '✓ همه موارد نرمال' : `${toFaDigits(abnormals.length)} مورد نیازمند بررسی`}
+            ${abnormals.length === 0 ? (posPregs.length ? '🤰 نتیجه مثبت بارداری' : '✓ همه موارد نرمال') : `${toFaDigits(abnormals.length)} مورد نیازمند بررسی`}
           </span>
         </div>
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${plainSummary}</p>
+        ${derivedHtml}
         ${insights.length ? `<div class="p-3.5 rounded-2xl bg-sky-500/[0.08] border border-sky-400/30 space-y-1.5 text-xs text-sky-100 leading-relaxed">${insights.map(i => `<div>🧩 ${i}</div>`).join('')}</div>` : ''}
       `;
 
       const ordered = [...abnormals, ...normals];
       document.getElementById('reportDetailCards').innerHTML = ordered.map(({ m, ev }) => {
         const cm = CAT_META[m.cat];
-        const barHtml = (ev.pct !== undefined) ? `
+        const scMax = ev.scaleMax || m.maxScale;
+        const lowW = Math.max(0, Math.min(92, (ev.rng[0] / scMax) * 100));
+        const normW = Math.max(4, Math.min(96 - lowW, ((ev.rng[1] - ev.rng[0]) / scMax) * 100));
+        const barHtml = (ev.pct !== undefined && m.id !== 'bhcg') ? `
           <div dir="ltr" class="relative h-3 rounded-full bg-slate-900 overflow-hidden flex my-2 border border-white/15">
-            <div style="width:${Math.max(0, Math.min(92, (ev.rng[0]/m.maxScale)*100)).toFixed(1)}%" class="h-full" style="background:rgba(14,165,233,0.52)"></div>
-            <div style="width:${Math.max(4, Math.min(96 - (ev.rng[0]/m.maxScale)*100, ((ev.rng[1]-ev.rng[0])/m.maxScale)*100)).toFixed(1)}%" class="h-full" style="background:rgba(16,185,129,0.72)"></div>
-            <div class="h-full flex-1" style="background:rgba(244,63,94,0.58)"></div>
-            <div style="left:calc(${Math.max(2, Math.min(97, ev.pct)).toFixed(1)}% - 5px)" class="absolute top-0 bottom-0 w-2.5 bg-white ring-2 ring-white rounded-full"></div>
+            <div style="width:${lowW.toFixed(1)}%;background:rgba(14,165,233,0.55)" class="h-full"></div>
+            <div style="width:${normW.toFixed(1)}%;background:rgba(16,185,129,0.75)" class="h-full"></div>
+            <div style="background:rgba(244,63,94,0.62)" class="h-full flex-1"></div>
+            <div style="left:calc(${Math.max(2, Math.min(97, ev.pct)).toFixed(1)}% - 5px)" class="absolute top-0 bottom-0 w-2.5 bg-white ring-2 ring-white rounded-full shadow"></div>
           </div>` : '';
+        const prevHtml = ev.prevDelta ? `
+          <span class="px-2 py-0.5 rounded-lg bg-white/[0.06] border border-white/10 text-[10.5px] font-bold text-slate-300">
+            قبلی: <bdi dir="ltr">${ev.prevDelta.prevDisp}</bdi> (${ev.prevDelta.diff > 0 ? '↑' : (ev.prevDelta.diff < 0 ? '↓' : '=')} ${toFaDigits(Math.abs(ev.prevDelta.pctCh))}٪)
+          </span>` : '';
 
         return `
           <div class="med-card rounded-3xl p-5 space-y-2.5 text-right ${ev.urgent ? 'border-rose-400/55' : (ev.abnormal ? 'border-amber-400/35' : 'border-emerald-400/20')}">
@@ -1475,12 +1504,13 @@
                 <span>${cm.icon}</span>
                 <span class="text-sm sm:text-base font-black text-white"><bdi dir="ltr" class="num-bidi">${m.code}</bdi> — ${m.fa}</span>
               </div>
-              <div class="flex items-center gap-2">
-                ${ev.num !== undefined ? `<span class="text-sm font-black text-amber-300 bg-slate-950 px-3 py-1 rounded-xl border border-white/10"><bdi dir="ltr" class="num-bidi">${ev.num} ${m.unit}</bdi></span>` : ''}
+              <div class="flex flex-wrap items-center gap-2">
+                ${ev.rawNum !== undefined ? `<span class="text-sm font-black text-amber-300 bg-slate-950 px-3 py-1 rounded-xl border border-white/10"><bdi dir="ltr" class="num-bidi">${ev.rawNum} ${ev.uObj.label}</bdi></span>` : ''}
+                ${prevHtml}
                 <span class="px-2.5 py-1 rounded-xl border text-[11px] font-black ${ev.badgeCls}">${ev.label}</span>
               </div>
             </div>
-            <div class="text-[11px] text-slate-400">بازه مرجع استاندارد: <b class="text-emerald-300"><bdi dir="ltr" class="num-bidi">${ev.rngTxt}</bdi></b> • تخصص مرتبط: <b class="text-sky-200">${cm.doc}</b></div>
+            <div class="text-[11px] text-slate-400">بازه مرجع: <b class="text-emerald-300"><bdi dir="ltr" class="num-bidi">${ev.rngTxt}</bdi></b> • تخصص مرتبط: <b class="text-sky-200">${cm.doc}</b></div>
             ${barHtml}
             <div class="p-3.5 rounded-2xl ${ev.urgent ? 'bg-rose-500/15 text-rose-100' : (ev.abnormal ? 'bg-white/[0.04] text-slate-100' : 'bg-emerald-500/10 text-emerald-100')} text-xs leading-relaxed">
               ${ev.note}
@@ -1495,11 +1525,9 @@
       if (unentered.length > 0) {
         missBox.classList.remove('hidden');
         missBox.innerHTML = `<div class="font-black text-slate-200">📋 موارد واردنشده در این چکاپ (${toFaDigits(unentered.length)} مورد):</div><p class="text-slate-400">${unentered.map(x => `${x.code} (${x.fa})`).join('، ')}.</p>`;
-      } else {
-        missBox.classList.add('hidden');
-      }
+      } else { missBox.classList.add('hidden'); }
 
-      lastLabReportPayload = { name, sex, age, evaluated: ordered, plainSummary, insights };
+      lastLabReportPayload = { name, sex, age, isPregnant, evaluated: ordered, plainSummary, insights, derived };
     }
 
     function backToLabEntry() {
@@ -2049,8 +2077,10 @@
       const sumLines = wrapCanvasLines(mCtx, p.plainSummary, innerW - 48);
       const sumBoxH = 62 + sumLines.length * 30;
 
-      const rowH = p.evaluated.length >= 16 ? 50 : 62;
-      const H = 190 + sumBoxH + 26 + 48 + (p.evaluated.length * rowH) + 84;
+      const derivCount = (p.derived && p.derived.length) ? p.derived.length : 0;
+      const derivBoxH = derivCount ? (44 + Math.ceil(derivCount / 2) * 34 + 14) : 0;
+      const rowH = p.evaluated.length >= 16 ? 56 : 64;
+      const H = 190 + sumBoxH + (derivBoxH ? derivBoxH + 16 : 0) + 26 + 48 + (p.evaluated.length * rowH) + 88;
       const c = document.createElement('canvas'); c.width = W; c.height = H;
       const ctx = c.getContext('2d');
 
@@ -2078,7 +2108,23 @@
       ctx.fillText('خلاصه وضعیت کلی:', W - pad - 24, y + 34);
       ctx.fillStyle = '#334155'; ctx.font = '700 17px Vazirmatn, Tahoma';
       sumLines.forEach((ln, idx) => ctx.fillText(ln, W - pad - 24, y + 66 + idx * 30));
-      y += sumBoxH + 22;
+      y += sumBoxH + 18;
+      if (derivCount > 0) {
+        drawRoundedRect(ctx, pad, y, innerW, derivBoxH, 14);
+        ctx.fillStyle = '#ECFDF5'; ctx.fill();
+        ctx.strokeStyle = '#6EE7B7'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.direction = 'rtl'; ctx.textAlign = 'right';
+        ctx.fillStyle = '#065F46'; ctx.font = '900 16px Vazirmatn, Tahoma';
+        ctx.fillText('شاخص‌های محاسبه‌شده بالینی (eGFR / HOMA-IR / Non-HDL):', W - pad - 20, y + 30);
+        p.derived.forEach((d, idx) => {
+          const col = idx % 2, row = Math.floor(idx / 2);
+          const rx = col === 0 ? (W - pad - 20) : (W / 2 - 12);
+          const ry = y + 60 + row * 34;
+          ctx.fillStyle = '#0F172A'; ctx.font = '700 14.5px Vazirmatn, Tahoma';
+          ctx.fillText(`• ${d.title}: ${d.val} (${d.status})`, rx, ry, innerW / 2 - 36);
+        });
+        y += derivBoxH + 16;
+      }
 
       // Table Header (Strict non-overlapping 4-column coordinates)
       // Col 1 (Right, 420px): Test Name | Col 2 (220px): Value | Col 3 (240px): Reference | Col 4 (Left, 292px): Status
@@ -2099,29 +2145,28 @@
         ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#F8FAFC'; ctx.fillRect(pad, y, innerW, rowH);
         ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1; ctx.strokeRect(pad, y, innerW, rowH);
 
-        // Col 1: Two clean lines (Code + Persian Name) so it NEVER overflows into Col 2!
+        const line1Y = rowH <= 56 ? y + 22 : y + 26;
+        const line2Y = rowH <= 56 ? y + 44 : y + 49;
+        const midY = Math.round(y + rowH / 2 + 5);
         ctx.direction = 'ltr'; ctx.textAlign = 'right';
-        ctx.fillStyle = '#0F172A'; ctx.font = '900 16px Tahoma';
-        ctx.fillText(m.code, col1X, y + 26);
+        ctx.fillStyle = '#0F172A'; ctx.font = '900 15.5px Tahoma';
+        ctx.fillText(m.code, col1X, line1Y, 390);
         ctx.direction = 'rtl'; ctx.textAlign = 'right';
-        ctx.fillStyle = '#475569'; ctx.font = '700 14px Vazirmatn, Tahoma';
-        ctx.fillText(m.fa, col1X, y + 48);
+        ctx.fillStyle = '#475569'; ctx.font = '700 13.5px Vazirmatn, Tahoma';
+        ctx.fillText(m.fa, col1X, line2Y, 390);
 
-        // Col 2: Exact LTR value + unit (e.g. "100 mg/dL" — NEVER reversed!)
         ctx.direction = 'ltr'; ctx.textAlign = 'center';
-        ctx.fillStyle = '#0369A1'; ctx.font = '900 17px Tahoma';
-        const valStr = ev.num !== undefined ? `${ev.num} ${m.unit}` : '—';
-        ctx.fillText(valStr, col2Center, y + 37);
+        ctx.fillStyle = '#0369A1'; ctx.font = '900 16px Tahoma';
+        const valStr = ev.rawNum !== undefined ? `${ev.rawNum} ${ev.uObj ? ev.uObj.label : m.unit}` : '—';
+        ctx.fillText(valStr, col2Center, midY, 210);
 
-        // Col 3: Exact LTR reference range
         ctx.direction = 'ltr'; ctx.textAlign = 'center';
-        ctx.fillStyle = '#475569'; ctx.font = '700 15px Tahoma';
-        ctx.fillText(ev.rngTxt, col3Center, y + 37);
+        ctx.fillStyle = '#475569'; ctx.font = '700 14px Tahoma';
+        ctx.fillText(ev.rngTxt, col3Center, midY, 225);
 
-        // Col 4: Severity-colored status (Green=Normal, Amber=Borderline, Blue=Low, Red=High/Urgent)
         ctx.direction = 'rtl'; ctx.textAlign = 'left';
-        ctx.fillStyle = ev.sevColor || '#047857'; ctx.font = '900 15px Vazirmatn, Tahoma';
-        ctx.fillText(ev.label, col4Left, y + 37);
+        ctx.fillStyle = ev.sevColor || '#047857'; ctx.font = '900 14.5px Vazirmatn, Tahoma';
+        ctx.fillText(ev.label, col4Left, midY, 275);
         y += rowH;
       });
 
@@ -2263,8 +2308,8 @@
 
       const qTab = (params.get('tab') || '').toLowerCase();
       const hTab = (location.hash || '').replace('#', '').toLowerCase();
-      if (TAB_TITLES[qTab]) switchTab(qTab, false);
-      else if (TAB_TITLES[hTab]) switchTab(hTab, false);
+      if (Object.prototype.hasOwnProperty.call(TAB_TITLES, qTab)) switchTab(qTab, false);
+      else if (Object.prototype.hasOwnProperty.call(TAB_TITLES, hTab)) switchTab(hTab, false);
 
       requestAnimationFrame(tickLoop);
     })();

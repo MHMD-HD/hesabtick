@@ -32,13 +32,15 @@ body.ht-pdf-body {
   align-items: center;
   gap: 6px;
   overflow-x: auto;
-  scrollbar-width: none;
+  scrollbar-width: thin;
   padding: 6px;
   border-radius: 18px;
   background: rgba(7, 13, 28, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.10);
 }
-.pdf-subnav::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
+  .pdf-subnav { flex-wrap: wrap; overflow-x: visible; }
+}
 .pdf-subnav a {
   display: inline-flex;
   align-items: center;

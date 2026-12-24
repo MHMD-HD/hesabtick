@@ -173,8 +173,14 @@
     return 9;
   }
 
-  function isoDateUTC(d) {
+  function isoDateTehran(d) {
     var dt = d || new Date();
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(dt);
+      var o = {};
+      parts.forEach(function (p) { if (p.type !== 'literal') o[p.type] = p.value; });
+      if (o.year && o.month && o.day) return o.year + '-' + o.month + '-' + o.day;
+    } catch (e) {}
     var y = dt.getUTCFullYear();
     var m = String(dt.getUTCMonth() + 1).padStart(2, '0');
     var day = String(dt.getUTCDate()).padStart(2, '0');
@@ -196,7 +202,7 @@
     if (cfg.status !== 'verified' || !cfg.effectiveFrom || !cfg.effectiveTo) {
       return { allowed: false, expired: true, isHistorical: false, year: target, currentJalaliYear: curY, config: null, lastVerifiedYear: 1405, lastVerifiedConfig: YEARS[1405], reason: 'YEAR_PENDING_VERIFICATION' };
     }
-    var todayIso = isoDateUTC(dateObj);
+    var todayIso = isoDateTehran(dateObj);
     var inWindow = todayIso >= cfg.effectiveFrom && todayIso <= cfg.effectiveTo;
     var isHistorical = Boolean(curY && target < curY);
     if (!isExplicit && !inWindow) {

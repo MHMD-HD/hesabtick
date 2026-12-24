@@ -18,25 +18,25 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.0"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
   <meta property="og:title" content="تبدیل PDF به عکس آنلاین رایگان (خروجی JPG و PNG باکیفیت) | حساب‌تیک" />
   <meta property="og:description" content="تبدیل تمام یا صفحات دلخواه PDF به عکس JPG، PNG یا WebP با کیفیت HD و چاپ بدون آپلود فایل به سرور و بدون واترمارک." />
   <meta property="og:url" content="https://hesabtick.ir/pdf/pdf-to-image/" />
-  <meta property="og:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta property="og:image" content="https://hesabtick.ir/assets/og/pdf.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="تبدیل PDF به عکس آنلاین رایگان (خروجی JPG و PNG باکیفیت) | حساب‌تیک" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="تبدیل PDF به عکس آنلاین رایگان (خروجی JPG و PNG باکیفیت) | حساب‌تیک" />
   <meta name="twitter:description" content="تبدیل تمام یا صفحات دلخواه PDF به عکس JPG، PNG یا WebP با کیفیت HD و چاپ بدون آپلود فایل به سرور و بدون واترمارک." />
-  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/pdf.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +44,7 @@
     {
       "@type": "WebApplication",
       "dateModified": "2026-12-23",
-      "image": "https://hesabtick.ir/assets/og/media.png?v=3",
+      "image": "https://hesabtick.ir/assets/og/pdf.png",
       "name": "تبدیل PDF به عکس (JPG و PNG باکیفیت بدون آپلود) | حساب‌تیک",
       "url": "https://hesabtick.ir/pdf/pdf-to-image/",
       "applicationCategory": "UtilitiesApplication",
@@ -148,6 +148,7 @@
           <div class="text-3xl">📸</div>
           <div class="text-sm font-black text-white">فایل PDF را انتخاب کنید یا اینجا رها کنید</div>
           <p class="text-[11.5px] text-slate-300">هر صفحه با وضوح انتخابی شما (وب، HD یا چاپ) به عکس تمیز تبدیل می‌شود</p>
+            <div class="inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[10.5px] font-bold text-slate-300">🛡️ سقف پردازش امن مرورگر: حداکثر ۱۰۰ مگابایت • دانلود یک‌جای تا ۵۰ صفحه در یک فایل ZIP</div>
         </div>
       </div>
 
@@ -240,8 +241,10 @@
     var p2iDoc = null, p2iName = '', p2iSelected = [], p2iObs = null;
 
     async function loadP2iBuffer(name, buffer) {
+      if (!HTPdf.checkFileSizeLimit(buffer.byteLength, HTPdf.LIMITS.p2i.maxFileMB)) return;
       HTPdf.showToast('در حال خواندن صفحات PDF...');
       try {
+        if (p2iDoc) HTPdf.safeDestroyPdf(p2iDoc);
         p2iDoc = await HTPdf.openPdfJsDoc(buffer);
         p2iName = (name || 'hesabtick').replace(/\.pdf$/i, '');
         p2iSelected = [];
@@ -264,126 +267,78 @@
     }
 
     function resetP2iTool() {
-      p2iDoc = null; p2iSelected = [];
+      if (p2iObs) { try { p2iObs.disconnect(); } catch (e) {} p2iObs = null; }
+      if (p2iDoc) { HTPdf.safeDestroyPdf(p2iDoc); p2iDoc = null; }
+      p2iSelected = [];
       document.getElementById('p2iWorkspace').classList.add('hidden');
       document.getElementById('p2iDropZone').classList.remove('hidden');
       document.getElementById('p2iStatsChip').classList.add('hidden');
     }
-
-    function updateP2iSelLbl() {
-      var cnt = p2iSelected.filter(Boolean).length;
-      document.getElementById('p2iSelLbl').textContent = HTPdf.toFaDigits(cnt) + ' از ' + HTPdf.toFaDigits(p2iSelected.length) + ' صفحه انتخاب شده';
-    }
-
+    function updateP2iSelLbl() { document.getElementById('p2iSelLbl').textContent = HTPdf.toFaDigits(p2iSelected.filter(Boolean).length) + ' از ' + HTPdf.toFaDigits(p2iSelected.length) + ' صفحه انتخاب شده'; }
     function toggleP2iPage(idx) {
-      p2iSelected[idx] = !p2iSelected[idx];
-      var t = document.getElementById('p2iTile_' + idx);
-      if (t) {
-        t.classList.toggle('selected', p2iSelected[idx]);
-        t.classList.toggle('excluded', !p2iSelected[idx]);
-        var b = t.querySelector('.pdf-sel-badge');
-        if (b) b.textContent = p2iSelected[idx] ? '✓' : '✕';
-      }
+      p2iSelected[idx] = !p2iSelected[idx]; var t = document.getElementById('p2iTile_' + idx);
+      if (t) { t.classList.toggle('selected', p2iSelected[idx]); t.classList.toggle('excluded', !p2iSelected[idx]); var b = t.querySelector('.pdf-sel-badge'); if (b) b.textContent = p2iSelected[idx] ? '✓' : '✕'; }
       updateP2iSelLbl();
     }
-
-    function setP2iSelection(val) {
-      p2iSelected = p2iSelected.map(function () { return val; });
-      renderP2iGrid();
-    }
-
+    function setP2iSelection(val) { p2iSelected = p2iSelected.map(function () { return val; }); renderP2iGrid(); }
     function renderP2iGrid() {
-      var grid = document.getElementById('p2iGrid');
-      updateP2iSelLbl();
+      var grid = document.getElementById('p2iGrid'); updateP2iSelLbl();
       grid.innerHTML = p2iSelected.map(function (sel, idx) {
         var pNum = idx + 1;
-        return '<div id="p2iTile_' + idx + '" class="pdf-page-tile ' + (sel ? 'selected' : 'excluded') + '">' +
-          '<div class="pdf-thumb-stage" onclick="toggleP2iPage(' + idx + ')">' +
-            '<canvas id="p2iCv_' + idx + '"></canvas>' +
-            '<span class="pdf-page-badge">ص ' + HTPdf.toFaDigits(pNum) + '</span>' +
-            '<span class="pdf-sel-badge">' + (sel ? '✓' : '✕') + '</span>' +
-          '</div>' +
-          '<button type="button" onclick="downloadSingleP2i(' + pNum + ')" class="w-full py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-[11px] font-black text-cyan-200 transition">دانلود عکس ص ' + HTPdf.toFaDigits(pNum) + ' ⬇️</button>' +
-        '</div>';
+        return '<div id="p2iTile_' + idx + '" class="pdf-page-tile ' + (sel ? 'selected' : 'excluded') + '"><div class="pdf-thumb-stage" onclick="toggleP2iPage(' + idx + ')"><canvas id="p2iCv_' + idx + '"></canvas><span class="pdf-page-badge">ص ' + HTPdf.toFaDigits(pNum) + '</span><span class="pdf-sel-badge">' + (sel ? '✓' : '✕') + '</span></div><button type="button" onclick="downloadSingleP2i(' + pNum + ')" class="w-full py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-[11px] font-black text-cyan-200 transition">دانلود عکس ص ' + HTPdf.toFaDigits(pNum) + ' ⬇️</button></div>';
       }).join('');
-
       if (p2iObs) { try { p2iObs.disconnect(); } catch (e) {} p2iObs = null; }
       var obs = ('IntersectionObserver' in window) ? (p2iObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) {
-            var cv = en.target; obs.unobserve(cv);
-            var pn = parseInt(cv.getAttribute('data-pnum'), 10);
-            if (pn) HTPdf.queueThumbRender(p2iDoc, pn, cv, 220);
-          }
-        });
+        entries.forEach(function (en) { if (en.isIntersecting) { var cv = en.target; obs.unobserve(cv); var pn = parseInt(cv.getAttribute('data-pnum'), 10); if (pn) HTPdf.queueThumbRender(p2iDoc, pn, cv, 220); } });
       }, { rootMargin: '120px' })) : null;
-
-      p2iSelected.forEach(function (_, idx) {
-        var cv = document.getElementById('p2iCv_' + idx);
-        if (!cv) return;
-        cv.setAttribute('data-pnum', String(idx + 1));
-        if (obs) obs.observe(cv); else HTPdf.queueThumbRender(p2iDoc, idx + 1, cv, 220);
-      });
+      p2iSelected.forEach(function (_, idx) { var cv = document.getElementById('p2iCv_' + idx); if (!cv) return; cv.setAttribute('data-pnum', String(idx + 1)); if (obs) obs.observe(cv); else HTPdf.queueThumbRender(p2iDoc, idx + 1, cv, 220); });
     }
-
-    async function renderAndDownloadPageImg(pageNum) {
+    async function renderPageToImageBlob(pageNum) {
       var fmt = document.getElementById('p2iFmt').value || 'image/jpeg';
-      var scale = parseFloat(document.getElementById('p2iScale').value) || 2.2;
-      var ext = fmt === 'image/png' ? 'png' : (fmt === 'image/webp' ? 'webp' : 'jpg');
-      var page = await p2iDoc.getPage(pageNum);
-      var vp1 = page.getViewport({ scale: 1 });
-      var effScale = Math.min(scale, 2400 / Math.max(vp1.width, vp1.height, 1));
-      var vp = page.getViewport({ scale: effScale });
-      var c = document.createElement('canvas');
-      c.width = Math.max(1, Math.round(vp.width)); c.height = Math.max(1, Math.round(vp.height));
-      var ctx = c.getContext('2d', { alpha: false });
-      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
-      await page.render({ canvasContext: ctx, viewport: vp }).promise;
-      await new Promise(function (resolve) {
-        c.toBlob(function (blob) {
-          if (blob) HTPdf.downloadBlob(blob, p2iName + '-page-' + pageNum + '.' + ext);
-          c.width = 1; c.height = 1;
-          resolve();
-        }, fmt, fmt === 'image/png' ? undefined : 0.92);
-      });
+      if (fmt === 'image/webp' && !HTPdf.supportsWebpEncode()) fmt = 'image/png';
+      var scale = parseFloat(document.getElementById('p2iScale').value) || 2.2, ext = fmt === 'image/png' ? 'png' : (fmt === 'image/webp' ? 'webp' : 'jpg');
+      var page = await p2iDoc.getPage(pageNum), c = document.createElement('canvas');
+      try {
+        var vp1 = page.getViewport({ scale: 1 }), maxSide = scale >= 3.5 ? 3600 : 2500;
+        var effScale = Math.min(scale, maxSide / Math.max(vp1.width, vp1.height, 1));
+        if (vp1.width * vp1.height * effScale * effScale > 14000000) effScale = Math.min(effScale, Math.sqrt(14000000 / Math.max(1, vp1.width * vp1.height)));
+        var vp = page.getViewport({ scale: effScale }); c.width = Math.max(1, Math.round(vp.width)); c.height = Math.max(1, Math.round(vp.height));
+        var ctx = c.getContext('2d', { alpha: false }); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        var blob = await new Promise(function (resolve) { c.toBlob(function (b) { resolve(b); }, fmt, fmt === 'image/png' ? undefined : 0.92); });
+        return { blob: blob, ext: ext, name: p2iName + '-page-' + pageNum + '.' + ext };
+      } finally { HTPdf.cleanupCanvas(c); try { if (page && page.cleanup) page.cleanup(); } catch (e) {} }
     }
-
     async function downloadSingleP2i(pageNum) {
       HTPdf.showToast('در حال ذخیره تصویر صفحه ' + HTPdf.toFaDigits(pageNum) + '...');
-      try {
-        await renderAndDownloadPageImg(pageNum);
-        HTPdf.showToast('تصویر صفحه ' + HTPdf.toFaDigits(pageNum) + ' دانلود شد ✓');
-      } catch (e) {
-        HTPdf.showToast('خطا در تبدیل صفحه به تصویر.', true);
-      }
+      try { var res = await renderPageToImageBlob(pageNum); if (res.blob) HTPdf.downloadBlob(res.blob, res.name); HTPdf.showToast('تصویر صفحه ' + HTPdf.toFaDigits(pageNum) + ' دانلود شد ✓'); }
+      catch (e) { HTPdf.showToast('خطا در تبدیل صفحه به تصویر.', true); }
     }
-
     async function downloadSelectedP2i() {
-      var nums = [];
-      p2iSelected.forEach(function (s, i) { if (s) nums.push(i + 1); });
+      var nums = []; p2iSelected.forEach(function (s, i) { if (s) nums.push(i + 1); });
       if (!nums.length) { HTPdf.showToast('حداقل یک صفحه انتخاب کنید.', true); return; }
-      if (nums.length > 20) {
-        HTPdf.showToast('برای دانلود یکجا حداکثر ۲۰ صفحه را همزمان انتخاب کنید (یا صفحات را تکی دانلود نمایید).', true);
-        return;
-      }
-      var btn = document.getElementById('p2iAllBtn');
-      var pw = document.getElementById('p2iProgWrap'), pf = document.getElementById('p2iProgFill'), pp = document.getElementById('p2iProgPct'), pl = document.getElementById('p2iProgLbl');
+      if (nums.length > HTPdf.LIMITS.p2i.maxZipPages) { HTPdf.showToast('برای خروجی ZIP همزمان حداکثر ' + HTPdf.toFaDigits(HTPdf.LIMITS.p2i.maxZipPages) + ' صفحه انتخاب کنید.', true); return; }
+      var btn = document.getElementById('p2iAllBtn'), pw = document.getElementById('p2iProgWrap'), pf = document.getElementById('p2iProgFill'), pp = document.getElementById('p2iProgPct'), pl = document.getElementById('p2iProgLbl');
       btn.disabled = true; pw.classList.remove('hidden');
       try {
-        for (var i = 0; i < nums.length; i++) {
-          var pct = Math.round(((i + 1) / nums.length) * 100);
-          pf.style.width = pct + '%'; pp.textContent = HTPdf.toFaDigits(pct) + '٪';
-          pl.textContent = 'ذخیره صفحه ' + HTPdf.toFaDigits(nums[i]) + ' (' + HTPdf.toFaDigits(i + 1) + ' از ' + HTPdf.toFaDigits(nums.length) + ')...';
-          await renderAndDownloadPageImg(nums[i]);
-          await new Promise(function (r) { setTimeout(r, 220); });
+        if (nums.length === 1) {
+          pf.style.width = '50%'; pp.textContent = '۵۰٪'; pl.textContent = 'ذخیره تصویر...';
+          var r1 = await renderPageToImageBlob(nums[0]); if (r1.blob) HTPdf.downloadBlob(r1.blob, r1.name);
+          pf.style.width = '100%'; pp.textContent = '۱۰۰٪'; HTPdf.showToast('تصویر باکیفیت دانلود شد ✓'); return;
         }
-        HTPdf.showToast(HTPdf.toFaDigits(nums.length) + ' تصویر باکیفیت دانلود شد ✓');
-      } catch (e) {
-        HTPdf.showToast('خطا در خروجی تصویر.', true);
-      } finally {
-        btn.disabled = false;
-      }
+        var zipEntries = [];
+        for (var i = 0; i < nums.length; i++) {
+          var pct = Math.round(((i + 0.6) / nums.length) * 95); pf.style.width = pct + '%'; pp.textContent = HTPdf.toFaDigits(pct) + '٪';
+          pl.textContent = 'تبدیل صفحه ' + HTPdf.toFaDigits(nums[i]) + ' (' + HTPdf.toFaDigits(i + 1) + ' از ' + HTPdf.toFaDigits(nums.length) + ')...';
+          var res = await renderPageToImageBlob(nums[i]);
+          if (res.blob) zipEntries.push({ name: res.name, bytes: new Uint8Array(await res.blob.arrayBuffer()) });
+        }
+        pf.style.width = '100%'; pp.textContent = '۱۰۰٪'; pl.textContent = 'بسته‌بندی ZIP آماده شد!';
+        HTPdf.downloadBlob(HTPdf.buildZipBlob(zipEntries), p2iName + '-images.zip');
+        HTPdf.showToast(HTPdf.toFaDigits(zipEntries.length) + ' تصویر یک‌جا داخل فایل ZIP دانلود شد 📦');
+      } catch (e) { HTPdf.showToast('خطا در خروجی تصویر.', true); } finally { btn.disabled = false; }
     }
+    window.addEventListener('beforeunload', function () { if (p2iDoc) HTPdf.safeDestroyPdf(p2iDoc); });
 
     document.addEventListener('DOMContentLoaded', function () {
       var dz = document.getElementById('p2iDropZone');

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hesabtick.ir/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://hesabtick.ir/about/</loc>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://hesabtick.ir/guide/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -96,7 +96,7 @@
   </url>
   <url>
     <loc>https://hesabtick.ir/health/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://hesabtick.ir/qr/</loc>
@@ -174,8 +174,33 @@
   </url>
   <url>
     <loc>https://hesabtick.ir/resume/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://hesabtick.ir/guide/blood-test-guide/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hesabtick.ir/guide/ats-resume-1405/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hesabtick.ir/guide/compress-pdf-under-500kb/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hesabtick.ir/guide/bank-loan-formula-1405/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hesabtick.ir/guide/rahn-to-ejare-1405/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.85</priority>
   </url>
 </urlset>

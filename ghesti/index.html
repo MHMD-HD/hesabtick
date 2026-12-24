@@ -20,10 +20,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-card-studio.js?v=27"></script>
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-card-studio.js?v=29"></script>
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -795,12 +795,12 @@
             <div>
               <label for="cAltReturn" class="block text-xs font-bold text-slate-200 mb-1.5">بازده پول شما (٪ سالانه)</label>
               <div class="stepper-box">
-                <button type="button" onclick="stepInput('cAltReturn', 1, 0, 100, false, calcCashVsInst)" class="stepper-btn">+</button>
+                <button type="button" onclick="stepInput('cAltReturn', 0.5, 0, 100, true, calcCashVsInst)" class="stepper-btn">+</button>
                 <input id="cAltReturn" type="text" inputmode="decimal" value="32" dir="ltr"
                   oninput="this.value=toEnDigits(this.value).replace(/[^0-9.]/g,''); calcCashVsInst();"
-                  onkeydown="handleStepperKey(event, 'cAltReturn', 1, 0, 100, false, calcCashVsInst)"
+                  onkeydown="handleStepperKey(event, 'cAltReturn', 0.5, 0, 100, true, calcCashVsInst)"
                   class="stepper-input text-emerald-300" />
-                <button type="button" onclick="stepInput('cAltReturn', -1, 0, 100, false, calcCashVsInst)" class="stepper-btn">−</button>
+                <button type="button" onclick="stepInput('cAltReturn', -0.5, 0, 100, true, calcCashVsInst)" class="stepper-btn">−</button>
               </div>
             </div>
           </div>
@@ -939,14 +939,14 @@
   <script>
     // ==================== UTILITIES & STEPPER ENGINE ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،\/]/g, '.').replace(/٬/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(text) { return `<bdi dir="ltr" class="num-bidi">${text}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
     function fmtTomanHtml(num) { return numSpan(fmtTomanRaw(num)); }
-    function fmtPctRaw(num, dec = 1) { if (num === null || num === undefined || !isFinite(num) || isNaN(num)) return 'نامشخص'; return (num < 0 ? '−' : '') + toFaDigits(Math.abs(num).toFixed(dec)) + '٪'; }
+    function fmtPctRaw(num, dec = 1) { if (num === null || num === undefined || !isFinite(num) || isNaN(num)) return 'نامشخص'; const s = Math.abs(num).toFixed(dec); const sign = (num < 0 && Number(s) !== 0) ? '−' : ''; return sign + toFaDigits(s) + '٪'; }
     function parseMoney(val) { const c = toEnDigits(val).replace(/[^\d]/g, ''); return c ? parseInt(c, 10) : 0; }
-    function parseFloatSafe(val) { const n = parseFloat(toEnDigits(val).replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; }
+    function parseFloatSafe(val) { const c = toEnDigits(val).replace(/[^0-9.]/g, ''); const p = c.split('.'); const n = parseFloat(p.length > 1 ? p[0] + '.' + p.slice(1).join('') : c); return isNaN(n) ? 0 : n; }
     function handleMoneyInput(el, cb) { if (String(el.value || '').includes('-')) showToast('مبلغ نمی‌تواند منفی باشد'); const raw = toEnDigits(el.value).replace(/\D/g, '').slice(0, 14); el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : ''; el.dir = el.value.length > 0 ? 'ltr' : 'rtl'; if (cb) cb(); }
     function stepInput(id, delta, minV, maxV, allowDec, cb) { const el = document.getElementById(id); if (!el) return; const cur = allowDec ? parseFloatSafe(el.value) : (parseInt(toEnDigits(el.value) || '0', 10) || 0); let next = Math.max(minV, Math.min(maxV, cur + delta)); el.value = allowDec ? String(Math.round(next * 100) / 100) : String(Math.round(next)); if (cb) cb(); }
     function handleStepperKey(ev, id, step, minV, maxV, allowDec, cb) { if (ev.key === 'ArrowUp') { ev.preventDefault(); stepInput(id, step, minV, maxV, allowDec, cb); } else if (ev.key === 'ArrowDown') { ev.preventDefault(); stepInput(id, -step, minV, maxV, allowDec, cb); } }
@@ -1024,7 +1024,7 @@
     let showAllBankRows = false, cashMode = 'byInst', bnplInputMode = 'pct';
 
     function switchTab(tab, updateHash = false) {
-      if (!TAB_TITLES[tab]) tab = 'bank';
+      if (!Object.prototype.hasOwnProperty.call(TAB_TITLES, tab)) tab = 'bank';
       ['bank', 'subscription', 'bnpl', 'cash-vs-installment'].forEach(k => {
         document.getElementById('panel-' + k).classList.toggle('hidden', k !== tab);
         document.getElementById('tab-' + k).classList.toggle('active', k === tab);
@@ -1144,7 +1144,7 @@
       if (which !== 'bank' || !lastBankState || !lastBankState.schedule.length) { showToast('ابتدا مبلغ وام را وارد کنید'); return; }
       let csv = '\uFEFFقسط,مبلغ قسط (تومان),سهم اصل وام,سهم سود/کارمزد,مانده بدهی\n';
       lastBankState.schedule.forEach(r => { csv += `${r.m},${Math.round(r.pay)},${Math.round(r.prin)},${Math.round(r.intr)},${Math.round(r.bal)}\n`; });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `hesabtick-loan-schedule-${lastBankState.n}m.csv`; a.click(); showToast('فایل اکسل جدول اقساط (CSV) دانلود شد 📊');
+      const _u = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); const a = document.createElement('a'); a.href = _u; a.download = `hesabtick-loan-schedule-${lastBankState.n}m.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { try { URL.revokeObjectURL(_u); a.remove(); } catch(e){} }, 5000); showToast('فایل اکسل جدول اقساط (CSV) دانلود شد 📊');
     }
 
     // ==================== TAB 2: SUBSCRIPTION ONLINE LOANS ====================
@@ -1176,8 +1176,8 @@
       const subModeEl = document.getElementById('pSubMode');
       const isDeducted = subModeEl && subModeEl.value === 'deduct';
       const bankInterest = Math.max(0, totalInst - P), totalUpfrontLeak = subFee + extraFee + markup;
-      const netPower = Math.max(0, isDeducted ? (P - subFee - extraFee - markup) : (P - extraFee - markup));
       const cashAtT0 = Math.max(0, P - totalUpfrontLeak);
+      const netPower = cashAtT0;
       const totalRealCost = bankInterest + totalUpfrontLeak;
       const costRatio = netPower > 0 ? (totalRealCost / netPower) * 100 : 0;
 
@@ -1429,7 +1429,7 @@
               ...(s.diff > 0 ? [{ label: 'اضافه‌پرداخت قسطی', value: Math.round(s.diff), color: '#FB7185' }] : [])
             ],
             center: { value: HTCard.fmt.pct(extraPct, 0), label: 'اختلاف با نقدی' },
-            rates: Number.isFinite(s.aIrr) ? { nominal: s.altReturn, real: s.aIrr } : null
+            rates: Number.isFinite(s.aIrr) ? { nominal: (Math.pow(1 + (s.altReturn || 0) / 1200, 12) - 1) * 100, real: s.aIrr } : null
           }
         };
       } else { showToast('ابتدا مبالغ را وارد کنید تا کارت عکس ساخته شود'); return; }
@@ -1443,11 +1443,13 @@
     // ==================== INIT & DIRECT URL ROUTING (?tab=, ?tool=, #hash) ====================
     (function init() {
       onBnplFeeModelChange();
-      const params = new URLSearchParams(location.search);
+      const params = new URLSearchParams(window.__htInitQuery || location.search);
       const q = (params.get('tab') || params.get('tool') || '').toLowerCase();
       const h = (location.hash || '').replace('#', '').toLowerCase();
-      const target = TAB_TITLES[q] ? q : (TAB_TITLES[h] ? h : 'bank');
+      const target = Object.prototype.hasOwnProperty.call(TAB_TITLES, q) ? q : (Object.prototype.hasOwnProperty.call(TAB_TITLES, h) ? h : 'bank');
       switchTab(target, false);
+      const qCash = parseMoney(params.get('cash') || '');
+      if (qCash > 0) { const cel = document.getElementById('cCashPrice'); if (cel) { cel.value = qCash.toLocaleString('en-US'); cel.dir = 'ltr'; calcCashVsInst(); } }
     })();
   </script>
 </body>

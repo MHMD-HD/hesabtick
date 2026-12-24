@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -130,6 +130,7 @@
         radial-gradient(circle at 50% 94%, rgba(16, 185, 129, 0.06), transparent 42%);
       color: #F8FAFC;
       min-height: 100vh; min-height: 100dvh;
+      overflow-x: hidden;
       overflow-x: clip;
     }
 
@@ -788,7 +789,7 @@
       return g.join(' و ') + ' تومان';
     }
 
-    function encodeTripSafe(trip) { const bytes = new TextEncoder().encode(JSON.stringify({ v: 6, trip })); let bin = ''; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    function encodeTripSafe(trip) { const bytes = new TextEncoder().encode(JSON.stringify({ v: 6, trip })); if (bytes.length > 90000) { showToast('حجم اطلاعات این سفر برای لینک زیاد است؛ از «فایل بکاپ JSON» استفاده کنید'); throw new Error('payload_limit'); } let bin = ''; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
     function decodeTripSafe(str) {
       if (typeof str !== 'string' || !str.length || str.length > 120000) throw new Error('payload_limit');
       let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
@@ -805,7 +806,7 @@
     document.addEventListener('click', () => document.querySelectorAll('.tip-wrap.open').forEach(w => w.classList.remove('open')));
 
     const IRAN_BANKS = { '603799': 'بانک ملی', '589210': 'بانک سپه', '627648': 'توسعه صادرات', '627961': 'صنعت و معدن', '603770': 'کشاورزی', '628023': 'مسکن', '627760': 'پست بانک', '502908': 'توسعه تعاون', '627412': 'اقتصاد نوین', '622106': 'پارسیان', '502229': 'پاسارگاد', '627488': 'کارآفرین', '621986': 'سامان / بلو', '639346': 'سینا', '639607': 'سرمایه', '502806': 'شهر', '502938': 'دی', '603769': 'صادرات', '610433': 'بانک ملت', '627353': 'تجارت', '589463': 'رفاه', '505785': 'ایران‌زمین', '606373': 'مهر ایران', '636214': 'آینده', '504172': 'رسالت', '505416': 'گردشگری', '585983': 'تجارت', '606256': 'ملل' };
-    function detectBank(digits) { const c = toEnDigits(digits).replace(/\D/g, ''); return c.length < 6 ? '' : (IRAN_BANKS[c.slice(0, 6)] || 'بانک ایرانی'); }
+    function detectBank(digits) { const c = toEnDigits(digits).replace(/\D/g, ''); return c.length < 6 ? '' : (IRAN_BANKS[c.slice(0, 6)] || ''); }
     function formatCardSpaced(digits) { return toEnDigits(digits).replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 '); }
     function onStrictCardInput(el, lblId) { const d = toEnDigits(el.value).replace(/\D/g, '').slice(0, 16); el.value = formatCardSpaced(d); if (lblId) document.getElementById(lblId).textContent = detectBank(d); }
 
@@ -1031,15 +1032,34 @@
           else if (net > 0) { const tr = { from: mgr, to: m, amount: net, phase: 'fromManager' }; transfers.push(tr); fromManagerTransfers.push(tr); }
         });
       } else {
-        const debtors = Object.values(stats).filter(s => s.net < 0).map(s => ({ m: s.member, amt: Math.abs(s.net) })).sort((a, b) => b.amt - a.amt);
-        const creditors = Object.values(stats).filter(s => s.net > 0).map(s => ({ m: s.member, amt: s.net })).sort((a, b) => b.amt - a.amt);
-        let i = 0, j = 0;
-        while (i < debtors.length && j < creditors.length) {
-          const pay = Math.min(debtors[i].amt, creditors[j].amt);
-          if (pay > 0) transfers.push({ from: debtors[i].m, to: creditors[j].m, amount: pay, phase: 'direct' });
-          debtors[i].amt -= pay; creditors[j].amt -= pay;
-          if (debtors[i].amt === 0) i++; if (creditors[j].amt === 0) j++;
-        }
+        const nonZero = Object.values(stats).filter(s => Math.abs(s.net) > 0).map(s => ({ m: s.member, net: Math.round(s.net) }));
+        const settleGroup = (grp) => {
+          const ds = grp.filter(x => x.net < 0).map(x => ({ m: x.m, amt: -x.net })).sort((a, b) => b.amt - a.amt);
+          const cs = grp.filter(x => x.net > 0).map(x => ({ m: x.m, amt: x.net })).sort((a, b) => b.amt - a.amt);
+          let i = 0, j = 0;
+          while (i < ds.length && j < cs.length) {
+            const pay = Math.min(ds[i].amt, cs[j].amt);
+            if (pay > 0) transfers.push({ from: ds[i].m, to: cs[j].m, amount: pay, phase: 'direct' });
+            ds[i].amt -= pay; cs[j].amt -= pay;
+            if (ds[i].amt === 0) i++; if (cs[j].amt === 0) j++;
+          }
+        };
+        if (nonZero.length >= 4 && nonZero.length <= 16) {
+          const N = nonZero.length, full = (1 << N) - 1, sums = new Int32Array(1 << N), dp = new Int8Array(1 << N).fill(-1), parent = new Int32Array(1 << N);
+          for (let mask = 1; mask <= full; mask++) { const lsb = mask & -mask, idx = Math.clz32(lsb) ^ 31; sums[mask] = sums[mask ^ lsb] + nonZero[idx].net; }
+          dp[0] = 0;
+          for (let mask = 1; mask <= full; mask++) {
+            if (sums[mask] !== 0) continue;
+            dp[mask] = 1; parent[mask] = mask;
+            for (let sub = (mask - 1) & mask; sub > 0; sub = (sub - 1) & mask) {
+              if (sums[sub] === 0 && dp[mask ^ sub] > 0 && dp[mask ^ sub] + 1 > dp[mask]) { dp[mask] = dp[mask ^ sub] + 1; parent[mask] = sub; }
+            }
+          }
+          if (dp[full] > 0) {
+            let cur = full;
+            while (cur > 0) { const part = parent[cur], grp = []; for (let b = 0; b < N; b++) if (part & (1 << b)) grp.push(nonZero[b]); settleGroup(grp); cur ^= part; }
+          } else settleGroup(nonZero);
+        } else settleGroup(nonZero);
       }
       let receivers = [];
       if (trip.hasManager && mgr) { if (toManagerTransfers.length > 0 || transfers.length === 0) receivers.push(mgr); }
@@ -1069,7 +1089,7 @@
       if (cBtn) {
         const card = cBtn.getAttribute('data-copy-card') || '';
         const nm = cBtn.getAttribute('data-copy-card-name') || '';
-        navigator.clipboard.writeText(card).then(() => showToast(`شماره کارت ${nm} کپی شد ✓`)).catch(() => {});
+        if (window.htCopyText) { window.htCopyText(card, `شماره کارت ${nm} کپی شد ✓`); } else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(card).then(() => showToast(`شماره کارت ${nm} کپی شد ✓`)).catch(() => {}); }
       }
     });
 
@@ -1372,7 +1392,7 @@
     }
 
     function openBackupModal() { openModal('backupModal'); }
-    function downloadBackupFile() { const trip = activeTrip(); if (!trip) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'HesabTick-DongTick', version: 6, exportedAt: new Date().toISOString(), trip }, null, 2)], { type: 'application/json' })); a.download = `dongtick-backup-${trip.name}.json`; a.click(); showToast('فایل بکاپ امن دانلود شد 💾'); }
+    function downloadBackupFile() { const trip = activeTrip(); if (!trip) return; const _u = URL.createObjectURL(new Blob([JSON.stringify({ app: 'HesabTick-DongTick', version: 6, exportedAt: new Date().toISOString(), trip }, null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = _u; a.download = `dongtick-backup-${trip.name}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(_u), 8000); showToast('فایل بکاپ امن دانلود شد 💾'); }
     function importBackupFile(input) {
       const file = input.files && input.files[0]; if (!file) return;
       const r = new FileReader();

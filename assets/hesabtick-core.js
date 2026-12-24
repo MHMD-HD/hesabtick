@@ -1,5 +1,5 @@
 /* ==========================================================================
- * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v9.0)
+ * HesabTick Unified Core Runtime — hesabtick.ir/assets/hesabtick-core.js (v22.0)
  * Features:
  *   - Session-Synced 3-Theme Engine (Dark / Light / Crystal Glass) across ALL 13 pages!
  *   - Automatically matches phone/OS theme on fresh open; stays on user's chosen theme
@@ -91,8 +91,9 @@
 
   // Global Bulletproof Clipboard Engine (Sync iOS user-activation safe + Manual Copy Sheet fallback!)
   function htFallbackCopy(txt) {
+    var ta = null;
     try {
-      var ta = document.createElement('textarea');
+      ta = document.createElement('textarea');
       ta.value = String(txt || '');
       ta.setAttribute('readonly', '');
       ta.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:0.01;font-size:16px;';
@@ -100,11 +101,11 @@
       ta.focus({ preventScroll: true });
       ta.select();
       ta.setSelectionRange(0, ta.value.length);
-      var ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      return ok;
+      return Boolean(document.execCommand('copy'));
     } catch (e) {
       return false;
+    } finally {
+      if (ta && ta.parentNode) { try { ta.parentNode.removeChild(ta); } catch (ex) {} }
     }
   }
 
@@ -356,20 +357,24 @@
       if (!this._htBypass && dlName && /^blob:/i.test(href)) {
         var blobHref = href;
         if (IS_IOS_PWA) {
+          var sheetOwned = false;
+          var openSheet = function (bObj) { sheetOwned = true; showSaveFileSheet(blobHref, dlName, bObj); };
           fetch(blobHref).then(function (r) { return r.blob(); }).then(function (b) {
             if (navigator.share && navigator.canShare) {
               var f = new File([b], dlName, { type: b.type || 'application/octet-stream' });
               if (navigator.canShare({ files: [f] })) {
-                return navigator.share({ files: [f], title: dlName }).catch(function (err) {
-                  if (err && err.name !== 'AbortError') showSaveFileSheet(blobHref, dlName, b);
+                return navigator.share({ files: [f], title: dlName }).then(function () {
+                  setTimeout(function () { if (!sheetOwned) try { URL.revokeObjectURL(blobHref); } catch (e) {} }, 15000);
+                }).catch(function (err) {
+                  if (err && err.name !== 'AbortError') openSheet(b);
+                  else setTimeout(function () { if (!sheetOwned) try { URL.revokeObjectURL(blobHref); } catch (e) {} }, 15000);
                 });
               }
             }
-            showSaveFileSheet(blobHref, dlName, b);
+            openSheet(b);
           }).catch(function () {
-            showSaveFileSheet(blobHref, dlName, null);
+            openSheet(null);
           });
-          setTimeout(function () { try { URL.revokeObjectURL(blobHref); } catch (e) {} }, 60000);
           return;
         }
         var wasDetached = !this.isConnected;
@@ -383,7 +388,7 @@
         setTimeout(function () {
           if (wasDetached) { try { document.body.removeChild(selfEl); } catch (e) {} }
           try { URL.revokeObjectURL(blobHref); } catch (e) {}
-        }, 4500);
+        }, IS_IOS ? 120000 : 12000);
         return;
       }
     } catch (e) {}
@@ -864,6 +869,9 @@
     if (modalEl.classList.contains('hidden')) modalEl.classList.remove('hidden');
     if (modalEl.style.display === 'none') modalEl.style.display = 'flex';
     document.body.style.overflow = 'hidden';
+    for (var di = _htOpenDialogs.length - 1; di >= 0; di--) {
+      if (_htOpenDialogs[di].el === modalEl) _htOpenDialogs.splice(di, 1);
+    }
     _htOpenDialogs.push({ el: modalEl, opener: opener, closeFn: closeFn || null });
     setTimeout(function () {
       var list = getFocusable(modalEl);
@@ -983,4 +991,319 @@
       y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', 'zu2pc8j9kn');
   }
+
+
+  // ==================== 8. UNIVERSAL INTERACTIVE IMAGE CROPPER (v22.0 HARDENED) ====================
+  window.htOpenImageCropper = function (source, opts) {
+    if (window.__htCropBusy) return Promise.resolve(null);
+    opts = opts || {};
+    var FA_D = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    function toFa(s) { return String(s).replace(/\d/g, function (d) { return FA_D[Number(d)]; }); }
+
+    function loadSourceImage(src) {
+      return new Promise(function (resolve, reject) {
+        if (src instanceof HTMLImageElement && src.naturalWidth > 0) { resolve({ img: src, revoke: null }); return; }
+        var url = null, revoke = null;
+        if (src instanceof Blob) { url = URL.createObjectURL(src); revoke = url; }
+        else if (typeof src === 'string') { url = src; }
+        else { reject(new Error('invalid source')); return; }
+        var im = new Image();
+        im.onload = function () { resolve({ img: im, revoke: revoke }); };
+        im.onerror = function () { if (revoke) try { URL.revokeObjectURL(revoke); } catch (e) {} reject(new Error('load failed')); };
+        im.src = url;
+      });
+    }
+
+    window.__htCropBusy = true;
+    return loadSourceImage(source).then(function (loaded) {
+      return new Promise(function (resolve) {
+        var baseImg = loaded.img;
+        var srcCanvas = document.createElement('canvas');
+        var bw = baseImg.naturalWidth || baseImg.width || 1;
+        var bh = baseImg.naturalHeight || baseImg.height || 1;
+        var initScale = Math.min(1, 2400 / Math.max(bw, bh, 1));
+        if (bw * bh * initScale * initScale > 5500000) initScale = Math.min(initScale, Math.sqrt(5500000 / (bw * bh)));
+        srcCanvas.width = Math.max(1, Math.round(bw * initScale));
+        srcCanvas.height = Math.max(1, Math.round(bh * initScale));
+        srcCanvas.getContext('2d').drawImage(baseImg, 0, 0, srcCanvas.width, srcCanvas.height);
+        if (loaded.revoke) { try { URL.revokeObjectURL(loaded.revoke); } catch (e) {} }
+
+        var RATIO_DEFS = {
+          free:  { label: 'آزاد', val: 0 },
+          '1:1': { label: '۱:۱ مربع', val: 1 },
+          '4:3': { label: '۴:۳', val: 4 / 3 },
+          '3:4': { label: '۳:۴ عمودی', val: 3 / 4 },
+          '16:9': { label: '۱۶:۹', val: 16 / 9 },
+          a4:    { label: 'A4', val: 210 / 297 }
+        };
+        var lockAspect = Boolean(opts.lockAspect);
+        var aspect = typeof opts.aspect === 'number' ? opts.aspect : 0;
+        var circlePreview = Boolean(opts.circlePreview);
+        var maxDim = opts.maxDim || 1400;
+        var mime = opts.mime || 'image/jpeg';
+        var quality = typeof opts.quality === 'number' ? opts.quality : 0.90;
+        var presets = Array.isArray(opts.presets) && opts.presets.length ? opts.presets : ['free', '1:1', '4:3', '3:4', '16:9'];
+        var allowSkip = opts.allowSkip !== false;
+
+        var modal = document.getElementById('htCropModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'htCropModal';
+          modal.innerHTML =
+            '<div class="ht-crop-box" onclick="event.stopPropagation()">' +
+              '<div class="ht-crop-head">' +
+                '<div id="htCropTitle" class="ht-crop-title">✂️ برش و تنظیم تصویر</div>' +
+                '<button id="htCropCloseBtn" type="button" class="ht-crop-close" aria-label="بستن">✕</button>' +
+              '</div>' +
+              '<div id="htCropStage" class="ht-crop-stage"><canvas id="htCropCanvas"></canvas></div>' +
+              '<div class="ht-crop-bar">' +
+                '<div id="htCropRatios" class="ht-crop-ratios"></div>' +
+                '<div style="display:flex;align-items:center;gap:8px;">' +
+                  '<span id="htCropDims" class="ht-crop-meta"></span>' +
+                  '<button id="htCropRotBtn" type="button" class="ht-crop-pill">↻ چرخش ۹۰°</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ht-crop-actions">' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                  '<button id="htCropCancelBtn" type="button" class="ht-crop-btn-sec">انصراف</button>' +
+                  '<button id="htCropSkipBtn" type="button" class="ht-crop-btn-sec">استفاده کامل (بدون برش)</button>' +
+                '</div>' +
+                '<button id="htCropConfirmBtn" type="button" class="ht-crop-btn-pri">✓ تأیید و اعمال برش</button>' +
+              '</div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        document.getElementById('htCropTitle').textContent = opts.title || '✂️ برش و تنظیم تصویر';
+        var skipBtn = document.getElementById('htCropSkipBtn');
+        skipBtn.style.display = allowSkip ? '' : 'none';
+
+        var cv = document.getElementById('htCropCanvas');
+        var ctx = cv.getContext('2d');
+        var ratiosWrap = document.getElementById('htCropRatios');
+        var dimsEl = document.getElementById('htCropDims');
+
+        var rect = { x: 0.05, y: 0.05, w: 0.90, h: 0.90 };
+        var dispW = 480, dispH = 360;
+        var drag = null;
+        var resolved = false;
+
+        function finish(result) {
+          if (resolved) return;
+          resolved = true;
+          window.__htCropBusy = false;
+          window.removeEventListener('resize', layoutCanvas);
+          cv.onpointerdown = null; cv.onpointermove = null; cv.onpointerup = null; cv.onpointercancel = null;
+          if (srcCanvas) { try { srcCanvas.width = 0; srcCanvas.height = 0; } catch (e) {} srcCanvas = null; }
+          if (window.htCloseDialog) window.htCloseDialog(modal);
+          else modal.classList.remove('open');
+          resolve(result);
+        }
+
+        function resetCropForAspect(a) {
+          if (!srcCanvas) return;
+          var iw = srcCanvas.width, ih = srcCanvas.height;
+          if (!a || a <= 0) { rect = { x: 0.04, y: 0.04, w: 0.92, h: 0.92 }; }
+          else {
+            var imgRatio = iw / ih, nw, nh;
+            if (imgRatio > a) { nh = 0.88; nw = (nh * ih * a) / iw; }
+            else { nw = 0.88; nh = (nw * iw / a) / ih; }
+            if (nw > 0.96) { nw = 0.96; nh = (nw * iw / a) / ih; }
+            if (nh > 0.96) { nh = 0.96; nw = (nh * ih * a) / iw; }
+            rect = { x: (1 - nw) / 2, y: (1 - nh) / 2, w: nw, h: nh };
+          }
+          draw();
+        }
+
+        function renderRatioButtons() {
+          if (lockAspect) { ratiosWrap.innerHTML = '<span class="ht-crop-pill active">🔒 نسبت ۱:۱ مربع</span>'; return; }
+          ratiosWrap.innerHTML = presets.map(function (k) {
+            var def = RATIO_DEFS[k]; if (!def) return '';
+            var isAct = (aspect === 0 && def.val === 0) || (aspect > 0 && def.val > 0 && Math.abs(aspect - def.val) < 0.02);
+            return '<button type="button" data-rkey="' + k + '" class="ht-crop-pill' + (isAct ? ' active' : '') + '">' + def.label + '</button>';
+          }).join('');
+          ratiosWrap.querySelectorAll('[data-rkey]').forEach(function (b) {
+            b.onclick = function () {
+              var def = RATIO_DEFS[b.getAttribute('data-rkey')]; if (!def) return;
+              aspect = def.val; renderRatioButtons(); resetCropForAspect(aspect);
+            };
+          });
+        }
+
+        function layoutCanvas() {
+          if (!srcCanvas) return;
+          var st = document.getElementById('htCropStage');
+          var maxW = Math.max(220, (st.clientWidth || 520) - 8);
+          var maxH = Math.max(200, Math.min(Math.round(window.innerHeight * 0.50), 420));
+          var sc = Math.min(maxW / srcCanvas.width, maxH / srcCanvas.height);
+          if (srcCanvas.width * sc < 140 && srcCanvas.height * sc < 140) sc = Math.min(maxW / srcCanvas.width, maxH / srcCanvas.height, 2);
+          dispW = Math.max(24, Math.round(srcCanvas.width * sc));
+          dispH = Math.max(24, Math.round(srcCanvas.height * sc));
+          var dpr = Math.min(window.devicePixelRatio || 2, 2);
+          cv.width = Math.round(dispW * dpr); cv.height = Math.round(dispH * dpr);
+          cv.style.width = dispW + 'px'; cv.style.height = dispH + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          draw();
+        }
+
+        function draw() {
+          if (!srcCanvas) return;
+          ctx.clearRect(0, 0, dispW, dispH);
+          ctx.drawImage(srcCanvas, 0, 0, dispW, dispH);
+          var rx = rect.x * dispW, ry = rect.y * dispH, rw = rect.w * dispW, rh = rect.h * dispH;
+          ctx.save();
+          ctx.fillStyle = 'rgba(3, 6, 16, 0.62)';
+          ctx.fillRect(0, 0, dispW, ry); ctx.fillRect(0, ry + rh, dispW, dispH - (ry + rh));
+          ctx.fillRect(0, ry, rx, rh); ctx.fillRect(rx + rw, ry, dispW - (rx + rw), rh);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)'; ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(rx + rw / 3, ry); ctx.lineTo(rx + rw / 3, ry + rh);
+          ctx.moveTo(rx + (2 * rw) / 3, ry); ctx.lineTo(rx + (2 * rw) / 3, ry + rh);
+          ctx.moveTo(rx, ry + rh / 3); ctx.lineTo(rx + rw, ry + rh / 3);
+          ctx.moveTo(rx, ry + (2 * rh) / 3); ctx.lineTo(rx + rw, ry + (2 * rh) / 3);
+          ctx.stroke();
+          if (circlePreview) {
+            ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(52, 211, 153, 0.85)'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(rx + rw / 2, ry + rh / 2, Math.min(rw, rh) / 2 - 2, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+          }
+          ctx.strokeStyle = '#34D399'; ctx.lineWidth = 2.2;
+          ctx.strokeRect(rx + 1, ry + 1, Math.max(2, rw - 2), Math.max(2, rh - 2));
+          [[rx, ry], [rx + rw, ry], [rx, ry + rh], [rx + rw, ry + rh]].forEach(function (pt) {
+            ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(pt[0], pt[1], 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          });
+          ctx.restore();
+          var outW = Math.max(1, Math.round(rect.w * srcCanvas.width));
+          var outH = Math.max(1, Math.round(rect.h * srcCanvas.height));
+          var outSc = Math.min(1, maxDim / Math.max(outW, outH, 1));
+          dimsEl.textContent = toFa(Math.round(outW * outSc)) + ' × ' + toFa(Math.round(outH * outSc)) + ' px';
+        }
+
+        function hitTest(px, py) {
+          var rx = rect.x * dispW, ry = rect.y * dispH, rw = rect.w * dispW, rh = rect.h * dispH, hitR = 24;
+          if (Math.hypot(px - rx, py - ry) <= hitR) return 'nw';
+          if (Math.hypot(px - (rx + rw), py - ry) <= hitR) return 'ne';
+          if (Math.hypot(px - rx, py - (ry + rh)) <= hitR) return 'sw';
+          if (Math.hypot(px - (rx + rw), py - (ry + rh)) <= hitR) return 'se';
+          if (px >= rx && px <= rx + rw && py >= ry && py <= ry + rh) return 'move';
+          return null;
+        }
+        function getCanvasPt(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+
+        cv.onpointerdown = function (e) {
+          var pt = getCanvasPt(e), mode = hitTest(pt.x, pt.y); if (!mode) return;
+          e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (ex) {}
+          drag = { mode: mode, sx: pt.x, sy: pt.y, ox: rect.x, oy: rect.y, ow: rect.w, oh: rect.h };
+        };
+        cv.onpointermove = function (e) {
+          var pt = getCanvasPt(e);
+          if (!drag) {
+            var h = hitTest(pt.x, pt.y);
+            cv.style.cursor = h === 'move' ? 'move' : (h === 'nw' || h === 'se' ? 'nwse-resize' : (h === 'ne' || h === 'sw' ? 'nesw-resize' : 'default'));
+            return;
+          }
+          e.preventDefault();
+          var dx = (pt.x - drag.sx) / dispW, dy = (pt.y - drag.sy) / dispH;
+          var minW = Math.min(0.45, Math.max(0.06, 32 / dispW)), minH = Math.min(0.45, Math.max(0.06, 32 / dispH));
+          if (drag.mode === 'move') {
+            rect.x = Math.max(0, Math.min(1 - drag.ow, drag.ox + dx));
+            rect.y = Math.max(0, Math.min(1 - drag.oh, drag.oy + dy));
+            draw(); return;
+          }
+          var x1 = drag.ox, y1 = drag.oy, x2 = drag.ox + drag.ow, y2 = drag.oy + drag.oh;
+          if (drag.mode.indexOf('w') !== -1) x1 = Math.max(0, Math.min(x2 - minW, drag.ox + dx));
+          if (drag.mode.indexOf('e') !== -1) x2 = Math.min(1, Math.max(x1 + minW, drag.ox + drag.ow + dx));
+          if (drag.mode.indexOf('n') !== -1) y1 = Math.max(0, Math.min(y2 - minH, drag.oy + dy));
+          if (drag.mode.indexOf('s') !== -1) y2 = Math.min(1, Math.max(y1 + minH, drag.oy + drag.oh + dy));
+          if (aspect > 0) {
+            var iw = srcCanvas.width, ih = srcCanvas.height;
+            var anchorX = drag.mode.indexOf('w') !== -1 ? (drag.ox + drag.ow) : drag.ox;
+            var anchorY = drag.mode.indexOf('n') !== -1 ? (drag.oy + drag.oh) : drag.oy;
+            var rawW = Math.abs((drag.mode.indexOf('w') !== -1 ? x1 : x2) - anchorX);
+            var rawH = Math.abs((drag.mode.indexOf('n') !== -1 ? y1 : y2) - anchorY);
+            var wFromH = (rawH * ih * aspect) / iw;
+            var targetW = (Math.abs(dx) * dispW >= Math.abs(dy) * dispH) ? rawW : wFromH;
+            var targetH = (targetW * iw / aspect) / ih;
+            var minScaleUp = Math.max(1, minW / Math.max(1e-6, targetW), minH / Math.max(1e-6, targetH));
+            targetW *= minScaleUp; targetH *= minScaleUp;
+            var maxAvailW = drag.mode.indexOf('w') !== -1 ? anchorX : (1 - anchorX);
+            var maxAvailH = drag.mode.indexOf('n') !== -1 ? anchorY : (1 - anchorY);
+            if (targetW > maxAvailW) { targetW = maxAvailW; targetH = (targetW * iw / aspect) / ih; }
+            if (targetH > maxAvailH) { targetH = maxAvailH; targetW = (targetH * ih * aspect) / iw; }
+            rect.w = targetW; rect.h = targetH;
+            rect.x = Math.max(0, drag.mode.indexOf('w') !== -1 ? (anchorX - rect.w) : anchorX);
+            rect.y = Math.max(0, drag.mode.indexOf('n') !== -1 ? (anchorY - rect.h) : anchorY);
+          } else {
+            rect.x = x1; rect.y = y1; rect.w = x2 - x1; rect.h = y2 - y1;
+          }
+          draw();
+        };
+        cv.onpointerup = function () { drag = null; };
+        cv.onpointercancel = function () { drag = null; };
+
+        function rotateSource90() {
+          if (!srcCanvas) return;
+          var oldC = srcCanvas, rotC = document.createElement('canvas');
+          rotC.width = oldC.height; rotC.height = oldC.width;
+          var rctx = rotC.getContext('2d');
+          rctx.translate(rotC.width / 2, rotC.height / 2); rctx.rotate(Math.PI / 2);
+          rctx.drawImage(oldC, -oldC.width / 2, -oldC.height / 2);
+          try { oldC.width = 0; oldC.height = 0; } catch (e) {}
+          srcCanvas = rotC; layoutCanvas(); resetCropForAspect(aspect);
+        }
+
+        function exportResult(useFull) {
+          if (!srcCanvas) { finish(null); return; }
+          var sx = useFull ? 0 : Math.max(0, Math.min(srcCanvas.width - 1, Math.round(rect.x * srcCanvas.width)));
+          var sy = useFull ? 0 : Math.max(0, Math.min(srcCanvas.height - 1, Math.round(rect.y * srcCanvas.height)));
+          var sw = useFull ? srcCanvas.width : Math.max(1, Math.min(srcCanvas.width - sx, Math.round(rect.w * srcCanvas.width)));
+          var sh = useFull ? srcCanvas.height : Math.max(1, Math.min(srcCanvas.height - sy, Math.round(rect.h * srcCanvas.height)));
+          var sc = Math.min(1, maxDim / Math.max(sw, sh, 1));
+          var ow = Math.max(1, Math.round(sw * sc)), oh = Math.max(1, Math.round(sh * sc));
+          var out = document.createElement('canvas'); out.width = ow; out.height = oh;
+          var octx = out.getContext('2d');
+          if (mime === 'image/jpeg') { octx.fillStyle = '#FFFFFF'; octx.fillRect(0, 0, ow, oh); }
+          octx.drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, ow, oh);
+          if (out.toBlob) {
+            out.toBlob(function (blob) {
+              if (!blob) {
+                var fbUrl = mime === 'image/png' ? out.toDataURL('image/png') : out.toDataURL(mime, quality);
+                try { out.width = 0; out.height = 0; } catch (e) {}
+                finish({ dataUrl: fbUrl, blob: null, width: ow, height: oh }); return;
+              }
+              var rd = new FileReader();
+              rd.onload = function () { try { out.width = 0; out.height = 0; } catch (e) {} finish({ dataUrl: rd.result, blob: blob, width: ow, height: oh }); };
+              rd.onerror = function () {
+                var fbUrl = mime === 'image/png' ? out.toDataURL('image/png') : out.toDataURL(mime, quality);
+                try { out.width = 0; out.height = 0; } catch (e) {}
+                finish({ dataUrl: fbUrl, blob: blob, width: ow, height: oh });
+              };
+              rd.readAsDataURL(blob);
+            }, mime, mime === 'image/png' ? undefined : quality);
+          } else {
+            var dataUrl = mime === 'image/png' ? out.toDataURL('image/png') : out.toDataURL(mime, quality);
+            try { out.width = 0; out.height = 0; } catch (e) {}
+            finish({ dataUrl: dataUrl, blob: null, width: ow, height: oh });
+          }
+        }
+
+        document.getElementById('htCropRotBtn').onclick = rotateSource90;
+        document.getElementById('htCropConfirmBtn').onclick = function () { exportResult(false); };
+        skipBtn.onclick = function () { exportResult(true); };
+        document.getElementById('htCropCancelBtn').onclick = function () { finish(null); };
+        document.getElementById('htCropCloseBtn').onclick = function () { finish(null); };
+        modal.onclick = function () { finish(null); };
+
+        modal.classList.add('open');
+        if (window.htOpenDialog) window.htOpenDialog(modal, function () { finish(null); });
+        renderRatioButtons();
+        setTimeout(function () { layoutCanvas(); resetCropForAspect(aspect); }, 25);
+        window.addEventListener('resize', layoutCanvas);
+      });
+    }).catch(function () {
+      window.__htCropBusy = false;
+      return null;
+    });
+  };
+
 })();

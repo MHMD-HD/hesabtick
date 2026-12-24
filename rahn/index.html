@@ -20,10 +20,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-card-studio.js?v=27"></script>
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-card-studio.js?v=29"></script>
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -663,7 +663,7 @@
   <script>
     // ==================== UTILITIES ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫\/]/g, '.').replace(/[٬،]/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(t) { return `<bdi dir="ltr" class="num-bidi">${t}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
@@ -694,7 +694,7 @@
     let lastConvState = null, commType = 'rent';
 
     function switchTab(tab, updateHash = false) {
-      if (!TAB_TITLES[tab]) tab = 'convert';
+      if (!Object.prototype.hasOwnProperty.call(TAB_TITLES, tab)) tab = 'convert';
       ['convert', 'decision', 'commission', 'renewal'].forEach(k => {
         document.getElementById('panel-' + k).classList.toggle('hidden', k !== tab);
         document.getElementById('tab-' + k).classList.toggle('active', k === tab);
@@ -864,11 +864,13 @@
     function calcCommission() {
       if (commType === 'rent') {
         const dep = parseMoney(document.getElementById('cmDeposit').value), rent = parseMoney(document.getElementById('cmRent').value);
-        const depPctRaw = document.getElementById('cmDepPct').value.trim();
-        const depPct = depPctRaw === '' ? 0 : Math.min(5, Math.max(0, parseFloatSafe(depPctRaw)));
-        const rentPctRaw = document.getElementById('cmRentPct').value.trim();
-        const rentPct = rentPctRaw === '' ? 0 : Math.min(100, Math.max(0, parseFloatSafe(rentPctRaw)));
-        const vatPct = Math.min(30, Math.max(0, parseFloatSafe(document.getElementById('cmVatPct').value)));
+        const depPctEl = document.getElementById('cmDepPct'), rentPctEl = document.getElementById('cmRentPct'), vatPctEl = document.getElementById('cmVatPct');
+        const depRawN = parseFloatSafe(depPctEl.value), depPct = depPctEl.value.trim() === '' ? 0 : Math.min(5, Math.max(0, depRawN));
+        if (depRawN > 5) { depPctEl.value = '5'; showToast('حداکثر درصد مجاز کمیسیون رهن ۵٪ است'); }
+        const rentRawN = parseFloatSafe(rentPctEl.value), rentPct = rentPctEl.value.trim() === '' ? 0 : Math.min(100, Math.max(0, rentRawN));
+        if (rentRawN > 100) { rentPctEl.value = '100'; showToast('درصد کمیسیون اجاره حداکثر ۱۰۰٪ است'); }
+        const vatRawN = parseFloatSafe(vatPctEl.value), vatPct = Math.min(30, Math.max(0, vatRawN));
+        if (vatRawN > 30) { vatPctEl.value = '30'; showToast('درصد ارزش افزوده حداکثر ۳۰٪ است'); }
         if (dep <= 0 && rent <= 0) { document.getElementById('cmEachTotalOut').textContent = '---'; document.getElementById('cmHeroSub').textContent = 'مبلغ رهن و اجاره را وارد کنید'; ['cmBaseVal', 'cmEachBaseOut', 'cmEachVatOut', 'cmBothTotalOut'].forEach(id => document.getElementById(id).textContent = '۰ تومان'); return; }
         const depFee = dep * (depPct / 100);
         const rentFee = rent * (rentPct / 100);
@@ -968,7 +970,7 @@
     (function init() {
       const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase();
       const h = (location.hash || '').replace('#', '').toLowerCase();
-      switchTab(TAB_TITLES[q] ? q : (TAB_TITLES[h] ? h : 'convert'), false);
+      switchTab(Object.prototype.hasOwnProperty.call(TAB_TITLES, q) ? q : (Object.prototype.hasOwnProperty.call(TAB_TITLES, h) ? h : 'convert'), false);
       const sp = new URLSearchParams(window.__htInitQuery || location.search);
       const qd = parseMoney(sp.get('dep') || ''), qr = parseMoney(sp.get('rent') || ''), qrt = sp.get('rate');
       if (qrt && parseFloatSafe(qrt) > 0) document.getElementById('cvRate').value = String(parseFloatSafe(qrt));

@@ -18,25 +18,25 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.0"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
   <meta property="og:title" content="تبدیل عکس به PDF آنلاین رایگان (JPG و PNG به پی‌دی‌اف بدون آپلود) | حساب‌تیک" />
   <meta property="og:description" content="تبدیل دسته‌ای عکس‌های گوشی (JPG، PNG و WebP) به یک فایل PDF منظم در سایز A4، A5 یا فیت عکس با چرخش و مرتب‌سازی؛ ۱۰۰٪ محلی و بدون واترمارک." />
   <meta property="og:url" content="https://hesabtick.ir/pdf/image-to-pdf/" />
-  <meta property="og:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta property="og:image" content="https://hesabtick.ir/assets/og/pdf.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="تبدیل عکس به PDF آنلاین رایگان (JPG و PNG به پی‌دی‌اف بدون آپلود) | حساب‌تیک" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="تبدیل عکس به PDF آنلاین رایگان (JPG و PNG به پی‌دی‌اف بدون آپلود) | حساب‌تیک" />
   <meta name="twitter:description" content="تبدیل دسته‌ای عکس‌های گوشی (JPG، PNG و WebP) به یک فایل PDF منظم در سایز A4، A5 یا فیت عکس با چرخش و مرتب‌سازی؛ ۱۰۰٪ محلی و بدون واترمارک." />
-  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/pdf.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +44,7 @@
     {
       "@type": "WebApplication",
       "dateModified": "2026-12-23",
-      "image": "https://hesabtick.ir/assets/og/media.png?v=3",
+      "image": "https://hesabtick.ir/assets/og/pdf.png",
       "name": "تبدیل عکس به PDF آنلاین (JPG و PNG به پی‌دی‌اف بدون آپلود) | حساب‌تیک",
       "url": "https://hesabtick.ir/pdf/image-to-pdf/",
       "applicationCategory": "UtilitiesApplication",
@@ -156,6 +156,7 @@
           <div class="text-3xl">🖼️</div>
           <div class="text-sm font-black text-white">عکس‌های خود را انتخاب کنید یا اینجا بکشید و رها کنید</div>
           <p class="text-[11.5px] text-slate-300">ترتیب عکس‌ها، چرخش ۹۰ درجه، سایز برگه (A4/A5/فیت) و کیفیت خروجی کاملاً قابل تنظیم است</p>
+            <div class="inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[10.5px] font-bold text-slate-300">🛡️ سقف پردازش امن مرورگر: ۱ تا ۶۰ تصویر (JPG/PNG/WebP) • سقف مجموع ۱۲۰ مگابایت</div>
         </div>
       </div>
 
@@ -274,7 +275,11 @@
     }
 
     async function addI2pBlobs(list) {
+      var lim = HTPdf.LIMITS.i2p, curSz = i2pItems.reduce(function (s, x) { return s + (x.size || 0); }, 0);
       for (var i = 0; i < list.length; i++) {
+        if (i2pItems.length >= lim.maxFiles) { HTPdf.showToast('حداکثر ' + HTPdf.toFaDigits(lim.maxFiles) + ' تصویر همزمان قابل تبدیل است.', true); break; }
+        if (curSz + (list[i].blob.size || 0) > lim.maxTotalMB * 1024 * 1024) { HTPdf.showToast('مجموع حجم تصاویر از سقف ' + HTPdf.toFaDigits(lim.maxTotalMB) + ' مگابایت بیشتر شد.', true); break; }
+        curSz += (list[i].blob.size || 0);
         try {
           var url = URL.createObjectURL(list[i].blob);
           var img = await loadImgFromBlobUrl(url);
@@ -299,6 +304,29 @@
       if (t < 0 || t >= i2pItems.length) return;
       var tmp = i2pItems[idx]; i2pItems[idx] = i2pItems[t]; i2pItems[t] = tmp;
       renderI2pGrid();
+    }
+    async function cropI2p(idx) {
+      var it = i2pItems[idx];
+      if (!it || typeof window.htOpenImageCropper !== 'function') return;
+      var res = await window.htOpenImageCropper(it.img, {
+        title: '✂️ برش عکس صفحه ' + HTPdf.toFaDigits(idx + 1) + ' (آزاد یا سایز استاندارد)',
+        aspect: 0,
+        presets: ['free', 'a4', '1:1', '4:3', '3:4'],
+        maxDim: 2000,
+        mime: 'image/jpeg',
+        quality: 0.92
+      });
+      if (!res || !res.blob) return;
+      var newUrl = URL.createObjectURL(res.blob);
+      try {
+        var newImg = await loadImgFromBlobUrl(newUrl);
+        if (it.url) { try { URL.revokeObjectURL(it.url); } catch (e) {} }
+        it.url = newUrl; it.img = newImg; it.rot = 0;
+        renderI2pGrid();
+        HTPdf.showToast('تصویر صفحه ' + HTPdf.toFaDigits(idx + 1) + ' برش داده شد ✓');
+      } catch (e) {
+        try { URL.revokeObjectURL(newUrl); } catch (ex) {}
+      }
     }
     function rotateI2p(idx) {
       if (!i2pItems[idx]) return;
@@ -333,9 +361,10 @@
             '<span class="pdf-page-badge">ص ' + HTPdf.toFaDigits(idx + 1) + '</span>' +
             '<button type="button" onclick="event.stopPropagation();removeI2p(' + idx + ')" aria-label="حذف عکس" class="pdf-sel-badge hover:bg-rose-500 text-rose-200">✕</button>' +
           '</div>' +
-          '<div class="grid grid-cols-3 gap-1">' +
+          '<div class="grid grid-cols-4 gap-1">' +
             '<button type="button" onclick="moveI2p(' + idx + ',-1)" ' + (idx === 0 ? 'disabled' : '') + ' aria-label="جابه‌جایی به قبل" class="py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-black text-slate-200">→</button>' +
-            '<button type="button" onclick="rotateI2p(' + idx + ')" aria-label="چرخش ۹۰ درجه" class="py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[11px] font-black text-amber-300">↻</button>' +
+            '<button type="button" onclick="cropI2p(' + idx + ')" title="برش تصویر" aria-label="برش تصویر" class="py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] font-black text-emerald-300">✂️</button>' +
+            '<button type="button" onclick="rotateI2p(' + idx + ')" title="چرخش ۹۰ درجه" aria-label="چرخش ۹۰ درجه" class="py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[11px] font-black text-amber-300">↻</button>' +
             '<button type="button" onclick="moveI2p(' + idx + ',1)" ' + (idx === i2pItems.length - 1 ? 'disabled' : '') + ' aria-label="جابه‌جایی به بعد" class="py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-black text-slate-200">←</button>' +
           '</div>' +
         '</div>';
@@ -383,6 +412,7 @@
       }
     }
 
+    window.addEventListener('beforeunload', function () { i2pItems.forEach(function (it) { if (it.url) try { URL.revokeObjectURL(it.url); } catch (e) {} }); });
     document.addEventListener('DOMContentLoaded', function () {
       var dz = document.getElementById('i2pDropZone');
       ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('drag-over'); }); });

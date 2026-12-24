@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -383,7 +383,7 @@
         <div class="lg:col-span-6 media-card rounded-3xl p-5 sm:p-6 space-y-4 text-right">
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
             <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-sm">🛡️</span><h2 class="text-[15px] font-black text-white">واترمارک امنیتی روی کارت ملی و مدارک</h2></div>
-            <button type="button" onclick="rotateWm()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 text-slate-200 transition">چرخش مدرک ۹۰° ↻</button>
+            <div class="flex items-center gap-1.5"><button type="button" onclick="cropWm()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 transition">✂️ برش</button><button type="button" onclick="rotateWm()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 text-slate-200 transition">↻ ۹۰°</button></div>
           </div>
 
           <label id="wmDrop" class="drop-zone block w-full p-5 rounded-2xl text-center cursor-pointer">
@@ -480,6 +480,7 @@
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
             <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-sm">🔄</span><h2 class="text-[15px] font-black text-white">تبدیل فرمت، تغییر ابعاد و چرخش عکس</h2></div>
             <div class="flex gap-1.5">
+              <button type="button" onclick="cropConv()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 transition">✂️ برش</button>
               <button type="button" onclick="rotateConv()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 text-slate-200 transition">↻ ۹۰°</button>
               <button type="button" onclick="flipConv()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 text-slate-200 transition">⇄ آینه</button>
             </div>
@@ -816,7 +817,7 @@
       ctx.translate(w / 2 + p34OffX, h / 2 + p34OffY);
       ctx.rotate((p34Rot * Math.PI) / 180);
       ctx.scale(scale, scale);
-      ctx.filter = `brightness(${bright}%) contrast(${contrast}%)`;
+      if (SUPPORTS_CTX_FILTER) ctx.filter = `brightness(${bright}%) contrast(${contrast}%)`;
       ctx.drawImage(p34Img, -p34Img.width / 2, -p34Img.height / 2);
 
       // Optional Soft Edge Feather when zoomed out (< 98%) so bright backgrounds blend smoothly into white!
@@ -877,6 +878,19 @@
       return { url: fb, w: workCanvas.width, h: workCanvas.height, bytes: dataUrlByteSize(fb) };
     }
 
+    const SUPPORTS_CTX_FILTER = (() => {
+      try { const tc = document.createElement('canvas').getContext('2d'); tc.filter = 'brightness(110%)'; return tc.filter === 'brightness(110%)'; } catch (e) { return false; }
+    })();
+    function applyBrightContrastPixels(ctx, w, h, brightPct, contrastPct) {
+      if (brightPct === 100 && contrastPct === 100) return;
+      try {
+        const imgData = ctx.getImageData(0, 0, w, h), d = imgData.data, b = brightPct / 100, c = contrastPct / 100;
+        for (let i = 0; i < d.length; i += 4) {
+          for (let k = 0; k < 3; k++) { let v = ((d[i + k] * b - 128) * c) + 128; d[i + k] = v < 0 ? 0 : (v > 255 ? 255 : v); }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      } catch (e) {}
+    }
     function drawP34Preview() { if (p34Img) renderP34ToCanvas(document.getElementById('p34Canvas'), document.getElementById('p34GuideToggle').checked); }
     function updateP34All() {
       if (!p34Img) return;
@@ -938,6 +952,13 @@
         renderWatermark();
         showToast('مدرک بارگذاری شد 🛡️');
       });
+    }
+    async function cropWm() {
+      if (!wmImg) { showToast('ابتدا تصویر مدرک را انتخاب کنید'); return; }
+      if (typeof window.htOpenImageCropper !== 'function') return;
+      const res = await window.htOpenImageCropper(wmImg, { title: '✂️ برش تصویر مدرک (آزاد یا استاندارد)', aspect: 0, presets: ['free', '4:3', '1:1', '16:9'], maxDim: 1800, mime: 'image/jpeg', quality: 0.92 });
+      if (!res) return;
+      const im = new Image(); im.onload = () => { wmImg = im; wmRot = 0; renderWatermark(); showToast('تصویر مدرک برش داده شد ✓'); }; im.src = res.dataUrl;
     }
     function rotateWm() { if (!wmImg) return; wmRot = (wmRot + 90) % 360; renderWatermark(); }
     function setWmPreset(txt) { document.getElementById('wmText').value = txt; renderWatermark(); }
@@ -1004,9 +1025,15 @@
       document.getElementById('pdfCountBadge').textContent = `${toFaDigits(n)} صفحه انتخاب‌شده`;
       document.getElementById('pdfClearBtn').classList.toggle('hidden', n === 0);
       document.getElementById('pdfBuildBtn').disabled = n === 0;
-      grid.innerHTML = pdfPages.map((p, idx) => `<div class="rounded-2xl bg-slate-950/90 border border-white/10 p-2.5 space-y-2 flex flex-col justify-between"><div class="relative h-32 rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center"><img src="${p.img.src}" style="transform: rotate(${p.rot}deg)" class="max-h-full max-w-full object-contain transition-transform duration-200" alt="صفحه ${idx + 1}" /><span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-lg bg-black/80 text-[10px] font-black text-sky-300">صفحه ${toFaDigits(idx + 1)}</span><button type="button" onclick="removePdfPage(${idx})" class="absolute top-1.5 left-1.5 w-6 h-6 rounded-lg bg-black/80 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold transition">✕</button></div><div class="grid grid-cols-3 gap-1"><button type="button" onclick="movePdfPage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-bold text-slate-200">→</button><button type="button" onclick="rotatePdfPage(${idx})" class="py-1 rounded-lg bg-white/[0.06] hover:bg-sky-500/20 text-[11px] font-bold text-sky-300">↻</button><button type="button" onclick="movePdfPage(${idx}, 1)" ${idx === n - 1 ? 'disabled' : ''} class="py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-bold text-slate-200">←</button></div></div>`).join('');
+      grid.innerHTML = pdfPages.map((p, idx) => `<div class="rounded-2xl bg-slate-950/90 border border-white/10 p-2.5 space-y-2 flex flex-col justify-between"><div class="relative h-32 rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center"><img src="${p.img.src}" style="transform: rotate(${p.rot}deg)" class="max-h-full max-w-full object-contain transition-transform duration-200" alt="صفحه ${idx + 1}" /><span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-lg bg-black/80 text-[10px] font-black text-sky-300">صفحه ${toFaDigits(idx + 1)}</span><button type="button" onclick="removePdfPage(${idx})" class="absolute top-1.5 left-1.5 w-6 h-6 rounded-lg bg-black/80 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold transition">✕</button></div><div class="grid grid-cols-4 gap-1"><button type="button" onclick="movePdfPage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-bold text-slate-200">→</button><button type="button" onclick="cropMediaPdfPage(${idx})" title="برش" class="py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] font-bold text-emerald-300">✂️</button><button type="button" onclick="rotatePdfPage(${idx})" class="py-1 rounded-lg bg-white/[0.06] hover:bg-sky-500/20 text-[11px] font-bold text-sky-300">↻</button><button type="button" onclick="movePdfPage(${idx}, 1)" ${idx === n - 1 ? 'disabled' : ''} class="py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-[11px] font-bold text-slate-200">←</button></div></div>`).join('');
     }
     function movePdfPage(idx, dir) { const t = idx + dir; if (t < 0 || t >= pdfPages.length) return; const tmp = pdfPages[idx]; pdfPages[idx] = pdfPages[t]; pdfPages[t] = tmp; renderPdfGrid(); }
+    async function cropMediaPdfPage(idx) {
+      const p = pdfPages[idx]; if (!p || typeof window.htOpenImageCropper !== 'function') return;
+      const res = await window.htOpenImageCropper(p.img, { title: '✂️ برش تصویر صفحه ' + toFaDigits(idx + 1), aspect: 0, presets: ['free', 'a4', '1:1', '4:3', '3:4'], maxDim: 2000, mime: 'image/jpeg', quality: 0.92 });
+      if (!res) return;
+      const im = new Image(); im.onload = () => { p.img = im; p.rot = 0; renderPdfGrid(); showToast('تصویر صفحه برش داده شد ✓'); }; im.src = res.dataUrl;
+    }
     function rotatePdfPage(idx) { pdfPages[idx].rot = (pdfPages[idx].rot + 90) % 360; renderPdfGrid(); }
     function removePdfPage(idx) { pdfPages.splice(idx, 1); renderPdfGrid(); }
     function clearPdfPages() { pdfPages = []; renderPdfGrid(); }
@@ -1065,6 +1092,13 @@
         processConv();
         showToast('تصویر با موفقیت تبدیل شد ✓');
       });
+    }
+    async function cropConv() {
+      if (!convImg) { showToast('ابتدا یک تصویر انتخاب کنید'); return; }
+      if (typeof window.htOpenImageCropper !== 'function') return;
+      const res = await window.htOpenImageCropper(convImg, { title: '✂️ برش تصویر قبل از تبدیل فرمت', aspect: 0, presets: ['free', '1:1', '4:3', '3:4', '16:9'], maxDim: 2200, mime: 'image/png' });
+      if (!res) return;
+      const im = new Image(); im.onload = () => { convImg = im; convRot = 0; convFlipX = false; processConv(); showToast('تصویر برش داده شد ✓'); }; im.src = res.dataUrl;
     }
     function rotateConv() { if (!convImg) return; convRot = (convRot + 90) % 360; processConv(); }
     function flipConv() { if (!convImg) return; convFlipX = !convFlipX; processConv(); }

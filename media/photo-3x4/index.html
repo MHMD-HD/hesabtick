@@ -18,9 +18,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
@@ -465,12 +465,7 @@
         let bmp = null;
         try {
           // Bounded decode directly at target width where supported (avoids decoding full 48MP bitmap into RAM!)
-          try {
-            bmp = await createImageBitmap(file, { resizeWidth: maxSide, resizeQuality: 'high' });
-          } catch (optErr) {
-            if (file.size > 14 * 1024 * 1024) { failMsg(); return; }
-            bmp = await createImageBitmap(file);
-          }
+          bmp = await createImageBitmap(file);
           const w = bmp.width, h = bmp.height;
           let scale = Math.min(1, maxSide / Math.max(w, h));
           if (w * h * scale * scale > MAX_PIXELS) scale = Math.sqrt(MAX_PIXELS / (w * h));
@@ -603,7 +598,7 @@
       ctx.translate(w / 2 + p34OffX, h / 2 + p34OffY);
       ctx.rotate((p34Rot * Math.PI) / 180);
       ctx.scale(scale, scale);
-      ctx.filter = `brightness(${bright}%) contrast(${contrast}%)`;
+      if (SUPPORTS_CTX_FILTER) ctx.filter = `brightness(${bright}%) contrast(${contrast}%)`;
       ctx.drawImage(p34Img, -p34Img.width / 2, -p34Img.height / 2);
 
       // Optional Soft Edge Feather when zoomed out (< 98%) so bright backgrounds blend smoothly into white!
@@ -640,28 +635,36 @@
       }
     }
 
+    const SUPPORTS_CTX_FILTER = (() => {
+      try { const tc = document.createElement('canvas').getContext('2d'); tc.filter = 'brightness(110%)'; return tc.filter === 'brightness(110%)'; } catch (e) { return false; }
+    })();
+    function applyBrightContrastPixels(ctx, w, h, brightPct, contrastPct) {
+      if (brightPct === 100 && contrastPct === 100) return;
+      try {
+        const imgData = ctx.getImageData(0, 0, w, h), d = imgData.data, b = brightPct / 100, c = contrastPct / 100;
+        for (let i = 0; i < d.length; i += 4) {
+          for (let k = 0; k < 3; k++) { let v = ((d[i + k] * b - 128) * c) + 128; d[i + k] = v < 0 ? 0 : (v > 255 ? 255 : v); }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      } catch (e) {}
+    }
+
     function compressCanvasUnderKB(sourceCanvas, maxKB) {
       const targetBytes = maxKB * 1024;
-      let workCanvas = sourceCanvas;
-      for (let step = 0; step < 4; step++) {
-        let lo = 0.14, hi = 0.96, bestUrl = workCanvas.toDataURL('image/jpeg', hi);
-        if (dataUrlByteSize(bestUrl) <= targetBytes) return { url: bestUrl, w: workCanvas.width, h: workCanvas.height, bytes: dataUrlByteSize(bestUrl) };
-        let lowUrl = workCanvas.toDataURL('image/jpeg', lo);
-        if (dataUrlByteSize(lowUrl) <= targetBytes) {
-          let chosen = lowUrl;
-          for (let iter = 0; iter < 8; iter++) {
-            const mid = (lo + hi) / 2, url = workCanvas.toDataURL('image/jpeg', mid);
-            if (dataUrlByteSize(url) <= targetBytes) { chosen = url; lo = mid; } else hi = mid;
-          }
-          return { url: chosen, w: workCanvas.width, h: workCanvas.height, bytes: dataUrlByteSize(chosen) };
+      let lo = 0.08, hi = 0.96;
+      const hiUrl = sourceCanvas.toDataURL('image/jpeg', hi);
+      if (dataUrlByteSize(hiUrl) <= targetBytes) return { url: hiUrl, w: sourceCanvas.width, h: sourceCanvas.height, bytes: dataUrlByteSize(hiUrl), overLimit: false };
+      const loUrl = sourceCanvas.toDataURL('image/jpeg', lo);
+      if (dataUrlByteSize(loUrl) <= targetBytes) {
+        let chosen = loUrl;
+        for (let iter = 0; iter < 9; iter++) {
+          const mid = (lo + hi) / 2, url = sourceCanvas.toDataURL('image/jpeg', mid);
+          if (dataUrlByteSize(url) <= targetBytes) { chosen = url; lo = mid; } else hi = mid;
         }
-        const nextC = document.createElement('canvas');
-        nextC.width = Math.max(120, Math.round(workCanvas.width * 0.8)); nextC.height = Math.max(120, Math.round(workCanvas.height * 0.8));
-        const nctx = nextC.getContext('2d'); nctx.fillStyle = p34BgColor || '#FFFFFF'; nctx.fillRect(0, 0, nextC.width, nextC.height); nctx.drawImage(workCanvas, 0, 0, nextC.width, nextC.height);
-        workCanvas = nextC;
+        return { url: chosen, w: sourceCanvas.width, h: sourceCanvas.height, bytes: dataUrlByteSize(chosen), overLimit: false };
       }
-      const fb = workCanvas.toDataURL('image/jpeg', 0.25);
-      return { url: fb, w: workCanvas.width, h: workCanvas.height, bytes: dataUrlByteSize(fb) };
+      showToast('ابعاد استاندارد عکس حفظ شد؛ برای رسیدن به زیر ' + toFaDigits(maxKB) + ' کیلوبایت پس‌زمینه را ساده‌تر کنید.');
+      return { url: loUrl, w: sourceCanvas.width, h: sourceCanvas.height, bytes: dataUrlByteSize(loUrl), overLimit: true };
     }
 
     function drawP34Preview() { if (p34Img) renderP34ToCanvas(document.getElementById('p34Canvas'), document.getElementById('p34GuideToggle').checked); }

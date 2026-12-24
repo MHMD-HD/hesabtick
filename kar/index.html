@@ -20,11 +20,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script src="/assets/hesabtick-law-config.js?v=27"></script>
-  <script defer src="/assets/hesabtick-card-studio.js?v=27"></script>
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script src="/assets/hesabtick-law-config.js?v=29"></script>
+  <script defer src="/assets/hesabtick-card-studio.js?v=29"></script>
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -349,7 +349,7 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 items-end">
               <div>
                 <label for="slMarried" class="block text-[11px] font-bold text-slate-300 mb-1">وضعیت تأهل</label>
                 <select id="slMarried" onchange="calcSalary()" class="field-input field-select w-full h-10 px-2.5 rounded-xl text-xs font-bold text-white">
@@ -390,7 +390,7 @@
                 <span class="text-[11px] text-slate-300">نرخ هر ساعت عادی (<bdi dir="ltr" class="num-bidi">÷ ۲۲۰</bdi>): <b id="slHourlyOut" class="text-emerald-300">۰ ت</b></span>
               </div>
 
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs items-end">
                 <div>
                   <label for="slOvertimeHrs" class="block text-[11px] font-bold text-slate-200 mb-1">اضافه‌کاری (ساعت ×۱.۴)</label>
                   <input id="slOvertimeHrs" type="text" inputmode="decimal" value="" dir="ltr" placeholder="0" oninput="this.value=toEnDigits(this.value).replace(/[^0-9.]/g,''); calcSalary();" class="field-input w-full h-10 px-2.5 rounded-xl font-black text-emerald-300 text-center placeholder:text-slate-600" />
@@ -729,7 +729,7 @@
   <script>
     // ==================== UTILITIES ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫\/]/g, '.').replace(/[٬،]/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(t) { return `<bdi dir="ltr" class="num-bidi">${t}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
@@ -796,7 +796,7 @@
     let lastPayslipState = null, lastEydiCard = null, lastSanavatCard = null;
 
     function switchTab(tab, updateHash = false) {
-      if (!TAB_TITLES[tab]) tab = 'salary';
+      if (!Object.prototype.hasOwnProperty.call(TAB_TITLES, tab)) tab = 'salary';
       ['salary', 'eydi', 'sanavat', 'leave'].forEach(k => {
         document.getElementById('panel-' + k).classList.toggle('hidden', k !== tab);
         document.getElementById('tab-' + k).classList.toggle('active', k === tab);
@@ -818,7 +818,7 @@
       const cfg = getCfg();
       const workerName = document.getElementById('slWorkerName').value.trim() || 'فیش حقوقی پرسنل';
       const base30 = parseMoney(document.getElementById('slBase30').value);
-      const workDays = Math.max(1, Math.min(31, parseInt(toEnDigits(document.getElementById('slWorkDays').value) || '30', 10) || 30));
+      const _wdRaw = toEnDigits(document.getElementById('slWorkDays').value).trim(); const _wdNum = parseInt(_wdRaw, 10); const workDays = (_wdRaw === '' || isNaN(_wdNum)) ? 30 : Math.max(0, Math.min(31, _wdNum));
       const married = document.getElementById('slMarried').value === 'yes';
       const children = Math.max(0, parseInt(toEnDigits(document.getElementById('slChildren').value) || '0', 10) || 0);
       const sanavatDaily = parseMoney(document.getElementById('slSanavatDaily').value);
@@ -858,10 +858,10 @@
       const earnedGrocery = cfg.grocery30 * ratio30;
       const earnedMarriage = married ? (cfg.marriage30 * ratio30) : 0;
       const earnedChild = children * (cfg.minDaily * 3) * ratio30;
-      const earnedShift = (earnedBase + earnedSanavat) * (shiftPct / 100);
+      const earnedShift = (earnedBase + earnedSanavat + (jobBonus * ratio30)) * (shiftPct / 100);
 
       const earnedOt = otHrs * hourlyRate * 1.4;
-      const earnedNight = nightHrs * hourlyRate * nightMult;
+      const earnedNight = shiftPct > 0 ? 0 : (nightHrs * hourlyRate * nightMult);
       const earnedFri = friHrs * hourlyRate * friMult;
       const absenceDeduct = absHrs * hourlyRate;
 
@@ -968,7 +968,7 @@
             );
             return { tax: window.HT_LAW.rialToToman(r.taxRial || 0), isEstimate: Boolean(r.isEstimate) };
           })()
-        : { tax: calcProgressiveTax(grossPro, cfg.taxFreeMonth, cfg.taxMode).tax, isEstimate: otherTaxable === null };
+        : { tax: otherTaxable !== null ? Math.max(0, calcProgressiveTax(otherTaxable + grossPro, cfg.taxFreeMonth, cfg.taxMode).tax - calcProgressiveTax(otherTaxable, cfg.taxFreeMonth, cfg.taxMode).tax) : calcProgressiveTax(grossPro, cfg.taxFreeMonth, cfg.taxMode).tax, isEstimate: otherTaxable === null };
       const tax = eydiTaxRes.tax;
       const netEydi = Math.max(0, grossPro - tax);
 
@@ -1165,7 +1165,7 @@
       let csv = '\uFEFFشرح ردیف,مستند قانونی,نوع,مبلغ (تومان)\n';
       lastPayslipState.items.forEach(it => { csv += `"${it.label}","${it.tag}","${it.type === '+' ? 'مزایا' : 'کسورات'}",${Math.round(it.val)}\n`; });
       csv += `"خالص پرداختی","قانون کار","خالص",${Math.round(lastPayslipState.netPay)}\n`;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'hesabtick-payslip.csv'; a.click();
+      const _u = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); const a = document.createElement('a'); a.href = _u; a.download = 'hesabtick-payslip.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(_u), 6000);
       showToast('فایل اکسل فیش حقوقی (CSV) دانلود شد 📊');
     }
 
@@ -1173,7 +1173,7 @@
       loadCfg();
       const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase();
       const h = (location.hash || '').replace('#', '').toLowerCase();
-      switchTab(TAB_TITLES[q] ? q : (TAB_TITLES[h] ? h : 'salary'), false);
+      switchTab(Object.prototype.hasOwnProperty.call(TAB_TITLES, q) ? q : (Object.prototype.hasOwnProperty.call(TAB_TITLES, h) ? h : 'salary'), false);
     })();
   </script>
 </body>

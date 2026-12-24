@@ -18,25 +18,25 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.0"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
   <meta property="og:title" content="جداسازی، حذف و چرخش صفحات PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک" />
   <meta property="og:description" content="حذف صفحات اضافه PDF، استخراج صفحات دلخواه، مرتب‌سازی و چرخش ۹۰ درجه تک‌تک صفحات با پیش‌نمایش زنده در مرورگر؛ رایگان و بدون واترمارک." />
   <meta property="og:url" content="https://hesabtick.ir/pdf/split/" />
-  <meta property="og:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta property="og:image" content="https://hesabtick.ir/assets/og/pdf.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="جداسازی، حذف و چرخش صفحات PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="جداسازی، حذف و چرخش صفحات PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک" />
   <meta name="twitter:description" content="حذف صفحات اضافه PDF، استخراج صفحات دلخواه، مرتب‌سازی و چرخش ۹۰ درجه تک‌تک صفحات با پیش‌نمایش زنده در مرورگر؛ رایگان و بدون واترمارک." />
-  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/pdf.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +44,7 @@
     {
       "@type": "WebApplication",
       "dateModified": "2026-12-23",
-      "image": "https://hesabtick.ir/assets/og/media.png?v=3",
+      "image": "https://hesabtick.ir/assets/og/pdf.png",
       "name": "جداسازی، حذف و چرخش صفحات PDF آنلاین | حساب‌تیک",
       "url": "https://hesabtick.ir/pdf/split/",
       "applicationCategory": "UtilitiesApplication",
@@ -156,6 +156,7 @@
           <div class="text-3xl">✂️</div>
           <div class="text-sm font-black text-white">فایل PDF خود را انتخاب کنید یا اینجا رها کنید</div>
           <p class="text-[11.5px] text-slate-300">پس از باز شدن، می‌توانید صفحات را انتخاب، حذف، جابه‌جا یا ۹۰ درجه بچرخانید</p>
+            <div class="inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[10.5px] font-bold text-slate-300">🛡️ سقف پردازش امن مرورگر: حداکثر ۱۵۰ مگابایت و ۳۰۰ صفحه • خروجی جداگانه تا ۶۰ صفحه در یک فایل ZIP</div>
         </div>
       </div>
 
@@ -263,6 +264,7 @@
     var splitFileBuffer = null, splitFileName = '', splitPdfJsDoc = null, splitPages = [], splitObs = null;
 
     async function loadSplitBuffer(name, buffer) {
+      if (!HTPdf.checkFileSizeLimit(buffer.byteLength, HTPdf.LIMITS.split.maxFileMB)) return;
       HTPdf.showToast('در حال بارگذاری صفحات PDF...');
       try {
         var PDFLib = await HTPdf.loadPdfLib();
@@ -281,6 +283,8 @@
         var chip = document.getElementById('splitStatsChip');
         chip.textContent = HTPdf.toFaDigits(count) + ' صفحه • ' + HTPdf.fmtBytes(buffer.byteLength);
         chip.classList.remove('hidden');
+        if (doc.getPageCount() > HTPdf.LIMITS.split.maxPages) { HTPdf.showToast('تعداد صفحات بیش از سقف مجاز (' + HTPdf.toFaDigits(HTPdf.LIMITS.split.maxPages) + ' صفحه) است.', true); return; }
+        if (splitPdfJsDoc) HTPdf.safeDestroyPdf(splitPdfJsDoc);
         splitPdfJsDoc = await HTPdf.openPdfJsDoc(buffer).catch(function () { return null; });
         renderSplitGrid();
       } catch (err) {
@@ -298,7 +302,9 @@
     }
 
     function resetSplitTool() {
-      splitFileBuffer = null; splitPdfJsDoc = null; splitPages = [];
+      if (splitObs) { try { splitObs.disconnect(); } catch (e) {} splitObs = null; }
+      if (splitPdfJsDoc) { HTPdf.safeDestroyPdf(splitPdfJsDoc); splitPdfJsDoc = null; }
+      splitFileBuffer = null; splitPages = [];
       document.getElementById('splitWorkspace').classList.add('hidden');
       document.getElementById('splitDropZone').classList.remove('hidden');
       document.getElementById('splitStatsChip').classList.add('hidden');
@@ -361,7 +367,7 @@
       if (res.error) { HTPdf.showToast(res.error, true); return; }
       if (!res.pages.length) return;
       var chosen = new Set(res.pages);
-      splitPages.forEach(function (p, i) { p.selected = chosen.has(i + 1); });
+      splitPages.forEach(function (p) { p.selected = chosen.has(p.origNum); });
       renderSplitGrid();
       HTPdf.showToast(HTPdf.toFaDigits(res.pages.length) + ' صفحه طبق بازه انتخاب شد ✓');
     }
@@ -413,8 +419,8 @@
       var chosen = splitPages.filter(function (p) { return p.selected; });
       if (!chosen.length) { HTPdf.showToast('حداقل یک صفحه باید انتخاب شده باشد.', true); return; }
       var mode = document.getElementById('splitExportMode').value;
-      if (mode === 'separate' && chosen.length > 12) {
-        HTPdf.showToast('برای خروجی جداگانه همزمان حداکثر ۱۲ صفحه انتخاب کنید (یا حالت یک PDF را بزنید).', true);
+      if (mode === 'separate' && chosen.length > HTPdf.LIMITS.split.maxSeparateZip) {
+        HTPdf.showToast('برای بسته‌بندی ZIP جداگانه حداکثر ' + HTPdf.toFaDigits(HTPdf.LIMITS.split.maxSeparateZip) + ' صفحه همزمان انتخاب کنید.', true);
         return;
       }
       var btn = document.getElementById('splitRunBtn');
@@ -449,19 +455,21 @@
             nextAction: { label: '🗜️ کاهش حجم همین فایل ←', url: '../compress/' }
           });
         } else {
+          var zipEntries = [], baseNm = outName.replace(/\.pdf$/i, '');
           for (var k = 0; k < chosen.length; k++) {
             var singleDoc = await PDFLib.PDFDocument.create();
             var cPage = (await singleDoc.copyPages(srcDoc, [chosen[k].origNum - 1]))[0];
-            if (chosen[k].rot) {
-              var ca = cPage.getRotation().angle || 0;
-              cPage.setRotation(PDFLib.degrees((ca + chosen[k].rot) % 360));
-            }
+            if (chosen[k].rot) { var ca = cPage.getRotation().angle || 0; cPage.setRotation(PDFLib.degrees((ca + chosen[k].rot) % 360)); }
             singleDoc.addPage(cPage);
-            var sBytes = await singleDoc.save({ useObjectStreams: true });
-            HTPdf.downloadBlob(new Blob([sBytes], { type: 'application/pdf' }), outName.replace(/\.pdf$/i, '') + '-p' + chosen[k].origNum + '.pdf');
-            await new Promise(function (r) { setTimeout(r, 220); });
+            zipEntries.push({ name: baseNm + '-p' + chosen[k].origNum + '.pdf', bytes: await singleDoc.save({ useObjectStreams: true }) });
           }
-          HTPdf.showToast(HTPdf.toFaDigits(chosen.length) + ' فایل PDF جداگانه دانلود شد ✓');
+          if (zipEntries.length === 1) { HTPdf.downloadBlob(new Blob([zipEntries[0].bytes], { type: 'application/pdf' }), zipEntries[0].name); HTPdf.showToast('صفحه انتخابی دانلود شد ✓'); }
+          else {
+            var zBlob = HTPdf.buildZipBlob(zipEntries), zName = baseNm + '-pages.zip';
+            HTPdf.downloadBlob(zBlob, zName);
+            HTPdf.showToast(HTPdf.toFaDigits(zipEntries.length) + ' فایل PDF جداگانه داخل یک فایل ZIP دانلود شد 📦');
+            HTPdf.renderGoldenResult(document.getElementById('splitResultBox'), { title: HTPdf.toFaDigits(zipEntries.length) + ' فایل PDF جداگانه در یک آرشیو ZIP آماده شد!', summary: 'حجم بسته ZIP: ' + HTPdf.fmtBytes(zBlob.size) + ' • یک‌جا و بدون بلاک شدن در موبایل', blob: zBlob, filename: zName });
+          }
         }
       } catch (err) {
         HTPdf.showToast(HTPdf.classifyPdfError(err), true);
@@ -470,6 +478,7 @@
       }
     }
 
+    window.addEventListener('beforeunload', function () { if (splitPdfJsDoc) HTPdf.safeDestroyPdf(splitPdfJsDoc); });
     document.addEventListener('DOMContentLoaded', function () {
       var dz = document.getElementById('splitDropZone');
       ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('drag-over'); }); });

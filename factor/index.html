@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -552,7 +552,7 @@
   <script>
     // ==================== UTILITIES ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،\/]/g, '.').replace(/٬/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(text) { return `<bdi dir="ltr" class="num-bidi">${text}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
@@ -573,7 +573,7 @@
     }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2600); }
     function getTodayJalali() {
-      try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+      try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
       catch (e) {
         const d = new Date(); let gy = d.getFullYear(), gm = d.getMonth() + 1, gd = d.getDate();
         const gdm = [0,31,59,90,120,151,181,212,243,273,304,334];
@@ -748,8 +748,22 @@
     function onCardInput(el) { const d = toEnDigits(el.value).replace(/\D/g, '').slice(0, 16); el.value = formatCardSpaced(d); document.getElementById('sBankLbl').textContent = detectBank(d); seller.card = d; saveSeller(); renderLivePreview(); }
     function onSellerChange() { seller.name = document.getElementById('sName').value.trim(); seller.phone = document.getElementById('sPhone').value.trim(); seller.social = document.getElementById('sSocial').value.trim(); seller.addr = document.getElementById('sAddr').value.trim(); seller.cardHolder = document.getElementById('sCardHolder').value.trim(); saveSeller(); renderLivePreview(); }
 
-    function uploadSellerLogo(input) {
-      const file = input.files && input.files[0]; if (!file || !file.type.startsWith('image/')) return;
+    async function uploadSellerLogo(input) {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file || !file.type.startsWith('image/')) return;
+      if (typeof window.htOpenImageCropper === 'function') {
+        const res = await window.htOpenImageCropper(file, {
+          title: '✂️ برش لوگوی فروشگاه / شرکت',
+          aspect: 0,
+          presets: ['free', '1:1', '16:9'],
+          maxDim: 320,
+          mime: 'image/png'
+        });
+        if (!res) return;
+        seller.logo = res.dataUrl; saveSeller(); loadBrandImages(() => renderLivePreview()); syncBrandButtons(); showToast('لوگوی فروشگاه برش داده و ذخیره شد ✓');
+        return;
+      }
       const reader = new FileReader();
       reader.onload = ev => {
         const img = new Image();
@@ -762,7 +776,7 @@
         };
         img.src = ev.target.result;
       };
-      reader.readAsDataURL(file); input.value = '';
+      reader.readAsDataURL(file);
     }
     function removeSellerLogo() { seller.logo = ''; logoImgObj = null; saveSeller(); syncBrandButtons(); renderLivePreview(); }
 

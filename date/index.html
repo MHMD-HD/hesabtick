@@ -19,9 +19,9 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -985,7 +985,9 @@
     function isJalaliLeap(jy) { const a = jalToGreg(jy, 12, 30), b = gregToJal(a.gy, a.gm, a.gd); return b.jy === jy && b.jm === 12 && b.jd === 30; }
     function jalMonthLen(jy, jm) { return jm <= 6 ? 31 : (jm <= 11 ? 30 : (isJalaliLeap(jy) ? 30 : 29)); }
     function jalToUtcDate(jy, jm, jd) { const g = jalToGreg(jy, jm, jd); return new Date(Date.UTC(g.gy, g.gm - 1, g.gd, 12, 0, 0)); }
-    function fmtHijriFromDate(date) { try { return new Intl.DateTimeFormat('fa-IR-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date); } catch (e) { return '---'; } }
+    let hijriDayOffset = parseInt(localStorage.getItem('hesabtick_hijri_offset') || '0', 10) || 0;
+    function setHijriOffset(val) { hijriDayOffset = Math.max(-2, Math.min(2, parseInt(val, 10) || 0)); try { localStorage.setItem('hesabtick_hijri_offset', String(hijriDayOffset)); } catch(e){} if (typeof renderTodayCard === 'function') renderTodayCard(); if (typeof runDateConvert === 'function') runDateConvert(); }
+    function fmtHijriFromDate(date) { try { const adj = new Date(date.getTime() + hijriDayOffset * 86400000); return new Intl.DateTimeFormat('fa-IR-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(adj); } catch (e) { return '---'; } }
     function getTodayTehran() {
       const now = new Date(), fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
       const o = {}; fmt.formatToParts(now).forEach(p => { if (p.type !== 'literal') o[p.type] = Number(p.value); });
@@ -1086,7 +1088,7 @@
     };
     let currentTab = 'calendar';
     function switchTab(tab, updateHash = false) {
-      if (!TAB_TITLES[tab]) tab = 'calendar';
+      if (!Object.prototype.hasOwnProperty.call(TAB_TITLES, tab)) tab = 'calendar';
       currentTab = tab;
       ['calendar', 'age', 'hafez', 'diff', 'cheque', 'countdown'].forEach(k => {
         document.getElementById('panel-' + k).classList.toggle('hidden', k !== tab);
@@ -2320,7 +2322,7 @@
 
       const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase();
       const h = (location.hash || '').replace('#', '').toLowerCase();
-      if (TAB_TITLES[q]) switchTab(q, false); else if (TAB_TITLES[h]) switchTab(h, false);
+      if (Object.prototype.hasOwnProperty.call(TAB_TITLES, q)) switchTab(q, false); else if (Object.prototype.hasOwnProperty.call(TAB_TITLES, h)) switchTab(h, false);
       setInterval(tickLiveAgeSeconds, 1000);
     })();
   </script>

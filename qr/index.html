@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -664,7 +664,7 @@
   <script>
     // ==================== UTILITIES ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،\/]/g, '.').replace(/٬/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2700); }
 
@@ -675,7 +675,7 @@
       reader: 'اسکنر و خواندن عکس QR Code و بارکد آنلاین | کدتیک حساب‌تیک'
     };
     function switchTab(tab, updateHash = false) {
-      if (!TAB_TITLES[tab]) tab = 'qr';
+      if (!Object.prototype.hasOwnProperty.call(TAB_TITLES, tab)) tab = 'qr';
       ['qr', 'barcode', 'reader'].forEach(k => {
         document.getElementById('panel-' + k).classList.toggle('hidden', k !== tab);
         document.getElementById('tab-' + k).classList.toggle('active', k === tab);
@@ -992,7 +992,8 @@
         const em = document.getElementById('vcEmail').value.trim();
         const web = document.getElementById('vcWeb').value.trim();
         const addr = document.getElementById('vcAddr').value.trim();
-        return ['BEGIN:VCARD', 'VERSION:3.0', `FN:${n}`, org ? `ORG:${org}` : '', mob ? `TEL;TYPE=CELL:${mob}` : '', tel ? `TEL;TYPE=WORK:${tel}` : '', em ? `EMAIL:${em}` : '', web ? `URL:${web}` : '', addr ? `ADR:;;${addr};;;;` : '', 'END:VCARD'].filter(Boolean).join('\n');
+        const escVc = v => String(v || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+        return ['BEGIN:VCARD', 'VERSION:3.0', `N:;${escVc(n)};;;`, `FN:${escVc(n)}`, org ? `ORG:${escVc(org)}` : '', mob ? `TEL;TYPE=CELL:${mob}` : '', tel ? `TEL;TYPE=WORK:${tel}` : '', em ? `EMAIL:${escVc(em)}` : '', web ? `URL:${web}` : '', addr ? `ADR:;;${escVc(addr)};;;;` : '', 'END:VCARD'].filter(Boolean).join('\r\n');
       }
       if (qrType === 'text') {
         return document.getElementById('qrTextInput').value.trim() || 'hesabtick.ir/qr';
@@ -1022,23 +1023,34 @@
       return 'https://hesabtick.ir';
     }
 
-    function onQrLogoUpload(input) {
+    async function onQrLogoUpload(input) {
       const file = input.files && input.files[0];
+      input.value = '';
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          qrLogoImg = img;
-          qrLogoDataUrl = ev.target.result;
-          document.getElementById('qrEccLevel').value = 'H'; // Force 30% error recovery for logo safety!
-          document.getElementById('qrClearLogoBtn').classList.remove('hidden');
-          renderQrStudio();
-          showToast('لوگو با سطح تصحیح خطای ۳۰٪ اضافه شد ✓');
-        };
-        img.src = ev.target.result;
+      let dataUrl = null;
+      if (typeof window.htOpenImageCropper === 'function') {
+        const res = await window.htOpenImageCropper(file, {
+          title: '✂️ برش لوگوی وسط QR کد (پیشنهادی ۱:۱)',
+          aspect: 1,
+          presets: ['1:1', 'free'],
+          maxDim: 360,
+          mime: 'image/png'
+        });
+        if (!res) return;
+        dataUrl = res.dataUrl;
+      } else {
+        dataUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(file); });
+      }
+      const img = new Image();
+      img.onload = () => {
+        qrLogoImg = img;
+        qrLogoDataUrl = dataUrl;
+        document.getElementById('qrEccLevel').value = 'H';
+        document.getElementById('qrClearLogoBtn').classList.remove('hidden');
+        renderQrStudio();
+        showToast('لوگو با سطح تصحیح خطای ۳۰٪ اضافه شد ✓');
       };
-      reader.readAsDataURL(file);
+      img.src = dataUrl;
     }
 
     function clearQrLogo() {
@@ -1210,10 +1222,9 @@
         shapes += `<text x="${W / 2}" y="${W + 36}" fill="${fg}" font-family="Vazirmatn, Tahoma, sans-serif" font-size="22" font-weight="900" text-anchor="middle">${safeTxt}</text>`;
       }
       const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${shapes}</svg>`;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
-      a.download = 'hesabtick-qrcode-vector.svg';
-      a.click();
+      const _u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+      const a = document.createElement('a'); a.href = _u; a.download = 'hesabtick-qrcode-vector.svg'; a.click();
+      setTimeout(() => URL.revokeObjectURL(_u), 8000);
       showToast('فایل برداری SVG مخصوص چاپ دانلود شد ✒️');
     }
 
@@ -1515,7 +1526,7 @@
       img.onerror = () => { showToast('خواندن فایل تصویر ناموفق بود'); cleanup(); };
       img.src = objUrl;
     }
-    function copyDecodedText() { if (lastDecodedStr) navigator.clipboard.writeText(lastDecodedStr).then(() => showToast('متن رمزگشایی‌شده کپی شد 📋')).catch(() => {}); }
+    function copyDecodedText() { if (!lastDecodedStr) return; if (window.htCopyText) { window.htCopyText(lastDecodedStr, 'متن رمزگشایی‌شده کپی شد 📋'); } else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(lastDecodedStr).then(() => showToast('متن رمزگشایی‌شده کپی شد 📋')).catch(() => {}); } }
 
     // ==================== INIT ====================
     (function init() {
@@ -1523,8 +1534,8 @@
       renderBarcodeStudio();
       const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase();
       const h = (location.hash || '').replace('#', '').toLowerCase();
-      if (TAB_TITLES[q]) switchTab(q, false);
-      else if (TAB_TITLES[h]) switchTab(h, false);
+      if (Object.prototype.hasOwnProperty.call(TAB_TITLES, q)) switchTab(q, false);
+      else if (Object.prototype.hasOwnProperty.call(TAB_TITLES, h)) switchTab(h, false);
     })();
   </script>
 </body>

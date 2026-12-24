@@ -1,4 +1,4 @@
-/*! HesabTick PDF Studio Engine v1.0 — 100% Client-Side, Privacy-First (hesabtick.ir/pdf/) */
+/*! HesabTick PDF Studio Engine v2.0 — 100% Client-Side, Privacy-First (hesabtick.ir/pdf/) */
 (function (root) {
   'use strict';
 
@@ -194,8 +194,9 @@
   function sendBlobToTool(blob, filename, targetUrl) {
     return blob.arrayBuffer().then(function (buf) {
       return handoffSave([{ name: filename || 'hesabtick.pdf', type: blob.type || 'application/pdf', buffer: buf }], { from: location.pathname });
-    }).then(function () {
-      location.href = targetUrl;
+    }).then(function (ok) {
+      if (!ok) { showToast('مرورگر در حالت ناشناس (Incognito) اجازه انتقال خودکار فایل بین ابزارها را نداد؛ لطفاً ابتدا فایل را دانلود کنید.', true); return false; }
+      location.href = targetUrl; return true;
     });
   }
 
@@ -214,7 +215,11 @@
         var ctx = canvas.getContext('2d', { alpha: false });
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        return page.render({ canvasContext: ctx, viewport: vp }).promise;
+        return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+          try { if (page.cleanup) page.cleanup(); } catch (e) {}
+        }, function () {
+          try { if (page.cleanup) page.cleanup(); } catch (e) {}
+        });
       }).catch(function () {});
     });
     return _thumbQueue;
@@ -413,8 +418,87 @@
     pg.drawImage(img, opts);
   }
 
+
+  var LIMITS = {
+    merge:    { minFiles: 2, maxFiles: 25, maxTotalMB: 150, maxTotalPages: 400 },
+    compress: { maxFileMB: 100, maxPages: 120 },
+    split:    { maxFileMB: 150, maxPages: 300, maxSeparateZip: 60 },
+    i2p:      { minFiles: 1, maxFiles: 60, maxTotalMB: 120 },
+    p2i:      { maxFileMB: 100, maxZipPages: 50 },
+    sign:     { maxFileMB: 100, maxPages: 300, maxLayers: 20 },
+    rotate:   { maxFileMB: 150, maxPages: 300 },
+    pagenum:  { maxFileMB: 100, maxPages: 300 }
+  };
+  function checkFileSizeLimit(byteLen, maxMB) {
+    if (byteLen > maxMB * 1024 * 1024) {
+      showToast('حجم این فایل بیش از سقف مجاز مرورگر (' + toFaDigits(maxMB) + ' مگابایت) است؛ فایل سبک‌تری انتخاب کنید.', true);
+      return false;
+    }
+    return true;
+  }
+  function safeDestroyPdf(doc) {
+    if (!doc) return;
+    try { if (typeof doc.cleanup === 'function') doc.cleanup(); if (typeof doc.destroy === 'function') doc.destroy(); } catch (e) {}
+  }
+  function cleanupCanvas(c) { if (!c) return; try { c.width = 0; c.height = 0; } catch (e) {} }
+  var _webpSupported = null;
+  function supportsWebpEncode() {
+    if (_webpSupported !== null) return _webpSupported;
+    try { var c = document.createElement('canvas'); c.width = 2; c.height = 2; _webpSupported = c.toDataURL('image/webp').indexOf('data:image/webp') === 0; c.width = 0; c.height = 0; } catch (e) { _webpSupported = false; }
+    return _webpSupported;
+  }
+  var _crcTable = null;
+  function getCrcTable() {
+    if (_crcTable) return _crcTable;
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+    return (_crcTable = t);
+  }
+  function crc32(bytes) {
+    var t = getCrcTable(), c = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) c = t[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function buildZipBlob(entries) {
+    var enc = new TextEncoder(), localParts = [], centralParts = [], offset = 0, now = new Date();
+    var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+    var dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+    entries.forEach(function (ent) {
+      var nameBytes = enc.encode(String(ent.name || 'file.bin'));
+      var data = ent.bytes instanceof Uint8Array ? ent.bytes : new Uint8Array(ent.bytes), crc = crc32(data);
+      var lh = new ArrayBuffer(30), lv = new DataView(lh);
+      lv.setUint32(0, 0x04034B50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true); lv.setUint16(8, 0, true);
+      lv.setUint16(10, dosTime, true); lv.setUint16(12, dosDate, true); lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true); lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
+      localParts.push(new Uint8Array(lh), nameBytes, data);
+      var ch = new ArrayBuffer(46), cv = new DataView(ch);
+      cv.setUint32(0, 0x02014B50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true); cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true); cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true); cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true); cv.setUint16(32, 0, true); cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+      centralParts.push(new Uint8Array(ch), nameBytes);
+      offset += 30 + nameBytes.length + data.length;
+    });
+    var centralSize = centralParts.reduce(function (s, b) { return s + b.length; }, 0);
+    var eocd = new ArrayBuffer(22), ev = new DataView(eocd);
+    ev.setUint32(0, 0x06054B50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+    return new Blob(localParts.concat(centralParts, [new Uint8Array(eocd)]), { type: 'application/zip' });
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('dragover', function (e) { e.preventDefault(); }, false);
+    window.addEventListener('drop', function (e) { e.preventDefault(); }, false);
+  }
+
   root.HTPdf = {
-    version: '1.0.0',
+    version: '2.0.0',
+    LIMITS: LIMITS,
+    checkFileSizeLimit: checkFileSizeLimit,
+    safeDestroyPdf: safeDestroyPdf,
+    cleanupCanvas: cleanupCanvas,
+    supportsWebpEncode: supportsWebpEncode,
+    buildZipBlob: buildZipBlob,
     toEnDigits: toEnDigits,
     toFaDigits: toFaDigits,
     escHtml: escHtml,

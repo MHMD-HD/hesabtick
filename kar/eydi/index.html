@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script src="/assets/hesabtick-law-config.js?v=27"></script>
-  <script defer src="/assets/hesabtick-card-studio.js?v=27"></script>
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script src="/assets/hesabtick-law-config.js?v=29"></script>
+  <script defer src="/assets/hesabtick-card-studio.js?v=29"></script>
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
@@ -502,7 +502,7 @@
 
   <script>
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬،]/g, ''); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫\/]/g, '.').replace(/[٬،]/g, ''); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function numSpan(t) { return `<bdi dir="ltr" class="num-bidi">${t}</bdi>`; }
     function fmtTomanRaw(num) { if (num === null || num === undefined || isNaN(num)) return '۰'; const r = Math.round(num); return (r < 0 ? '−' : '') + toFaDigits(Math.abs(r).toLocaleString('en-US')); }
@@ -587,14 +587,12 @@
       const cappedFull = hasCap ? Math.min(fullRaw60, maxCap90) : fullRaw60;
       const grossPro = effDays === 0 ? 0 : Math.round(cappedFull * (effDays / yearDays));
 
-      const taxInfo = L
-        ? L.calcEydiTaxRial(L.tomanToRial(grossPro), otherTaxable === null ? null : L.tomanToRial(otherTaxable), {
-            year: 1405,
-            periodMonths: 1,
-            customAnnualExemptionRial: taxFree > 0 ? L.tomanToRial(taxFree * 12) : undefined
-          })
-        : { taxRial: 0, isEstimate: false };
-      const tax = L ? L.rialToToman(taxInfo.taxRial || 0) : 0;
+      if (!L || typeof L.calcEydiTaxRial !== 'function') { showToast('موتور قوانین مالیاتی بارگذاری نشد؛ لطفاً صفحه را رفرش کنید.'); return; }
+      const taxInfo = L.calcEydiTaxRial(L.tomanToRial(grossPro), otherTaxable === null ? null : L.tomanToRial(otherTaxable), {
+        year: 1405, periodMonths: 1, customAnnualExemptionRial: taxFree > 0 ? L.tomanToRial(taxFree * 12) : undefined
+      });
+      if (taxInfo && taxInfo.error) { showToast('خطا در محاسبه مالیات عیدی: ' + taxInfo.error); return; }
+      const tax = L.rialToToman(taxInfo.taxRial || 0);
       const netEydi = Math.max(0, grossPro - tax);
 
       const hasSanavat = (snY > 0 || snM > 0 || snD > 0);

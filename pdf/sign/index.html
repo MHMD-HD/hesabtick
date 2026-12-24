@@ -18,25 +18,25 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.0"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
   <meta property="og:title" content="امضا، مهر و واترمارک فارسی روی PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک" />
   <meta property="og:description" content="امضای الکترونیکی PDF با انگشت یا موس، درج مهر با حذف خودکار زمینه سفید و افزودن واترمارک امنیتی فارسی روی قرارداد و مدارک؛ ۱۰۰٪ محلی و رایگان." />
   <meta property="og:url" content="https://hesabtick.ir/pdf/sign/" />
-  <meta property="og:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta property="og:image" content="https://hesabtick.ir/assets/og/pdf.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="امضا، مهر و واترمارک فارسی روی PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="امضا، مهر و واترمارک فارسی روی PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک" />
   <meta name="twitter:description" content="امضای الکترونیکی PDF با انگشت یا موس، درج مهر با حذف خودکار زمینه سفید و افزودن واترمارک امنیتی فارسی روی قرارداد و مدارک؛ ۱۰۰٪ محلی و رایگان." />
-  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/pdf.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +44,7 @@
     {
       "@type": "WebApplication",
       "dateModified": "2026-12-23",
-      "image": "https://hesabtick.ir/assets/og/media.png?v=3",
+      "image": "https://hesabtick.ir/assets/og/pdf.png",
       "name": "امضا، مهر و واترمارک روی PDF آنلاین (رایگان و بدون آپلود) | حساب‌تیک",
       "url": "https://hesabtick.ir/pdf/sign/",
       "applicationCategory": "UtilitiesApplication",
@@ -157,6 +157,7 @@
           <div class="text-3xl">✍️</div>
           <div class="text-sm font-black text-white">قرارداد یا مدرک PDF خود را انتخاب کنید یا اینجا رها کنید</div>
           <p class="text-[11.5px] text-slate-300">پس از باز شدن، امضا بکشید، مهر آپلود کنید یا واترمارک امنیتی فارسی بگذارید و دقیق روی صفحه تنظیم کنید</p>
+            <div class="inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[10.5px] font-bold text-slate-300">🛡️ سقف پردازش امن مرورگر: حداکثر ۱۰۰ مگابایت و ۳۰۰ صفحه • امکان ثبت همزمان تا ۲۰ مهر، امضا و تاریخ</div>
         </div>
       </div>
 
@@ -195,9 +196,12 @@
           <!-- MODE 2: UPLOAD STAMP / SIGNATURE IMAGE -->
           <div id="signPaneUpload" class="hidden space-y-3 p-3.5 rounded-2xl bg-slate-950/75 border border-white/10">
             <input id="signStampInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="onStampImgPicked(this.files[0]); this.value='';" />
-            <button type="button" onclick="document.getElementById('signStampInput').click()" class="w-full py-3 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/40 text-violet-100 font-black text-xs transition">
-              📂 انتخاب عکس امضا یا مهر (PNG / JPG)
-            </button>
+            <div class="flex gap-2">
+              <button type="button" onclick="document.getElementById('signStampInput').click()" class="flex-1 py-3 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/40 text-violet-100 font-black text-xs transition">
+                📂 انتخاب و برش امضا یا مهر
+              </button>
+              <button id="signRecropStampBtn" type="button" onclick="recropStampImg()" class="hidden px-3 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-black text-xs transition">✂️ برش</button>
+            </div>
             <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
               <input id="signRemoveBgChk" type="checkbox" checked onchange="rebuildStampOverlay()" class="accent-emerald-400 w-4 h-4" />
               <span>حذف خودکار پس‌زمینه سفید کاغذ (شفاف‌سازی مهر/امضا)</span>
@@ -262,7 +266,7 @@
             </div>
           </div>
 
-          <button id="signApplyBtn" type="button" onclick="applySignToPdf()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-violet-400 to-emerald-400 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg shadow-violet-500/20 transition">
+          <div class="flex flex-wrap gap-2 pb-1"><button type="button" onclick="stampTodayPersianDate()" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 font-extrabold text-[11.5px] transition">📅 درج مهر تاریخ امروز شمسی</button><button type="button" onclick="pinCurrentOverlay()" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 font-extrabold text-[11.5px] transition">📌 تثبیت روی این صفحه (افزودن مهر/امضای بعدی)</button></div><div id="signPinnedList" class="hidden space-y-1.5 text-[11px]"></div><button id="signApplyBtn" type="button" onclick="applySignToPdf()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-violet-400 to-emerald-400 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg shadow-violet-500/20 transition">
             ✅ ثبت روی PDF و دانلود نهایی
           </button>
         </div>
@@ -421,18 +425,41 @@
       updateOverlayStyle();
     }
 
+    var origStampFile = null;
+    async function openStampCropper(src) {
+      if (!src) return;
+      if (typeof window.htOpenImageCropper === 'function') {
+        var res = await window.htOpenImageCropper(src, {
+          title: '✂️ برش دقیق امضا یا مهر (حذف حاشیه کاغذ)',
+          aspect: 0,
+          presets: ['free', '1:1', '4:3'],
+          maxDim: 1000,
+          mime: 'image/png'
+        });
+        if (!res) return;
+        var im = new Image();
+        im.onload = function () {
+          rawStampImg = im;
+          var rb = document.getElementById('signRecropStampBtn');
+          if (rb) rb.classList.remove('hidden');
+          rebuildStampOverlay();
+          HTPdf.showToast('مهر/امضا برش داده و آماده شد ✓');
+        };
+        im.src = res.dataUrl;
+        return;
+      }
+      var url = URL.createObjectURL(src);
+      var im2 = new Image();
+      im2.onload = function () { rawStampImg = im2; try { URL.revokeObjectURL(url); } catch (e) {} rebuildStampOverlay(); };
+      im2.onerror = function () { HTPdf.showToast('تصویر مهر/امضا معتبر نیست.', true); };
+      im2.src = url;
+    }
     function onStampImgPicked(file) {
       if (!file) return;
-      var url = URL.createObjectURL(file);
-      var im = new Image();
-      im.onload = function () {
-        rawStampImg = im;
-        try { URL.revokeObjectURL(url); } catch (e) {}
-        rebuildStampOverlay();
-      };
-      im.onerror = function () { HTPdf.showToast('تصویر مهر/امضا معتبر نیست.', true); };
-      im.src = url;
+      origStampFile = file;
+      openStampCropper(file);
     }
+    function recropStampImg() { openStampCropper(origStampFile || rawStampImg); }
 
     function rebuildStampOverlay() {
       if (!rawStampImg) return;
@@ -607,11 +634,14 @@
     function stepSignPage(d) { renderSignPage(signCurPage + d); }
 
     async function loadSignBuffer(name, buffer) {
+      if (!HTPdf.checkFileSizeLimit(buffer.byteLength, HTPdf.LIMITS.sign.maxFileMB)) return;
       HTPdf.showToast('در حال باز کردن PDF...');
       try {
         var PDFLib = await HTPdf.loadPdfLib();
         var doc = await PDFLib.PDFDocument.load(buffer, { ignoreEncryption: false });
         signPdfBuf = buffer; signPdfName = name || 'signed.pdf'; signTotalPages = doc.getPageCount();
+        if (doc.getPageCount() > HTPdf.LIMITS.sign.maxPages) { HTPdf.showToast('تعداد صفحات بیش از سقف مجاز (' + HTPdf.toFaDigits(HTPdf.LIMITS.sign.maxPages) + ' صفحه) است.', true); return; }
+        if (signPdfDoc) HTPdf.safeDestroyPdf(signPdfDoc);
         signPdfDoc = await HTPdf.openPdfJsDoc(buffer);
         var chip = document.getElementById('signFileChip');
         chip.textContent = signPdfName + ' • ' + HTPdf.toFaDigits(signTotalPages) + ' صفحه';
@@ -633,59 +663,70 @@
     }
 
     function resetSignTool() {
-      signPdfBuf = null; signPdfDoc = null; signTotalPages = 0;
+      if (signPdfDoc) { HTPdf.safeDestroyPdf(signPdfDoc); signPdfDoc = null; }
+      signPdfBuf = null; signTotalPages = 0; pinnedOverlays = []; renderPinnedList();
       document.getElementById('signWorkspace').classList.add('hidden');
       document.getElementById('signDropZone').classList.remove('hidden');
       document.getElementById('signFileChip').classList.add('hidden');
       document.getElementById('signResultBox').classList.add('hidden');
     }
 
+    var pinnedOverlays = [];
+    function renderPinnedList() {
+      var box = document.getElementById('signPinnedList'); if (!box) return;
+      if (!pinnedOverlays.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      box.classList.remove('hidden');
+      box.innerHTML = '<div class="font-bold text-amber-300">لایه(های) تثبیت‌شده (' + HTPdf.toFaDigits(pinnedOverlays.length) + ' مورد):</div>' +
+        pinnedOverlays.map(function (ov, idx) {
+          return '<div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-slate-200"><span>' + HTPdf.toFaDigits(idx + 1) + '. ' + HTPdf.escHtml(ov.label) + ' (صفحه ' + (ov.scope === 'all' ? 'همه' : (ov.scope === 'last' ? 'آخر' : HTPdf.toFaDigits(ov.page))) + ')</span><button type="button" onclick="removePinnedOverlay(' + idx + ')" class="text-rose-300 font-black px-1.5">✕</button></div>';
+        }).join('');
+    }
+    function removePinnedOverlay(idx) { pinnedOverlays.splice(idx, 1); renderPinnedList(); }
+    function pinCurrentOverlay() {
+      if (!overlayDataUrl) { HTPdf.showToast('ابتدا امضا، مهر یا تاریخ را آماده کنید.', true); return; }
+      if (pinnedOverlays.length >= HTPdf.LIMITS.sign.maxLayers) { HTPdf.showToast('حداکثر ' + HTPdf.toFaDigits(HTPdf.LIMITS.sign.maxLayers) + ' لایه همزمان قابل ثبت است.', true); return; }
+      var lbl = signMode === 'draw' ? 'امضای دستی' : (signMode === 'stamp' ? 'تصویر مهر/امضا' : 'متن/تاریخ');
+      pinnedOverlays.push({ dataUrl: overlayDataUrl, ratio: overlayRatio, x: ovX, y: ovY, w: ovW, opac: ovOpac, scope: document.getElementById('signScopeSel').value, page: signCurPage, label: lbl });
+      renderPinnedList(); HTPdf.showToast('لایه تثبیت شد ✓ می‌توانید مهر یا امضای بعدی را اضافه کنید');
+    }
+    function stampTodayPersianDate() {
+      var todayStr = '';
+      try { todayStr = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { todayStr = '۱۴۰۵'; }
+      setSignMode('watermark'); var inp = document.getElementById('wmTextInput');
+      if (inp) { inp.value = 'تاریخ: ' + todayStr; rebuildWatermarkOverlay(); }
+      HTPdf.showToast('مهر تاریخ امروز (' + todayStr + ') ساخته شد ✓');
+    }
     async function applySignToPdf() {
       if (!signPdfBuf) return;
-      if (!overlayDataUrl) { HTPdf.showToast('ابتدا امضا بکشید، مهر آپلود کنید یا متن واترمارک وارد نمایید.', true); return; }
-      var btn = document.getElementById('signApplyBtn');
-      btn.disabled = true; btn.textContent = 'در حال ثبت روی PDF...';
+      var layers = pinnedOverlays.slice();
+      if (overlayDataUrl) layers.push({ dataUrl: overlayDataUrl, ratio: overlayRatio, x: ovX, y: ovY, w: ovW, opac: ovOpac, scope: document.getElementById('signScopeSel').value, page: signCurPage, label: 'فعال' });
+      if (!layers.length) { HTPdf.showToast('ابتدا امضا بکشید، مهر آپلود کنید یا متن واترمارک وارد نمایید.', true); return; }
+      var btn = document.getElementById('signApplyBtn'); btn.disabled = true; btn.textContent = 'در حال ثبت روی PDF...';
       try {
-        var PDFLib = await HTPdf.loadPdfLib();
-        var doc = await PDFLib.PDFDocument.load(signPdfBuf, { ignoreEncryption: false });
-        var pngBytes = HTPdf.dataUrlToUint8(overlayDataUrl);
-        var pngImg = await doc.embedPng(pngBytes);
-        var scope = document.getElementById('signScopeSel').value;
-        var pages = doc.getPages();
-        var targets = [];
-        if (scope === 'all') { for (var i = 0; i < pages.length; i++) targets.push(i); }
-        else if (scope === 'last') { targets.push(pages.length - 1); }
-        else { targets.push(Math.max(0, Math.min(pages.length - 1, signCurPage - 1))); }
-
-        targets.forEach(function (idx) {
-          var pg = pages[idx];
-          var vb = HTPdf.getVisualPageBox(pg);
-          var drawW = ovW * vb.visW;
-          var drawH = drawW / Math.max(0.2, overlayRatio);
-          var vx = ovX * vb.visW;
-          var vy = ovY * vb.visH;
-          HTPdf.drawImageVisual(PDFLib, pg, pngImg, vx, vy, drawW, drawH, ovOpac);
-        });
-
+        var PDFLib = await HTPdf.loadPdfLib(), doc = await PDFLib.PDFDocument.load(signPdfBuf, { ignoreEncryption: false }), pages = doc.getPages(), touchedPages = new Set();
+        for (var li = 0; li < layers.length; li++) {
+          var ly = layers[li], pngImg = await doc.embedPng(HTPdf.dataUrlToUint8(ly.dataUrl)), targets = [];
+          if (ly.scope === 'all') { for (var i = 0; i < pages.length; i++) targets.push(i); }
+          else if (ly.scope === 'last') { targets.push(pages.length - 1); }
+          else { targets.push(Math.max(0, Math.min(pages.length - 1, ly.page - 1))); }
+          targets.forEach(function (idx) {
+            touchedPages.add(idx);
+            var pg = pages[idx], vb = HTPdf.getVisualPageBox(pg);
+            var drawW = Math.min(vb.visW * 0.96, Math.max(12, ly.w * vb.visW)), drawH = drawW / Math.max(0.2, ly.ratio);
+            if (drawH > vb.visH * 0.92) { drawH = vb.visH * 0.92; drawW = drawH * Math.max(0.2, ly.ratio); }
+            var vx = Math.max(0, Math.min(vb.visW - drawW, ly.x * vb.visW)), vy = Math.max(0, Math.min(vb.visH - drawH, ly.y * vb.visH));
+            HTPdf.drawImageVisual(PDFLib, pg, pngImg, vx, vy, drawW, drawH, ly.opac);
+          });
+        }
         doc.setProducer('HesabTick.ir');
-        var outBytes = await doc.save({ useObjectStreams: true });
-        var blob = new Blob([outBytes], { type: 'application/pdf' });
+        var blob = new Blob([await doc.save({ useObjectStreams: true })], { type: 'application/pdf' });
         var outName = HTPdf.sanitizeFilename(signPdfName.replace(/\.pdf$/i, '') + '-signed.pdf', 'hesabtick-signed.pdf');
-        HTPdf.downloadBlob(blob, outName);
-        HTPdf.showToast('امضا/واترمارک ثبت و فایل PDF دانلود شد ✓');
-        HTPdf.renderGoldenResult(document.getElementById('signResultBox'), {
-          title: 'سند PDF شما امضا و آماده ارسال شد!',
-          summary: 'ثبت‌شده روی ' + HTPdf.toFaDigits(targets.length) + ' صفحه • حجم نهایی: ' + HTPdf.fmtBytes(blob.size),
-          blob: blob,
-          filename: outName,
-          nextAction: { label: '🗜️ کاهش حجم همین فایل ←', url: '../compress/' }
-        });
-      } catch (err) {
-        HTPdf.showToast(HTPdf.classifyPdfError(err), true);
-      } finally {
-        btn.disabled = false; btn.textContent = '✅ ثبت روی PDF و دانلود نهایی';
-      }
+        HTPdf.downloadBlob(blob, outName); HTPdf.showToast(HTPdf.toFaDigits(layers.length) + ' لایه امضا/مهر روی PDF ثبت و دانلود شد ✓');
+        HTPdf.renderGoldenResult(document.getElementById('signResultBox'), { title: 'سند PDF شما امضا و آماده ارسال شد!', summary: HTPdf.toFaDigits(layers.length) + ' لایه روی ' + HTPdf.toFaDigits(touchedPages.size) + ' صفحه • حجم نهایی: ' + HTPdf.fmtBytes(blob.size), blob: blob, filename: outName, nextAction: { label: '🗜️ کاهش حجم همین فایل ←', url: '../compress/' } });
+      } catch (err) { HTPdf.showToast(HTPdf.classifyPdfError(err), true); }
+      finally { btn.disabled = false; btn.textContent = '✅ ثبت روی PDF و دانلود نهایی'; }
     }
+    window.addEventListener('beforeunload', function () { if (signPdfDoc) HTPdf.safeDestroyPdf(signPdfDoc); });
 
     document.addEventListener('DOMContentLoaded', function () {
       setupStageDrag();

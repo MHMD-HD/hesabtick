@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -318,7 +318,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
               <label for="mkOwner" class="block font-bold text-slate-200 mb-1">نام و نام خانوادگی صاحب حساب <span class="text-rose-400">*</span></label>
-              <input id="mkOwner" type="text" dir="rtl" value="" placeholder="نام و نام خانوادگی یا نام فروشگاه" oninput="scheduleVisualBankCard()" class="field-input w-full h-10 px-3 rounded-xl font-bold text-white placeholder:text-slate-600 placeholder:font-normal" />
+              <input id="mkOwner" type="text" maxlength="40" dir="rtl" value="" placeholder="نام و نام خانوادگی یا نام فروشگاه" oninput="scheduleVisualBankCard()" class="field-input w-full h-10 px-3 rounded-xl font-bold text-white placeholder:text-slate-600 placeholder:font-normal" />
             </div>
             <div>
               <label for="mkTheme" class="block font-bold text-slate-200 mb-1">تم رنگی کارت</label>
@@ -576,7 +576,7 @@
   <script>
     // ==================== UTILITIES ====================
     const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }
+    function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.'); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2700); }
 
@@ -588,7 +588,7 @@
       nid: 'بررسی صحت کد ملی و شناسه ملی شرکت‌ها + شهر صدور | بانک‌تیک'
     };
     function switchTab(tab, updateHash = false) {
-      if (!TAB_TITLES[tab]) tab = 'inspect';
+      if (!Object.prototype.hasOwnProperty.call(TAB_TITLES, tab)) tab = 'inspect';
       ['inspect', 'cardmaker', 'cheque', 'nid'].forEach(k => {
         document.getElementById('panel-' + k).classList.toggle('hidden', k !== tab);
         document.getElementById('tab-' + k).classList.toggle('active', k === tab);
@@ -940,19 +940,20 @@
       ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.font = '700 17px Vazirmatn, Tahoma';
       ctx.fillText('به نام:', W - 58, 444);
       ctx.fillStyle = '#FFFFFF'; ctx.font = '900 30px Vazirmatn, Tahoma';
-      ctx.fillText(owner, W - 58, 488);
+      ctx.fillText(owner, W - 58, 488, 630);
 
       const includeQr = document.getElementById('mkIncludeQr').checked;
       const qrRaw = ibanDigits ? ('IR' + ibanDigits) : cardDigits;
       if (includeQr && qrRaw) {
         const q = QR_MINI.make(qrRaw);
-        const qBox = 140, qPad = 16, cell = (qBox - qPad * 2) / q.size;
+        const qBox = 140, qPad = 14, cell = Math.max(1, Math.floor((qBox - qPad * 2) / q.size));
+        const gridPx = cell * q.size, off = Math.floor((qBox - gridPx) / 2);
         const qx = 58, qy = H - qBox - 46;
         drawRoundedRect(ctx, qx, qy, qBox, qBox, 16);
         ctx.fillStyle = '#FFFFFF'; ctx.fill();
         ctx.fillStyle = '#0F172A';
         for (let r = 0; r < q.size; r++) for (let col = 0; col < q.size; col++) {
-          if (q.grid[r][col]) ctx.fillRect(qx + qPad + col * cell, qy + qPad + r * cell, Math.ceil(cell), Math.ceil(cell));
+          if (q.grid[r][col]) ctx.fillRect(qx + off + col * cell, qy + off + r * cell, cell, cell);
         }
         ctx.direction = 'ltr'; ctx.textAlign = 'left';
         ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.font = '800 16px Tahoma';
@@ -1174,8 +1175,8 @@
       renderVisualBankCard();
       const q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase();
       const h = (location.hash || '').replace('#', '').toLowerCase();
-      if (TAB_TITLES[q]) switchTab(q, false);
-      else if (TAB_TITLES[h]) switchTab(h, false);
+      if (Object.prototype.hasOwnProperty.call(TAB_TITLES, q)) switchTab(q, false);
+      else if (Object.prototype.hasOwnProperty.call(TAB_TITLES, h)) switchTab(h, false);
     })();
   </script>
 </body>

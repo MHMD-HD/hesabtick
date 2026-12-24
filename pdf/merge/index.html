@@ -18,25 +18,25 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=27" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=27" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=27" />
-  <script defer src="/assets/hesabtick-core.js?v=27"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=29" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=29" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=29" />
+  <script defer src="/assets/hesabtick-core.js?v=29"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.0"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حساب‌تیک" />
   <meta property="og:title" content="ادغام PDF آنلاین رایگان (ترکیب چند فایل پی‌دی‌اف بدون آپلود) | حساب‌تیک" />
   <meta property="og:description" content="چسباندن و ترکیب چند فایل PDF به یک فایل یکپارچه با حفظ ۱۰۰٪ کیفیت، پیش‌نمایش جلد و مرتب‌سازی دلخواه؛ رایگان، بدون واترمارک و کاملاً محلی در مرورگر." />
   <meta property="og:url" content="https://hesabtick.ir/pdf/merge/" />
-  <meta property="og:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta property="og:image" content="https://hesabtick.ir/assets/og/pdf.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="ادغام PDF آنلاین رایگان (ترکیب چند فایل پی‌دی‌اف بدون آپلود) | حساب‌تیک" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ادغام PDF آنلاین رایگان (ترکیب چند فایل پی‌دی‌اف بدون آپلود) | حساب‌تیک" />
   <meta name="twitter:description" content="چسباندن و ترکیب چند فایل PDF به یک فایل یکپارچه با حفظ ۱۰۰٪ کیفیت، پیش‌نمایش جلد و مرتب‌سازی دلخواه؛ رایگان، بدون واترمارک و کاملاً محلی در مرورگر." />
-  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/media.png?v=3" />
+  <meta name="twitter:image" content="https://hesabtick.ir/assets/og/pdf.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +44,7 @@
     {
       "@type": "WebApplication",
       "dateModified": "2026-12-23",
-      "image": "https://hesabtick.ir/assets/og/media.png?v=3",
+      "image": "https://hesabtick.ir/assets/og/pdf.png",
       "name": "ادغام PDF آنلاین رایگان و بدون آپلود | حساب‌تیک",
       "url": "https://hesabtick.ir/pdf/merge/",
       "applicationCategory": "UtilitiesApplication",
@@ -156,6 +156,7 @@
           <div class="text-3xl">📑</div>
           <div class="text-sm font-black text-white">فایل‌های PDF را انتخاب کنید یا اینجا بکشید و رها کنید</div>
           <p class="text-[11.5px] text-slate-300">می‌توانید چند فایل را همزمان انتخاب کنید یا فایل‌های بعدی را به لیست اضافه نمایید</p>
+            <div class="inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[10.5px] font-bold text-slate-300">🛡️ سقف پردازش امن مرورگر: ۲ تا ۲۵ فایل PDF • حداکثر ۱۵۰ مگابایت و ۴۰۰ صفحه در مجموع</div>
         </div>
       </div>
 
@@ -250,7 +251,10 @@
       HTPdf.showToast('در حال خواندن فایل‌های PDF...');
       try {
         var PDFLib = await HTPdf.loadPdfLib();
-        for (var i = 0; i < entries.length; i++) {
+        var lim = HTPdf.LIMITS.merge, curBytes = mergeItems.reduce(function (s, x) { return s + x.size; }, 0), curPages = mergeItems.reduce(function (s, x) { return s + x.pages; }, 0);
+      for (var i = 0; i < entries.length; i++) {
+        if (mergeItems.length >= lim.maxFiles) { HTPdf.showToast('حداکثر ' + HTPdf.toFaDigits(lim.maxFiles) + ' فایل همزمان قابل ادغام است.', true); break; }
+        if (curBytes + entries[i].buffer.byteLength > lim.maxTotalMB * 1024 * 1024) { HTPdf.showToast('مجموع حجم فایل‌ها از سقف امن ' + HTPdf.toFaDigits(lim.maxTotalMB) + ' مگابایت بیشتر شد.', true); break; }
           var ent = entries[i];
           try {
             var doc = await PDFLib.PDFDocument.load(ent.buffer, { ignoreEncryption: false });
@@ -318,7 +322,7 @@
       statsChip.classList.remove('hidden');
       var totalPages = mergeItems.reduce(function (s, x) { return s + x.pages; }, 0);
       var totalBytes = mergeItems.reduce(function (s, x) { return s + x.size; }, 0);
-      statsChip.textContent = HTPdf.toFaDigits(mergeItems.length) + ' فایل • ' + HTPdf.toFaDigits(totalPages) + ' صفحه • ' + HTPdf.fmtBytes(totalBytes);
+      statsChip.textContent = HTPdf.toFaDigits(snapshot.length) + ' فایل • ' + HTPdf.toFaDigits(totalPages) + ' صفحه • ' + HTPdf.fmtBytes(totalBytes);
 
       listEl.innerHTML = mergeItems.map(function (it, idx) {
         return '<div class="pdf-file-row">' +
@@ -338,12 +342,14 @@
         '</div>';
       }).join('');
 
-      // Render cover thumbnails lazily via PDF.js (non-blocking)
       mergeItems.forEach(function (it) {
-        var cv = document.getElementById('mThumb_' + it.id);
-        if (!cv) return;
+        var cv = document.getElementById('mThumb_' + it.id); if (!cv) return;
+        if (it.thumbDataUrl) { var im = new Image(); im.onload = function () { cv.width = im.naturalWidth; cv.height = im.naturalHeight; cv.getContext('2d').drawImage(im, 0, 0); }; im.src = it.thumbDataUrl; return; }
         HTPdf.openPdfJsDoc(it.buffer).then(function (pdfDoc) {
-          return HTPdf.queueThumbRender(pdfDoc, 1, cv, 100);
+          return HTPdf.queueThumbRender(pdfDoc, 1, cv, 100).then(function () {
+            try { if (cv.width > 1) it.thumbDataUrl = cv.toDataURL('image/jpeg', 0.72); } catch (e) {}
+            HTPdf.safeDestroyPdf(pdfDoc);
+          });
         }).catch(function () {});
       });
     }
@@ -365,12 +371,12 @@
         var merged = await PDFLib.PDFDocument.create();
         merged.setProducer('HesabTick.ir');
         merged.setCreator('https://hesabtick.ir/pdf/merge/');
-        var totalPages = 0;
-        for (var i = 0; i < mergeItems.length; i++) {
-          var pct = Math.round(((i + 0.5) / mergeItems.length) * 90);
+        var snapshot = mergeItems.slice(), totalPages = 0;
+        for (var i = 0; i < snapshot.length; i++) {
+          var pct = Math.round(((i + 0.5) / snapshot.length) * 90);
           progFill.style.width = pct + '%';
           progPct.textContent = HTPdf.toFaDigits(pct) + '٪';
-          var srcDoc = await PDFLib.PDFDocument.load(mergeItems[i].buffer, { ignoreEncryption: false });
+          var srcDoc = await PDFLib.PDFDocument.load(snapshot[i].buffer, { ignoreEncryption: false });
           var copied = await merged.copyPages(srcDoc, srcDoc.getPageIndices());
           copied.forEach(function (p) { merged.addPage(p); totalPages++; });
         }
