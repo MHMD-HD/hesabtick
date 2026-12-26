@@ -358,3 +358,9 @@ html[data-theme="light"] .cv-preview-outer {
 .object-cover { object-fit: cover; }
 .selection\:bg-emerald-400\/30 ::selection, .selection\:bg-emerald-400\/30::selection { background-color: rgba(52, 211, 153, 0.30); }
 @media (min-width: 1024px) { .lg\:hidden { display: none; } .lg\:block { display: block; } }
+
+/* v22.1 Zero-CLS reservation for live preview & ATS bar */
+#atsHealthBar { min-height: 54px; }
+@media (min-width: 1024px) {
+  .cv-preview-outer { min-height: 820px; }
+}

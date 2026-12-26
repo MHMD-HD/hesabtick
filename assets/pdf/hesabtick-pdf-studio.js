@@ -365,7 +365,7 @@
     if (shBtn) {
       shBtn.onclick = function () {
         var shareUrl = location.origin + location.pathname;
-        var shareTxt = 'ابزار آنلاین رایگان و بدون واترمارک PDF حساب‌تیک (بدون آپلود به سرور): ' + shareUrl;
+        var shareTxt = 'ابزار آنلاین رایگان و بدون واترمارک PDF حسابتیک (بدون آپلود به سرور): ' + shareUrl;
         if (root.htCopyText) root.htCopyText(shareTxt, 'لینک معرفی کپی شد! ممنون از حمایتت 💛');
         else navigator.clipboard.writeText(shareTxt).then(function () { showToast('لینک معرفی کپی شد 💛'); }).catch(function () {});
       };

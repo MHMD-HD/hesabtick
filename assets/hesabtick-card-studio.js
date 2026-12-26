@@ -231,7 +231,7 @@
       rr(ctx, lx + 3, y + 3, 56, 56, 15.5); ctx.fillStyle = T.mode === 'dark' ? '#050913' : '#FFFFFF'; ctx.fill();
       ctx.beginPath(); ctx.moveTo(lx + 17, y + 33); ctx.lineTo(lx + 27, y + 43); ctx.lineTo(lx + 46, y + 21);
       ctx.strokeStyle = lg; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore();
-      run(ctx, 'حساب‌تیک', lx - 16, y + 30, { w: 900, s: 30, c: T.fg });
+      run(ctx, 'حسابتیک', lx - 16, y + 30, { w: 900, s: 30, c: T.fg });
       run(ctx, 'hesabtick.ir', lx - 16, y + 58, { w: 700, s: 18, c: T.mode === 'dark' ? '#34D399' : '#047857', d: 'ltr' });
       // Jalali stamp chip (left)
       var st = spec.stamp || jalaliStamp(spec.date);
@@ -715,7 +715,7 @@
       if (!blob) throw new Error('toBlob failed');
       var file = (typeof File !== 'undefined') ? new File([blob], filename, { type: 'image/png' }) : null;
       if (file && navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
-        return navigator.share({ files: [file], title: title || 'حساب‌تیک' }).then(function () { return 'shared'; }, function () { return download(blob, filename); });
+        return navigator.share({ files: [file], title: title || 'حسابتیک' }).then(function () { return 'shared'; }, function () { return download(blob, filename); });
       }
       return download(blob, filename);
     });

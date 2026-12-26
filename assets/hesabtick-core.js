@@ -240,7 +240,7 @@
             '<span style="font-size:13px;font-weight:900;">📸 تصویر آماده ذخیره است</span>' +
             '<button id="htSaveCloseBtn" type="button" aria-label="بستن پنجره" style="width:32px;height:32px;border-radius:10px;border:none;background:rgba(148,163,184,0.22);color:inherit;font-weight:900;cursor:pointer;">✕</button>' +
           '</div>' +
-          '<div class="ht-save-img-wrap"><img id="htSavePreviewImg" alt="تصویر خروجی حساب‌تیک" /></div>' +
+          '<div class="ht-save-img-wrap"><img id="htSavePreviewImg" alt="تصویر خروجی حسابتیک" /></div>' +
           '<p style="font-size:11.5px;opacity:0.85;line-height:1.7;margin:0;">در آیفون، دکمه پایین را بزنید و <b>Save Image</b> را انتخاب کنید؛ یا انگشتتان را روی عکس نگه دارید و <b>Save to Photos</b> بزنید.</p>' +
           '<button id="htSaveShareBtn" type="button" class="ht-save-btn">📥 ذخیره در گالری / اشتراک‌گذاری</button>' +
         '</div>';
@@ -256,7 +256,7 @@
         try {
           var file = new File([blobObj], filename || 'hesabtick.png', { type: blobObj.type || 'image/png' });
           if (navigator.canShare({ files: [file] })) {
-            navigator.share({ files: [file], title: 'حساب‌تیک' }).catch(function () {});
+            navigator.share({ files: [file], title: 'حسابتیک' }).catch(function () {});
             return;
           }
         } catch (e) {}
@@ -342,7 +342,7 @@
             try {
               var f = new File([blobRef], fname || 'hesabtick-file', { type: blobRef.type || 'application/octet-stream' });
               if (navigator.canShare({ files: [f] })) {
-                navigator.share({ files: [f], title: fname || 'حساب‌تیک' }).catch(function () {});
+                navigator.share({ files: [f], title: fname || 'حسابتیک' }).catch(function () {});
                 return;
               }
             } catch (e) {}
@@ -555,7 +555,7 @@
     menu.id = 'htThemeMenu';
     menu.setAttribute('role', 'menu');
     menu.innerHTML =
-      '<div class="ht-tm-head"><span>🎨 تم کل سایت</span><span>حساب‌تیک</span></div>' +
+      '<div class="ht-tm-head"><span>🎨 تم کل سایت</span><span>حسابتیک</span></div>' +
       '<button type="button" class="ht-tm-opt" data-pref="dark" role="menuitem">' +
         '<span class="ht-tm-left"><span class="ht-tm-swatch ht-sw-dark">' + THEME_META.dark.svg + '</span>' +
         '<span class="ht-tm-txt"><span>' + THEME_META.dark.title + '</span><span class="ht-tm-sub">' + THEME_META.dark.sub + '</span></span></span>' +
@@ -697,7 +697,7 @@
           document.documentElement.classList.add('ht-samsung-forcedark');
           if (!document.getElementById('htSamsungNotice') && document.body) {
             var bar = document.createElement('div');
-            bar.id = 'htSamsungNotice';
+            bar.id = 'htSamsungNotice'; bar.style.cssText = 'position:fixed;bottom:14px;left:14px;right:14px;z-index:96;';
             bar.setAttribute('role', 'status');
             bar.innerHTML =
               '<div class="ht-sn-inner">' +
@@ -830,7 +830,7 @@
     try {
       var file = new File([blob], fname, { type: 'image/png' });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: title || 'حساب‌تیک', text: text || '' });
+        await navigator.share({ files: [file], title: title || 'حسابتیک', text: text || '' });
         window.htTrack('export_or_share', 'share');
         if (onStatus) onStatus('کارت با موفقیت ارسال شد ✓', true);
         return true;

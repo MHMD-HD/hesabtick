@@ -574,71 +574,71 @@ html[data-theme="light"] .wm-color-btn.bg-white {
 html[data-theme="light"] .text-white:not(.yalda-stage *):not(.sayadi-sheet *):not(.bg-rose-500):not(.cat-btn.active):not(.tab-btn.active):not([id="toast"]) {
   color: #0B1221 !important;
 }
-html[data-theme="light"] [class*="text-slate-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-slate-200"]:not(.yalda-stage *):not(.sayadi-sheet *) {
+html[data-theme="light"] [class~="text-slate-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-slate-200"]:not(.yalda-stage *):not(.sayadi-sheet *) {
   color: #1E293B !important;
 }
-html[data-theme="light"] [class*="text-slate-300"]:not(.yalda-stage *):not(.sayadi-sheet *) {
+html[data-theme="light"] [class~="text-slate-300"]:not(.yalda-stage *):not(.sayadi-sheet *) {
   color: #334155 !important;
 }
 html[data-theme="light"] [class~="text-slate-400"]:not(:hover):not(.yalda-stage *):not(.sayadi-sheet *) {
   color: #475569 !important;
 }
-html[data-theme="light"] [class*="text-slate-500"]:not(.yalda-stage *):not(.sayadi-sheet *) {
+html[data-theme="light"] [class~="text-slate-500"]:not(.yalda-stage *):not(.sayadi-sheet *) {
   color: #64748B !important;
 }
 
 /* Opposite Deep Jewel Accents (100% readable & vibrant on porcelain white!) */
-html[data-theme="light"] [class*="text-emerald-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-emerald-200"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-emerald-300"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-emerald-400"]:not(.yalda-stage *):not(.sayadi-sheet *) { color: #047857 !important; }
+html[data-theme="light"] [class~="text-emerald-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-emerald-200"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-emerald-300"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-emerald-400"]:not(.yalda-stage *):not(.sayadi-sheet *) { color: #047857 !important; }
 
-html[data-theme="light"] [class*="text-amber-50"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-amber-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-amber-200"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-amber-300"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-amber-400"]:not(.yalda-stage *):not(.sayadi-sheet *) { color: #B45309 !important; }
+html[data-theme="light"] [class~="text-amber-50"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-amber-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-amber-200"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-amber-300"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-amber-400"]:not(.yalda-stage *):not(.sayadi-sheet *) { color: #B45309 !important; }
 
-html[data-theme="light"] [class*="text-sky-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-sky-200"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-sky-300"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-sky-400"]:not(.yalda-stage *):not(.sayadi-sheet *) { color: #0369A1 !important; }
+html[data-theme="light"] [class~="text-sky-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-sky-200"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-sky-300"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-sky-400"]:not(.yalda-stage *):not(.sayadi-sheet *) { color: #0369A1 !important; }
 
-html[data-theme="light"] [class*="text-purple-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-purple-200"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-purple-300"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-purple-400"]:not(.yalda-stage *):not(.sayadi-sheet *) { color: #6D28D9 !important; }
+html[data-theme="light"] [class~="text-purple-100"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-purple-200"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-purple-300"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-purple-400"]:not(.yalda-stage *):not(.sayadi-sheet *) { color: #6D28D9 !important; }
 
-html[data-theme="light"] [class*="text-rose-100"]:not(.yalda-stage *):not(.sayadi-sheet *):not(.bg-rose-500),
-html[data-theme="light"] [class*="text-rose-200"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-rose-300"]:not(.yalda-stage *):not(.sayadi-sheet *),
-html[data-theme="light"] [class*="text-rose-400"]:not(.yalda-stage *):not(.sayadi-sheet *) { color: #BE123C !important; }
+html[data-theme="light"] [class~="text-rose-100"]:not(.yalda-stage *):not(.sayadi-sheet *):not(.bg-rose-500),
+html[data-theme="light"] [class~="text-rose-200"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-rose-300"]:not(.yalda-stage *):not(.sayadi-sheet *),
+html[data-theme="light"] [class~="text-rose-400"]:not(.yalda-stage *):not(.sayadi-sheet *) { color: #BE123C !important; }
 
-html[data-theme="light"] [class*="text-cyan-100"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-cyan-200"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-cyan-300"]:not(.yalda-stage *) { color: #0E7490 !important; }
+html[data-theme="light"] [class~="text-cyan-100"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-cyan-200"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-cyan-300"]:not(.yalda-stage *) { color: #0E7490 !important; }
 
-html[data-theme="light"] [class*="text-teal-200"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-teal-300"]:not(.yalda-stage *) { color: #0F766E !important; }
+html[data-theme="light"] [class~="text-teal-200"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-teal-300"]:not(.yalda-stage *) { color: #0F766E !important; }
 
-html[data-theme="light"] [class*="text-indigo-200"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-indigo-300"]:not(.yalda-stage *) { color: #4338CA !important; }
+html[data-theme="light"] [class~="text-indigo-200"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-indigo-300"]:not(.yalda-stage *) { color: #4338CA !important; }
 
-html[data-theme="light"] [class*="text-blue-200"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-blue-300"]:not(.yalda-stage *) { color: #1D4ED8 !important; }
+html[data-theme="light"] [class~="text-blue-200"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-blue-300"]:not(.yalda-stage *) { color: #1D4ED8 !important; }
 
-html[data-theme="light"] [class*="text-fuchsia-200"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-fuchsia-300"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-pink-200"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-pink-300"]:not(.yalda-stage *) { color: #A21CAF !important; }
+html[data-theme="light"] [class~="text-fuchsia-200"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-fuchsia-300"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-pink-200"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-pink-300"]:not(.yalda-stage *) { color: #A21CAF !important; }
 
-html[data-theme="light"] [class*="text-lime-200"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-lime-300"]:not(.yalda-stage *) { color: #3F6212 !important; }
+html[data-theme="light"] [class~="text-lime-200"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-lime-300"]:not(.yalda-stage *) { color: #3F6212 !important; }
 
-html[data-theme="light"] [class*="text-violet-100"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-violet-200"]:not(.yalda-stage *),
-html[data-theme="light"] [class*="text-violet-300"]:not(.yalda-stage *) { color: #6D28D9 !important; }
+html[data-theme="light"] [class~="text-violet-100"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-violet-200"]:not(.yalda-stage *),
+html[data-theme="light"] [class~="text-violet-300"]:not(.yalda-stage *) { color: #6D28D9 !important; }
 
 /* Smart High-Contrast Card & CTA Button Hover System in Light Mode */
 html[data-theme="light"] .bento-card {
@@ -1931,4 +1931,32 @@ body, input, select, textarea, button {
 }
 .num-bidi, [dir="ltr"] {
   unicode-bidi: isolate;
+}
+
+/* ==================== v22.1 ZERO-CLS & LIGHT-MODE FOOTER POLISH ==================== */
+@font-face {
+  font-family: 'Vazirmatn-Fallback';
+  src: local('Tahoma'), local('Arial');
+  ascent-override: 105%;
+  descent-override: 35%;
+  line-gap-override: 0%;
+  size-adjust: 102%;
+}
+html, body, input, select, textarea, button {
+  font-family: 'Vazirmatn', 'Vazirmatn-Fallback', Tahoma, system-ui, -apple-system, sans-serif;
+}
+[data-ht-slot="controls"] {
+  min-height: 36px;
+}
+html[data-theme="light"] footer a.hover\:text-emerald-300:hover,
+html[data-theme="light"] footer a.hover\:text-sky-300:hover,
+html[data-theme="light"] footer a.hover\:text-amber-300:hover,
+html[data-theme="light"] footer a.hover\:text-rose-300:hover {
+  color: #047857 !important;
+}
+html[data-theme="light"] footer .flex.flex-col a {
+  color: #334155 !important;
+}
+html[data-theme="light"] footer .flex.flex-col a:hover {
+  color: #047857 !important;
 }

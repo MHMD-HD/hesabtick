@@ -1,15 +1,15 @@
-/* HesabTick Lightweight Fast-Boot Service Worker — v40.0 */
-const CACHE_NAME = 'hesabtick-static-v40';
+/* HesabTick Lightweight Fast-Boot Service Worker — v41.0 */
+const CACHE_NAME = 'hesabtick-static-v41';
 const SHELL_ASSETS = [
   '/',
   '/favicon.svg',
   '/favicon.ico',
   '/site.webmanifest',
-  '/assets/hesabtick-tw.css?v=29',
-  '/assets/hesabtick-core.css?v=29',
-  '/assets/hesabtick-core.js?v=29',
-  '/assets/hesabtick-law-config.js?v=29',
-  '/assets/hesabtick-card-studio.js?v=29',
+  '/assets/hesabtick-tw.css?v=30',
+  '/assets/hesabtick-core.css?v=30',
+  '/assets/hesabtick-core.js?v=30',
+  '/assets/hesabtick-law-config.js?v=30',
+  '/assets/hesabtick-card-studio.js?v=30',
   '/assets/fonts/Vazirmatn-Variable.woff2'
 ];
 
@@ -18,7 +18,7 @@ const OFFLINE_HTML = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اتصال اینترنت برقرار نیست | حساب‌تیک</title>
+  <title>اتصال اینترنت برقرار نیست | حسابتیک</title>
   <style>
     :root { color-scheme: dark light; }
     * { box-sizing: border-box; font-family: 'Vazirmatn', system-ui, Tahoma, sans-serif; }
@@ -46,7 +46,7 @@ const OFFLINE_HTML = `<!DOCTYPE html>
     <p class="sub">به نظر می‌رسد اینترنت دستگاه شما قطع است. صفحاتی که قبلاً باز کرده‌اید به‌صورت آفلاین در دسترس‌اند.</p>
     <div class="actions">
       <button type="button" class="btn-pri" onclick="location.reload()">🔄 تلاش مجدد</button>
-      <a href="/" class="btn-sec">🏠 صفحه اصلی حساب‌تیک</a>
+      <a href="/" class="btn-sec">🏠 صفحه اصلی حسابتیک</a>
     </div>
   </div>
 </body>
