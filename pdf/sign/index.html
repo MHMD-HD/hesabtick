@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=30" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=30" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=30" />
-  <script defer src="/assets/hesabtick-core.js?v=30"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.1"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=32" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=32" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=32" />
+  <script defer src="/assets/hesabtick-core.js?v=32"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=32"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حسابتیک" />
@@ -649,8 +649,9 @@
       try {
         var PDFLib = await HTPdf.loadPdfLib();
         var doc = await PDFLib.PDFDocument.load(buffer, { ignoreEncryption: false });
-        signPdfBuf = buffer; signPdfName = name || 'signed.pdf'; signTotalPages = doc.getPageCount();
-        if (doc.getPageCount() > HTPdf.LIMITS.sign.maxPages) { HTPdf.showToast('تعداد صفحات بیش از سقف مجاز (' + HTPdf.toFaDigits(HTPdf.LIMITS.sign.maxPages) + ' صفحه) است.', true); return; }
+        var pCount = doc.getPageCount();
+        if (pCount > HTPdf.LIMITS.sign.maxPages) { HTPdf.showToast('تعداد صفحات بیش از سقف مجاز (' + HTPdf.toFaDigits(HTPdf.LIMITS.sign.maxPages) + ' صفحه) است.', true); return; }
+        signPdfBuf = buffer; signPdfName = name || 'signed.pdf'; signTotalPages = pCount;
         if (signPdfDoc) HTPdf.safeDestroyPdf(signPdfDoc);
         signPdfDoc = await HTPdf.openPdfJsDoc(buffer);
         var chip = document.getElementById('signFileChip');
@@ -697,19 +698,31 @@
       if (pinnedOverlays.length >= HTPdf.LIMITS.sign.maxLayers) { HTPdf.showToast('حداکثر ' + HTPdf.toFaDigits(HTPdf.LIMITS.sign.maxLayers) + ' لایه همزمان قابل ثبت است.', true); return; }
       var lbl = signMode === 'draw' ? 'امضای دستی' : (signMode === 'stamp' ? 'تصویر مهر/امضا' : 'متن/تاریخ');
       pinnedOverlays.push({ dataUrl: overlayDataUrl, ratio: overlayRatio, x: ovX, y: ovY, w: ovW, opac: ovOpac, scope: document.getElementById('signScopeSel').value, page: signCurPage, label: lbl });
-      renderPinnedList(); HTPdf.showToast('لایه تثبیت شد ✓ می‌توانید مهر یا امضای بعدی را اضافه کنید');
+      // پاکسازی لایه فعال پس از تثبیت تا هنگام ثبت نهایی دو بار روی سند ننشیند!
+      overlayDataUrl = '';
+      if (signMode === 'draw' && typeof clearSignPad === 'function') clearSignPad();
+      if (typeof updateOverlayStyle === 'function') updateOverlayStyle();
+      renderPinnedList(); HTPdf.showToast('لایه تثبیت شد ✓ اکنون می‌توانید لایه بعدی را اضافه کنید یا «ثبت روی PDF» را بزنید');
     }
     function stampTodayPersianDate() {
       var todayStr = '';
       try { todayStr = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { todayStr = '۱۴۰۵'; }
-      setSignMode('watermark'); var inp = document.getElementById('wmTextInput');
+      setSignMode('watermark');
+      var inp = document.getElementById('wmTextInput');
+      var angEl = document.getElementById('wmAngleRange'), scEl = document.getElementById('signScopeSel');
+      if (angEl) angEl.value = '0';
+      if (scEl) scEl.value = 'current';
+      ovW = 0.28; ovOpac = 0.92;
+      var szEl = document.getElementById('signSizeRange'), opEl = document.getElementById('signOpacRange');
+      if (szEl) szEl.value = '28';
+      if (opEl) opEl.value = '92';
       if (inp) { inp.value = 'تاریخ: ' + todayStr; rebuildWatermarkOverlay(); }
-      HTPdf.showToast('مهر تاریخ امروز (' + todayStr + ') ساخته شد ✓');
+      HTPdf.showToast('مهر تاریخ امروز (' + todayStr + ') روی صفحه فعلی ساخته شد ✓');
     }
     async function applySignToPdf() {
       if (!signPdfBuf) return;
       var layers = pinnedOverlays.slice();
-      if (overlayDataUrl) layers.push({ dataUrl: overlayDataUrl, ratio: overlayRatio, x: ovX, y: ovY, w: ovW, opac: ovOpac, scope: document.getElementById('signScopeSel').value, page: signCurPage, label: 'فعال' });
+      if (overlayDataUrl && layers.length < HTPdf.LIMITS.sign.maxLayers) layers.push({ dataUrl: overlayDataUrl, ratio: overlayRatio, x: ovX, y: ovY, w: ovW, opac: ovOpac, scope: document.getElementById('signScopeSel').value, page: signCurPage, label: 'فعال' });
       if (!layers.length) { HTPdf.showToast('ابتدا امضا بکشید، مهر آپلود کنید یا متن واترمارک وارد نمایید.', true); return; }
       var btn = document.getElementById('signApplyBtn'); btn.disabled = true; btn.textContent = 'در حال ثبت روی PDF...';
       try {

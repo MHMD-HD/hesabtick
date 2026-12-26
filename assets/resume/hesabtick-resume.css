@@ -2,7 +2,7 @@
    HesabTick Resume Builder — hesabtick.ir/resume/ (v22.0)
    Clean 3-theme editor UI + Theme-Isolated A4 Vector Sheet + Zero-Watermark Print PDF
    ========================================================================== */
-* { font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+* { font-family: 'Vazirmatn', 'Vazirmatn-Fallback', Tahoma, system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
 
 body.ht-resume-body {
   background-color: #050811;
@@ -359,8 +359,9 @@ html[data-theme="light"] .cv-preview-outer {
 .selection\:bg-emerald-400\/30 ::selection, .selection\:bg-emerald-400\/30::selection { background-color: rgba(52, 211, 153, 0.30); }
 @media (min-width: 1024px) { .lg\:hidden { display: none; } .lg\:block { display: block; } }
 
-/* v22.1 Zero-CLS reservation for live preview & ATS bar */
-#atsHealthBar { min-height: 54px; }
+/* v22.3 Zero-CLS reservation for live A4 preview & ATS bar */
+#atsHealthBar { min-height: 92px; }
+.cv-scale-box { aspect-ratio: 794 / 1123; }
 @media (min-width: 1024px) {
-  .cv-preview-outer { min-height: 820px; }
+  .cv-preview-outer { min-height: 960px; }
 }

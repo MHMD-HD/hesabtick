@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=30" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=30" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=30" />
-  <script defer src="/assets/hesabtick-core.js?v=30"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.1"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=32" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=32" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=32" />
+  <script defer src="/assets/hesabtick-core.js?v=32"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=32"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حسابتیک" />
@@ -329,14 +329,15 @@
       try {
         var PDFLib = await HTPdf.loadPdfLib();
         var doc = await PDFLib.PDFDocument.load(buffer, { ignoreEncryption: false });
-        pnBuf = buffer; pnName = name || 'numbered.pdf'; pnTotal = doc.getPageCount();
+        var pCount = doc.getPageCount();
+        if (pCount > HTPdf.LIMITS.pagenum.maxPages) { HTPdf.showToast('تعداد صفحات بیش از سقف مجاز (' + HTPdf.toFaDigits(HTPdf.LIMITS.pagenum.maxPages) + ' صفحه) است.', true); return; }
+        pnBuf = buffer; pnName = name || 'numbered.pdf'; pnTotal = pCount;
         var chip = document.getElementById('pnFileChip');
         chip.textContent = pnName + ' • ' + HTPdf.toFaDigits(pnTotal) + ' صفحه';
         chip.classList.remove('hidden');
         document.getElementById('pnDropZone').classList.add('hidden');
         document.getElementById('pnWorkspace').classList.remove('hidden');
         document.getElementById('pnResultBox').classList.add('hidden');
-        if (doc.getPageCount() > HTPdf.LIMITS.pagenum.maxPages) { HTPdf.showToast('تعداد صفحات بیش از سقف مجاز (' + HTPdf.toFaDigits(HTPdf.LIMITS.pagenum.maxPages) + ' صفحه) است.', true); return; }
         if (pnPdfDoc) HTPdf.safeDestroyPdf(pnPdfDoc);
         pnPdfDoc = await HTPdf.openPdfJsDoc(buffer).catch(function () { return null; });
         if (pnPdfDoc) {
@@ -362,7 +363,8 @@
     }
 
     function resetPnTool() {
-      pnBuf = null; pnPdfDoc = null; pnTotal = 0;
+      if (pnPdfDoc) { HTPdf.safeDestroyPdf(pnPdfDoc); pnPdfDoc = null; }
+      pnBuf = null; pnTotal = 0;
       document.getElementById('pnWorkspace').classList.add('hidden');
       document.getElementById('pnDropZone').classList.remove('hidden');
       document.getElementById('pnFileChip').classList.add('hidden');

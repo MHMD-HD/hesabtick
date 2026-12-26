@@ -1,15 +1,15 @@
-/* HesabTick Lightweight Fast-Boot Service Worker — v41.0 */
-const CACHE_NAME = 'hesabtick-static-v41';
+/* HesabTick Lightweight Fast-Boot Service Worker — v43.0 */
+const CACHE_NAME = 'hesabtick-static-v43';
 const SHELL_ASSETS = [
   '/',
   '/favicon.svg',
   '/favicon.ico',
   '/site.webmanifest',
-  '/assets/hesabtick-tw.css?v=30',
-  '/assets/hesabtick-core.css?v=30',
-  '/assets/hesabtick-core.js?v=30',
-  '/assets/hesabtick-law-config.js?v=30',
-  '/assets/hesabtick-card-studio.js?v=30',
+  '/assets/hesabtick-tw.css?v=32',
+  '/assets/hesabtick-core.css?v=32',
+  '/assets/hesabtick-core.js?v=32',
+  '/assets/hesabtick-law-config.js?v=32',
+  '/assets/hesabtick-card-studio.js?v=32',
   '/assets/fonts/Vazirmatn-Variable.woff2'
 ];
 
@@ -54,7 +54,7 @@ const OFFLINE_HTML = `<!DOCTYPE html>
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => Promise.allSettled(SHELL_ASSETS.map(u => cache.add(u)))).then(() => self.skipWaiting())
   );
 });
 
@@ -112,6 +112,11 @@ self.addEventListener('fetch', event => {
         } catch (e) {}
         const cached = await cache.match(htmlKey);
         if (cached) return cached;
+        try {
+          const slowRes = await fetch(req);
+          if (slowRes && slowRes.status === 200 && slowRes.type === 'basic') cache.put(htmlKey, slowRes.clone());
+          if (slowRes) return slowRes;
+        } catch (e2) {}
         return new Response(OFFLINE_HTML, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
       })
     );

@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=30" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=30" />
-  <script defer src="/assets/hesabtick-core.js?v=30"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=32" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=32" />
+  <script defer src="/assets/hesabtick-core.js?v=32"></script>
 
   <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR" />
@@ -90,7 +90,7 @@
   </script>
 
   <style>
-    * { font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { font-family: 'Vazirmatn', 'Vazirmatn-Fallback', Tahoma, system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
       background-color: #050811;
@@ -875,7 +875,7 @@
 
   <script>
     // ==================== UTILITIES & CANVAS MULTILINE WRAPPER ====================
-    const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'], AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
     function toEnDigits(str) { return String(str || '').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => AR_DIGITS.indexOf(d)).replace(/[٫،\/]/g, '.'); }
     function toFaDigits(str) { return String(str).replace(/\d/g, d => FA_DIGITS[Number(d)]); }
     function pad2(n) { return String(Math.floor(Math.abs(n))).padStart(2, '0'); }
@@ -1274,9 +1274,10 @@
       let rng = getEffectiveRefRange(m, sex, age, isPregnant);
       let isCustomRef = false;
       const cMin = parseFloat(it.customMin), cMax = parseFloat(it.customMax);
-      if (!isNaN(cMin) && !isNaN(cMax) && cMax > cMin) {
-        rng = [+(cMin * uObj.factor).toFixed(3), +(cMax * uObj.factor).toFixed(3)];
-        isCustomRef = true;
+      if (!isNaN(cMin) || !isNaN(cMax)) {
+        const effLo = !isNaN(cMin) ? +(cMin * uObj.factor).toFixed(3) : rng[0];
+        const effHi = !isNaN(cMax) ? +(cMax * uObj.factor).toFixed(3) : rng[1];
+        if (effHi > effLo) { rng = [effLo, effHi]; isCustomRef = true; }
       }
       const dispRngMin = +(rng[0] / uObj.factor).toFixed(2);
       const dispRngMax = +(rng[1] / uObj.factor).toFixed(2);
@@ -1320,7 +1321,7 @@
         prevDelta = { prevCanonical: pv, prevDisp: +(pv / uObj.factor).toFixed(2), diff, pctCh };
       }
 
-      if (!isCustomRef && m.lowUrgent !== undefined && num < m.lowUrgent) {
+      if (m.lowUrgent !== undefined && num < m.lowUrgent) {
         return { status: 'low_urgent', sevColor: '#BE123C', label: 'افت قابل توجه (پیگیری سریع)', badgeCls: 'bg-rose-600/30 border-rose-400 text-rose-100', note: m.lowUrgentNote || m.lowMildNote, abnormal: true, urgent: true, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
       }
       if (num < rng[0]) {
@@ -1331,7 +1332,7 @@
         return { status: 'normal', sevColor: '#047857', label: 'نرمال (در محدوده مرجع)', badgeCls: 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300', note: isCustomRef ? 'در بازه مرجع کیت آزمایشگاه شما قرار دارد.' : 'در بازه مرجع استاندارد بزرگسالان قرار دارد.', abnormal: false, urgent: false, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
       }
       if (m.highOk) return { status: 'normal', sevColor: '#047857', label: 'مطلوب / محافظ', badgeCls: 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300', note: m.highNote || 'بالا بودن این شاخص معمولاً نشانه مثبتی است.', abnormal: false, urgent: false, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
-      if (!isCustomRef && m.highUrgent !== undefined && num >= m.highUrgent) {
+      if (m.highUrgent !== undefined && num >= m.highUrgent) {
         return { status: 'high_urgent', sevColor: '#BE123C', label: 'افزایش قابل توجه (پیگیری سریع)', badgeCls: 'bg-rose-600/30 border-rose-400 text-rose-100', note: m.highUrgentNote || m.highNote, abnormal: true, urgent: true, rng, rngTxt, num, rawNum, pct, uObj, isCustomRef, scaleMax, prevDelta };
       }
       if (!isCustomRef && m.highBorder !== undefined && num <= m.highBorder) {
@@ -1347,13 +1348,13 @@
         const alpha = sex === 'female' ? -0.241 : -0.302;
         const scrK = mapNum.cr / kappa;
         const egfr = Math.round(142 * Math.pow(Math.min(scrK, 1), alpha) * Math.pow(Math.max(scrK, 1), -1.2) * Math.pow(0.9938, age) * (sex === 'female' ? 1.012 : 1));
-        const st = egfr >= 90 ? 'نرمال (G1)' : (egfr >= 60 ? 'کاهش بسیار خفیف (G2)' : (egfr >= 45 ? 'کاهش خفیف تا متوسط (G3a) — بررسی پزشک' : 'افت قابل توجه (نیاز به بررسی نفرولوژی)'));
-        derived.push({ title: 'eGFR (قدرت تصفیه کلیه — CKD-EPI 2021)', val: `${egfr} mL/min`, status: st, ok: egfr >= 60 });
+        const st = egfr >= 90 ? 'نرمال (G1)' : (egfr >= 60 ? 'کاهش بسیار خفیف (G2)' : (egfr >= 45 ? 'کاهش خفیف تا متوسط (G3a) — بررسی پزشک' : (egfr >= 30 ? 'کاهش متوسط تا شدید (G3b) — بررسی نفرولوژی' : (egfr >= 15 ? 'کاهش شدید (G4) — پیگیری تخصصی' : 'نارسایی بسیار شدید (G5) — مراجعه فوری'))));
+        derived.push({ title: 'eGFR (تصفیه کلیه — CKD-EPI 2021؛ غیرتشخیصی با یک نوبت)', val: `${egfr} mL/min/1.73m²`, status: st, ok: egfr >= 60 });
       }
       if (mapNum.fbs > 0 && mapNum.ins > 0) {
         const homa = +((mapNum.fbs * mapNum.ins) / 405).toFixed(2);
-        const st = homa < 1.9 ? 'حساسیت نرمال به انسولین' : (homa < 2.9 ? 'مقاومت خفیف به انسولین' : 'مقاومت واضح به انسولین');
-        derived.push({ title: 'HOMA-IR (شاخص مقاومت به انسولین)', val: String(homa), status: st, ok: homa < 2.0 });
+        const st = homa < 1.9 ? 'محدوده متداول نرمال (وابسته به روش آزمایشگاه)' : (homa < 2.9 ? 'بالاتر از مرز رایج — مشورت با پزشک' : 'افزایش قابل توجه — نیازمند ارزیابی پزشک');
+        derived.push({ title: 'HOMA-IR (شاخص تخمینی غیرتشخیصی)', val: String(homa), status: st, ok: homa < 1.9 });
       }
       if (mapNum.chol > 0 && mapNum.hdl > 0 && mapNum.chol > mapNum.hdl) {
         const nonHdl = Math.round(mapNum.chol - mapNum.hdl);
@@ -1425,7 +1426,7 @@
       const isHighSt = st => st === 'border' || st === 'high' || st === 'high_urgent';
       const insights = [];
       if ((isHighSt(mapEv.urea?.status) || isHighSt(mapEv.bun?.status)) && mapEv.cr?.status === 'normal') {
-        insights.push('اوره یا BUN کمی بالاست اما کراتینین نرمال است؛ این الگو اغلب به کم‌آبی بدن یا مصرف پروتئین بالا مربوط است تا افت عملکرد کلیه.');
+        insights.push('اوره یا BUN بالاتر از بازه و کراتینین نرمال است؛ کم‌آبی بدن یا مصرف پروتئین بالا از علل شایع است، اما کراتینین نرمال به‌تنهایی اختلال کلیوی را رد نمی‌کند (بررسی eGFR و آزمایش ادرار با پزشک توصیه می‌شود).');
       }
       if ((isHighSt(mapEv.alt?.status) || isHighSt(mapEv.ast?.status)) && (isHighSt(mapEv.tg?.status) || isHighSt(mapEv.fbs?.status))) {
         insights.push('همزمانی افزایش آنزیم کبدی با تری‌گلیسیرید یا قند ناشتا اغلب به کبد چرب و مقاومت به انسولین اشاره دارد؛ پیاده‌روی منظم، کاهش قند ساده و وزن بسیار کمک‌کننده است.');

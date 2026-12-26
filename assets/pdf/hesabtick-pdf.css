@@ -2,7 +2,7 @@
    HesabTick PDF Mini-Site Design System — hesabtick.ir/pdf/ (v20.0)
    Supports Dark (Vivid Obsidian), Porcelain Light & Crystal Glass seamlessly.
    ========================================================================== */
-* { font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+* { font-family: 'Vazirmatn', 'Vazirmatn-Fallback', Tahoma, system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
 
 body.ht-pdf-body {
   background-color: #050811;

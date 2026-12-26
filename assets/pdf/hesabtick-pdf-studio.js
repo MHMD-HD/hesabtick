@@ -76,7 +76,7 @@
   function configurePdfJsWorker(lib) {
     if (!lib || !lib.GlobalWorkerOptions) return Promise.resolve(lib);
     if (lib._htWorkerReady) return Promise.resolve(lib);
-    return fetch('/assets/vendor/pdf.worker.min.js', { method: 'HEAD' })
+    return fetch('/assets/vendor/pdf.worker.min.js')
       .then(function (r) {
         if (r && r.ok) {
           lib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdf.worker.min.js';
@@ -424,7 +424,7 @@
     compress: { maxFileMB: 100, maxPages: 120 },
     split:    { maxFileMB: 150, maxPages: 300, maxSeparateZip: 60 },
     i2p:      { minFiles: 1, maxFiles: 60, maxTotalMB: 120 },
-    p2i:      { maxFileMB: 100, maxZipPages: 50 },
+    p2i:      { maxFileMB: 100, maxPages: 200, maxZipPages: 50 },
     sign:     { maxFileMB: 100, maxPages: 300, maxLayers: 20 },
     rotate:   { maxFileMB: 150, maxPages: 300 },
     pagenum:  { maxFileMB: 100, maxPages: 300 }
@@ -463,8 +463,17 @@
     var enc = new TextEncoder(), localParts = [], centralParts = [], offset = 0, now = new Date();
     var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
     var dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
-    entries.forEach(function (ent) {
-      var nameBytes = enc.encode(String(ent.name || 'file.bin'));
+    var usedNames = Object.create(null);
+    entries.forEach(function (ent, idx) {
+      var rawN = String(ent.name || ('file-' + (idx + 1) + '.bin')).replace(/[\\/]+/g, '_').replace(/\.\.+|[:*?"<>|]/g, '').trim() || ('file-' + (idx + 1) + '.bin');
+      if (usedNames[rawN]) {
+        var dot = rawN.lastIndexOf('.');
+        var stem = dot > 0 ? rawN.slice(0, dot) : rawN, ext = dot > 0 ? rawN.slice(dot) : '';
+        var n = 2; while (usedNames[stem + '-' + n + ext]) n++;
+        rawN = stem + '-' + n + ext;
+      }
+      usedNames[rawN] = true;
+      var nameBytes = enc.encode(rawN);
       var data = ent.bytes instanceof Uint8Array ? ent.bytes : new Uint8Array(ent.bytes), crc = crc32(data);
       var lh = new ArrayBuffer(30), lv = new DataView(lh);
       lv.setUint32(0, 0x04034B50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true); lv.setUint16(8, 0, true);

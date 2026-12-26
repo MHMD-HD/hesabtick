@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=30" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=30" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=30" />
-  <script defer src="/assets/hesabtick-core.js?v=30"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.1"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=32" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=32" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=32" />
+  <script defer src="/assets/hesabtick-core.js?v=32"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=32"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حسابتیک" />
@@ -230,10 +230,11 @@
       try {
         var PDFLib = await HTPdf.loadPdfLib();
         var doc = await PDFLib.PDFDocument.load(buffer, { ignoreEncryption: false });
+        var pCount = doc.getPageCount();
+        if (pCount > HTPdf.LIMITS.rotate.maxPages) { HTPdf.showToast('تعداد صفحات بیش از سقف مجاز (' + HTPdf.toFaDigits(HTPdf.LIMITS.rotate.maxPages) + ' صفحه) است.', true); return; }
         rotBuf = buffer; rotName = name || 'rotated.pdf';
         rotAngles = [];
-        for (var i = 0; i < doc.getPageCount(); i++) rotAngles.push(0);
-        if (doc.getPageCount() > HTPdf.LIMITS.rotate.maxPages) { HTPdf.showToast('تعداد صفحات بیش از سقف مجاز (' + HTPdf.toFaDigits(HTPdf.LIMITS.rotate.maxPages) + ' صفحه) است.', true); return; }
+        for (var i = 0; i < pCount; i++) rotAngles.push(0);
         if (rotDocJs) HTPdf.safeDestroyPdf(rotDocJs);
         rotDocJs = await HTPdf.openPdfJsDoc(buffer).catch(function () { return null; });
         var chip = document.getElementById('rotStatsChip');
@@ -255,7 +256,10 @@
     }
 
     function resetRotTool() {
-      rotBuf = null; rotDocJs = null; rotAngles = [];
+      if (rotObs) { try { rotObs.disconnect(); } catch (e) {} rotObs = null; }
+      if (rotDocJs) { HTPdf.safeDestroyPdf(rotDocJs); rotDocJs = null; }
+      var g = document.getElementById('rotGrid'); if (g) { g.querySelectorAll('canvas').forEach(HTPdf.cleanupCanvas); g.innerHTML = ''; }
+      rotBuf = null; rotAngles = [];
       document.getElementById('rotWorkspace').classList.add('hidden');
       document.getElementById('rotDropZone').classList.remove('hidden');
       document.getElementById('rotStatsChip').classList.add('hidden');
@@ -265,7 +269,7 @@
     function rotateOne(idx, deg) {
       rotAngles[idx] = (rotAngles[idx] + deg + 360) % 360;
       var cv = document.getElementById('rotCv_' + idx);
-      if (cv) cv.style.transform = 'rotate(' + rotAngles[idx] + 'deg)';
+      if (cv) cv.style.transform = 'rotate(' + rotAngles[idx] + 'deg)' + (rotAngles[idx] % 180 !== 0 ? ' scale(0.74)' : '');
       var lbl = document.getElementById('rotAng_' + idx);
       if (lbl) lbl.textContent = rotAngles[idx] ? (HTPdf.toFaDigits(rotAngles[idx]) + '°') : 'اصلی';
     }

@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=30" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=30" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=30" />
-  <script defer src="/assets/hesabtick-core.js?v=30"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.1"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=32" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=32" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=32" />
+  <script defer src="/assets/hesabtick-core.js?v=32"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=32"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حسابتیک" />
@@ -198,9 +198,12 @@
           💡 <b>نکته شفاف:</b> در حالت‌های «متعادل، قوی، کیفیت بالا و هدف کیلوبایت»، صفحات برای کاهش حجم حداکثری به تصویر بهینه تبدیل می‌شوند (بهترین حالت برای مدارک اسکن‌شده). اگر می‌خواهید متن فارسی همچنان قابل انتخاب (Select) بماند، گزینه <b>«فقط بهینه‌سازی متنی»</b> را انتخاب کنید.
         </div>
 
-        <div class="flex gap-2"><button id="compRunBtn" type="button" onclick="runCompressPdf()" class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-l from-emerald-400 to-sky-400 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 transition">
-          🗜️ شروع کاهش حجم و دانلود PDF
-        </button>
+        <div class="flex gap-2">
+          <button id="compRunBtn" type="button" onclick="runCompressPdf()" class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-l from-emerald-400 to-sky-400 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 transition">
+            🗜️ شروع کاهش حجم و دانلود PDF
+          </button>
+          <button id="compCancelBtn" type="button" onclick="cancelCompressPdf()" class="hidden px-4 py-3.5 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-black text-xs transition shrink-0">✕ توقف</button>
+        </div>
 
         <div id="compProgWrap" class="hidden space-y-1.5">
           <div class="flex justify-between text-[11px] font-bold text-slate-300"><span id="compProgLbl">در حال پردازش صفحات...</span><span id="compProgPct">۰٪</span></div>

@@ -18,10 +18,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=30" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=30" />
-  <link rel="stylesheet" href="/assets/resume/hesabtick-resume.css?v=22.1" />
-  <script defer src="/assets/hesabtick-core.js?v=30"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=32" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=32" />
+  <link rel="stylesheet" href="/assets/resume/hesabtick-resume.css?v=32" />
+  <script defer src="/assets/hesabtick-core.js?v=32"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حسابتیک" />
@@ -620,9 +620,10 @@
     }
     function autoFitOnePage() {
       var sheet = document.getElementById('cvSheet'); if (!sheet) return;
-      setCvDensity('normal'); if (sheet.scrollHeight <= 1135) { showToast('رزومه شما همین الان دقیقاً در ۱ صفحه A4 جا می‌شود ✓'); return; }
-      setCvDensity('compact'); if (sheet.scrollHeight <= 1135) { showToast('تراکم به حالت «فشرده» تنظیم شد و دقیقاً ۱ صفحه A4 شد ✓'); return; }
-      setCvDensity('ultra'); if (sheet.scrollHeight <= 1135) { showToast('تراکم به حالت «۱ صفحه‌ای» تنظیم شد ✓'); return; }
+      if (sheet.offsetParent === null && typeof setMobileView === 'function') setMobileView('preview');
+      setCvDensity('normal'); if (sheet.scrollHeight <= 1120) { showToast('رزومه شما همین الان دقیقاً در ۱ صفحه A4 جا می‌شود ✓'); return; }
+      setCvDensity('compact'); if (sheet.scrollHeight <= 1120) { showToast('تراکم به حالت «فشرده» تنظیم شد و دقیقاً ۱ صفحه A4 شد ✓'); return; }
+      setCvDensity('ultra'); if (sheet.scrollHeight <= 1120) { showToast('تراکم به حالت «۱ صفحه‌ای» تنظیم شد ✓'); return; }
       showToast('محتوای رزومه غنی است (حدود ۲ صفحه A4)؛ روی حالت ۱ صفحه‌ای گذاشته شد و می‌توانید بخش‌های فرعی را مخفی کنید.');
     }
     function setEditorSec(sec) {
@@ -811,11 +812,14 @@
       checks.push({ ok: /[0-9۰-۹]+/.test(expText), label: /[0-9۰-۹]+/.test(expText) ? 'دستاوردهای عددی ✓' : 'عدد/درصد به سوابق اضافه کنید' });
       var skCount = (cv.skills || []).filter(function (x) { return x.name; }).length;
       checks.push({ ok: skCount >= 5, label: skCount >= 5 ? ('مهارت‌ها (' + skCount + ')') : 'حداقل ۵ کلیدواژه مهارت' });
-      var pages = Math.max(1, Math.ceil((sheetEl ? sheetEl.scrollHeight : 1123) / 1135));
-      checks.push({ ok: pages <= 2, label: pages === 1 ? '۱ صفحه A4 (ایده‌آل)' : (pages === 2 ? '۲ صفحه A4' : 'بیش از ۲ صفحه (تنظیم ۱ صفحه‌ای بزنید)') });
+      var isSheetVisible = Boolean(sheetEl && sheetEl.offsetParent !== null && sheetEl.scrollHeight > 100);
+      if (isSheetVisible) {
+        var pages = Math.max(1, Math.ceil(sheetEl.scrollHeight / 1120));
+        checks.push({ ok: pages <= 2, label: pages === 1 ? '۱ صفحه A4 (ایده‌آل)' : (pages === 2 ? '۲ صفحه A4' : 'بیش از ۲ صفحه (تنظیم ۱ صفحه‌ای بزنید)') });
+      }
       if (cv.lang === 'en' && sanitizePhotoUrl(cv.photo)) checks.push({ ok: false, label: 'برای اپلای، حذف عکس توصیه می‌شود' });
       var score = Math.round((checks.filter(function (c) { return c.ok; }).length / checks.length) * 100);
-      bar.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-black text-emerald-300">🎯 امتیاز آمادگی ATS: ' + score + '٪</span><div class="flex flex-wrap gap-1.5">' +
+      bar.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-black text-emerald-300">🎯 چک‌لیست تکمیل رزومه و خوانایی ATS: ' + score + '٪</span><div class="flex flex-wrap gap-1.5">' +
         checks.map(function (c) { return '<span class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold ' + (c.ok ? 'bg-emerald-500/15 text-emerald-200 border border-emerald-400/30' : 'bg-amber-500/15 text-amber-200 border border-amber-400/35') + '">' + (c.ok ? '✓ ' : '⚠ ') + esc(c.label) + '</span>'; }).join('') + '</div></div>';
     }
 
@@ -955,41 +959,60 @@
     function exportCvWord() {
       var isEn = cv.lang === 'en', dir = isEn ? 'ltr' : 'rtl', font = isEn ? 'Calibri, Arial, sans-serif' : 'Tahoma, Vazirmatn, Arial, sans-serif';
       var L = isEn ? { summary: 'PROFESSIONAL SUMMARY', exp: 'WORK EXPERIENCE', edu: 'EDUCATION', skills: 'SKILLS', langs: 'LANGUAGES', projects: 'PROJECTS', certs: 'CERTIFICATIONS' } : { summary: 'درباره من', exp: 'سوابق شغلی', edu: 'تحصیلات', skills: 'مهارت‌های تخصصی', langs: 'زبان‌های خارجی', projects: 'پروژه‌های شاخص', certs: 'دوره‌ها و گواهینامه‌ها' };
+      var isHidden = function (k) { return (cv.hiddenSections || []).indexOf(k) !== -1; };
       var contacts = [cv.phone, cv.email, cv.location, cv.linkedin, cv.github, cv.website, cv.military, cv.marital, cv.birthYear].filter(Boolean).map(esc).join(' | ');
       var parts = ['<h1 style="margin:0;font-size:20pt;color:#0F172A;">' + esc(cv.name) + '</h1>', '<div style="font-size:12pt;color:#059669;font-weight:bold;margin:3pt 0 6pt;">' + esc(cv.role) + '</div>', '<div style="font-size:9.5pt;color:#334155;border-bottom:1.5pt solid #0F172A;padding-bottom:6pt;margin-bottom:10pt;">' + contacts + '</div>'];
       var secH = function (t) { return '<h2 style="font-size:11.5pt;color:#0F172A;border-bottom:1pt solid #94A3B8;padding-bottom:2pt;margin:12pt 0 6pt;">' + t + '</h2>'; };
-      if (cv.summary) parts.push(secH(L.summary) + '<p style="font-size:10pt;line-height:1.6;">' + esc(cv.summary) + '</p>');
-      if (cv.exp.length) parts.push(secH(L.exp) + cv.exp.map(function (x) {
+      var secMap = {};
+      if (!isHidden('summary') && cv.summary) secMap.summary = secH(L.summary) + '<p style="font-size:10pt;line-height:1.6;">' + esc(cv.summary) + '</p>';
+      if (!isHidden('exp') && cv.exp.length) secMap.exp = secH(L.exp) + cv.exp.map(function (x) {
         var bl = String(x.desc || '').split(/\r?\n/).map(function (s) { return s.replace(/^[-•*]\s*/, '').trim(); }).filter(Boolean);
         return '<div style="margin-bottom:8pt;"><b>' + esc(x.title) + '</b> — ' + esc(x.org) + ' <span style="color:#475569;">(' + esc(x.date) + ')</span>' + (bl.length ? '<ul style="margin:3pt 0 0;padding-inline-start:16pt;">' + bl.map(function (b) { return '<li style="font-size:9.8pt;">' + esc(b) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
-      }).join(''));
-      if (cv.edu.length) parts.push(secH(L.edu) + cv.edu.map(function (x) { return '<div style="margin-bottom:5pt;"><b>' + esc(x.degree) + '</b> — ' + esc(x.school) + ' (' + esc(x.date) + ')' + (x.note ? '<div style="font-size:9.5pt;color:#334155;">' + esc(x.note) + '</div>' : '') + '</div>'; }).join(''));
-      if (cv.skills.length) parts.push(secH(L.skills) + '<p style="font-size:10pt;">' + cv.skills.filter(function (s) { return s.name; }).map(function (s) { return esc(s.name); }).join(' • ') + '</p>');
-      if (cv.projects.length) parts.push(secH(L.projects) + cv.projects.map(function (x) { return '<div style="margin-bottom:5pt;"><b>' + esc(x.title) + '</b> (' + esc(x.date) + ') — ' + esc(x.desc) + '</div>'; }).join(''));
-      if (cv.certs.length) parts.push(secH(L.certs) + cv.certs.map(function (x) { return '<div><b>' + esc(x.title) + '</b> — ' + esc(x.org) + ' (' + esc(x.date) + ')</div>'; }).join(''));
-      if (cv.langs.length) parts.push(secH(L.langs) + '<p style="font-size:10pt;">' + cv.langs.filter(function (l) { return l.name; }).map(function (l) { return esc(l.name) + ' (' + esc(l.level) + ')'; }).join(' | ') + '</p>');
+      }).join('');
+      if (!isHidden('edu') && cv.edu.length) secMap.edu = secH(L.edu) + cv.edu.map(function (x) { return '<div style="margin-bottom:5pt;"><b>' + esc(x.degree) + '</b> — ' + esc(x.school) + ' (' + esc(x.date) + ')' + (x.note ? '<div style="font-size:9.5pt;color:#334155;">' + esc(x.note) + '</div>' : '') + '</div>'; }).join('');
+      if (!isHidden('skills') && cv.skills.length) secMap.skills = secH(L.skills) + '<p style="font-size:10pt;">' + cv.skills.filter(function (s) { return s.name; }).map(function (s) { return esc(s.name); }).join(' • ') + '</p>';
+      if (!isHidden('projects') && cv.projects.length) secMap.projects = secH(L.projects) + cv.projects.map(function (x) { return '<div style="margin-bottom:5pt;"><b>' + esc(x.title) + '</b> (' + esc(x.date) + ') — ' + esc(x.desc) + '</div>'; }).join('');
+      if (!isHidden('certs') && cv.certs.length) secMap.certs = secH(L.certs) + cv.certs.map(function (x) { return '<div><b>' + esc(x.title) + '</b> — ' + esc(x.org) + ' (' + esc(x.date) + ')</div>'; }).join('');
+      if (!isHidden('langs') && cv.langs.length) secMap.langs = secH(L.langs) + '<p style="font-size:10pt;">' + cv.langs.filter(function (l) { return l.name; }).map(function (l) { return esc(l.name) + ' (' + esc(l.level) + ')'; }).join(' | ') + '</p>';
+      (cv.sectionOrder || DEFAULT_SEC_ORDER).forEach(function (k) { if (secMap[k]) parts.push(secMap[k]); });
+
       var docHtml = '\uFEFF<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="' + dir + '"><head><meta charset="utf-8"><title>' + esc(cv.name || 'Resume') + '</title></head><body style="font-family:' + font + ';direction:' + dir + ';color:#0F172A;">' + parts.join('') + '</body></html>';
       var blob = new Blob([docHtml], { type: 'application/msword;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = (cv.name || 'hesabtick-resume').replace(/[\\/:*?"<>|]+/g, '') + '.doc'; a.click();
-      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 10000); showToast('فایل قابل ویرایش Word (.doc) دانلود شد 📝');
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 10000); showToast('فایل قابل ویرایش سازگار با Word (.doc) دانلود شد 📝');
     }
     function exportCvTxt() {
+      var isHidden = function (k) { return (cv.hiddenSections || []).indexOf(k) !== -1; };
       var lines = [(cv.name || '') + (cv.role ? ' — ' + cv.role : ''), [cv.phone, cv.email, cv.location, cv.linkedin, cv.github, cv.website, cv.military, cv.marital].filter(Boolean).join(' | '), ''];
-      if (cv.summary) { lines.push('=== SUMMARY / درباره من ===', cv.summary, ''); }
-      if (cv.exp.length) { lines.push('=== EXPERIENCE / سوابق شغلی ==='); cv.exp.forEach(function (x) { lines.push(x.title + ' | ' + x.org + ' (' + x.date + ')'); String(x.desc || '').split(/\r?\n/).filter(Boolean).forEach(function (b) { lines.push('  - ' + b.replace(/^[-•*]\s*/, '')); }); }); lines.push(''); }
-      if (cv.edu.length) { lines.push('=== EDUCATION / تحصیلات ==='); cv.edu.forEach(function (x) { lines.push(x.degree + ' | ' + x.school + ' (' + x.date + ')' + (x.note ? ' — ' + x.note : '')); }); lines.push(''); }
-      if (cv.skills.length) { lines.push('=== SKILLS / مهارت‌ها ===', cv.skills.map(function (s) { return s.name; }).filter(Boolean).join(', '), ''); }
-      if (cv.projects.length) { lines.push('=== PROJECTS / پروژه‌ها ==='); cv.projects.forEach(function (x) { lines.push(x.title + ' (' + x.date + '): ' + x.desc); }); lines.push(''); }
-      if (cv.certs.length) { lines.push('=== CERTIFICATIONS / گواهینامه‌ها ==='); cv.certs.forEach(function (x) { lines.push(x.title + ' — ' + x.org + ' (' + x.date + ')'); }); }
+      (cv.sectionOrder || DEFAULT_SEC_ORDER).forEach(function (k) {
+        if (isHidden(k)) return;
+        if (k === 'summary' && cv.summary) { lines.push('=== SUMMARY / درباره من ===', cv.summary, ''); }
+        else if (k === 'exp' && cv.exp.length) { lines.push('=== EXPERIENCE / سوابق شغلی ==='); cv.exp.forEach(function (x) { lines.push(x.title + ' | ' + x.org + ' (' + x.date + ')'); String(x.desc || '').split(/\r?\n/).filter(Boolean).forEach(function (b) { lines.push('  - ' + b.replace(/^[-•*]\s*/, '')); }); }); lines.push(''); }
+        else if (k === 'edu' && cv.edu.length) { lines.push('=== EDUCATION / تحصیلات ==='); cv.edu.forEach(function (x) { lines.push(x.degree + ' | ' + x.school + ' (' + x.date + ')' + (x.note ? ' — ' + x.note : '')); }); lines.push(''); }
+        else if (k === 'skills' && cv.skills.length) { lines.push('=== SKILLS / مهارت‌ها ===', cv.skills.map(function (s) { return s.name; }).filter(Boolean).join(', '), ''); }
+        else if (k === 'projects' && cv.projects.length) { lines.push('=== PROJECTS / پروژه‌ها ==='); cv.projects.forEach(function (x) { lines.push(x.title + ' (' + x.date + '): ' + x.desc); }); lines.push(''); }
+        else if (k === 'certs' && cv.certs.length) { lines.push('=== CERTIFICATIONS / گواهینامه‌ها ==='); cv.certs.forEach(function (x) { lines.push(x.title + ' — ' + x.org + ' (' + x.date + ')'); }); lines.push(''); }
+        else if (k === 'langs' && cv.langs.length) { lines.push('=== LANGUAGES / زبان‌ها ===', cv.langs.map(function (l) { return l.name + (l.level ? ' (' + l.level + ')' : ''); }).filter(Boolean).join(' | '), ''); }
+      });
       var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/plain;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = (cv.name || 'hesabtick-resume').replace(/[\\/:*?"<>|]+/g, '') + '-ATS.txt'; a.click();
       setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 10000); showToast('فایل متن خالص ATS (.txt) دانلود شد 📃');
     }
     function printResumePdf() {
+      var isStandaloneIos = window.HT_IS_IOS && (window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches));
+      if (isStandaloneIos) showToast('در حالت وب‌اپ آیفون: اگر پنجره چاپ باز نشد، از منوی Share → Print یا دکمه 📝 Word استفاده کنید');
       var origTitle = document.title; document.title = String(cv.name || 'Resume').replace(/[\\/:*?"<>|]+/g, '').trim() + ' - Resume';
       window.print(); setTimeout(function () { document.title = origTitle; }, 600);
     }
-    document.addEventListener('DOMContentLoaded', function () { loadInitialCv(); syncStaticInputs(); renderEditorLists(); renderPreview(); window.addEventListener('resize', fitPreviewScale); });
+    document.addEventListener('DOMContentLoaded', function () {
+      loadInitialCv(); syncStaticInputs(); renderEditorLists(); renderPreview();
+      window.addEventListener('resize', fitPreviewScale);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPreviewScale).catch(function () {});
+      if ('ResizeObserver' in window) {
+        var sh = document.getElementById('cvSheet');
+        if (sh) { new ResizeObserver(function () { fitPreviewScale(); }).observe(sh); }
+      }
+    });
   </script>
 </body>
 </html>

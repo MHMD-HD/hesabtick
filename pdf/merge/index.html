@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=30" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=30" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=30" />
-  <script defer src="/assets/hesabtick-core.js?v=30"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.1"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=32" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=32" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=32" />
+  <script defer src="/assets/hesabtick-core.js?v=32"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=32"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حسابتیک" />
@@ -270,6 +270,12 @@
           try {
             var doc = await PDFLib.PDFDocument.load(ent.buffer, { ignoreEncryption: false });
             var pages = doc.getPageCount();
+            if (curPages + pages > lim.maxTotalPages) {
+              HTPdf.showToast('مجموع صفحات از سقف امن ' + HTPdf.toFaDigits(lim.maxTotalPages) + ' صفحه بیشتر شد.', true);
+              break;
+            }
+            curBytes += ent.buffer.byteLength;
+            curPages += pages;
             mergeItems.push({
               id: 'm_' + (++mergeSeq),
               name: ent.name,
@@ -333,7 +339,7 @@
       statsChip.classList.remove('hidden');
       var totalPages = mergeItems.reduce(function (s, x) { return s + x.pages; }, 0);
       var totalBytes = mergeItems.reduce(function (s, x) { return s + x.size; }, 0);
-      statsChip.textContent = HTPdf.toFaDigits(snapshot.length) + ' فایل • ' + HTPdf.toFaDigits(totalPages) + ' صفحه • ' + HTPdf.fmtBytes(totalBytes);
+      statsChip.textContent = HTPdf.toFaDigits(mergeItems.length) + ' فایل • ' + HTPdf.toFaDigits(totalPages) + ' صفحه • ' + HTPdf.fmtBytes(totalBytes);
 
       listEl.innerHTML = mergeItems.map(function (it, idx) {
         return '<div class="pdf-file-row">' +

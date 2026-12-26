@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=30" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=30" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=30" />
-  <script defer src="/assets/hesabtick-core.js?v=30"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.1"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=32" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=32" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=32" />
+  <script defer src="/assets/hesabtick-core.js?v=32"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=32"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حسابتیک" />
@@ -167,7 +167,7 @@
             <select id="p2iScale" class="field-input field-select w-full h-10 px-3 rounded-xl font-bold text-cyan-300">
               <option value="1.5">استاندارد وب (سریع و کم‌حجم)</option>
               <option value="2.2" selected>کیفیت بالا HD (پیشنهادی)</option>
-              <option value="3.0">کیفیت چاپ (۳۰۰ DPI)</option>
+              <option value="4.167">کیفیت چاپ (۳۰۰ DPI واقعی)</option>
             </select>
           </div>
           <div class="sm:col-span-3">
@@ -254,8 +254,14 @@
       if (!HTPdf.checkFileSizeLimit(buffer.byteLength, HTPdf.LIMITS.p2i.maxFileMB)) return;
       HTPdf.showToast('در حال خواندن صفحات PDF...');
       try {
+        var tmpDoc = await HTPdf.openPdfJsDoc(buffer);
+        if (tmpDoc.numPages > HTPdf.LIMITS.p2i.maxPages) {
+          HTPdf.safeDestroyPdf(tmpDoc);
+          HTPdf.showToast('تعداد صفحات بیش از سقف امن (' + HTPdf.toFaDigits(HTPdf.LIMITS.p2i.maxPages) + ' صفحه) است؛ ابتدا صفحات مورد نظر را در «جداسازی PDF» جدا کنید.', true);
+          return;
+        }
         if (p2iDoc) HTPdf.safeDestroyPdf(p2iDoc);
-        p2iDoc = await HTPdf.openPdfJsDoc(buffer);
+        p2iDoc = tmpDoc;
         p2iName = (name || 'hesabtick').replace(/\.pdf$/i, '');
         p2iSelected = [];
         for (var i = 1; i <= p2iDoc.numPages; i++) p2iSelected.push(true);
@@ -279,6 +285,7 @@
     function resetP2iTool() {
       if (p2iObs) { try { p2iObs.disconnect(); } catch (e) {} p2iObs = null; }
       if (p2iDoc) { HTPdf.safeDestroyPdf(p2iDoc); p2iDoc = null; }
+      var g = document.getElementById('p2iGrid'); if (g) { g.querySelectorAll('canvas').forEach(HTPdf.cleanupCanvas); g.innerHTML = ''; }
       p2iSelected = [];
       document.getElementById('p2iWorkspace').classList.add('hidden');
       document.getElementById('p2iDropZone').classList.remove('hidden');
@@ -321,7 +328,7 @@
     }
     async function downloadSingleP2i(pageNum) {
       HTPdf.showToast('در حال ذخیره تصویر صفحه ' + HTPdf.toFaDigits(pageNum) + '...');
-      try { var res = await renderPageToImageBlob(pageNum); if (res.blob) HTPdf.downloadBlob(res.blob, res.name); HTPdf.showToast('تصویر صفحه ' + HTPdf.toFaDigits(pageNum) + ' دانلود شد ✓'); }
+      try { var res = await renderPageToImageBlob(pageNum); if (!res.blob) throw new Error('blob_null'); HTPdf.downloadBlob(res.blob, res.name); HTPdf.showToast('تصویر صفحه ' + HTPdf.toFaDigits(pageNum) + ' دانلود شد ✓'); }
       catch (e) { HTPdf.showToast('خطا در تبدیل صفحه به تصویر.', true); }
     }
     async function downloadSelectedP2i() {
@@ -336,12 +343,16 @@
           var r1 = await renderPageToImageBlob(nums[0]); if (r1.blob) HTPdf.downloadBlob(r1.blob, r1.name);
           pf.style.width = '100%'; pp.textContent = '۱۰۰٪'; HTPdf.showToast('تصویر باکیفیت دانلود شد ✓'); return;
         }
-        var zipEntries = [];
+        var zipEntries = [], totalZipBytes = 0, MAX_ZIP_BYTES = 120 * 1024 * 1024;
         for (var i = 0; i < nums.length; i++) {
           var pct = Math.round(((i + 0.6) / nums.length) * 95); pf.style.width = pct + '%'; pp.textContent = HTPdf.toFaDigits(pct) + '٪';
           pl.textContent = 'تبدیل صفحه ' + HTPdf.toFaDigits(nums[i]) + ' (' + HTPdf.toFaDigits(i + 1) + ' از ' + HTPdf.toFaDigits(nums.length) + ')...';
           var res = await renderPageToImageBlob(nums[i]);
-          if (res.blob) zipEntries.push({ name: res.name, bytes: new Uint8Array(await res.blob.arrayBuffer()) });
+          if (!res.blob) throw new Error('حافظه مرورگر برای رندر صفحه ' + nums[i] + ' پر شد؛ وضوح را پایین‌تر بیاورید.');
+          var bytes = new Uint8Array(await res.blob.arrayBuffer());
+          if (totalZipBytes + bytes.length > MAX_ZIP_BYTES) throw new Error('حجم کل تصاویر از سقف امن ۱۲۰ مگابایت بیشتر شد؛ تعداد صفحات یا وضوح را کمتر کنید.');
+          totalZipBytes += bytes.length;
+          zipEntries.push({ name: res.name, bytes: bytes });
         }
         pf.style.width = '100%'; pp.textContent = '۱۰۰٪'; pl.textContent = 'بسته‌بندی ZIP آماده شد!';
         HTPdf.downloadBlob(HTPdf.buildZipBlob(zipEntries), p2iName + '-images.zip');

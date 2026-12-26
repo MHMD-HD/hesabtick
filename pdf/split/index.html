@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=30" />
-  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=30" />
-  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=30" />
-  <script defer src="/assets/hesabtick-core.js?v=30"></script>
-  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=22.1"></script>
+  <link rel="stylesheet" href="/assets/hesabtick-tw.css?v=32" />
+  <link rel="stylesheet" href="/assets/hesabtick-core.css?v=32" />
+  <link rel="stylesheet" href="/assets/pdf/hesabtick-pdf.css?v=32" />
+  <script defer src="/assets/hesabtick-core.js?v=32"></script>
+  <script defer src="/assets/pdf/hesabtick-pdf-studio.js?v=32"></script>
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="حسابتیک" />
@@ -280,6 +280,7 @@
         var PDFLib = await HTPdf.loadPdfLib();
         var doc = await PDFLib.PDFDocument.load(buffer, { ignoreEncryption: false });
         var count = doc.getPageCount();
+        if (count > HTPdf.LIMITS.split.maxPages) { HTPdf.showToast('تعداد صفحات بیش از سقف مجاز (' + HTPdf.toFaDigits(HTPdf.LIMITS.split.maxPages) + ' صفحه) است.', true); return; }
         splitFileBuffer = buffer;
         splitFileName = name || 'document.pdf';
         splitPages = [];
@@ -293,7 +294,6 @@
         var chip = document.getElementById('splitStatsChip');
         chip.textContent = HTPdf.toFaDigits(count) + ' صفحه • ' + HTPdf.fmtBytes(buffer.byteLength);
         chip.classList.remove('hidden');
-        if (doc.getPageCount() > HTPdf.LIMITS.split.maxPages) { HTPdf.showToast('تعداد صفحات بیش از سقف مجاز (' + HTPdf.toFaDigits(HTPdf.LIMITS.split.maxPages) + ' صفحه) است.', true); return; }
         if (splitPdfJsDoc) HTPdf.safeDestroyPdf(splitPdfJsDoc);
         splitPdfJsDoc = await HTPdf.openPdfJsDoc(buffer).catch(function () { return null; });
         renderSplitGrid();
@@ -343,7 +343,7 @@
       if (!splitPages[idx]) return;
       splitPages[idx].rot = (splitPages[idx].rot + deg + 360) % 360;
       var cv = document.getElementById('spCv_' + idx);
-      if (cv) cv.style.transform = 'rotate(' + splitPages[idx].rot + 'deg)';
+      if (cv) cv.style.transform = 'rotate(' + splitPages[idx].rot + 'deg)' + (splitPages[idx].rot % 180 !== 0 ? ' scale(0.74)' : '');
     }
 
     function rotateAllSelected(deg) {
