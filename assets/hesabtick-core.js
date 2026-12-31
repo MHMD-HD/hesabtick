@@ -12,6 +12,13 @@
 (function () {
   'use strict';
 
+  // Canonical clean-URL normalization: /index.html or /index -> / (before Clarity & analytics!)
+  if (/^https?:$/.test(location.protocol) && /\/index(?:\.html)?$/i.test(location.pathname)) {
+    try {
+      history.replaceState(null, '', location.pathname.replace(/\/index(?:\.html)?$/i, '/') + location.search + location.hash);
+    } catch (e) {}
+  }
+
   var TOOL_IDS = ['gold', 'rahn', 'ghesti', 'bank', 'time', 'date', 'dong', 'factor', 'kar', 'health', 'qr', 'media', 'pdf', 'resume'];
   var RECENT_KEY = 'hesabtick_recent_tools_v1';
   var SESSION_THEME_KEY = 'hesabtick_session_theme_v4';

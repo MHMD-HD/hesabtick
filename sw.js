@@ -1,15 +1,15 @@
-/* HesabTick Lightweight Fast-Boot Service Worker — v43.0 */
-const CACHE_NAME = 'hesabtick-static-v43';
+/* HesabTick Lightweight Fast-Boot Service Worker — v44.0 */
+const CACHE_NAME = 'hesabtick-static-v44';
 const SHELL_ASSETS = [
   '/',
   '/favicon.svg',
   '/favicon.ico',
   '/site.webmanifest',
-  '/assets/hesabtick-tw.css?v=32',
-  '/assets/hesabtick-core.css?v=32',
-  '/assets/hesabtick-core.js?v=32',
-  '/assets/hesabtick-law-config.js?v=32',
-  '/assets/hesabtick-card-studio.js?v=32',
+  '/assets/hesabtick-tw.css?v=33',
+  '/assets/hesabtick-core.css?v=33',
+  '/assets/hesabtick-core.js?v=33',
+  '/assets/hesabtick-law-config.js?v=33',
+  '/assets/hesabtick-card-studio.js?v=33',
   '/assets/fonts/Vazirmatn-Variable.woff2'
 ];
 
@@ -83,7 +83,8 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname === '/sw.js') { event.respondWith(fetch(req, { cache: 'no-store' })); return; }
 
-  const htmlKey = url.origin + url.pathname;
+  const cleanPath = url.pathname.replace(/\/index(?:\.html)?$/i, '/');
+  const htmlKey = url.origin + cleanPath;
   const assetKey = url.origin + url.pathname + url.search;
   const isImmutable = /\.(woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico)$/i.test(url.pathname) || url.pathname === '/assets/hafez-495.json';
   if (isImmutable) {
